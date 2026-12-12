@@ -1,0 +1,185 @@
+{
+  "type": "shutter_filter_wheel",
+  "summary": "Optical shutter controller and motorized filter wheel with position, open/shut timing, speed mode and interlock.",
+  "channels": [
+    {
+      "quantity": "filter_position",
+      "unit": "index",
+      "range": [
+        1,
+        12
+      ],
+      "writable": true,
+      "name_variants": [
+        "pos="
+      ],
+      "query_variants": [
+        "pos?",
+        "pcount?"
+      ],
+      "scale_variants": [],
+      "settle_s": [
+        0.2,
+        3.0
+      ]
+    },
+    {
+      "quantity": "open_time",
+      "unit": "ms",
+      "range": [
+        0,
+        999999
+      ],
+      "writable": true,
+      "name_variants": [
+        "open="
+      ],
+      "query_variants": [
+        "open?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "s",
+          "factor": 0.001
+        }
+      ],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    },
+    {
+      "quantity": "shut_time",
+      "unit": "ms",
+      "range": [
+        0,
+        999999
+      ],
+      "writable": true,
+      "name_variants": [
+        "shut="
+      ],
+      "query_variants": [
+        "shut?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "s",
+          "factor": 0.001
+        }
+      ],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    },
+    {
+      "quantity": "repeat_count",
+      "unit": "count",
+      "range": [
+        1,
+        99
+      ],
+      "writable": true,
+      "name_variants": [
+        "rep="
+      ],
+      "query_variants": [
+        "rep?"
+      ],
+      "scale_variants": [],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    },
+    {
+      "quantity": "speed_mode",
+      "unit": "index",
+      "range": [
+        0,
+        1
+      ],
+      "writable": true,
+      "name_variants": [
+        "speed="
+      ],
+      "query_variants": [
+        "speed?"
+      ],
+      "scale_variants": [],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    }
+  ],
+  "dialects": [
+    "keyword_eq"
+  ],
+  "identity_variants": [
+    "id?",
+    "*idn?"
+  ],
+  "safe_off_variants": [
+    "ens",
+    "mode=1"
+  ],
+  "status_query_variants": [
+    "ens?",
+    "closed?",
+    "interlock?",
+    "mode?"
+  ],
+  "error_query_variants": [
+    "interlock?"
+  ],
+  "error_tokens": [
+    "1",
+    "0"
+  ],
+  "terminators": [
+    "\r"
+  ],
+  "safety_rules": [
+    {
+      "kind": "min",
+      "quantity": "filter_position",
+      "value": 1,
+      "unit": "index"
+    },
+    {
+      "kind": "max",
+      "quantity": "filter_position",
+      "value": 6,
+      "unit": "index"
+    },
+    {
+      "kind": "precondition",
+      "action": "ens",
+      "requires": "interlock?"
+    },
+    {
+      "kind": "precondition",
+      "action": "pos=",
+      "requires": "pcount?"
+    }
+  ],
+  "faults": [
+    {
+      "kind": "interlock_tripped",
+      "status_token_variants": [
+        "1"
+      ],
+      "clear_variants": [
+        "ens",
+        "interlock?"
+      ],
+      "recoverable": true
+    }
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/instrumentkit/InstrumentKit/main/src/instruments/thorlabs/sc10.py",
+    "https://raw.githubusercontent.com/AlexShkarin/pyLabLib/main/pylablib/devices/Thorlabs/serial.py"
+  ]
+}

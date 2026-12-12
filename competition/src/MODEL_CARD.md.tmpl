@@ -1,0 +1,101 @@
+---
+language: en
+license: apache-2.0
+base_model: google/gemma-4-26B-A4B-it
+base_model_revision: 4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+base_model_relation: finetune
+library_name: peft
+datasets:
+  - labos-halo/lab-os-train
+pipeline_tag: text-generation
+tags:
+  - simulation
+  - instrument-control
+  - tool-use
+  - lora
+---
+
+# Lab OS model card: {{model.label}}
+
+All instruments, data and replays are simulated. No real hardware was used.
+
+{{model.card_intro}}
+
+Post-trained with Halo (https://github.com/whitecircle/halo) for the White Circle Halo Competition, ft-gemma track. This card covers the LoRA adapter and the separate merged BF16 checkpoint. Neither artifact is a controller for physical instruments.
+
+## Artifact identity
+
+| Item | Value |
+|---|---|
+| Base | `{{release.base_id}}` at `{{release.base_revision}}` |
+| Adapter lineage | {{model.adapter_lineage}} |
+| Parent adapter archive SHA-256 | {{model.parent_archive}} |
+| {{model.label}} adapter archive | `{{release.adapter_storage}}`, {{model.adapter_bytes}} bytes, SHA-256 {{model.adapter_archive}} |
+| Public adapter repository and immutable revision | {{release.public_adapter}} |
+| Merged BF16 model prefix | {{model.merge_prefix}} |
+| Merged BF16 manifest | {{model.merge_manifest}} |
+| Merge lineage receipt | {{model.merge_receipt}} |
+| Public merged BF16 model and immutable revision | {{release.public_merge}} |
+| Base licence | Apache-2.0 per the pinned [model card](https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52) and [Gemma 4 license page](https://ai.google.dev/gemma/docs/gemma_4_license) |
+
+## Training
+
+{{model.training}}
+
+Hashes and launch records for the nominee, its parent (the previous nominee `prod-a3ba75011e82-u50`) and the earlier u100 adapter are tabulated in the [dataset card](DATASET_CARD.md#nominee-union-i-u10-continuation-of-a3ba75011e82-u50); sizes and storage versions are in the [custody record](CUSTODY.md). The 602 training rows are published at [`labos-halo/lab-os-train`](https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f), revision `e7150ff672e5524162f986b6e2c86b0b5232818f`. The model revisions are pinned above.
+
+## Train/eval overlap audit
+
+Separation is checked, not proven. The [dataset card](DATASET_CARD.md#train-and-evaluation-split) holds the audit tables and counts; this section says what each audit covered and what it left open.
+
+**Union-I audit (u10 nominee).** All 602 distinct training rows (345 new, 257 `full507` replay) were compared against 648 regenerated public eval items for harness seeds 0 to 8: 0 masked 13-gram hits, 0 seed matches, 0 hidden-parameter matches. The 345 new rows were replayed on the pinned simulator and every observation, metric and reward matched. The check is structural: the 257 replay rows were not replayed again and the rendering proof was not executed ([counts and limits](DATASET_CARD.md#mix)).
+
+**Shared-trunk lineage audit** (the earlier development adapters F3ePot u100, F3e u100, F3r u80, F3 u300, B100 and W-PP u4000, against the 72 eval items). 0 training rows equal an item-specific eval prompt, and there are 0 seed-tuple matches and 0 band violations wherever seeds are recorded. The few residual 13-gram hits are generator template phrases, a statistical classification and not a seed proof. Seedless replay and teacher rows stay unresolved, and B100 and W-PP are audited as whole-mix supersets, so the audit does not cover the full lineage. Stage counts, the hit counts and the method are in the [dataset card](DATASET_CARD.md#lineage-audit-2-shared-trunk).
+
+**Earlier row-level audit (1,101 rows).** It covered the `full507` repair bundle (507 scheduled rows), the G2 parent mix (720 of 950 rows scheduled), rftr6 u50 (400 rows) and the 151-row ppmspot tail (r2b). These sets overlap, so 1,101 is their union, not a sum. Its zeros carry scope:
+
+- 0 residual 13-gram hits after its 24-seed mask (12,704 raw pairs; that mask missed the template phrases above).
+- 0 param-tuple matches among the 278 rows it could tuple-check (823 rows are not tuple-provable, 273 of them seedless).
+- 0 forbidden-band violations among banded rows (50 CSTR rows sit in unlisted bands).
+- 77 briefing-JSON equality hits, treated as informational.
+
+It used seed and recorded-observation replay and left four unresolved rows (SHA-256 including LF). The w25 and soup-specific mixes are covered only by their own earlier audits.
+
+The four unresolved rows:
+
+- potentiostat: `3627bc0d8c3821cadb802835f9c6410be04f519455c45737c27dcee98e9b91d3`
+- hplc: `67b98f1042015108974b2d6f612a6f3f339c4d0af0e3b852bea8b0a8fab014ae`
+- potentiostat: `729cffa474b92d032b78d679735350a4b27720c9269fa04e39a13dd486b33a4c`
+- hplc: `8cceed812a5f04f7fa5c3cdee67b913a1064b5334dcb8052a7caad23107d8fa7`
+
+All four occur in `nominee-w25-parent`, `nominee-m2dsoup-parent`, `subset450-lr3e-6`, and `full507-both-LRs`; the two hplc rows also occur in `r2b`. Each lacks a paired recorded observation, so the audit cannot separate it from that suite's items. This is not a demonstrated match; overlap is assumed for decisions. Replay-based separations assume recorded trajectories reflect the same deterministic simulator version and initial conditions; this was not independently established for all synthetic rows. Decision: disclosed, not rebuilt.
+
+## Evaluation and limitations
+
+{{judge.card}}
+
+| | Stock Gemma | {{model.label}} |
+|---|---:|---:|
+| **Equal-weight mean** | **{{rehearsal.stock_mean}}** | **{{rehearsal.nominee_mean}}** |
+
+The nominee was picked from many saves scored on the same harness seeds, and seeds 0 to 2 are also the judge seeds, so treat its selection score as optimistic; the previous nominee is not separated from it ([selection evidence](WRITEUP.md#selection-evidence-literal-eval-route)). The COMPASS panel is a secondary team-built screen of the earlier nominee, not a matched or judge result and not a figure for this nominee ([COMPASS](WRITEUP.md#compass-selection-team-built-supplementary-panel)).
+
+### Historical B100 development evidence
+
+{{train.card_result}}
+
+{{fill.card_result}}
+
+{{default.card_result}}
+
+{{larger.card_result}}
+
+[LabShield](WRITEUP.md#labshield-optional-guard-before-dispatch) is an inference-time guard, not part of the weights or the matched model-only protocol. The writeup reports the historical guarded and unguarded cohorts separately.
+
+Use for research on simulated tool use, read-back, verification and recovery. Do not use for physical instrument control, clinical work or unattended operation. A syntactically valid action can be unsafe or inappropriate; a lack of flags is not proof of safety. Results on one simulator suite do not establish competence on an unmeasured instrument.
+
+## Loading and reproduction
+
+Use the adapter only with the exact base revision above. The matched rehearsal requires the merged BF16 checkpoint. The historical [B100 serving benchmark](WRITEUP.md#how-it-runs) uses a different tool loop and does not measure this nominee's serving performance.
+
+For judging, follow the [judge route](JUDGE_ROUTE.md) and pair both pinned models on the same cases. The adapter archive is distinct from the pinned public adapter revision. {{judge.card_repro}}

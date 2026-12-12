@@ -1,0 +1,13 @@
+# Local-only workspace history; no remote. Worktrees and clones have their own git.
+wt/
+prior-art/
+# Replay captures include ground truth and episode seeds: never publish.
+media/captures/
+*.mp4
+# Public site loops are small (<120 KB each) and are the Safari fallback for the WebM sources.
+!site/assets/*.mp4
+__pycache__/
+.venv/
+.v/
+*.pyc
+dist/

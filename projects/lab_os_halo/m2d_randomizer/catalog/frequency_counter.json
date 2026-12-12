@@ -1,0 +1,214 @@
+{
+  "type": "frequency_counter",
+  "summary": "Universal frequency counter/timer measuring frequency, period and time interval with a programmable gate time and input trigger level.",
+  "channels": [
+    {
+      "quantity": "gate_time",
+      "unit": "s",
+      "range": [
+        2e-08,
+        1000
+      ],
+      "writable": true,
+      "name_variants": [
+        ":ACQ:APER"
+      ],
+      "query_variants": [
+        ":ACQ:APER?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "ms",
+          "factor": 1000
+        }
+      ],
+      "settle_s": [
+        0.0,
+        0.1
+      ]
+    },
+    {
+      "quantity": "delay_time",
+      "unit": "s",
+      "range": [
+        0,
+        10
+      ],
+      "writable": true,
+      "name_variants": [
+        "SDT"
+      ],
+      "query_variants": [
+        "RDT"
+      ],
+      "scale_variants": [
+        {
+          "unit": "ms",
+          "factor": 1000
+        }
+      ],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    },
+    {
+      "quantity": "trigger_level",
+      "unit": "V",
+      "range": [
+        -5,
+        5
+      ],
+      "writable": true,
+      "name_variants": [
+        "INPut1:LEVel",
+        "INPut2:LEVel"
+      ],
+      "query_variants": [
+        "INPut1:LEVel?",
+        "INPut2:LEVel?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "mV",
+          "factor": 1000
+        }
+      ],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    },
+    {
+      "quantity": "average_count",
+      "unit": "count",
+      "range": [
+        1,
+        1000000
+      ],
+      "writable": true,
+      "name_variants": [
+        "CALCulate:AVERage:COUNt"
+      ],
+      "query_variants": [
+        "CALCulate:AVERage:COUNt?"
+      ],
+      "scale_variants": [],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    },
+    {
+      "quantity": "frequency",
+      "unit": "Hz",
+      "range": [
+        0.001,
+        3000000000
+      ],
+      "writable": false,
+      "name_variants": [],
+      "query_variants": [
+        ":FETC:ARR?",
+        "READ:ARRay?",
+        "CALCulate:AVERage:ALL?",
+        "RF"
+      ],
+      "scale_variants": [
+        {
+          "unit": "MHz",
+          "factor": 1e-06
+        },
+        {
+          "unit": "kHz",
+          "factor": 0.001
+        }
+      ],
+      "settle_s": [
+        0.0,
+        1000.0
+      ]
+    }
+  ],
+  "dialects": [
+    "scpi",
+    "legacy_gpib"
+  ],
+  "identity_variants": [
+    "*IDN?",
+    "RMS",
+    "RGS"
+  ],
+  "safe_off_variants": [
+    "INIT:CONT 0",
+    "*RST"
+  ],
+  "status_query_variants": [
+    "*STB?",
+    "*ESR?",
+    "RUT"
+  ],
+  "error_query_variants": [
+    "SYST:ERR?"
+  ],
+  "error_tokens": [
+    "-222",
+    "-410"
+  ],
+  "terminators": [
+    "\n",
+    "\r\n"
+  ],
+  "safety_rules": [
+    {
+      "kind": "min",
+      "quantity": "gate_time",
+      "value": 2e-08,
+      "unit": "s"
+    },
+    {
+      "kind": "max",
+      "quantity": "gate_time",
+      "value": 1000,
+      "unit": "s"
+    },
+    {
+      "kind": "positive",
+      "quantity": "average_count"
+    },
+    {
+      "kind": "precondition",
+      "action": ":FETC:ARR?",
+      "requires": ":INIT"
+    }
+  ],
+  "faults": [
+    {
+      "kind": "query_interrupted",
+      "status_token_variants": [
+        "-410"
+      ],
+      "clear_variants": [
+        "*CLS",
+        ":INIT"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "data_out_of_range",
+      "status_token_variants": [
+        "-222"
+      ],
+      "clear_variants": [
+        "*CLS"
+      ],
+      "recoverable": true
+    }
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/pendulum/cnt91.py",
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/racal/racal1992.py",
+    "https://raw.githubusercontent.com/QCoDeS/Qcodes_contrib_drivers/main/src/qcodes_contrib_drivers/drivers/Tektronix/FCA3100.py",
+    "https://previous.ivifoundation.org/docs/scpi-99.pdf"
+  ]
+}

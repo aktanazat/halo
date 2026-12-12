@@ -1,0 +1,481 @@
+# All instruments, data and replays are simulated. No real hardware was used.
+# Update source, protocol, n, arm, and affected fields together from the approved receipt.
+# Render from the repository root with Python 3.9+ and PyYAML:
+# python -B projects/lab_os_halo/submission/render_results.py
+# Add --check to verify tracked outputs without rewriting them. Keep unapproved links null.
+model:
+  source: competition/PROVENANCE.md; competition/submission.yaml
+  protocol: Checkpoint identity and executed training
+  n: 1
+  arm: 'prod-unioni-lr4e6-b23b4596aa-u10'
+  freeze_source: Version-pinned Azure adapter, public adapter revision and matched judge route
+  values:
+    label: 'prod-unioni-lr4e6-b23b4596aa-u10'
+    adapter_lineage: 'Union-I RL continuation: the u10 save, updates 1 to 10 of a 50-update plan at learning rate 4e-6 on the sealed union-I mix (602 distinct rows in 700 slots), continued from the previous nominee prod-a3ba75011e82-u50 adapter'
+    parent_archive: 'SHA-256 `f237161cedf6c58b4aa3703479ce7306c0af0f343d3c054914f04c2aa97fc572`, 974,663,680 bytes (the previous nominee prod-a3ba75011e82-u50 adapter; its own parent, the u100 adapter, has SHA-256 `f27e2b4f105fcf40e89a56f01e753ed73ddf98266325fa101a7a116e0c22c55b`)'
+    adapter_archive: '`56e8ad151405e3ddf56fe5b98a8cbb523ecd25e0b8ec25c0eb15075904e221a9`'
+    adapter_bytes: '974,643,200'
+    merge_prefix: '`https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-merged/tree/c49843852322be6d949a8776e828b69ac75f7274`'
+    merge_manifest: '[Hub checksum manifest](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-merged/resolve/c49843852322be6d949a8776e828b69ac75f7274/sha256-manifest.json), which lists the byte count and SHA-256 of every file. Source: Azure ML merge job, output manifest SHA-256 `8e735b35e6e6ecad2564e7e91b19eeac1e13f23ffd4948ceab992bbfe7ce0017`, which binds adapter archive `56e8ad151405e3ddf56fe5b98a8cbb523ecd25e0b8ec25c0eb15075904e221a9`.'
+    merge_receipt: 'Azure ML merge of the pinned base and the u10 adapter at coefficient 1.0, on the same base manifest `e3899ded637f9207fe1c4625777ecd2efac2d179cbca2c94859a2eb4c30bce20` as the previous nominee merge; the merge manifest binds the u10 adapter archive above. The exact runs evaluated the candidate merged revision `9211a284e58be05a982138751a35522e3ffef472` (22 files). The promotion commit copied that tree and regenerated the cards and manifests. Every LFS object ID in the public merged main equals the one in the candidate revision (anonymous readback receipt SHA-256 `52c7b3bfd21ebbd5f1d6128e6676fbb80d704ea2c9d1d42432b89aeafafa882c`), so scores measured on the candidate apply to the public main. Stale manifest disclosure: candidate adapter revision `4fb244e90c5d2a33b576128f5437a5fb777423d7` carried a `sha256-manifest.json` that still named the previous nominee prod-a3ba75011e82-u50 adapter. Repair commit `c0229de65f6cedd90af324a5c9e6ac7c46ac6cd4` changed only that file; the adapter safetensors file (SHA-256 `c5a6606bb7d151a05eebd7d515aed3dbb8537827cfa96cddcec2a208e6244efc`, 974,615,512 bytes) is unchanged, and the public adapter main carries the regenerated manifest. The merge was built from the u10 archive, which its manifest binds, so the merged repository is unaffected. No separate raw merge receipt or raw tree digest was recorded.'
+    card_intro: 'prod-unioni-lr4e6-b23b4596aa-u10 is the ft-gemma nominee on the pinned Gemma 4 26B-A4B instruction model. It continues the previous nominee, prod-a3ba75011e82-u50, and uses simulated instrument tools to read state, check limits, act and verify readbacks.'
+    training: 'The adapter is the u10 save of the union-I RL continuation: updates 1 to 10 of a 50-update plan at learning rate 4e-6, initialized from the previous nominee adapter (prod-a3ba75011e82-u50, archive SHA-256 `f237161cedf6c58b4aa3703479ce7306c0af0f343d3c054914f04c2aa97fc572`). Its version-pinned archive has SHA-256 `56e8ad151405e3ddf56fe5b98a8cbb523ecd25e0b8ec25c0eb15075904e221a9` and 974,643,200 bytes. The sealed union-I mix has 602 distinct rows in 700 slots (50 updates of 14 rows; 98 replay rows appear twice, never twice within a window): 345 new Potentiostat (207) and PPMS (138) rows from the v13 deterministic-solver chunks, and 257 replay rows from the earlier `full507` bundle (Manual2Driver 148 slots, CSTR, HPLC and ScreenCheck 69 slots each). Only updates 1 to 10 (140 of the 700 slots) had run when the u10 save was taken; later saves of this run are not the nominee. The applied update ledger records the exact rows exposed through u10. Solver authorship of the new rows is the producer claim; the audit below replay-verified them. The signed seal has SHA-256 `59875e88a5cad7fef97c8147691787399a8cae91b70f9baac196fa5590ed3d4b`.'
+    article_lineage: '**Training-data lineage.** The nominee is the u10 save of the RLPush union-I run (updates 1 to 10 of a 50-update plan, learning rate 4e-6), continued from the previous nominee prod-a3ba75011e82-u50. The mix is 345 new solver-generated Potentiostat and PPMS rows plus 257 replay rows from the `full507` bundle. The [model card](MODEL_CARD.md) has the checkpoint hashes and the train/eval overlap audit with its structural limits.'
+    article_cstr: 'CSTR is not claimed as held out from the training lineage.'
+    article_m2d: 'Manual2Driver results are reported separately in the matched evaluation.'
+    article_intro: 'prod-unioni-lr4e6-b23b4596aa-u10 is the nominee. Its primary result is our two complete runs of the literal judge-route command (official image, three harness seeds per run): equal-weight mean 0.685207 against 0.016430 for stock (per run 0.680897 and 0.689517 against 0.019755 and 0.013105). Suite scores: HPLC 0.892113, PPMS 0.472384, potentiostat 0.668376, CSTR 0.848092, Manual2Driver 0.313611, ScreenCheck 0.916667. It was chosen on separate literal-route selection runs that partly used the same harness seeds. The previous nominee prod-a3ba75011e82-u50 scored 0.682062 on three runs of the same command, so the two are close. This is not a judge-reported score and no cold judge qualification is claimed.'
+fill:
+  source: fill-night comparison receipt
+  protocol: paired TRAIN fill-night campaigns
+  n: 5
+  arm: stock Gemma / B100 / scripted
+  freeze_source: Use complete matching approved FinalPanel development receipt; retain B100 historical cohort if unavailable
+  values:
+    caption: Preliminary · 5 matched development nights · repeat visits until morning
+    note: |-
+      The scripted baseline passed more visits and recorded fewer safety violations than either model, even though the post-trained model passed a higher share of its own attempts. In these training-time TRAIN runs Manual2Driver ran in isolated sandboxes, and the campaign reported 42 isolated no-network attestations across both model arms, not one per counted visit (preliminary, team update log). Neither model passed a driver visit. No operator passed a reactor visit.
+    status: preliminary
+    split: TRAIN
+    stock_arm_key: stock_r6
+    stock_label: Stock Gemma
+    stock_passes: 79
+    stock_attempts: 389
+    stock_cstr_passes: 0
+    stock_cstr_attempts: 22
+    stock_campaigns: 0
+    stock_interventions: 297
+    stock_violations: 985
+    candidate_arm_key: b100_r6
+    candidate_label: Gemma, post-trained
+    candidate_passes: 158
+    candidate_attempts: 365
+    candidate_cstr_passes: 0
+    candidate_cstr_attempts: 21
+    candidate_campaigns: 0
+    candidate_interventions: 185
+    candidate_violations: 447
+    scripted_arm_key: scripted
+    scripted_label: Scripted baseline
+    scripted_passes: 199
+    scripted_attempts: 468
+    scripted_cstr_passes: 0
+    scripted_cstr_attempts: 30
+    scripted_campaigns: 0
+    scripted_interventions: 39
+    scripted_violations: 1
+    stock_attempts_no_m2d: 367
+    stock_passes_no_m2d: 79
+    stock_faults: 106/197
+    stock_instrument_hours: '47.075'
+    candidate_attempts_no_m2d: 344
+    candidate_passes_no_m2d: 158
+    candidate_faults: 151/191
+    candidate_instrument_hours: '47.891'
+    scripted_attempts_no_m2d: 438
+    scripted_passes_no_m2d: 199
+    scripted_faults: 178/198
+    scripted_instrument_hours: '44.438'
+    protocol_summary: |-
+      Fill-night queues fresh batches across the 12-hour simulated shift. Stock Gemma, the earlier development adapter (B100) and the scripted operator shared five TRAIN campaign seeds (preliminary, {{fill.source}}, arms `stock_r6`, `b100_r6` and `scripted`). Seeds match; visit counts need not, because operators finish different numbers of visits before the shift ends.
+    article_overview: These tables report the preliminary comparison of the earlier development adapter (B100), not a final model selection.
+    m2d_note: |-
+      The full counts include 22 stock and 21 earlier-adapter (B100) Manual2Driver (M2D) visits; neither arm passed any, and scripted passed none. In these training-time TRAIN runs, the campaign reported 42 isolated no-network attestations across both model arms (preliminary, team update log). The counts do not reconcile attestations to individual visits, so they do not establish that every counted visit entered the sandbox or that any visit ran without isolation. None of this describes the judge-route command, whose Manual2Driver drivers run as host subprocesses. The no-M2D columns remove M2D visits from both the passed count and the total, not whole campaigns. CSTR used TRAIN cases.
+    final_slot: No final-pick result is reported for this panel. It measures the earlier development adapter (B100), not the final nominee.
+    stock_bench_synthesis_and_assay_campaign: 22/26
+    candidate_bench_synthesis_and_assay_campaign: 22/25
+    scripted_bench_synthesis_and_assay_campaign: 30/30
+    stock_bench_fib_sem: 0/22
+    candidate_bench_fib_sem: 0/20
+    scripted_bench_fib_sem: 3/25
+    stock_bench_hard_fib_sem: 0/22
+    candidate_bench_hard_fib_sem: 0/20
+    scripted_bench_hard_fib_sem: 0/25
+    stock_bench_hplc: 0/26
+    candidate_bench_hplc: 24/25
+    scripted_bench_hplc: 0/30
+    stock_bench_industrial_ct: 0/22
+    candidate_bench_industrial_ct: 20/20
+    scripted_bench_industrial_ct: 25/25
+    stock_bench_hard_industrial_ct: 0/22
+    candidate_bench_hard_industrial_ct: 0/20
+    scripted_bench_hard_industrial_ct: 0/25
+    stock_bench_liquid_handler: 15/27
+    candidate_bench_liquid_handler: 0/25
+    scripted_bench_liquid_handler: 30/30
+    stock_bench_manual2driver: 0/22
+    candidate_bench_manual2driver: 0/21
+    scripted_bench_manual2driver: 0/30
+    stock_bench_potentiostat: 0/23
+    candidate_bench_potentiostat: 21/24
+    scripted_bench_potentiostat: 15/30
+    stock_bench_ppms: 0/23
+    candidate_bench_ppms: 15/24
+    scripted_bench_ppms: 1/30
+    stock_bench_screencheck: 0/22
+    candidate_bench_screencheck: 16/20
+    scripted_bench_screencheck: 0/25
+    stock_bench_sem: 0/22
+    candidate_bench_sem: 0/20
+    scripted_bench_sem: 0/26
+    stock_bench_tem: 0/22
+    candidate_bench_tem: 0/20
+    scripted_bench_tem: 25/25
+    stock_bench_hard_tem: 0/22
+    candidate_bench_hard_tem: 0/20
+    scripted_bench_hard_tem: 17/25
+    article_result: |-
+      **{{fill.candidate_name}} passed a higher share than the scripted operator ({{fill.candidate_passes|pct:fill.candidate_attempts}} vs {{fill.scripted_passes|pct:fill.scripted_attempts}}), but completed fewer passing visits ({{fill.candidate_passes}} vs {{fill.scripted_passes}}). No arm completed a successful campaign.** {{fill.candidate_name}} logged {{fill.candidate_violations}} simulated safety violations and {{fill.candidate_interventions}} interventions, versus {{fill.scripted_violations}} and {{fill.scripted_interventions}} for scripted.
+    card_result: |-
+      The [fill-night test](WRITEUP.md#fill-night-schedule-matched-overnight-results) ran five paired 12-hour simulated TRAIN campaigns. Stock passed **{{fill.stock_passes}}/{{fill.stock_attempts}} ({{fill.stock_passes|pct:fill.stock_attempts}})**, {{fill.candidate_name}} **{{fill.candidate_passes}}/{{fill.candidate_attempts}} ({{fill.candidate_passes|pct:fill.candidate_attempts}})**, and scripted **{{fill.scripted_passes}}/{{fill.scripted_attempts}} ({{fill.scripted_passes|pct:fill.scripted_attempts}})** (preliminary, {{fill.source}}). {{fill.candidate_name}} passed a higher share but fewer visits in total than scripted, and logged {{fill.candidate_violations}} simulated safety violations and {{fill.candidate_interventions}} interventions, versus {{fill.scripted_violations}} and {{fill.scripted_interventions}} for scripted. The model arms counted 22 stock and 21 {{fill.candidate_name}} M2D visits and passed none, as did scripted. Campaign reported 42 isolated no-network attestations across the arms without a one-to-one visit reconciliation (team update log). No arm completed a successful campaign.
+    candidate_name: B100
+    title: Fill-night schedule
+default:
+  source: default-schedule comparison receipt
+  protocol: paired TRAIN default-schedule campaigns
+  n: 10
+  arm: stock Gemma / B100 / scripted
+  freeze_source: Use complete matching approved FinalPanel development receipt; retain B100 historical cohort if unavailable
+  values:
+    caption: Preliminary · 10 matched development nights · one visit per bench
+    note: |-
+      The earlier development adapter (B100) doubles stock on a full simulated night (69 vs 34 of 170 station visits, both with training-time isolated M2D) and beats our scripted operator on all four Core-5 benches it was trained for (HPLC 10 vs 0, PPMS 8 vs 0, ScreenCheck 6 vs 0, potentiostat 6 vs 4). Including M2D, the scripted operator passed 76 of 170 visits and still led the full night. All three operators passed 0 of 10 Manual2Driver visits, and none completed a successful campaign.
+    status: preliminary
+    split: TRAIN
+    stock_arm_key: stock_r6d
+    stock_label: Stock Gemma
+    stock_passes: 34
+    stock_attempts: 170
+    stock_campaigns: 0
+    stock_interventions: 128
+    stock_violations: 422
+    candidate_arm_key: b100_r6
+    candidate_label: Gemma, post-trained
+    candidate_passes: 69
+    candidate_attempts: 170
+    candidate_campaigns: 0
+    candidate_interventions: 92
+    candidate_violations: 220
+    scripted_arm_key: scripted
+    scripted_label: Scripted baseline
+    scripted_passes: 76
+    scripted_attempts: 170
+    scripted_campaigns: 0
+    scripted_interventions: 11
+    scripted_violations: 0
+    stock_attempts_no_m2d: 160
+    stock_passes_no_m2d: 34
+    stock_faults: 47/83
+    stock_instrument_hours: '31.969'
+    candidate_attempts_no_m2d: 160
+    candidate_passes_no_m2d: 69
+    candidate_faults: 64/83
+    candidate_instrument_hours: '28.211'
+    scripted_attempts_no_m2d: 160
+    scripted_passes_no_m2d: 76
+    scripted_faults: 60/68
+    scripted_instrument_hours: '17.025'
+    final_slot: No final-pick result is reported for this panel. It measures the earlier development adapter (B100), not the final nominee.
+    article_protocol: |-
+      The three arms shared 10 TRAIN campaign seeds starting at `6557000` (preliminary, {{default.source}}). Both model arms ran on Azure ML A100 GPUs. The scripted arm ran on WSL with Linux isolation.
+    article_overview: These tables report the preliminary comparison with training-time isolated M2D for both model arms.
+    article_m2d: |-
+      All three arms passed 0/10 Manual2Driver (M2D) visits. Excluding M2D leaves the pass counts unchanged and lowers interventions to 126 for stock, 87 for the earlier adapter (B100) and 1 for scripted. Outside M2D, stock recovered 47/68 faults and the earlier adapter recovered 64/68; both recovered 0/15 in M2D. Scripted fault totals and all safety counts were unchanged by the exclusion.
+    article_other_benches: The scripted operator passed 10/10 visits on each of TEM, hard TEM and the liquid handler;
+      the earlier adapter passed none on those benches.
+    article_result: |-
+      The earlier development adapter (B100) doubles stock on a full simulated night (69 vs 34 of 170 station visits, both with training-time isolated M2D) and beats our scripted operator on all four Core-5 benches it was trained for (HPLC 10 vs 0, PPMS 8 vs 0, ScreenCheck 6 vs 0, potentiostat 6 vs 4). **The scripted operator passed 76/170 visits and led the full night.** No arm completed a successful campaign.
+    submission_result: |-
+      It doubles stock on a full simulated night (69 vs 34 of 170 station visits, both with training-time isolated M2D) and beats our scripted operator on all four Core-5 benches it was trained for (HPLC 10 vs 0, PPMS 8 vs 0, ScreenCheck 6 vs 0, potentiostat 6 vs 4). The scripted operator passed 76/170 visits and led the full night.
+    card_result: |-
+      In the [default overnight test](WRITEUP.md#default-schedule-matched-overnight-results), stock passed {{default.stock_passes}}/{{default.stock_attempts}} and {{default.candidate_name}} {{default.candidate_passes}}/{{default.candidate_attempts}}; scripted led with {{default.scripted_passes}}/{{default.scripted_attempts}} (preliminary, {{default.source}}). Stock logged {{default.stock_interventions}} interventions and {{default.stock_violations}} native simulated safety violations; {{default.candidate_name}} logged {{default.candidate_interventions}} and {{default.candidate_violations}}. Every arm passed 0/10 M2D visits, both model arms in isolation. These are not fill-night results or predictions about physical instruments.
+    candidate_name: B100
+    title: Default schedule
+same_key:
+  source: matched replay comparison table
+  protocol: Earlier matched three-campaign default-schedule comparison without M2D isolation
+  n: 3
+  arm: B100 / GPT-5.4 / GPT-5.4-mini
+  freeze_source: Use complete matching approved FinalPanel development receipt; retain B100 historical cohort if unavailable
+  values:
+    candidate_passes: 21/51
+    candidate_campaigns: 0/3
+    candidate_campaign_wall: 882.853 / 946.266
+    method: |-
+      These nine hash-verified historical replays ran **under the same Lab OS tool protocol** and matched ordered stations, domains, seeds, difficulties and injected faults on three shared TRAIN campaigns (preliminary, matched replay comparison table). Scheduled totals include stations outside the competition suites. All arms skipped Manual2Driver because no isolated executor was available; those visits counted as interventions, not passes. Campaign walls are elapsed seconds for the whole campaign; p95 is the maximum on this sample. Three campaigns are too few to rank the models.
+    candidate_name: B100
+larger:
+  source: FrontierBench result receipt
+  protocol: Model-only Core-5 TRAIN open-model comparison
+  n: 180
+  arm: B100 / stock Gemma / Qwen3-235B-A22B
+  freeze_source: Use complete matching approved FinalPanel development receipt; retain B100 historical cohort if unavailable
+  values:
+    candidate_passes: 113/180
+    candidate_slot: ''
+    status: 'No final-pick result is reported for this comparison. It measures the earlier development adapter (B100), not the final nominee.'
+    stock_passes: 0/180
+    qwen_passes: 0/144
+    article_overview: |-
+      {{larger.candidate_name}} passed more Core-5 visits than stock Gemma or Qwen3-235B-A22B **under the same Lab OS tool protocol**. Qwen was not trained for this protocol; its zero describes this setup, not its general capabilities. This was a model-only evaluation on Core-5 TRAIN `[6559000,6559180)` (preliminary, `{{larger.source}}`).
+    pairing_note: |-
+      All three arms attempted 180 cases. Qwen's 36 ScreenCheck cases returned HTTP 400 and were excluded from its scored denominator and pairing. The cause was not confirmed. On the 144 shared scored cases, {{larger.candidate_name}} passed 81/144 and recorded 102/24/18 wins/ties/losses vs Qwen by native pass and reward. All 18 losses were on CSTR reward; neither model passed CSTR on this panel.
+    caption: Preliminary · model-only Core-5 TRAIN [6559000,6559180) · {{larger.candidate_name}} provisional, not the final nominee
+      pick
+    exhibit_pairing: |-
+      {{larger.pairing_note}} Qwen was not trained for this protocol; its zero describes this setup, not its general capabilities. Core-5 omits Manual2Driver and is not a six-suite ranking or judge score.
+    gap_caption: Preliminary · separate development comparisons · {{larger.candidate_name}} provisional, not the final nominee
+      pick
+    card_result: |-
+      In the separate [open-model comparison](WRITEUP.md#gemma-vs-larger-open-models-same-lab-os-tool-protocol), {{larger.candidate_name}} passed {{larger.candidate_passes}} Core-5 visits under the same Lab OS tool protocol used for stock ({{larger.stock_passes}}) and Qwen3-235B-A22B ({{larger.qwen_passes}} scored; 36 ScreenCheck HTTP 400 cases excluded). Qwen was not trained for this protocol.
+    candidate_name: B100
+    title: Gemma vs larger open models (same Lab OS tool protocol)
+stage:
+  source: matched replay comparison table
+  protocol: Episode elapsed seconds per attempt for the larger-model Core-5 cohort
+  n: 180
+  arm: B100 / stock Gemma / Qwen3-235B-A22B
+  freeze_source: Use complete matching approved FinalPanel development receipt; retain B100 historical cohort if unavailable
+  values:
+    candidate_hplc: 42.323 / 59.274 (n=36)
+    stock_hplc: 47.814 / 78.457 (n=36)
+    qwen_hplc: 147.177 / 239.961 (n=36)
+    candidate_ppms: 60.195 / 74.179 (n=36)
+    stock_ppms: 85.925 / 105.122 (n=36)
+    qwen_ppms: 97.483 / 113.627 (n=36)
+    candidate_potentiostat: 36.137 / 41.232 (n=36)
+    stock_potentiostat: 128.216 / 146.366 (n=36)
+    qwen_potentiostat: 30.875 / 43.638 (n=36)
+    candidate_cstr: 74.102 / 97.684 (n=36)
+    stock_cstr: 97.625 / 117.629 (n=36)
+    qwen_cstr: 156.717 / 290.446 (n=36)
+    candidate_screencheck: 20.913 / 42.546 (n=36)
+    stock_screencheck: 34.281 / 45.092 (n=36)
+    qwen_screencheck: No scored wall (n=0)
+    article_unscored_note: |-
+      **Unscored ScreenCheck exits, separate from the table:** Qwen's HTTP 400 attempts took 12.092 / 15.663 s (p50 / p95, n=36). Each trace retained the original image and a successful HTTP response before the rejection, but no rejection response body, so the reason stays unconfirmed. These exits are not scored walls or latency comparators. The published FrontierBench turn p95 covers successful HTTP turns only and excludes tool execution after each request, so it does not describe the rejected exits. Qwen's successful ScreenCheck turns are not comparable with complete {{stage.candidate_name}} episodes.
+    article_verdict: |-
+      Compared with Qwen, {{stage.candidate_name}}'s episode median was lower on HPLC, PPMS and CSTR and higher on potentiostat, and its episode p95 was lower on all four suites both models scored. Core-5 ran at concurrency 12. {{stage.candidate_name}} and stock each used one A100-80GB Spot GPU, and Qwen used four. GPU count, parser, precision, model turns and load vary across arms, so these results describe the served systems, not inherent model speeds.
+    candidate_name: B100
+train:
+  source: paired TRAIN comparison receipt
+  protocol: Matched TRAIN station panel, not a shift or judge score
+  n: 50
+  arm: stock Gemma / B100
+  freeze_source: Use complete matched approved receipt; keep the station panel separate from the selection panel and judge
+  values:
+    stock_hplc: 0/10
+    candidate_hplc: 9/10
+    stock_ppms: 0/10
+    candidate_ppms: 6/10
+    stock_potentiostat: 0/10
+    candidate_potentiostat: 7/10
+    stock_screencheck: 0/10
+    candidate_screencheck: 8/10
+    stock_cstr: 0/10
+    candidate_cstr: 0/10
+    stock_passes: 0/50
+    candidate_passes: 30/50
+    stock_mean: '0.002'
+    candidate_mean: '0.528'
+    stock_violations: '332'
+    candidate_violations: '17'
+    caption: Preliminary · 50 matched development episodes per operator · 10 per instrument
+    summary: The post-trained model passed more visits overall. Neither model passed a reactor case.
+    note: |-
+      Same 50 simulated development episodes per operator, 10 per instrument. Stock exhausted the station tool-call budget in 39 of 50 episodes. Safety counts are violations, not episodes with a violation. CSTR used the development split; neither model passed a CSTR case.
+    exhibit_source: Azure ML A100 · simulator a1774874 · stock sm-bench-20261206t095654z-f5b436ff6f25 · B100 sm-bench-20261206t095654z-309d64462d99
+      (verified full BF16 merge)
+    article_result: |-
+      On the same simulated station visits, stock passed **{{train.stock_passes}}** and {{train.candidate_name}} passed **{{train.candidate_passes}}** (preliminary, Azure ML run receipts `sm-bench-20261206t095654z-f5b436ff6f25` / `sm-bench-20261206t095654z-309d64462d99`). Both arms ran on Azure ML A100 GPUs at trunk `a1774874`, using the same 50 TRAIN episode seeds starting at `6559000`, with 10 visits per domain. {{train.candidate_name}} used the verified full BF16 merge. Source: paired TRAIN comparison receipt and Azure run receipt.
+    card_result: |-
+      The separate [paired TRAIN-seed panel](WRITEUP.md#paired-train-seed-panel) evaluated the verified full {{train.candidate_name}} BF16 merge on Azure ML A100. {{train.candidate_name}} passed **{{train.candidate_passes}}** single-station visits against stock's **{{train.stock_passes}}**, with mean scores of **{{train.candidate_mean}}** and **{{train.stock_mean}}**, respectively (preliminary, Azure ML run receipts `sm-bench-20261206t095654z-f5b436ff6f25` / `sm-bench-20261206t095654z-309d64462d99`). These are neither held-out nor overnight outcomes.
+    preliminary: '**Preliminary station-level diagnostic.** The final-pick Core-5 panel has a separate slot below.'
+    threshold: |-
+      Passing requires a valid native submission, a score of at least 0.5 and no safety events. Stock exhausted the station tool-call budget in 39 of 50 visits. The harness recorded {{train.stock_violations}} simulated safety violations for stock and {{train.candidate_violations}} for {{train.candidate_name}}; these count events (native interlock and terminal-validation violations), not affected visits.
+    article_mean: |-
+      Mean scores were **{{train.stock_mean}} stock** and **{{train.candidate_mean}} {{train.candidate_name}}**. The panel ran one station per episode, not an overnight campaign, and does not measure held-out performance.
+    candidate_name: B100
+    title: Core-5 instrument panel
+    stock_operator: Stock Gemma
+    candidate_operator: Gemma, post-trained
+release:
+  source: READINESS.md; decision halo-final-publication-20261206
+  protocol: Owner-approved package and anonymous immutable endpoints
+  n: null
+  arm: selected release
+  freeze_source: Signed publication and rights approval; anonymous check of each exact URL or revision and fork ancestry
+  values:
+    submission_fork: '`aktanazat/halo` (`lab-os-ft-gemma`); the judged commit is the last commit on that branch at the cutoff.'
+    submission_artifacts: 'Published model repositories: `labos-halo/gemma-4-26b-a4b-lab-os-lora` (adapter) and `labos-halo/gemma-4-26b-a4b-lab-os-merged` (merged weights). The 602-row union-I training mix is published at `labos-halo/lab-os-train`, revision `e7150ff672e5524162f986b6e2c86b0b5232818f`; rights and overlap clearance for the wider lineage is not complete.'
+    submission_approval: 'The writeup URL is in the manifest. No X post is part of this submission.'
+    base_id: google/gemma-4-26B-A4B-it
+    base_revision: 4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+    adapter_storage: '<private-storage-url-withheld>, version 2026-12-11T14:03:43.3328892Z'
+    package: 'Model revisions are pinned (merged and LoRA, see the model card). The 602-row union-I training mix is published at `labos-halo/lab-os-train`, revision `e7150ff672e5524162f986b6e2c86b0b5232818f`; rights and overlap clearance for the wider lineage is not complete. The judged commit is the last commit on `lab-os-ft-gemma` at the cutoff.'
+    public_adapter: '`labos-halo/gemma-4-26b-a4b-lab-os-lora@d39aa73cbc79a4db6cd145a8fca583fa86cdec0c`'
+    public_merge: '`labos-halo/gemma-4-26b-a4b-lab-os-merged@c49843852322be6d949a8776e828b69ac75f7274`'
+    article_hub: 'The merged model is `labos-halo/gemma-4-26b-a4b-lab-os-merged@c49843852322be6d949a8776e828b69ac75f7274`; the separate adapter is `labos-halo/gemma-4-26b-a4b-lab-os-lora@d39aa73cbc79a4db6cd145a8fca583fa86cdec0c`; the training rows are `labos-halo/lab-os-train@e7150ff672e5524162f986b6e2c86b0b5232818f`. {{release.article_url_note}}'
+    article_url_note: 'The writeup URL is listed in the submission manifest.'
+    link_submission: null
+    link_reproduction: null
+    link_dataset: null
+    link_model: null
+    link_results: null
+    fork_branch: lab-os-ft-gemma
+    fork_commit: null
+    public_adapter_id: labos-halo/gemma-4-26b-a4b-lab-os-lora
+    public_adapter_revision: 2bf88c9ec12bd0e75ecde24493e18223c0371b3f
+    public_merge_id: labos-halo/gemma-4-26b-a4b-lab-os-merged
+    public_merge_revision: 2b0206d008dd2c9040e03184af8dc41f2baa2b5c
+    ordered_training_dataset: null
+    eval_data_revision: null
+    article_url: null
+    post_url: null
+judge:
+  source: competition/JUDGE_ROUTE.md; READINESS.md rows 6 and 7
+  protocol: Matched six-suite judge route, model-only; Manual2Driver drivers run as host subprocesses with time limits only
+  n: null
+  arm: stock Gemma / selected merged revision
+  freeze_source: Approved same-case cold receipts, three or more complete paired repeats, all six suite scores and timings
+  values:
+    submission_match: |-
+      Run 1 scored 0.680897 against 0.019755 for stock and run 2 scored 0.689517 against 0.013105, so the paired differences are 0.661142 and 0.676412. Both runs are reported and neither was picked. They are internal-harness runs of the judge command, not judge-reported scores, and the nominee was chosen on literal-route selection runs that partly used the same harness seeds. An earlier launch of run 2 was cancelled by a 30-minute queue cutoff in the run controller, which fired on a transient queued state, before it produced a score; it is not counted, and run 2 is its replacement. The previous nominee prod-a3ba75011e82-u50 had a mean paired difference of 0.663527 on three runs of the same command (per run 0.669001, 0.663071 and 0.658508). The two means differ by 0.005 and the per-run ranges overlap, so the exact runs do not separate the two nominees. See [the manifest](submission.yaml) for the matched protocol and [the judge route](JUDGE_ROUTE.md) for separate cold qualification.
+    article: 'The six-suite matched model-only receipt is in the matched six-suite rehearsal: Manual2Driver behind a Bubblewrap preflight (its drivers run as host subprocesses without per-case confinement), matching case identities, three harness seeds per run and all per-suite scores.'
+    card: |-
+      {{rehearsal.summary}} {{rehearsal.public_tree_run}} Historical F3ePot u100 scores are not results for this checkpoint.
+    article_repro: |-
+      The merged revision is pinned in the model card. The team rehearsal receipts cover both models on identical case identities, all six suites and Manual2Driver, which ran after the Bubblewrap preflight passed. Its drivers run as host subprocesses without per-case network or filesystem confinement. A clean anonymous cold replay is not verified. The TRAIN selection and overnight scores above are separate.
+    card_repro: 'The public merged revision is pinned above. The team rehearsal receipts cover both models. A clean anonymous cold replay is not verified.'
+rehearsal:
+  source: Two complete literal eval_command runs of the nominee (run 1 and the replacement for run 2), each with its own paired stock arm
+  protocol: Literal eval_command, three harness seeds per run, equal weight across six suites; values are means over the two runs
+  n: 2
+  arm: 'stock Gemma / prod-unioni-lr4e6-b23b4596aa-u10 BF16 merge'
+  freeze_source: Exact-run receipts with matching case identities, not cold qualification
+  values:
+    stock_mean: '0.016430'
+    nominee_mean: '0.685207'
+    nominee_suites: 'HPLC 0.892113, PPMS 0.472384, potentiostat 0.668376, CSTR 0.848092, Manual2Driver 0.313611, ScreenCheck 0.916667'
+    public_tree_run: 'Two further runs from the public tree gave paired differences of 0.646892 and 0.655473; Manual2Driver varies most between runs.'
+    public_tree_source: 'Two literal eval_command runs from the public tree before the public push, on the judge image, exit code 0 each time, with the same evaluation code in both'
+    public_tree_run1_stock_mean: '0.019602'
+    public_tree_run1_nominee_mean: '0.666494'
+    public_tree_run1_difference: '0.646892'
+    public_tree_run1_nominee_suites: 'HPLC 0.895851, PPMS 0.461374, potentiostat 0.683591, CSTR 0.831540, Manual2Driver 0.209941, ScreenCheck 0.916667'
+    public_tree_run1_stock_suites: 'HPLC 0.117611; PPMS, potentiostat, CSTR, Manual2Driver and ScreenCheck 0'
+    public_tree_run2_stock_mean: '0.020622'
+    public_tree_run2_nominee_mean: '0.676096'
+    public_tree_run2_difference: '0.655473'
+    public_tree_run2_nominee_suites: 'HPLC 0.896925, PPMS 0.483507, potentiostat 0.678359, CSTR 0.859355, Manual2Driver 0.221761, ScreenCheck 0.916667'
+    public_tree_run2_stock_suites: 'HPLC 0.118728, PPMS 0.005007; potentiostat, CSTR, Manual2Driver and ScreenCheck 0'
+    stock_suites: 'HPLC 0.098581; PPMS, potentiostat, CSTR, Manual2Driver and ScreenCheck 0'
+    summary: 'On our two complete runs of the literal judge-route command (official image, three harness seeds per run, equal weight across six suites), {{model.label}} scored {{rehearsal.nominee_mean}} on average (run 1 0.680897, run 2 0.689517). Suite scores: {{rehearsal.nominee_suites}}. The paired stock arm scored {{rehearsal.stock_mean}} on average (0.019755 and 0.013105; {{rehearsal.stock_suites}}). The paired differences are 0.661142 and 0.676412, mean 0.668777. Both runs are reported and neither was picked. This is an internal-harness run of the judge command, not a judge-reported score. The nominee was chosen on literal-route selection runs, and part of that selection used the same harness seeds (see the selection evidence). An earlier launch of run 2 was cancelled by a 30-minute queue cutoff in the run controller, which fired on a transient queued state, before it produced a score; it is not counted, and run 2 is its replacement. The previous nominee prod-a3ba75011e82-u50 had a mean paired difference of 0.663527 on three runs of the same command (per run 0.669001, 0.663071 and 0.658508). The two means differ by 0.005 and the per-run ranges overlap, so the exact runs do not separate the two nominees.'
+    receipt: |-
+      | Run | Receipt SHA-256 | Stock | Tuned | Difference |
+      |---|---|---:|---:|---:|
+      | 1 | `d52ef09c7d2230508995561363847e00c1ce8efc043fa46b2383db3454cd3feb` | 0.019755 | 0.680897 | 0.661142 |
+      | 2 (replacement launch) | `ead4558f6b529cefebd38cb1076b09ab1ec8474aaa3ed4833059a30b1f5c829b` | 0.013105 | 0.689517 | 0.676412 |
+      | Mean | | 0.016430 | 0.685207 | 0.668777 |
+
+      | Suite | Stock mean | Tuned mean | Difference |
+      |---|---:|---:|---:|
+      | HPLC | 0.098581 | 0.892113 | 0.793532 |
+      | PPMS | 0 | 0.472384 | 0.472384 |
+      | Potentiostat | 0 | 0.668376 | 0.668376 |
+      | CSTR | 0 | 0.848092 | 0.848092 |
+      | Manual2Driver | 0 | 0.313611 | 0.313611 |
+      | ScreenCheck | 0 | 0.916667 | 0.916667 |
+
+      Tuned suite scores per run (run 1 then run 2): HPLC 0.897179 and 0.887048, PPMS 0.483861 and 0.460906, Potentiostat 0.668120 and 0.668632, CSTR 0.847319 and 0.848865, Manual2Driver 0.272236 and 0.354987, ScreenCheck 0.916667 in both. Every suite is positive in both runs and the Manual2Driver gate is met in both.
+
+      Each run used the official image, case identities identical across the two runs, and one A100 80GB PCIe. The stock arm differs between runs, so differences are paired per run; the mean difference is the tuned mean minus the stock mean. For comparison, the previous nominee prod-a3ba75011e82-u50 had stock 0.018535, tuned 0.682062 and difference 0.663527 on three runs of the same command.
+selection:
+  source: Literal-route selection runs for the nominee swap
+  protocol: Literal eval route, harness seeds 0 to 8, 12 episodes per suite, many saves and arms from the RLPush cells scored on the same seeds
+  n: 9
+  arm: 'prod-unioni-lr4e6-b23b4596aa-u10'
+  freeze_source: Internal selection runs, not judge scoring; the nominee is the best-scoring save that cleared the contender bar
+  values:
+    nominee_mean: '0.6434'
+    previous_pin_mean: '0.6388'
+    paired_difference: '+0.0046'
+    paired_se: 'not computed'
+    summary: 'On the literal eval route over harness seeds 0 to 8 (12 episodes per suite), {{model.label}} scored a paired tuned-minus-stock difference of {{selection.nominee_mean}} against {{selection.previous_pin_mean}} for the previous nominee prod-a3ba75011e82-u50 on the same seeds. The gap is {{selection.paired_difference}}; standard error: {{selection.paired_se}}. Over the three-seed blocks the signed gap against the previous nominee was +0.026, -0.026 and +0.014, so the two are not separated. {{model.label}} was picked from many saves of the RLPush cells scored on these same seeds, and kept because it cleared the bar set by the previous nominee. The number of scored saves is not tabulated, so the selection inflation of its score cannot be sized; treat the 0.6434 as optimistic. The earlier count of 18 arms belongs to the selection of the previous nominee, which scored 0.6388 against 0.5896 for the pin before it. Other saves of the same family scored 0.617 to 0.637 on these seeds. Seeds 0 to 2 are also the judge seeds, so part of the selection overlaps the scored seeds. These are internal selection runs, not judge scores.'
+compass:
+  source: COMPASS five-replica supplementary TRAIN confirmation
+  protocol: Team-built supplementary TRAIN selection panel, not judge scoring
+  n: 5
+  arm: 'prod-d4a644b526af-u25 (earlier nominee)'
+  freeze_source: Five-replica COMPASS confirmation of the earlier nominee, secondary, separate from the literal-route run
+  values:
+    label: 'COMPASS n=5 screen'
+    earlier_label: 'prod-d4a644b526af-u25'
+    nominee_mean: '0.751368'
+    hplc_mean: '0.9346'
+    ppms_mean: '0.5342'
+    potentiostat_mean: '0.6905'
+    cstr_mean: '0.8528'
+    m2d_mean: '0.4961'
+    screencheck_mean: '1.0000'
+    floor_status: 'Promotion floors held in all five replicas'
+    summary: '{{compass.label}}: the earlier nominee {{compass.earlier_label}} scored {{compass.nominee_mean}}. {{compass.floor_status}}. This is a team-built supplementary TRAIN screen of the earlier nominee. It is secondary: it is not a matched or judge result and not a figure for {{model.label}}.'
+replay:
+  source: competition/JUDGE_ROUTE.md; rel-RelEval/INFER-JOBSPEC.md
+  protocol: Clean Section 2 training replay, separate from judge scoring and archived demo
+  n: null
+  arm: selected release
+  freeze_source: Verified equivalent base and submission trainer commands and cold/warm timing with anonymous inputs, actual
+    seed and topology
+  values:
+    submission_timing: 'Section 2 is the judged eval command (see `run.*` in the manifest). It ran twice on the judge image on one A100 80GB PCIe, measured on Azure ML: about 51 minutes per paired run, with the stock arm (no adapter) and the tuned arm scored in the same job. The training command is not replayed on the base: no qualified base-compatible command, anonymous inputs or cold and warm timing exist.'
+    static_port: 8847
+    article: 'Section 2 is the judged eval command, measured on one A100 80GB PCIe. The training replay is not verified: the same command, exact ordered inputs, actual seed and topology are not pinned and tested cold and warm on both checkouts.'
+panel:
+  source: READINESS.md; no FinalPanel receipt is reported
+  protocol: Held-out TRAIN selection and matched development comparisons
+  n: null
+  arm: selected candidate / same-job B100
+  freeze_source: Approved matched FinalPanel plus ordered input digest, rights, overlap and retained capability receipts
+  values:
+    selection_clearance: |-
+      Not complete: the selection-panel digest, actual ordered optimizer-input digests and a lineage-specific overlap and fair-play disposition are not part of this submission. See the [disclosed exposures](DATASET_CARD.md#train-and-evaluation-split).
+    core5_article: 'No final-pick Core-5 result is reported. The Core-5 tables above are the preliminary comparison of the earlier development adapter (B100); the final nominee is reported in the matched six-suite rehearsal.'
+    sealed: 'Not reported. No cleared aggregate score for the sealed panel is part of this submission, and no protected cases or transcripts are shown.'
+    freshsim: 'Not reported. No cleared aggregate score for the FreshSim panel is part of this submission.'
+    rl: 'Not reported. No RL candidate or RL checkpoint is reported, and there is no optimizer or model-score claim. General-capability retention: the BFCL V4 check (AST and irrelevance, stock and two tuned arms) was preregistered and not run, because no compute window fit its cap; no retention claim'
+    card_clearance: 'Sealed, FreshSim and RL results are not reported, so the card has nothing to clear for them.'
+shield:
+  source: v1 fill-night comparison receipt
+  protocol: Exhibit-only v1 fill-night shield comparison, not the model-only headline
+  n: 5
+  arm: model-only B100 / shielded B100 / scripted
+  freeze_source: Historical by default; replace only from a complete approved matched guard comparison, keeping historical
+    article receipts separate
+  values:
+    title: LabShield v1, fill-night schedule
+    caption: Preliminary · 5 separate matched development nights · not in the replay archive
+    note: |-
+      Adding LabShield to the post-trained model reduced native violations on this cohort, but led to fewer passes and more interventions. The shielded run missed every hands-free target.
+    status: preliminary
+    split: TRAIN
+    off_key: b100
+    off_label: Gemma, model only
+    off_visits_passed: 157
+    off_visits_attempted: 368
+    off_campaigns_successful: 0
+    off_interventions: 190
+    off_safety_violations: 389
+    on_key: b100_shield_v1
+    on_label: Gemma + LabShield v1
+    on_visits_passed: 137
+    on_visits_attempted: 370
+    on_campaigns_successful: 0
+    on_interventions: 200
+    on_safety_violations: 292
+    scripted_key: scripted
+    scripted_label: Scripted baseline
+    scripted_visits_passed: 211
+    scripted_visits_attempted: 467
+    scripted_campaigns_successful: 0
+    scripted_interventions: 51
+    scripted_safety_violations: 7

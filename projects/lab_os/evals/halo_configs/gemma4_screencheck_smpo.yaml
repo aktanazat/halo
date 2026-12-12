@@ -1,0 +1,58 @@
+# Branch 2, step 2: multimodal SMPO (reference-free preference tuning) from the ScreenCheck SFT checkpoint. Each
+# pair shares a prompt holding the current screenshot (an `images` column filling the prompt's image placeholder);
+# chosen is the careful operator's action, rejected the sloppy one (skip the read-back, push through the fault).
+# One Modal B200x8 container. A second round needs pairs mined from this checkpoint's own failed decisions
+# (serve it, run python -m evals.run_baselines --policy openai --vision --suites screencheck ...); that mining step
+# is not built yet.
+# Launch: torchrun --nproc_per_node=8 scripts/training/preference/smpo.py <this config>
+
+# --- Model ---
+model_name_or_path: checkpoints/gemma4-screencheck-sft
+attn_implementation: sdpa
+moe_balancing: none
+freeze_vision_tower: true
+
+# --- Parallelism ---
+expert_parallel_size: 8
+
+# --- Dataset ---
+dataset: data/screencheck/smpo_train.jsonl
+test_size: 0.02
+
+# --- SMPO ---
+beta: 1.0
+target_margin: 0.4
+initial_margin: 0.2
+chosen_sft_ratio: 0.75
+loss_type: smooth_lower_bound
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+num_train_epochs: 1
+learning_rate: 2.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 10
+seed: 0
+
+# --- Sequence lengths ---
+max_length: 12288
+max_prompt_length: 10240
+
+# --- Output ---
+output_dir: checkpoints/gemma4-screencheck-smpo-r1
+save_steps: 200
+eval_strategy: steps
+eval_steps: 100
+save_total_limit: 2
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: wandb
+dataloader_num_workers: 2
+
+# --- PEFT ---
+use_peft: false

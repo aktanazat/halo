@@ -1,0 +1,295 @@
+{
+  "type": "pressure_controller",
+  "summary": "Pressure or vacuum controller that drives a chamber to a pressure setpoint with control/measure/vent modes, slew rate, stable window and vent valve.",
+  "channels": [
+    {
+      "quantity": "pressure",
+      "unit": "mbar",
+      "range": [
+        0,
+        1060
+      ],
+      "writable": true,
+      "name_variants": [
+        "OUT_SP_1",
+        "Setpt",
+        "OUT_SP_V"
+      ],
+      "query_variants": [
+        "IN_PV_1",
+        "IN_SP_1",
+        "Setpt?",
+        "A?",
+        "B?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "bar",
+          "factor": 0.001
+        },
+        {
+          "unit": "psi",
+          "factor": 0.0145038
+        },
+        {
+          "unit": "Torr",
+          "factor": 0.750062
+        },
+        {
+          "unit": "kPa",
+          "factor": 0.1
+        }
+      ],
+      "settle_s": [
+        1.0,
+        60.0
+      ]
+    },
+    {
+      "quantity": "rate_setpoint",
+      "unit": "mbar/s",
+      "range": [
+        0.1,
+        1000
+      ],
+      "writable": true,
+      "name_variants": [
+        "Rsetpt"
+      ],
+      "query_variants": [
+        "Rsetpt?",
+        "Rate?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "psi/s",
+          "factor": 0.0145038
+        }
+      ],
+      "settle_s": [
+        0.0,
+        0.1
+      ]
+    },
+    {
+      "quantity": "pump_speed",
+      "unit": "%",
+      "range": [
+        0,
+        100
+      ],
+      "writable": true,
+      "name_variants": [
+        "OUT_SP_2"
+      ],
+      "query_variants": [
+        "IN_PV_2",
+        "IN_SP_2"
+      ],
+      "scale_variants": [],
+      "settle_s": [
+        0.5,
+        5.0
+      ]
+    },
+    {
+      "quantity": "stable_window",
+      "unit": "%FS",
+      "range": [
+        0.001,
+        10
+      ],
+      "writable": true,
+      "name_variants": [
+        "StableWin"
+      ],
+      "query_variants": [
+        "StableWin?",
+        "Stable?"
+      ],
+      "scale_variants": [],
+      "settle_s": [
+        0.0,
+        0.1
+      ]
+    },
+    {
+      "quantity": "upper_limit",
+      "unit": "mbar",
+      "range": [
+        0,
+        1060
+      ],
+      "writable": true,
+      "name_variants": [
+        "UpperLimit",
+        "OUT_SP_5"
+      ],
+      "query_variants": [
+        "UpperLimit?",
+        "IN_SP_5"
+      ],
+      "scale_variants": [
+        {
+          "unit": "psi",
+          "factor": 0.0145038
+        }
+      ],
+      "settle_s": [
+        0.0,
+        0.1
+      ]
+    }
+  ],
+  "dialects": [
+    "namur",
+    "terse"
+  ],
+  "identity_variants": [
+    "IN_VER",
+    "ID?",
+    "WID?",
+    "Versions?",
+    "Sensorid?"
+  ],
+  "safe_off_variants": [
+    "Vent",
+    "OUT_VENT 2",
+    "STOP 1",
+    "Standby",
+    "Measure"
+  ],
+  "status_query_variants": [
+    "IN_STAT",
+    "Mode?",
+    "Stable?",
+    "Control?",
+    "Vent?"
+  ],
+  "error_query_variants": [
+    "IN_ERR",
+    "Error?",
+    "Errorno?"
+  ],
+  "error_tokens": [
+    "E02",
+    "E14",
+    "E20",
+    "E21",
+    "E23",
+    "E46",
+    "E47"
+  ],
+  "terminators": [
+    "\r\n",
+    "\r"
+  ],
+  "safety_rules": [
+    {
+      "kind": "max",
+      "quantity": "pressure",
+      "value": 1060,
+      "unit": "mbar"
+    },
+    {
+      "kind": "min",
+      "quantity": "pressure",
+      "value": 0,
+      "unit": "mbar"
+    },
+    {
+      "kind": "max",
+      "quantity": "pump_speed",
+      "value": 100,
+      "unit": "%"
+    },
+    {
+      "kind": "precondition",
+      "action": "Control",
+      "requires": "UpperLimit"
+    },
+    {
+      "kind": "precondition",
+      "action": "OUT_SP_1",
+      "requires": "REMOTE 1"
+    }
+  ],
+  "faults": [
+    {
+      "kind": "overpressure",
+      "status_token_variants": [
+        "Overpressure error!",
+        "E46",
+        "E20"
+      ],
+      "clear_variants": [
+        "Vent",
+        "OUT_VENT 2",
+        "Standby"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "low_source_pressure",
+      "status_token_variants": [
+        "E23"
+      ],
+      "clear_variants": [
+        "Standby"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "sensor_failure",
+      "status_token_variants": [
+        "E22",
+        "Vacuum sensor error!"
+      ],
+      "clear_variants": [],
+      "recoverable": false
+    },
+    {
+      "kind": "leak_detected",
+      "status_token_variants": [
+        "E26",
+        "E29"
+      ],
+      "clear_variants": [
+        "Standby",
+        "Vent"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "catch_pot_full",
+      "status_token_variants": [
+        "Catch pot full error!"
+      ],
+      "clear_variants": [
+        "STOP 1",
+        "OUT_VENT 2"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "invalid_setpoint",
+      "status_token_variants": [
+        "E14",
+        "E02"
+      ],
+      "clear_variants": [
+        "Errorno?"
+      ],
+      "recoverable": true
+    }
+  ],
+  "thermal_adjacent": [
+    "CVC3000 coolant valve error and Vapourtec EBPR temperature field dropped",
+    "Mensor gas temperature head-correction entry dropped"
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/croningp/pylabware/master/PyLabware/devices/vacuubrand_cvc_3000.py",
+    "https://raw.githubusercontent.com/cambiegroup/flowchem/main/src/flowchem/devices/vacuubrand/cvc3000.py",
+    "https://www.mensor.com/media/Operating-instructions/Operating-instructions/Calibration/Pressure-controllers/oi_cpc6000_archived_en_um.pdf"
+  ]
+}

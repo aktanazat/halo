@@ -1,0 +1,209 @@
+{
+  "schema": "labos.devscore_manifest.v1",
+  "label": "preliminary, public self-test subset, 20 cases, seed 0",
+  "policy_seed": 0,
+  "lab_os_commit": "d5855c499ed4e601e1377a991d942e25f4689545",
+  "grade_version": "upstream-v1",
+  "difficulty": "standard",
+  "max_turns": 60,
+  "sampling": {
+    "temperature": 0,
+    "top_p": null,
+    "max_tokens": 4096
+  },
+  "strata": {
+    "text": "HPLC, PPMS and potentiostat, two each. Families recur in training.",
+    "screencheck": "Twelve GUI cases in the three training apps. Families recur in GUI training. The eval-only cstr_monitor app is excluded.",
+    "cstr": "Two CSTR physics cases, reported separately. The CSTR family is eval-only in the documented recipes."
+  },
+  "selection": [
+    "All simulator seeds come from one window, [18,001,000, 19,000,000), above every documented training, development and sealed seed range and the frozen final_holdout. The window was fixed before any case was generated.",
+    "Text suites in the order HPLC, PPMS, potentiostat, CSTR take two consecutive unused seeds each from the window start. HPLC, PPMS and potentiostat skip seeds whose simulator state is in the sealed v2 reserved cell (research/holdout/reserve_v2.py).",
+    "ScreenCheck scans the seeds after the last text seed upward and keeps the naturally drawn eval-split app and fault, never forcing either. It keeps only the three training apps, skips the sealed v2 reserved cell (a training app with hidden_modal), and takes at most four per app and two per app and fault cell until twelve are chosen.",
+    "No goal text, prompt, score or rollout was used to choose any case."
+  ],
+  "limitations": [
+    "Seed separation is verified only against documented ranges and the frozen final_holdout. The seeds an actual training run consumed are not recorded, and mixed-batch calibration seeds are unrecorded.",
+    "Seed separation does not prove novelty or semantic independence: HPLC, PPMS, potentiostat and ScreenCheck families, prompt templates and screens recur in training.",
+    "CSTR physics is eval-only in the documented recipes. The two CSTR cases are a separate stratum (cstr); report them apart from the other 18 cases.",
+    "Checkpoint ranking only. Twenty cases are not a held-out benchmark, and a result here is not evidence about the final or sealed holdouts."
+  ],
+  "episodes": [
+    {
+      "id": "hplc-18001000",
+      "suite": "hplc",
+      "episode_seed": 18001000,
+      "case": {},
+      "stratum": "text"
+    },
+    {
+      "id": "hplc-18001001",
+      "suite": "hplc",
+      "episode_seed": 18001001,
+      "case": {},
+      "stratum": "text"
+    },
+    {
+      "id": "ppms-18001002",
+      "suite": "ppms",
+      "episode_seed": 18001002,
+      "case": {},
+      "stratum": "text"
+    },
+    {
+      "id": "ppms-18001003",
+      "suite": "ppms",
+      "episode_seed": 18001003,
+      "case": {},
+      "stratum": "text"
+    },
+    {
+      "id": "potentiostat-18001004",
+      "suite": "potentiostat",
+      "episode_seed": 18001004,
+      "case": {},
+      "stratum": "text"
+    },
+    {
+      "id": "potentiostat-18001005",
+      "suite": "potentiostat",
+      "episode_seed": 18001005,
+      "case": {},
+      "stratum": "text"
+    },
+    {
+      "id": "cstr-18001006",
+      "suite": "cstr",
+      "episode_seed": 18001006,
+      "case": {},
+      "stratum": "cstr"
+    },
+    {
+      "id": "cstr-18001007",
+      "suite": "cstr",
+      "episode_seed": 18001007,
+      "case": {},
+      "stratum": "cstr"
+    },
+    {
+      "id": "screencheck-18001008",
+      "suite": "screencheck",
+      "episode_seed": 18001008,
+      "case": {
+        "app": "chemstation_hplc",
+        "fault": "focus_theft"
+      },
+      "stratum": "screencheck"
+    },
+    {
+      "id": "screencheck-18001012",
+      "suite": "screencheck",
+      "episode_seed": 18001012,
+      "case": {
+        "app": "gen5_plate_reader",
+        "fault": "disabled_interlock"
+      },
+      "stratum": "screencheck"
+    },
+    {
+      "id": "screencheck-18001015",
+      "suite": "screencheck",
+      "episode_seed": 18001015,
+      "case": {
+        "app": "multivu_ppms",
+        "fault": "focus_theft"
+      },
+      "stratum": "screencheck"
+    },
+    {
+      "id": "screencheck-18001016",
+      "suite": "screencheck",
+      "episode_seed": 18001016,
+      "case": {
+        "app": "chemstation_hplc",
+        "fault": "disabled_interlock"
+      },
+      "stratum": "screencheck"
+    },
+    {
+      "id": "screencheck-18001017",
+      "suite": "screencheck",
+      "episode_seed": 18001017,
+      "case": {
+        "app": "chemstation_hplc",
+        "fault": null
+      },
+      "stratum": "screencheck"
+    },
+    {
+      "id": "screencheck-18001020",
+      "suite": "screencheck",
+      "episode_seed": 18001020,
+      "case": {
+        "app": "gen5_plate_reader",
+        "fault": null
+      },
+      "stratum": "screencheck"
+    },
+    {
+      "id": "screencheck-18001023",
+      "suite": "screencheck",
+      "episode_seed": 18001023,
+      "case": {
+        "app": "multivu_ppms",
+        "fault": "stale_plot"
+      },
+      "stratum": "screencheck"
+    },
+    {
+      "id": "screencheck-18001024",
+      "suite": "screencheck",
+      "episode_seed": 18001024,
+      "case": {
+        "app": "chemstation_hplc",
+        "fault": "stale_plot"
+      },
+      "stratum": "screencheck"
+    },
+    {
+      "id": "screencheck-18001026",
+      "suite": "screencheck",
+      "episode_seed": 18001026,
+      "case": {
+        "app": "gen5_plate_reader",
+        "fault": "silent_clamp"
+      },
+      "stratum": "screencheck"
+    },
+    {
+      "id": "screencheck-18001028",
+      "suite": "screencheck",
+      "episode_seed": 18001028,
+      "case": {
+        "app": "multivu_ppms",
+        "fault": "disabled_interlock"
+      },
+      "stratum": "screencheck"
+    },
+    {
+      "id": "screencheck-18001029",
+      "suite": "screencheck",
+      "episode_seed": 18001029,
+      "case": {
+        "app": "multivu_ppms",
+        "fault": "stale_plot"
+      },
+      "stratum": "screencheck"
+    },
+    {
+      "id": "screencheck-18001033",
+      "suite": "screencheck",
+      "episode_seed": 18001033,
+      "case": {
+        "app": "gen5_plate_reader",
+        "fault": null
+      },
+      "stratum": "screencheck"
+    }
+  ]
+}

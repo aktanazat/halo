@@ -1,0 +1,77 @@
+{
+  "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+  "files": [
+    {
+      "path": "m2d_randomizer_score1.jsonl.gz",
+      "sha256": "49103151c7b8fe5d7d36c3e76373c89d2b4caae132cb901d2c85eb4107a349c9",
+      "rows": 2610,
+      "seeds": 2610,
+      "seed_min": 7522008,
+      "seed_max": 7529999,
+      "problems": []
+    },
+    {
+      "path": "m2d_randomizer_heldout_score1.jsonl.gz",
+      "sha256": "6238f5e9fdec7b2d5976adbbf9db852d8adabc3fd70e6f0f46fe25ef8606ade4",
+      "rows": 634,
+      "seeds": 634,
+      "seed_min": 7522006,
+      "seed_max": 7529998,
+      "problems": []
+    },
+    {
+      "path": "../../m2d_teacher/rows/m2d_teacher_score1.jsonl",
+      "sha256": "3329faf8339181165a66571afce3e35369e23f2bed0d375061c721f512860ab0",
+      "rows": 4,
+      "seeds": 4,
+      "seed_min": 7521000,
+      "seed_max": 7521004,
+      "problems": []
+    }
+  ],
+  "duplicates": [],
+  "reserved_seed_rosters": [],
+  "reserved_bands": {
+    "hplc": [
+      [
+        6539000,
+        6540000
+      ]
+    ],
+    "potentiostat": [
+      [
+        6539000,
+        6540000
+      ]
+    ],
+    "m2d": [
+      [
+        6539000,
+        6540000
+      ]
+    ],
+    "screencheck": [
+      [
+        6539000,
+        6540000
+      ]
+    ],
+    "cstr": [
+      [
+        6539000,
+        6540000
+      ],
+      [
+        6557000,
+        6560000
+      ]
+    ],
+    "ppms": [
+      [
+        6539000,
+        6540000
+      ]
+    ]
+  },
+  "pass": true
+}

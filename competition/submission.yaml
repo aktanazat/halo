@@ -7,7 +7,7 @@
 # are. Section 7 also says which submission is judged.
 #
 # You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
+# Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC). Pull requests are not submissions, and nothing replies when you push. The judges
 # rerun and measure your submission after the cutoff.
 #
 # Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
@@ -23,7 +23,7 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-gemma"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
@@ -31,15 +31,21 @@ track: ""
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Lab OS: Gemma 4 26B-A4B LoRA scores 0.685207 vs 0.016430 for stock on six simulated lab suites"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: >-
+  The nominee (a LoRA on gemma-4-26B-A4B-it, merged for serving) scores 0.685207 on the equal-weight mean of the six simulated suites, against 0.016430 for stock. Two full runs of the literal eval_command on the judge image gave a paired difference of 0.668777. These are internal-harness runs by the team, not judge-reported scores.
+  Per suite, tuned versus stock (RESULTS.yaml, mean of the two runs): HPLC 0.892113 vs 0.098581, PPMS 0.472384 vs 0, potentiostat 0.668376 vs 0, CSTR 0.848092 vs 0, Manual2Driver 0.313611 vs 0, ScreenCheck 0.916667 vs 0.
+  Two further runs from the public tree gave paired differences of 0.646892 and 0.655473; Manual2Driver varies most between runs.
+  Training: 10 of 50 planned updates on the sealed union-I mix of 602 rows (345 new solver-generated rows, 257 replay rows), continued from the previous nominee. DATASET_CARD.md traces the assistant text in the training lineage to Gemma-4-26B-A4B-it samples or scripted generators.
+  All instruments, data and replays are simulated. No real hardware was used.
+  Development evidence only, not the judge score: an earlier development adapter (B100) passed 69/170 default-schedule visits against 34/170 for stock on ten matched TRAIN shifts (preliminary receipt).
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
@@ -54,11 +60,11 @@ base_commit: ""
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  command: "python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3" # The judged eval command, the same as finetune.eval_command. The command scores both the stock arm (no adapter) and the tuned arm in the same job.
+  config: "" # None: the command takes no config file.
+  gpus: 1 # One GPU.
+  hardware: "A100 80GB PCIe" # Measured on the judge image on Azure ML.
+  minutes: 51 # One paired evaluation run (stock arm and tuned arm in one job), about 51 minutes on the judge image. The wrapper times out at 7,190 s. See JUDGE_ROUTE.md.
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +74,33 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "Equal-weight mean of six simulated suite task scores"
+  unit: "score (0-1)"
+  # Control: unmodified stock Gemma from extra.model at extra.base_revision, with no adapter.
+  # Use the same command, case identities, runtime, prompts and decoding as the tuned arm.
+  baseline: 0.016430 # Mean of the stock arms of two complete literal-command runs (0.019755, 0.013105); receipts in competition/WRITEUP.md.
+  value: 0.685207 # Mean of the nominee arms of the same two runs (0.680897, 0.689517); mean paired difference 0.668777.
+  repeats: 2
+  seed: null # Fill as an integer or null; not a judge harness index.
+  conditions: >-
+    Compare stock and the selected merged model without LabShield on the same pinned cases. Give
+    HPLC, PPMS, potentiostat, CSTR, Manual2Driver and ScreenCheck equal weight. Average four episode
+    task scores per suite and seed, then average the matched seed repeats for each suite. Require Manual2Driver to run (not
+    recorded as jail_unavailable). The command does not confine the network or filesystem of each case. Missing cases or harness failures invalidate the run; scored model failures
+    remain in the denominator. Do not substitute development or guarded results.
+  # Require a matched receipt with exact model, data, image and source revisions, case identity,
+  # decoding, hardware, sandbox, errors and cold timings.
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points: # Six suites, mean of the two literal-command runs. Each label carries the tuned minus stock difference. Same numbers as competition/WRITEUP.md (Matched six-suite rehearsal).
+    - {label: "HPLC (difference 0.793532)", baseline: 0.098581, value: 0.892113}
+    - {label: "PPMS (difference 0.472384)", baseline: 0.0, value: 0.472384}
+    - {label: "Potentiostat (difference 0.668376)", baseline: 0.0, value: 0.668376}
+    - {label: "CSTR (difference 0.848092)", baseline: 0.0, value: 0.848092}
+    - {label: "Manual2Driver (difference 0.313611)", baseline: 0.0, value: 0.313611}
+    - {label: "ScreenCheck (difference 0.916667)", baseline: 0.0, value: 0.916667}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,17 +123,24 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
-                        # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
-                        # about what you fine-tuned with Halo, with a link to your writeup
+  # Approved merged Hub model; extra.merged_revision pins the weights.
+  checkpoint: "labos-halo/gemma-4-26b-a4b-lab-os-merged"
+  # Training recipe identity; this is not the clean Halo base rerun command in Section 2.
+  recipe: "Union-I RL continuation, learning rate 4e-6, save u10: updates 1 to 10 of a 50-update plan on the sealed union-I mix (345 new solver rows and 257 replay rows), continued from the previous nominee adapter (SHA-256 f237161cedf6c58b4aa3703479ce7306c0af0f343d3c054914f04c2aa97fc572)."
+  # Training ran as a private Azure ML job; aml_guest.py and launch.json are not in this repository. The command below is the closest in-repo entry: the Halo SFT launcher with its pinned config.
+  # The command downloads the pinned dataset revision (private until release, so it needs a Hugging Face login with access before then), stages its 602 released rows as the launcher's training file, and runs the launcher. It needs the Halo image with the Halo source staged (HALO_SOURCE_ROOT) and 2 GPUs. It is a different recipe from this checkpoint's RL continuation, so it is not a replay. The judged artifact is the pinned merged revision.
+  command: "hf download labos-halo/lab-os-train --repo-type dataset --revision e7150ff672e5524162f986b6e2c86b0b5232818f --local-dir data/lab-os-train && TRAIN_SHA=$(python3 projects/lab_os_halo/train/halo/stage_train.py data/lab-os-train) && HALO_CONFIG=projects/lab_os_halo/train/halo/sft_labos.yaml HALO_CONFIG_SHA256=$(sha256sum projects/lab_os_halo/train/halo/sft_labos.yaml | cut -d' ' -f1) HALO_WORLD_SIZE=2 HALO_RUN_KIND=full sh projects/lab_os_halo/train/halo/launch.sh --train-sha256 $TRAIN_SHA"
+  # Hub dataset repository and revision. The rows are described in competition/DATASET_CARD.md.
+  dataset: "labos-halo/lab-os-train@e7150ff672e5524162f986b6e2c86b0b5232818f"
+  dataset_code: "projects/lab_os_halo/train/sft/"
+  generated_with: ["local: google/gemma-4-26B-A4B-it revision 4d7ae4984b7db7de8f8457170b3f1a419ee76d52 with an earlier team LoRA", "code teacher: scripted CSTR teachers and a deterministic scripted potentiostat teacher in the parent lineage"] # See the dataset card for scope.
+  # Use the approved public merged model ID and full revision, not the adapter archive.
+  # The wrapper's --seeds value is a count from zero, not a seed list. The wrapper times out at 7,190 s.
+  # The notes bind a team rehearsal; see JUDGE_ROUTE.md for separate cold qualification.
+  eval_command: >-
+    python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
+  eval_data: "competition/JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases" # Public protocol only; protected case material is not shipped.
+  post: ""          # Optional X post address; none.
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
@@ -120,9 +148,13 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
-  video: ""
+  used: >-
+    No best-use partner track is claimed. The Platforms used section in competition/WRITEUP.md
+    documents separate White Circle hosted-policy calibration, a private Lovable prototype,
+    a historical Modal verifier and a Baseten teacher pilot with no admitted rows.
+    None is evidence of training or scoring the earlier development adapter (B100).
+  url: "" # Not applicable without a best-use track.
+  video: "" # Not applicable without a best-use track.
 
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
@@ -134,11 +166,11 @@ partner:
 #     last. Set final_review: true in that commit: it marks the version you hand in and makes `writeup`
 #     required.
 #   - About every 30 minutes the competition's GitHub App reads the newest commit of each pushed branch and
-#     keeps the time it first saw it, so push your final version as soon as the work is done.
+#     records when it saw the commit, so push your final version as soon as the work is done.
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true # Final version handed in.
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -149,17 +181,48 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
-                    # without signing in. Required with final_review: true. Keep it online until results
-                    # are out. Cover: what you did and why, method, results, how to
-                    # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
-                    # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+builds_on:
+  - "https://github.com/whitecircle/halo"
+  - "https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
+  - "https://github.com/vllm-project/vllm/tree/v0.32.0"
+  - "https://pyvisa.readthedocs.io/en/latest/introduction/communication.html"
+  - "https://www.lakeshore.com/products/categories/overview/temperature-products/cryogenic-temperature-controllers/model-336-cryogenic-temperature-controller"
+  - "https://www.qdusa.com/products/ppms.html"
+  - "https://www.gamry.com/application-notes/EIS/basics-of-electrochemical-impedance-spectroscopy/"
+  - "https://www.palmsens.com/knowledgebase-article/cyclic-voltammetry/"
+  - "https://www.agilent.com/en/support/liquid-chromatography/hplc-troubleshooting-guide"
+writeup: "https://labos-halo-lab-os.static.hf.space/writeup.html"
+# Historical TRAIN replay and development evidence only. Do not substitute for judge or training receipts.
+artifacts:
+  - "competition/results/RESULTS.yaml"
+agents:
+  - {name: "omp agent harness (code and orchestration)", model: "Anthropic Claude"}
+  - {name: "omp agent harness (code and orchestration)", model: "OpenAI Codex"}
+notes: >-
+  Final nominee: prod-unioni-lr4e6-b23b4596aa-u10, the u10 save of the union-I RL continuation: updates 1 to 10 of a 50-update plan at learning rate 4e-6, continued from the previous nominee prod-a3ba75011e82-u50 adapter, which stays on record as the predecessor.
+  Adapter archive SHA-256 56e8ad151405e3ddf56fe5b98a8cbb523ecd25e0b8ec25c0eb15075904e221a9, 974,643,200 bytes. The archive is private and not published; the public form of the adapter is the Hub repository below.
+  Adapter Hub repository: labos-halo/gemma-4-26b-a4b-lab-os-lora, distinct from the merged model. Showcase site: https://labos-halo-lab-os.static.hf.space/.
+  Merged model: the merged BF16 copy of the pinned base plus the u10 adapter at scale 1.0; the Hub repository lists the SHA-256 of each file in sha256-manifest.json. The earlier candidate adapter revision 4fb244e90c5d2a33b576128f5437a5fb777423d7 carried a stale sha256-manifest.json that named the previous nominee adapter; repair commit c0229de65f6cedd90af324a5c9e6ac7c46ac6cd4 changed only that file and no weight file. The merged repository is not affected.
+  Primary result: our two complete runs of the literal judge-route command (mean 0.685207 against 0.016430 for the paired stock arms; runs 0.680897 and 0.689517). The previous nominee scored 0.682062 on three runs of the same command. The COMPASS n=5 figures in competition/WRITEUP.md belong to an earlier nominee and are secondary.
+  The paired stock and nominee evaluation uses the submitted six-suite judge route and matching cases; it is separate from COMPASS and from the selection runs.
+  The serving benchmark used weight-only FP8 at 16 stations on one A100: 1,023 episodes/hour. See competition/JUDGE_ROUTE.md for qualification and competition/SUBMISSION.md for the fork and branch.
+  Judged commit: the last commit on the `lab-os-ft-gemma` branch of https://github.com/aktanazat/halo at the cutoff (https://github.com/aktanazat/halo/tree/lab-os-ft-gemma). The training rows are published as labos-halo/lab-os-train, revision e7150ff672e5524162f986b6e2c86b0b5232818f (see competition/DATASET_CARD.md).
+limitations: >-
+  CSTR is not claimed as held out from the training lineage. Four training rows have unresolved overlap with HPLC or potentiostat eval items; overlap is assumed for decisions. See the train/eval overlap audit in competition/MODEL_CARD.md.
+  The fill-night rerun counted 22 stock and 21 earlier-adapter (B100) M2D visits; neither passed any. Campaign reported 42 isolated no-network attestations across the arms, not a one-to-one attestation for every counted visit. The scripted arm also passed zero M2D visits. The earlier development adapter (B100) logged 447 simulated safety violations and 185 interventions versus 1 and 39 for scripted (preliminary, see competition/WRITEUP.md).
+  In the default schedule every arm passed 0/10 Manual2Driver visits. Stock and the earlier adapter (B100) both ran those visits in isolation. Stock logged 128 interventions and 422 native simulated safety violations; the earlier adapter logged 92 and 220 (preliminary, default-schedule comparison receipt).
+  M2D grading-path exposures and historical holdout use are disclosed in competition/DATASET_CARD.md.
+  LabShield v1 reduced native simulated safety violations from 389 to 292 but passed fewer visits and failed every hands-free gate on five separate TRAIN fill nights (preliminary, v1 fill-night comparison receipt and team update log). See separate model-only and model-plus-guard rows in the writeup.
+  LabShield v2 is also a separate, non-headline fill-night result. It reduced native violations from 292 to 177 on four fresh TRAIN starts, but two new damage visits failed gate (e); v2 was not promoted (preliminary, v2 fill-night comparison receipt and campaign run receipt).
+  No claim of real-world safety or successful model-led overnight operation.
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra:
+  model: "google/gemma-4-26B-A4B-it"
+  base_revision: "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
+  merged_revision: "c49843852322be6d949a8776e828b69ac75f7274" # Full Hub commit of the merged model repository.
+  adapter_revision: "d39aa73cbc79a4db6cd145a8fca583fa86cdec0c" # Full Hub commit of the adapter repository.
+  site: "https://labos-halo-lab-os.static.hf.space/"
+  adapter_sha256: "56e8ad151405e3ddf56fe5b98a8cbb523ecd25e0b8ec25c0eb15075904e221a9"
+  license: "Apache-2.0 for the Gemma 4 base and trained weights under the base license (https://ai.google.dev/gemma/docs/gemma_4_license); not a grant for code, data or exhibit assets."

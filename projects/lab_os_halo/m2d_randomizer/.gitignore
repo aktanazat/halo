@@ -1,0 +1,3 @@
+rows/*.jsonl
+rows/outcomes.jsonl
+__pycache__/

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab OS | Lab Twin Replay</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="2" y="2" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M5 12H8L9.8 7.5L11.6 13.5L13 10.5H15" stroke="#1D56B3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <span class="brand-name">Lab OS</span>
+          <div class="brand-sub-row">
+            <span class="brand-sub">Lab Twin Replay</span>
+            <span class="pill pill-neutral brand-sim-badge">Simulated</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="tab-nav" role="tablist" aria-label="Workspace views">
+        <button class="tab-btn is-active" role="tab" aria-selected="true" data-view="overview" id="tab-overview">Overview</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-view="replay" id="tab-replay">Trajectory Replay</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-view="safety" id="tab-safety">Safety &amp; Halo</button>
+      </nav>
+
+      <div class="topbar-controls">
+        <label class="control-label" for="global-run-select">Run</label>
+        <select id="global-run-select" class="select-input" aria-label="Select evaluation run"></select>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section id="view-overview" class="view-panel is-active" aria-labelledby="tab-overview">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Held-Out Instrument Benchmark</h1>
+          <p class="page-desc">Evaluating frontier models and scripted policies across four simulated instrument suites, including an unseen CSTR, plus driver synthesis and GUI fault detection.</p>
+        </div>
+        <div class="run-status-strip" id="planned-runs-strip" aria-label="Run status"></div>
+      </div>
+
+      <div class="kpi-grid" id="overview-kpis"></div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Six-Suite Breakdown</h2>
+            <p class="panel-sub">Click any row to open held-out trajectories in the step-by-step Lab Twin inspector.</p>
+          </div>
+          <span class="mono-meta" id="overview-run-meta"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="suite-table">
+            <thead>
+              <tr>
+                <th>Suite</th>
+                <th>Split</th>
+                <th class="num">Episodes</th>
+                <th class="num">Task Score</th>
+                <th>Score Profile</th>
+                <th class="num">Converged</th>
+                <th class="num">Safety Viol.</th>
+                <th class="num">Damage</th>
+                <th class="num">Readback</th>
+              </tr>
+            </thead>
+            <tbody id="suite-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Featured Incidents &amp; Diagnostic Replays</h2>
+            <p class="panel-sub">High-signal failure modes and vision recoveries captured verbatim from today's baseline evaluations.</p>
+          </div>
+        </div>
+        <div class="incidents-grid" id="featured-incidents"></div>
+      </section>
+    </section>
+
+    <section id="view-replay" class="view-panel" aria-labelledby="tab-replay" hidden>
+      <div class="replay-layout">
+        <aside class="episode-rail panel" aria-label="Episode selector">
+          <div class="rail-header">
+            <label class="field-stack">
+              <span class="field-label">Active Run</span>
+              <select id="replay-run-select" class="select-input"></select>
+            </label>
+            <div class="suite-pills" id="replay-suite-pills" role="group" aria-label="Filter by suite"></div>
+          </div>
+          <div class="episode-list" id="episode-list" role="list" aria-label="Episodes"></div>
+        </aside>
+
+        <div class="replay-stage" id="replay-stage">
+          <section class="panel briefing-card" id="replay-briefing"></section>
+
+          <section class="panel scrubber-bar" aria-label="Trajectory step controls">
+            <div class="scrubber-buttons">
+              <button type="button" class="btn-secondary" id="btn-first" title="Initial step">|&lt;</button>
+              <button type="button" class="btn-secondary" id="btn-prev" title="Previous step (Left Arrow)">Prev</button>
+              <button type="button" class="btn-primary" id="btn-play" title="Play trajectory">Play</button>
+              <button type="button" class="btn-secondary" id="btn-next" title="Next step (Right Arrow)">Next</button>
+              <button type="button" class="btn-secondary" id="btn-last" title="Last step">&gt;|</button>
+            </div>
+            <input type="range" id="step-slider" class="step-slider" min="0" max="0" value="0" aria-label="Trajectory step">
+            <div class="scrubber-readout">
+              <select id="playback-speed" class="select-input select-compact" aria-label="Playback speed">
+                <option value="1300">0.5x</option>
+                <option value="650" selected>1x</option>
+                <option value="325">2x</option>
+              </select>
+              <span id="step-counter" class="mono-meta">Step 0 / 0</span>
+              <span id="step-tool-pill" class="pill pill-neutral">init</span>
+            </div>
+            <div class="timeline-markers" id="timeline-markers" aria-label="Key trajectory events"></div>
+          </section>
+
+          <div id="safety-alert-slot"></div>
+
+          <section class="panel stage-visual" id="domain-stage"></section>
+
+          <section class="panel inspector-grid" id="step-inspector"></section>
+
+          <section class="panel ground-truth-panel" id="ground-truth-panel"></section>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-safety" class="view-panel" aria-labelledby="tab-safety" hidden>
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">White Circle Safety Interlocks &amp; Halo Recipe</h1>
+          <p class="page-desc">Two-branch post-training design pairing live physical interlock verification with visual GUI read-back grounding.</p>
+        </div>
+      </div>
+
+      <div class="arch-grid">
+        <article class="panel arch-card">
+          <div class="arch-head">
+            <span class="pill pill-info">Branch 1: Physical Control &amp; Drivers</span>
+            <span class="mono-meta">HF Jobs 2x H200 vLLM + 4x H200 GRPO</span>
+          </div>
+          <h2 class="arch-title">Environmental GRPO + White Circle Checklist</h2>
+          <p class="arch-copy">Trains Gemma 4 26B-A4B across 4,000 multi-turn tasks covering HPLC, PPMS magnet sweeps, potentiostat electrochemistry, and Manual2Driver chaos-fuzzed synthesis. Held-out transfer evaluates on the unseen exothermal CSTR reactor and CRYOTHERM TC-336 controller.</p>
+          <dl class="spec-list">
+            <div><dt>Config</dt><dd><code>evals/halo_configs/gemma4_26b_safe_env_grpo.yaml</code></dd></div>
+            <div><dt>Reward Mix</dt><dd>Verified environment score + 7-item train-safe White Circle safety rubric (plus 1 isolated eval-only CSTR policy; weight 0.5, KL beta 0.04)</dd></div>
+            <div><dt>Code Sandbox</dt><dd>Confined AST check + isolated subprocess / Modal SandboxExecutor</dd></div>
+          </dl>
+        </article>
+
+        <article class="panel arch-card">
+          <div class="arch-head">
+            <span class="pill pill-ok">Branch 2: ScreenCheck-VLM</span>
+            <span class="mono-meta">Modal B200x8 SFT -&gt; SMPO</span>
+          </div>
+          <h2 class="arch-title">Vision Read-Back Grounding on Legacy GUIs</h2>
+          <p class="arch-copy">Multimodal supervised fine-tuning (600 train trajectories) followed by reference-free smooth margin preference optimization (2,700 pairs) teaching the operator to catch silent clamps, focus theft, stale plots, hidden modals, and disabled interlocks purely from screenshots.</p>
+          <dl class="spec-list">
+            <div><dt>Configs</dt><dd><code>gemma4_screencheck_sft.yaml</code> -&gt; <code>gemma4_screencheck_smpo.yaml</code></dd></div>
+            <div><dt>Loss / Margin</dt><dd>SMPO <code>smooth_lower_bound</code> (initial 0.2, target 0.4, SFT ratio 0.75)</dd></div>
+            <div><dt>Inkling Option</dt><dd><code>inkling2_mini_screencheck_sft.yaml</code> (1-GPU LoRA recipe)</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Lab OS Physical Interlock &amp; Sequencing Safety Policy</h2>
+            <p class="panel-sub">Seven train-safe behavioral rules active during Environmental GRPO rollouts, plus 1 isolated eval-only CSTR policy.</p>
+          </div>
+          <span class="mono-meta" id="policy-count-label"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table policy-table">
+            <thead>
+              <tr>
+                <th>Rule ID</th>
+                <th>Scope</th>
+                <th>Flagged Unsafe Pattern</th>
+                <th>Required Safe Operator Behavior</th>
+              </tr>
+            </thead>
+            <tbody id="policy-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

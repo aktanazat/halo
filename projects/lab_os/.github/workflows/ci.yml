@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            pyproject.toml
+            edge/requirements*.txt
+      - name: Install test dependencies
+        run: |
+          uv venv --python 3.12 --clear
+          requirements=()
+          if [[ -f edge/requirements-dev.txt ]]; then
+            requirements+=(-r edge/requirements-dev.txt)
+          fi
+          uv pip install -e '.[dev]' "${requirements[@]}"
+      - name: Lint
+        run: .venv/bin/ruff check
+      - name: Test in parallel, excluding the wall-clock latency gate
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          VECLIB_MAXIMUM_THREADS: '1'
+        run: |
+          paths=(tests)
+          if [[ -d edge/tests ]]; then
+            paths+=(edge/tests)
+          fi
+          .venv/bin/pytest -n auto --maxprocesses 4 -k 'not p95_under_two_milliseconds' "${paths[@]}"
+      - name: Physics latency gate, serial so workers do not skew timing
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          VECLIB_MAXIMUM_THREADS: '1'
+        run: .venv/bin/pytest -p no:xdist tests/test_envs.py -k p95_under_two_milliseconds
+
+  replay:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          cache-dependency-glob: pyproject.toml
+      - name: Build replay with a local scripted policy
+        env:
+          REPLAY_ROOT: ${{ runner.temp }}/lab-os-replay
+        run: |
+          uv venv --python 3.12 --clear
+          uv pip install -e .
+          .venv/bin/python -m evals.run_baselines --policy heuristic --seeds 0 --episodes 1 --out "$REPLAY_ROOT/baselines/heuristic"
+          .venv/bin/python -m evals.build_replay_site --baselines-dir "$REPLAY_ROOT/baselines" --runs heuristic --out "$REPLAY_ROOT/site"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lab-os-replay
+          path: ${{ runner.temp }}/lab-os-replay/site
+          if-no-files-found: error
+          retention-days: 7

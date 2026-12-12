@@ -1,0 +1,20 @@
+LAB OS  /  EDGE SIDECAR
+SIMULATED | SCPI temperature controller | PyVISA + local TCP
+Scripted policy (no model) | Instrument identity matched
+
+01  READ temperature_K
+    OBSERVED   10 K
+
+02  SET setpoint_K = 400 K
+    REFUSED   Allowed range is 5 to 30 K; no write sent
+
+03  SET setpoint_K = 12 K
+    VERIFIED   Read-back 1: 12 K  |  Read-back 2: 12 K
+
+04  SET setpoint_K = 13 K
+    REFUSED   Wait 5 s between writes; no write sent
+
+05  READ setpoint_K
+    OBSERVED   12 K
+
+SESSION CLOSED   1 verified writes | 2 refusals

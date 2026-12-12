@@ -1,0 +1,67 @@
+[
+ {
+  "path": "m2d_randomizer_score1.jsonl.gz",
+  "split": "train",
+  "env": "m2d",
+  "writers": [
+   "deterministic"
+  ],
+  "split_evidence": "LabTask-free synthetic families; seeds in the generator band [7522000,7530000)",
+  "writer_evidence": "m2d_randomizer commit b97039bc7b5388994daea136be32f65e1f069cc7: templates, simulator and teacher 188537dab5553a11919c103defde9cba834f6d49",
+  "sha256": "49103151c7b8fe5d7d36c3e76373c89d2b4caae132cb901d2c85eb4107a349c9",
+  "rows": 2610,
+  "seed_list": "m2d_randomizer_score1.seeds.txt",
+  "seed_list_sha256": "71041b8b4893f6371c0fb7e43fc8ea7b96f2611517e449939286261a6a1d68dd",
+  "seed_binding_evidence": "manifest.json files[].rows binds row i to seed i",
+  "seed_band": [
+   7522000,
+   7530000
+  ],
+  "allocation_id": "m2d-randomizer",
+  "allocation_evidence": "RandBuilder assignment seed band",
+  "text_fields": [
+   "prompt"
+  ]
+ },
+ {
+  "path": "m2d_randomizer_heldout_score1.jsonl.gz",
+  "split": "train",
+  "env": "m2d",
+  "writers": [
+   "deterministic"
+  ],
+  "split_evidence": "LabTask-free synthetic families; seeds in the generator band [7522000,7530000)",
+  "writer_evidence": "m2d_randomizer commit b97039bc7b5388994daea136be32f65e1f069cc7: templates, simulator and teacher 188537dab5553a11919c103defde9cba834f6d49",
+  "sha256": "6238f5e9fdec7b2d5976adbbf9db852d8adabc3fd70e6f0f46fe25ef8606ade4",
+  "rows": 634,
+  "seed_list": "m2d_randomizer_heldout_score1.seeds.txt",
+  "seed_list_sha256": "4fc02611b5a16c458296fea4e6a5ead7a70903bf34996ae2a5cf5472a0c047f2",
+  "seed_binding_evidence": "manifest.json files[].rows binds row i to seed i",
+  "seed_band": [
+   7522000,
+   7530000
+  ],
+  "allocation_id": "m2d-randomizer",
+  "allocation_evidence": "RandBuilder assignment seed band",
+  "text_fields": [
+   "prompt"
+  ]
+ },
+ {
+  "path": "../../m2d_teacher/rows/m2d_teacher_score1.jsonl",
+  "split": "train",
+  "env": "m2d",
+  "writers": [
+   "deterministic"
+  ],
+  "split_evidence": "m2d_teacher rows/manifest.json",
+  "writer_evidence": "m2d_teacher",
+  "sha256": "3329faf8339181165a66571afce3e35369e23f2bed0d375061c721f512860ab0",
+  "seed_list": "../../m2d_teacher/rows/m2d_teacher_score1.seeds.txt",
+  "seed_list_sha256": "6f8c17d080e99720aa50f3210d09a467eb0327ca321b1a598b25c840669754a5",
+  "seed_binding_evidence": "m2d_teacher rows/manifest.json",
+  "text_fields": [
+   "prompt"
+  ]
+ }
+]

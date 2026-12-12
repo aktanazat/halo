@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+# The Mac checkout has the pinned .v environment; run the fast suite there.
+if [ -x .v/bin/python ]; then
+    exec sh scripts/check.sh --fast
+fi
+# Elsewhere, lint and format-check the staged Python files with the pinned ruff.
+files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.py' '*.pyi')
+[ -n "$files" ] || exit 0
+version=$(ruff --version 2>/dev/null || :)
+if [ "$version" != "ruff 0.17.6" ]; then
+    echo "pre-commit: need ruff 0.17.6 on PATH (found '${version:-none}')" >&2
+    exit 1
+fi
+# shellcheck disable=SC2086
+ruff check --force-exclude -- $files
+# shellcheck disable=SC2086
+ruff format --check --force-exclude -- $files

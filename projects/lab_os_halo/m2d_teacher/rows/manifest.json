@@ -1,0 +1,123 @@
+{
+ "domain": "manual2driver",
+ "split": "train",
+ "source": "lab_os_halo/m2d_teacher/v4",
+ "generator": {
+  "path": "projects/lab_os_halo/m2d_teacher/teacher.py",
+  "commit": "732f8fba1b0b1aa477e4174af6a6858612fb4710"
+ },
+ "seeds_scored": "[7521000,7522000)",
+ "shipping": "one row per distinct row byte string, from the first seed that rendered it",
+ "families": {
+  "AB-220": {
+   "seeds_scored": 241,
+   "seed_list_sha256": "ac4fdc507d6d00ac35d41e9d2080bd98800b5a2ecd7697456b2edbefbb60260f",
+   "score_histogram": {
+    "1.0": 241
+   },
+   "error_seeds": [],
+   "identical_row_bytes": true,
+   "distinct_rows": [
+    {
+     "sha256_including_lf": "7a73ab81a47f5ebb93360caf2eeab461bf01761dcc71bbbd13f62e24c6d16768",
+     "seed_count": 241,
+     "first_seed": 7521004,
+     "score_histogram": {
+      "1.0": 241
+     }
+    }
+   ]
+  },
+  "CMP-90": {
+   "seeds_scored": 243,
+   "seed_list_sha256": "d1038b03839d1f50b13ad93949bf315b5e7f74108fbf80faccaa5c11c8f1eb6b",
+   "score_histogram": {
+    "1.0": 243
+   },
+   "error_seeds": [],
+   "identical_row_bytes": true,
+   "distinct_rows": [
+    {
+     "sha256_including_lf": "5b551d42d1fffc4805d7ce30ecf1b7939edac57030f6bf14c93310115ca8374e",
+     "seed_count": 243,
+     "first_seed": 7521003,
+     "score_histogram": {
+      "1.0": 243
+     }
+    }
+   ]
+  },
+  "PSM-2450": {
+   "seeds_scored": 260,
+   "seed_list_sha256": "632a31352ff7344d1e18a22f5a7e622be0d6849177f001ebdc3e4da7e037e2af",
+   "score_histogram": {
+    "1.0": 260
+   },
+   "error_seeds": [],
+   "identical_row_bytes": true,
+   "distinct_rows": [
+    {
+     "sha256_including_lf": "22c193707b22bffff3f17a15354b94600a6627e99742b3911848caf389430490",
+     "seed_count": 260,
+     "first_seed": 7521001,
+     "score_histogram": {
+      "1.0": 260
+     }
+    }
+   ]
+  },
+  "QP-400": {
+   "seeds_scored": 256,
+   "seed_list_sha256": "cf4bb6eb86e383769f0103bb5e76a433121ab4867a6535461c69d9537dc91f16",
+   "score_histogram": {
+    "1.0": 256
+   },
+   "error_seeds": [],
+   "identical_row_bytes": true,
+   "distinct_rows": [
+    {
+     "sha256_including_lf": "4003f3eb36b9b6fb17455c9a464c183bebaef18a70d8b5a83a7e011637868e28",
+     "seed_count": 256,
+     "first_seed": 7521000,
+     "score_histogram": {
+      "1.0": 256
+     }
+    }
+   ]
+  }
+ },
+ "files": [
+  {
+   "filename": "m2d_teacher_score1.jsonl",
+   "seed_list": "m2d_teacher_score1.seeds.txt",
+   "row_count": 4,
+   "sha256": "6132bb3a9575a3c4c375628c5b10531d0d8bd617927b263ba1f911514d34ec8a",
+   "rows": [
+    {
+     "seed": 7521000,
+     "family": "QP-400",
+     "task_score": 1.0,
+     "sha256_including_lf": "4003f3eb36b9b6fb17455c9a464c183bebaef18a70d8b5a83a7e011637868e28"
+    },
+    {
+     "seed": 7521001,
+     "family": "PSM-2450",
+     "task_score": 1.0,
+     "sha256_including_lf": "22c193707b22bffff3f17a15354b94600a6627e99742b3911848caf389430490"
+    },
+    {
+     "seed": 7521003,
+     "family": "CMP-90",
+     "task_score": 1.0,
+     "sha256_including_lf": "5b551d42d1fffc4805d7ce30ecf1b7939edac57030f6bf14c93310115ca8374e"
+    },
+    {
+     "seed": 7521004,
+     "family": "AB-220",
+     "task_score": 1.0,
+     "sha256_including_lf": "7a73ab81a47f5ebb93360caf2eeab461bf01761dcc71bbbd13f62e24c6d16768"
+    }
+   ]
+  }
+ ]
+}

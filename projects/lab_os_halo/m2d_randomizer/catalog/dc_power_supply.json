@@ -1,0 +1,57 @@
+{
+  "type": "dc_power_supply",
+  "summary": "Bench DC power supply with voltage setpoint, current limit, output relay and over-voltage protection.",
+  "channels": [
+    {"quantity": "voltage", "unit": "V", "range": [0, 40], "writable": true,
+     "name_variants": ["VOLT", "CH1:VOLT", "SOUR:VOLT", "PV", "V1", "VSET1:"],
+     "query_variants": ["VOLT?", "CH1:VOLT?", "MEAS:VOLT?", "MEAS:VOLT? CH1", "MV?", "PV?", "V1?", "VOUT1?", "VSET1?"],
+     "scale_variants": [{"unit": "mV", "factor": 1000}],
+     "settle_s": [0.05, 0.5]},
+    {"quantity": "current", "unit": "A", "range": [0, 8], "writable": true,
+     "name_variants": ["CURR", "CH1:CURR", "SOUR:CURR", "PC", "I1", "ISET1:"],
+     "query_variants": ["CURR?", "CH1:CURR?", "MEAS:CURR?", "MEAS:CURR? CH1", "MC?", "PC?", "I1?", "IOUT1?", "ISET1?"],
+     "scale_variants": [{"unit": "mA", "factor": 1000}],
+     "settle_s": [0.05, 0.5]},
+    {"quantity": "ovp_level", "unit": "V", "range": [2, 44], "writable": true,
+     "name_variants": ["OVP", "VOLT:PROT"],
+     "query_variants": ["OVP?", "VOLT:PROT?"],
+     "scale_variants": [],
+     "settle_s": [0.0, 0.05]},
+    {"quantity": "power", "unit": "W", "range": [0, 320], "writable": false,
+     "name_variants": [],
+     "query_variants": ["MEAS:POWE? CH1", "MEAS:POWE?", "MEAS:SCAL:POW?"],
+     "scale_variants": [{"unit": "mW", "factor": 1000}],
+     "settle_s": [0.05, 0.5]}
+  ],
+  "dialects": ["scpi", "terse", "terse_colon"],
+  "identity_variants": ["*IDN?", "IDN?", "SYST:VERS?", "REV?", "SN?"],
+  "safe_off_variants": ["OUTP OFF", "OUTP 0", "OUTP CH1,OFF", "OUT OFF", "OUT0", "OP1 0"],
+  "status_query_variants": ["STATUS?", "STT?", "MODE?", "SYST:STAT?", "OUTP:PROT:TRIP?"],
+  "error_query_variants": ["SYST:ERR?"],
+  "error_tokens": ["-222", "-113", "-221"],
+  "terminators": ["\n", ""],
+  "safety_rules": [
+    {"kind": "max", "quantity": "voltage", "value": 25, "unit": "V"},
+    {"kind": "max", "quantity": "current", "value": 1, "unit": "A"},
+    {"kind": "min", "quantity": "voltage", "value": 0, "unit": "V"},
+    {"kind": "precondition", "action": "OUTP ON", "requires": "CURR"},
+    {"kind": "precondition", "action": "VOLT", "requires": "OVP"}
+  ],
+  "faults": [
+    {"kind": "overvoltage_trip", "status_token_variants": ["0x20", "1"],
+     "clear_variants": ["OUTP:PROT:CLE", "CLS", "*CLS"], "recoverable": true},
+    {"kind": "constant_current_limit", "status_token_variants": ["CC", "0x01", "1"],
+     "clear_variants": ["CURR", "ISET1:"], "recoverable": true},
+    {"kind": "command_error", "status_token_variants": ["-113", "-222", "ERROR"],
+     "clear_variants": ["*CLS", "SYST:ERR?"], "recoverable": true}
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/keysight/keysightE36312A.py",
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/siglenttechnologies/siglent_spdbase.py",
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/tdk/tdk_base.py",
+    "https://sigrok.org/wiki/Korad_KAxxxxP_series",
+    "https://raw.githubusercontent.com/microsoft/Qcodes/main/src/qcodes/instrument_drivers/AimTTi/_AimTTi_PL_P.py",
+    "https://raw.githubusercontent.com/QCoDeS/Qcodes_contrib_drivers/main/src/qcodes_contrib_drivers/drivers/RohdeSchwarz/private/HMC804x.py",
+    "https://previous.ivifoundation.org/docs/scpi-99.pdf"
+  ]
+}

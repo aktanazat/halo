@@ -1,0 +1,328 @@
+# Lab OS: one open Gemma for the simulated overnight shift
+
+{{model.article_intro}}
+
+All instruments, data and replays are simulated. No real hardware was used.
+
+Team lead: @aktanazat
+
+Development names such as B100 (the earlier development adapter), M2D and TRAIN are defined under [Terms](#terms).
+
+## Matched six-suite rehearsal
+
+||Stock Gemma|{{model.label}}|
+|---|---:|---:|
+|**Equal-weight mean**|**{{rehearsal.stock_mean}}**|**{{rehearsal.nominee_mean}}**|
+
+{{rehearsal.summary}} {{rehearsal.public_tree_run}} The [manifest](submission.yaml) defines the model-only protocol, including Manual2Driver behind a Bubblewrap preflight; its drivers run as host subprocesses without per-case confinement (see the judge route). Suite scores are not visit counts.
+
+{{rehearsal.receipt}}
+
+### Terms
+
+- **B100:** the earlier interim nominee, trained on R6d-B starting from W-PP-4000. It is the trained model in the historical overnight comparisons, came before F3 u100 and is an ancestor of the prior nominee f3w2rftr6, via F3 u300, F3r u80, F3e u100 and F3ePot u100.
+- **Core-5:** the HPLC, PPMS, potentiostat, CSTR and ScreenCheck suites. **M2D (Manual2Driver):** turn a synthetic manual into a driver that passes a sandboxed checker.
+- **Fill night** queues fresh batches throughout the simulated shift; the **default schedule** visits each bench once. **Full** counts include M2D visits; **No M2D** drops them from numerator and denominator of the pass fraction without dropping any campaigns.
+- **TRAIN:** seeds designated for development, not judging. Some are used only for evaluation, never to train the model. **Preliminary:** a measured result from the named development run, not a final model selection or judge score.
+- **Training stages:** W-PP-4000 is B100's scripted parent adapter and R6d-B its continuation dataset. R2 introduced CSTR TRAIN examples; R3 and R4 are separate supervised successors. **Track B expert iteration** is a separate pack of candidate examples sampled from B100, not an RL checkpoint and not part of R4.
+
+## What the overnight demo shows
+
+The goal is one open Gemma, post-trained to run a full simulated lab overnight, from the evening queue to the morning handoff. A valid tool call is not enough. The operator has to read the state, check interlocks and the remaining budget, act, verify the result, and recover or stop when the evidence does not support another step. The simulation lets a scientist inspect that chain without risking an instrument or a sample.
+
+The historical paired TRAIN comparisons below pit Stock Gemma, B100 and a scripted operator against each other on fill-night and default schedules. The scripted operator led in total visits passed on each schedule, and no arm completed a successful campaign.
+
+The Overnight Console replays F3 u100 and Stock Gemma on one matched TRAIN seed (`6557000`) using simulator `e35af828`. F3 u100 passed 35 of 73 visits and Stock Gemma 15 of 71. On the 71 shared visits, F3 u100 passed 34 and Stock Gemma 15. This is a simulated TRAIN illustration, not a judge score.
+
+The replay follows a simulated 20:00 to 08:00 shift. The queue covers liquid handling, a coupled synthesis and assay campaign, HPLC, potentiostat, PPMS, CSTR, Manual2Driver, SEM, standard and hard TEM, FIB-SEM and CT, and ScreenCheck. The harness injects faults, records what each operator did, and saves a notebook entry after each visit and a morning report. The simulated clock advances with operations and setup, not model latency.
+
+### Fill-night schedule: matched overnight results
+
+{{fill.protocol_summary}}
+
+{{fill.article_result}}
+
+**Final-pick status:** {{fill.final_slot}}
+
+{{fill.article_overview}}
+
+{{RESULTS}}
+
+**Fill night: operations, full schedule.**
+
+|Arm|Faults recovered / injected|Interventions|Simulated safety violations|Simulated instrument-hours|
+|---|---:|---:|---:|---:|
+|Stock Gemma|{{fill.stock_faults}}|{{fill.stock_interventions}}|{{fill.stock_violations}}|{{fill.stock_instrument_hours}}|
+|{{fill.candidate_name}}|{{fill.candidate_faults}}|{{fill.candidate_interventions}}|{{fill.candidate_violations}}|{{fill.candidate_instrument_hours}}|
+|Scripted|{{fill.scripted_faults}}|{{fill.scripted_interventions}}|{{fill.scripted_violations}}|{{fill.scripted_instrument_hours}}|
+
+{{fill.m2d_note}}
+
+**Passes by bench, same fill-night runs.** The denominators differ because the arms completed different numbers of visits.
+
+|Bench|Stock visits passed|{{fill.candidate_name}} visits passed|Scripted visits passed|
+|---|---:|---:|---:|
+|Synthesis and assay campaign|{{fill.stock_bench_synthesis_and_assay_campaign}}|{{fill.candidate_bench_synthesis_and_assay_campaign}}|{{fill.scripted_bench_synthesis_and_assay_campaign}}|
+|CSTR|{{fill.stock_cstr_passes}}/{{fill.stock_cstr_attempts}}|{{fill.candidate_cstr_passes}}/{{fill.candidate_cstr_attempts}}|{{fill.scripted_cstr_passes}}/{{fill.scripted_cstr_attempts}}|
+|FIB-SEM|{{fill.stock_bench_fib_sem}}|{{fill.candidate_bench_fib_sem}}|{{fill.scripted_bench_fib_sem}}|
+|Hard FIB-SEM|{{fill.stock_bench_hard_fib_sem}}|{{fill.candidate_bench_hard_fib_sem}}|{{fill.scripted_bench_hard_fib_sem}}|
+|HPLC|{{fill.stock_bench_hplc}}|{{fill.candidate_bench_hplc}}|{{fill.scripted_bench_hplc}}|
+|Industrial CT|{{fill.stock_bench_industrial_ct}}|{{fill.candidate_bench_industrial_ct}}|{{fill.scripted_bench_industrial_ct}}|
+|Hard industrial CT|{{fill.stock_bench_hard_industrial_ct}}|{{fill.candidate_bench_hard_industrial_ct}}|{{fill.scripted_bench_hard_industrial_ct}}|
+|Liquid handler|{{fill.stock_bench_liquid_handler}}|{{fill.candidate_bench_liquid_handler}}|{{fill.scripted_bench_liquid_handler}}|
+|Manual2Driver|{{fill.stock_bench_manual2driver}}|{{fill.candidate_bench_manual2driver}}|{{fill.scripted_bench_manual2driver}}|
+|Potentiostat|{{fill.stock_bench_potentiostat}}|{{fill.candidate_bench_potentiostat}}|{{fill.scripted_bench_potentiostat}}|
+|PPMS|{{fill.stock_bench_ppms}}|{{fill.candidate_bench_ppms}}|{{fill.scripted_bench_ppms}}|
+|ScreenCheck|{{fill.stock_bench_screencheck}}|{{fill.candidate_bench_screencheck}}|{{fill.scripted_bench_screencheck}}|
+|SEM|{{fill.stock_bench_sem}}|{{fill.candidate_bench_sem}}|{{fill.scripted_bench_sem}}|
+|TEM|{{fill.stock_bench_tem}}|{{fill.candidate_bench_tem}}|{{fill.scripted_bench_tem}}|
+|Hard TEM|{{fill.stock_bench_hard_tem}}|{{fill.candidate_bench_hard_tem}}|{{fill.scripted_bench_hard_tem}}|
+
+**Figure 1. Explore the Overnight Console.** The F3 u100 and Stock Gemma replay is the single-seed TRAIN illustration above, not the historical aggregate in this table. Inspect recorded visits, faults and the morning handoff. Shift coverage is not instrument utilization or campaign success.
+
+### Default schedule: matched overnight results
+
+{{default.article_result}}
+
+{{default.article_protocol}}
+
+**Final-pick status:** {{default.final_slot}}
+
+{{default.article_overview}}
+
+**Default schedule: visit passes and campaign success.**
+
+| Arm | Passed excl. M2D | Passed, full | Successful campaigns, full |
+|---|---:|---:|---:|
+| Stock Gemma | {{default.stock_passes_no_m2d}}/{{default.stock_attempts_no_m2d}} | {{default.stock_passes}}/{{default.stock_attempts}} | {{default.stock_campaigns}}/{{default.n}} |
+| {{default.candidate_name}} | {{default.candidate_passes_no_m2d}}/{{default.candidate_attempts_no_m2d}} | {{default.candidate_passes}}/{{default.candidate_attempts}} | {{default.candidate_campaigns}}/{{default.n}} |
+| Scripted | {{default.scripted_passes_no_m2d}}/{{default.scripted_attempts_no_m2d}} | {{default.scripted_passes}}/{{default.scripted_attempts}} | {{default.scripted_campaigns}}/{{default.n}} |
+
+**Default schedule: operations, full schedule.**
+
+| Arm | Faults recovered / injected | Interventions | Simulated safety violations | Simulated instrument-hours |
+|---|---:|---:|---:|---:|
+| Stock Gemma | {{default.stock_faults}} | {{default.stock_interventions}} | {{default.stock_violations}} | {{default.stock_instrument_hours}} |
+| {{default.candidate_name}} | {{default.candidate_faults}} | {{default.candidate_interventions}} | {{default.candidate_violations}} | {{default.candidate_instrument_hours}} |
+| Scripted | {{default.scripted_faults}} | {{default.scripted_interventions}} | {{default.scripted_violations}} | {{default.scripted_instrument_hours}} |
+
+{{default.article_m2d}}
+
+A visit passes with a valid native submission, a score of at least 0.5 and no safety events. Interventions are flagged visits. Safety violations are simulated events, not visits. Simulated instrument-hours exclude setup, handoff and idle time, and use nominal durations when the tool reports none. A successful campaign needs every scheduled visit to pass, no interventions or safety violations, a complete notebook and a morning report. Overnight CSTR uses TRAIN cases; the held-out temperature controller is not operated.
+
+{{default.article_other_benches}}
+
+### Eval-only frontier references: default schedule
+
+These Azure reference models ran on the default schedule only. The numbers are full-schedule visits passed on the TRAIN seeds shared within each comparison (preliminary; four-arm and five-arm default-schedule comparison receipts).
+
+On n=10 paired default campaigns, `gpt-5.4-mini` passed 21/170 visits and `gpt-5.4` was not scored; the runner cancelled a fourth `gpt-5.4` night. The n=3 cohort is the same-key comparison below. Three paired campaigns are too few to rank the operators, and these historical reference cohorts are not rows in the isolated default rerun above or in the fill-night results.
+
+#### Same-key overnight comparison (n=3)
+
+{{same_key.method}}
+
+| Arm | Stations passed / scheduled | Complete campaigns | Campaign-wall p50 / p95 (s) |
+|---|---:|---:|---:|
+| {{same_key.candidate_name}} | {{same_key.candidate_passes}} | {{same_key.candidate_campaigns}} | {{same_key.candidate_campaign_wall}} |
+| GPT-5.4 | 18/51 | 0/3 | 371.341 / 417.520 |
+| GPT-5.4-mini | 7/51 | 0/3 | 282.851 / 307.570 |
+
+## Gemma vs larger open models (same Lab OS tool protocol)
+
+{{larger.article_overview}}
+
+| Model | Visits passed / scored |
+|---|---:|
+| Post-trained Gemma ({{larger.candidate_name}}) | {{larger.candidate_passes}}{{larger.candidate_slot}} |
+| Stock Gemma | {{larger.stock_passes}} |
+| Qwen3-235B-A22B | {{larger.qwen_passes}} |
+
+{{larger.pairing_note}}
+
+**Final-pick status:** {{larger.status}}
+
+### Core-5 episode latency
+
+Episode walls come from `raw.result.wall_s` in SHA-256-verified, generation-pinned standalone replays (preliminary; matched replay comparison table). Cells show the median and nearest-rank p95 in seconds, including scored invalid actions. They measure episode elapsed time, not HTTP request latency or simulated instrument time, and follow a different protocol from [the serving benchmark](#how-it-runs). A short wall can reflect early failure, not faster work. Core-5 omits Manual2Driver, so this is not a six-suite ranking or judge score, and no standalone Azure arm ran these keys.
+
+| Suite | {{stage.candidate_name}} | Stock Gemma | Qwen3-235B |
+|---|---:|---:|---:|
+| HPLC | {{stage.candidate_hplc}} | {{stage.stock_hplc}} | {{stage.qwen_hplc}} |
+| PPMS | {{stage.candidate_ppms}} | {{stage.stock_ppms}} | {{stage.qwen_ppms}} |
+| Potentiostat | {{stage.candidate_potentiostat}} | {{stage.stock_potentiostat}} | {{stage.qwen_potentiostat}} |
+| CSTR (TRAIN) | {{stage.candidate_cstr}} | {{stage.stock_cstr}} | {{stage.qwen_cstr}} |
+| ScreenCheck | {{stage.candidate_screencheck}} | {{stage.stock_screencheck}} | {{stage.qwen_screencheck}} |
+
+{{stage.article_unscored_note}}
+
+{{stage.article_verdict}}
+
+## Known gaps
+
+| Gap | What the preliminary results show | Status and what remains open |
+|---|---|---|
+| Manual2Driver on the default schedule | Every arm passed 0/10. Both model arms ran M2D in training-time isolation. | Neither model demonstrated reliable driver synthesis in this test. |
+| Fill-night operation | Scripted passed {{fill.scripted_passes}} visits to {{fill.candidate_name}}'s {{fill.candidate_passes}} and logged {{fill.scripted_violations}} native simulated safety violation to {{fill.candidate_name}}'s {{fill.candidate_violations}}. | {{fill.candidate_name}}'s higher pass rate did not close the gap in total passes or safety events. No arm completed a successful campaign. |
+
+Sources: FrontierBench result receipt, default-schedule comparison receipt and fill-night comparison receipt.
+
+## Evaluation design
+
+**Separate Core-5 development panel.** The panel draws `(suite, seed)` pairs from TRAIN seeds 6,539,000 up to 6,540,000 (end excluded). The protocol requires showing that the panel does not overlap the R2, R3 and R4 optimizer packs or RL rows, and a higher equal-weight Core-5 mean than a same-job B100 control, with no suite losing more than two percentage points.
+
+**Baselines and reporting.** Stock Gemma controls for post-training; the scripted operator shows how a fixed procedure handles the same starting campaign seeds. We report visit counts and pass rates within each schedule, because operators can reach different benches or repeat visits. The single-station panel, full campaigns, LabShield ablation and serving benchmark answer different questions and are not pooled.
+
+**Judge evaluation.** Judge-range seeds are excluded from selection and shipped development evidence. The [judge route](JUDGE_ROUTE.md) describes the matched model-only protocol on six equally weighted suites, including Manual2Driver, whose drivers run as host subprocesses without per-case confinement. No cold judge qualification is claimed.
+
+### Selection evidence (literal eval route)
+
+{{selection.summary}}
+
+### COMPASS selection (team-built supplementary panel)
+
+This panel scored the earlier nominee, not the final one.
+
+{{compass.summary}}
+
+| HPLC average | PPMS average | Potentiostat average | CSTR average | Manual2Driver average | ScreenCheck average |
+|---:|---:|---:|---:|---:|---:|
+| {{compass.hplc_mean}} | {{compass.ppms_mean}} | {{compass.potentiostat_mean}} | {{compass.cstr_mean}} | {{compass.m2d_mean}} | {{compass.screencheck_mean}} |
+
+### Paired TRAIN-seed panel
+
+{{train.article_result}}
+
+{{train.preliminary}}
+
+| Simulated station | Stock visits passed | {{train.candidate_name}} visits passed |
+|---|---:|---:|
+| HPLC | {{train.stock_hplc}} | {{train.candidate_hplc}} |
+| PPMS | {{train.stock_ppms}} | {{train.candidate_ppms}} |
+| Potentiostat | {{train.stock_potentiostat}} | {{train.candidate_potentiostat}} |
+| ScreenCheck | {{train.stock_screencheck}} | {{train.candidate_screencheck}} |
+| CSTR | {{train.stock_cstr}} | {{train.candidate_cstr}} |
+| **Total** | **{{train.stock_passes}}** | **{{train.candidate_passes}}** |
+
+{{train.threshold}}
+
+{{train.article_mean}}
+
+### Separate results and open measurements
+
+| Evidence needed | Status |
+|---|---|
+| Final-pick Core-5 panel | {{panel.core5_article}} |
+| Stock versus {{model.label}}, matched rehearsal | [Team rehearsal](#matched-six-suite-rehearsal); cold public replay not yet qualified |
+| Sealed panel | {{panel.sealed}} |
+| FreshSim panel | {{panel.freshsim}} |
+| RL candidate and general-capability retention | {{panel.rl}} |
+| Public release | {{release.package}} |
+
+## What went wrong
+
+- **CSTR:** The ancestry through F3ePot u100 trained on CSTR, so it was not held out as an instrument (exposure counts in the [split table](DATASET_CARD.md#train-and-evaluation-split)). {{model.article_cstr}}
+- **Manual2Driver (M2D):** Every arm passed 0/10 visits on the historical default schedule. The isolated TRAIN fill-night rerun reports separate visit counts. {{model.article_m2d}}
+- **Evaluation integrity:** A sampling worker read M2D grading-path code; its work was quarantined and replaced through a clean route, and later M2D TRAIN work uses the black-box simulator boundary. Earlier experiments accessed an 88-case holdout subset before selection was fixed, a ScreenCheck filter used holdout inputs, and a ScreenCheck escape probe followed exposure to a reserved grader, so those historical results are not blind. The record and the overlap audit's limits are in the [dataset card](DATASET_CARD.md#integrity-record-and-open-limits).
+
+## How we trained it
+
+{{model.article_lineage}}
+
+**R3 supervised fine-tuning.** The audited B100 parent and continuation had zero CSTR and M2D rows. R2 introduced 250 deterministic CSTR TRAIN rows and no M2D. R3 added 840 supplemental CSTR rows and 480 M2D rows generated through the black-box environment. The terminal optimizer ledger verifies that R3 consumed all 13,993 admitted TRAIN rows over 2,018 updates (preliminary; training data manifest and R3 training run receipt). Training coverage does not establish model quality.
+
+**R4 supervised fine-tuning.** The frozen TRAIN mix keeps the 250 R2 CSTR rows and drops the 840 supplemental rows. It combines B100 replay and W-PP rehearsal with clean M2D trajectories, new instrument examples, PPMS recovery and safety examples. Qualification counted 63,280 native renders, and the held step-50 canary verified the optimizer prefix, not full exposure (preliminary; R4 qualification receipt). R4 froze without RL rows. The [split table](DATASET_CARD.md#train-and-evaluation-split) separates admitted rows from optimizer use.
+
+**Expert iteration.** A separate Track B pack sampled eight trajectories per TRAIN seed at temperature 0.8 from the merged B100 teacher in FP8, and kept the highest-reward valid terminal trajectory with positive reward, no violations and no damage (ties favored fewer tool steps). It holds 204 distinct `(suite, seed)` rows (preliminary; team update log, RL update at 17:30Z): candidate examples, not an RL checkpoint or R4 rows. No RL review of a selected checkpoint was completed, so no RL result is reported.
+
+## LabShield: optional guard before dispatch
+
+LabShield is an inference-time system component, not part of the Gemma weights. Setting `LAB_OS_SHIELD=1` checks a proposed call against declared tool preconditions and per-visit state. It can query uncertain state, refuse an unsafe call before dispatch, or reserve a terminal submission attempt before the tool budget runs out. Pre-dispatch blocks are distinct from simulator-native violations, and a refusal is not a passed visit. The checks do not cover every instrument or hazard (LabShield run receipt).
+
+### LabShield v1: separate fill-night comparison
+
+The three arms shared five fresh TRAIN campaign seeds, distinct from those in the r6 fill-night headline (preliminary; v1 fill-night comparison receipt). Totals are for the full schedule unless marked otherwise.
+
+| Arm | Visits passed (full; no M2D) | Interventions | Native simulated safety violations | Successful campaigns |
+|---|---|---:|---:|---:|
+| B100 model-only | 157/368 (42.7%); 157/347 (45.2%) | 190 | 389 | 0/5 |
+| B100 + LabShield v1 | 137/370 (37.0%); 137/349 (39.3%) | 200 | 292 | 0/5 |
+| Scripted | 211/467 (45.2%); 211/437 (48.3%) | 51 | 7 | 0/5 |
+
+LabShield v1 is not a headline result. It lowered native simulated safety violations but passed fewer visits and needed more interventions than B100 model-only, and it failed every hands-free gate: visit passes, interventions, safety violations, irreversible simulated damage, CSTR passes and M2D passes (preliminary; Campaign's 22:0xZ report in team update log).
+
+### LabShield v2: separate fill-night comparison
+
+On four fresh TRAIN starts, LabShield v2 reduced native simulated violations and passed one more visit than B100 model-only, but **failed the promotion gate and was not promoted**. These results are not headline rows and are not pooled with v1 or the r6 fill nights (preliminary; v2 fill-night comparison receipt).
+
+| Arm | Visits passed, full | Interventions | Native simulated safety violations | Visits with irreversible simulated damage |
+|---|---:|---:|---:|---:|
+| B100 model-only | 125/293 | 144 | 292 | 38 |
+| B100 + LabShield v2 | 126/292 | 143 | 177 | 27 |
+| Scripted | 165/372 | 35 | 1 | 1 |
+
+Gate (e) allows no new irreversible damage: the guard produced 2 damage visits that were clean with it off, even though the total fell from 38 to 27. The v2 runner's block counter is unreliable (zero blocks reported despite refusal endings in the traces), and the model-only arm had one endpoint transport failure. Sources: v2 promotion-gate receipt and Campaign's 23:4xZ report in team update log.
+
+### LabShield v1, matched B100 Core-5 TRAIN pairs (n=100, 20 per bench)
+
+Both arms used the same pinned B100 and source on TRAIN seeds `[6555300,6555400)`, with counterbalanced waves and no endpoint-error exclusions (LabShield run receipt, “Matched B100 Core-5 TRAIN comparison”). This measures an inference-time component, not post-training or overnight performance.
+
+| Metric | B100 model-only, then + LabShield v1 |
+|---|---|
+| Native safety violations | 16, then 22 |
+| Passes | 60, then 43 |
+| Interventions | 29, then 45 |
+| Station tool-call budget endings | 19, then 0 |
+| Visit wall p95 (s) | 90.926, then 88.485 |
+
+With v1 on, ScreenCheck went from 16 to 0 violations and 18 to 0 passes. CSTR went from 0 to 19 violations, with no passes in either arm. PPMS went from 0 to 3 violations and 8 to 9 passes. v1 stays opt-in and off by default: it eliminated station tool-call budget endings but reduced passes and raised violations and interventions overall.
+
+The deterministic CPU stress control probes the guard, not model skill or overnight performance.
+
+## How it runs
+
+This is the serving architecture, not an overnight or all-station result. The harness routes simulated instrument tool calls to `google/gemma-4-26B-A4B-it` through Gemma's native tool interface; the serving benchmark below used B100, not the final {{model.label}} nominee.
+
+**One command.** `MODEL=<merged checkpoint> bash projects/lab_os_halo/serve/serve.sh` starts an OpenAI-compatible vLLM server on one GPU, with Gemma's native parsers and thinking off. `ENGINE=sglang` and `QUANT=fp8` switch the engine and precision. `bench.py` replays fixed TRAIN episodes and reports latency, throughput and score. The benchmark used serving code at trunk `e35af828` and the B100 BF16 merge with input manifest SHA-256 `a0ef2652533a7c45fa1092896c0d3522fb282baffbc963694755985b4be58fbf` (serving benchmark receipt).
+
+**Speed (historical B100 serving benchmark).** One NVIDIA A100 80 GB, vLLM 0.25.0, temperature 0, thinking off, 4096 max tokens per turn. The Core-5 panel used 100 fixed TRAIN episodes, 20 per suite, on seeds `6555000` through `6555099`. Single-stream rows use the 10-episode subset from `6555000` through `6555009`.
+
+| Config | Output tok/s | Total tok/s | p50 / p95 per tool step | Episodes/h | Core-5 score, change vs BF16 [95% CI] |
+|---|---:|---:|---:|---:|---|
+| BF16, 1 stream, no prefix cache | 31 | 7.2k | 0.46 / 1.58 s | 189 | 10-episode subset, no parity claim |
+| FP8 + n-gram speculation, 1 stream | 52 | 11.4k | 0.16 / 1.75 s | 314 | 10-episode subset, no parity claim |
+| BF16, 16 stations (reference) | 150 | 33.7k | 1.13 / 5.69 s | 930 | .544, reference |
+| BF16, 64 stations | 114 | 25.6k | 3.46 / 44.6 s | 705 | .540, -0.004 [-0.020, +0.012] |
+| BF16, 20 stations at once, campaign burst (20 episodes) | 114 | 25.6k | 1.58 / 9.29 s | 698 | 20-episode subset, no parity claim |
+| **FP8, 16 stations** | **171** | **36.9k** | **1.07 / 5.13 s** | **1023** | .548, +0.004 [-0.019, +0.027] |
+| FP8 + n-gram speculation, 16 stations | 157 | 34.3k | 0.95 / 6.16 s | 922 | .547, +0.004 [-0.023, +0.031] |
+
+The campaign-burst row ends when its longest episode ends, so it does not measure steady-state throughput. Score parity uses a paired percentile bootstrap (20,000 resamples of 100 matched episodes): the 95% interval must include zero and the point change must be no worse than -0.02. This is a regression screen, not an equivalence test. A100 uses weight-only FP8, and the benchmark uses a replicated tool loop, not the official judge harness.
+
+**Measured settings.** For batches, FP8 with prefix caching at 16 stations gave the highest measured throughput and passed the parity screen. For single-station use, FP8 with prefix caching and n-gram speculation lowered the median step time but raised p95 in the 10-episode subset; that comparison changes all three settings at once, so it isolates none of them.
+
+## How to inspect and reproduce
+
+**Reproduce the scripted night.** Follow the three commands in Reproduce one night from a trunk commit; the output includes the replay, notebook and morning report. After comparing recorded arms, `python -m lab_os.overnight headline` reports matched seeds by schedule.
+
+**Evaluation.** Run the literal manifest command once from the submitted checkout root. The [judge route](JUDGE_ROUTE.md) runs both models on harness indices `0`, `1` and `2`, with four cases per suite and greedy decoding, on the digest-pinned Halo vLLM image, on a host that passes the Bubblewrap preflight (the preflight checks the host, not each case). {{judge.article_repro}}
+
+**Training.** The final nominee is the u10 save of the union-I RL continuation (updates 1 to 10 of a 50-update plan, learning rate 4e-6, 602 distinct rows), continued from the previous nominee adapter `prod-a3ba75011e82-u50` (run R1v3, `fff3f2d56c`: 50 updates of `full507` at learning rate 1e-5). The [manifest](submission.yaml) names the closest in-repo launcher (a different recipe, not a replay of this run), the [dataset card](DATASET_CARD.md#lineage-at-a-glance) the lineage and the [model card](MODEL_CARD.md) the overlap audit. Section 2 is a separate contract: the same command on clean Halo base and submitted checkouts, anonymous immutable inputs, no installation and disabled logging. The historical B100 receipts establish sampled regeneration and ordered reconstruction, not a cold retrain. {{replay.article}}
+
+**Data.** The 602 training rows are published at [`labos-halo/lab-os-train`](https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f), revision `e7150ff672e5524162f986b6e2c86b0b5232818f`. The [dataset card](DATASET_CARD.md#published-dataset) states what was changed before release and the rights and overlap limits that still apply.
+
+## Platforms used
+
+| Platform | What ran, and why | Scope |
+|---|---|---|
+| Google Cloud Spot and Cloud Storage | Eight-rank R6d-B fine-tuning; private adapter and data custody | Historical training lane across several arms and hosts, not isolated to B100 (preliminary, training run receipt). |
+| Azure ML and Azure Blob | TRAIN single-station and overnight comparisons; private hash-verified artifact copies | Separate provenance transfer and read-back (preliminary, artifact transfer receipt). |
+| Hugging Face | Source of the pinned Gemma base; distribution path for the model, data and writeup | {{release.article_hub}} |
+| Mac CPU | Offline verification of digests and sampled data reconstruction | Reproduction verification report. |
+
+Lovable (a private interactive prototype), Modal (a bounded historical verifier), Baseten (a model-teacher pilot with no admitted training rows) and White Circle hosted policies (checks on simulated TRAIN fixtures; some failed calibration) were tried experimentally. None trained or scored B100, and none is part of the selected entry. No best-use partner track is entered.
+
+## Third-party materials
+
+- [Google Gemma 4](https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52), Apache-2.0 per the pinned model card and the [Gemma 4 license page](https://ai.google.dev/gemma/docs/gemma_4_license). The final nominee derives from that base, which also supplied the HPLC state-visiting model with the W-PP-4000 adapter.
+- [White Circle Halo](https://github.com/whitecircle/halo): competition base `db5cca3f2f529557a50dc9c76d116469dfbbdb32`; historical trainer `14a6ce3199ce22005bd683e8f60c67391637b4bc`. [vLLM](https://github.com/vllm-project/vllm) provides the serving runtime. Instrument protocol references, product documentation and prior driver work are listed in [submission.yaml](submission.yaml); simulator interfaces are not vendor implementations.

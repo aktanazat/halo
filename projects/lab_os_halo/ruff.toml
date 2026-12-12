@@ -1,0 +1,7 @@
+# Mirrors lab-os pyproject [tool.ruff] at d5855c4 so checks do not inherit a host-global config.
+line-length = 100
+target-version = "py312"
+
+[format]
+# Byte-pinned by train/sft/pilot_native.py WRAPPER_SHA; reformatting breaks the training contract.
+exclude = ["evals/modal/screencheck_native_tools.py"]

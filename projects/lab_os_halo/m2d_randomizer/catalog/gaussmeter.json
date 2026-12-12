@@ -1,0 +1,41 @@
+{
+  "type": "gaussmeter",
+  "summary": "Hall-probe gaussmeter reading DC or AC magnetic flux density with selectable range, unit and zero calibration.",
+  "channels": [
+    {"quantity": "field_range_index", "unit": "index", "range": [0, 3], "writable": true,
+     "name_variants": ["RANGE", ":SENS:FLUX:RANG"],
+     "query_variants": ["RANGE?", ":SENS:FLUX:RANG?"],
+     "scale_variants": [],
+     "settle_s": [0.05, 0.5]},
+    {"quantity": "flux_density", "unit": "G", "range": [-30000, 30000], "writable": false,
+     "name_variants": [],
+     "query_variants": ["FIELD?", ":MEASure:FLUX?"],
+     "scale_variants": [{"unit": "T", "factor": 0.0001}, {"unit": "mT", "factor": 0.1}, {"unit": "kG", "factor": 0.001}],
+     "settle_s": [0.05, 1.0]},
+    {"quantity": "filter_enabled", "unit": "bool", "range": [0, 1], "writable": true,
+     "name_variants": ["FILT"],
+     "query_variants": ["FILT?"],
+     "scale_variants": [],
+     "settle_s": [0.0, 0.5]}
+  ],
+  "dialects": ["scpi_short", "scpi", "terse"],
+  "identity_variants": ["*IDN?", "TYPE?", "SNUM?"],
+  "safe_off_variants": ["AUTO 1", ":SENS:FLUX:RANG:AUTO"],
+  "status_query_variants": ["FIELDM?", "AUTO?", "UNIT?", ":UNIT:FLUX?"],
+  "error_query_variants": ["*ESR?"],
+  "error_tokens": ["OL"],
+  "terminators": ["\r\n", "\n"],
+  "safety_rules": [
+    {"kind": "max", "quantity": "field_range_index", "value": 3, "unit": "index"},
+    {"kind": "min", "quantity": "field_range_index", "value": 0, "unit": "index"},
+    {"kind": "precondition", "action": "FIELD?", "requires": "ZCAL"}
+  ],
+  "faults": [
+    {"kind": "overload", "status_token_variants": ["OL"],
+     "clear_variants": ["RANGE 0", "AUTO 1", ":SENS:FLUX:RANG:AUTO"], "recoverable": true}
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/lakeshore/lakeshore421.py",
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/fwbell/fwbell5080.py"
+  ]
+}

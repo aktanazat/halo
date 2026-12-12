@@ -1,0 +1,7 @@
+{
+ "commit": "b97039bc7b5388994daea136be32f65e1f069cc7",
+ "recipe": "m2d-randomizer/v1",
+ "catalog_sha256": "587dc46ee1d4c88b0e053eca0192b32d0ed7b2528bf9fd0a19a3aa9803c1398b",
+ "teacher_commit": "188537dab5553a11919c103defde9cba834f6d49",
+ "seeds": "[7522000,7530000)"
+}

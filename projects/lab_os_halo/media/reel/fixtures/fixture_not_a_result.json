@@ -1,0 +1,12 @@
+{
+  "fixture": "FIXTURE, not a result",
+  "schema": "labos.paired_holdout.report.v2",
+  "source": {"partial": true},
+  "status": {"primary": {"partial": true}, "supplement": {"partial": true}},
+  "overall": {"metrics": {"task_score": {"delta": 0.15, "ci95": [0.05, 0.25], "episodes": 92, "paired_runs": 276}}},
+  "strata": {
+    "text": {"metrics": {"task_score": {"delta": 0.04, "ci95": [-0.03, 0.11], "episodes": 20, "paired_runs": 60}}},
+    "screencheck_a": {"metrics": {"task_score": {"delta": null, "ci95": null, "episodes": 0, "paired_runs": 0}}},
+    "screencheck_b": {"metrics": {"task_score": {"delta": 0.2, "ci95": [0.1, 0.3], "episodes": 36, "paired_runs": 108}}}
+  }
+}

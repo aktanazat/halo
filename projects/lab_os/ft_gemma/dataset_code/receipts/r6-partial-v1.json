@@ -1,0 +1,29 @@
+{
+  "disclosure": [
+    "All instruments, data and replays are simulated. No real hardware was used.",
+    "CSTR episodes were excluded from the audited training datasets."
+  ],
+  "launchable": false,
+  "r4_admission_manifest_sha256": "89eb9c8de6b281abbc68fccf87f7fa3b549533f44c41025ef37fc48c95e35ba9",
+  "r4_signed_archive_sha256": "5a7e0082ba15ab6aa05e9dcc9bdad024d38a4d98d87b52a429ad3f88e770cbae",
+  "reason": "HPLC, DAgger and R4 replay not yet assembled",
+  "replay_exception": "R6 exception, Main 23:45Z: R4 admitted SC and potentiostat only; no old-sim HPLC or PPMS.",
+  "schema": "r6.partial-admission.v1",
+  "sources": {
+    "ppmsblitz": {
+      "archive_sha256": "60af4c7c0472fc5c0a90cb8babd5b427ae343e33bcbb5f0832fd303b9eb73ec3",
+      "assistant_targets": 125565,
+      "episodes": 2778,
+      "manifest_sha256": "dfd3f7e693a2f2dbb03ca92d6fae28e0db13d337613662720ed33e63a23b6997",
+      "seed_max": 6313137,
+      "seed_min": 6300144,
+      "version": "v1"
+    }
+  },
+  "weights_requested": {
+    "hplc": 35,
+    "potentiostat": 15,
+    "ppms": 30,
+    "screencheck": 15
+  }
+}

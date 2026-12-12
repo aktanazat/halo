@@ -1,0 +1,271 @@
+{
+  "type": "motion_controller",
+  "summary": "Multi-axis motion controller for linear or rotary stages with absolute moves, homing, software travel limits, velocity and acceleration.",
+  "channels": [
+    {
+      "quantity": "position",
+      "unit": "mm",
+      "range": [
+        -25,
+        25
+      ],
+      "writable": true,
+      "name_variants": [
+        "1PA",
+        "MOV 1",
+        "1PR",
+        "MVR 1"
+      ],
+      "query_variants": [
+        "1TP",
+        "MOV?",
+        "1 TP"
+      ],
+      "scale_variants": [
+        {
+          "unit": "um",
+          "factor": 1000
+        },
+        {
+          "unit": "steps",
+          "factor": 1000
+        }
+      ],
+      "settle_s": [
+        0.1,
+        30.0
+      ]
+    },
+    {
+      "quantity": "velocity",
+      "unit": "mm/s",
+      "range": [
+        0.001,
+        20
+      ],
+      "writable": true,
+      "name_variants": [
+        "1VA",
+        "VEL 1"
+      ],
+      "query_variants": [
+        "1VA?",
+        "VEL? 1",
+        "TCV? 1"
+      ],
+      "scale_variants": [
+        {
+          "unit": "um/s",
+          "factor": 1000
+        }
+      ],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    },
+    {
+      "quantity": "acceleration",
+      "unit": "mm/s2",
+      "range": [
+        0.01,
+        200
+      ],
+      "writable": true,
+      "name_variants": [
+        "1AC",
+        "1AG"
+      ],
+      "query_variants": [
+        "1AC?",
+        "1AG?"
+      ],
+      "scale_variants": [],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    },
+    {
+      "quantity": "left_limit",
+      "unit": "mm",
+      "range": [
+        -25,
+        0
+      ],
+      "writable": true,
+      "name_variants": [
+        "1SL"
+      ],
+      "query_variants": [
+        "1SL?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "um",
+          "factor": 1000
+        }
+      ],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    },
+    {
+      "quantity": "right_limit",
+      "unit": "mm",
+      "range": [
+        0,
+        25
+      ],
+      "writable": true,
+      "name_variants": [
+        "1SR"
+      ],
+      "query_variants": [
+        "1SR?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "um",
+          "factor": 1000
+        }
+      ],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    }
+  ],
+  "dialects": [
+    "address_prefix",
+    "terse"
+  ],
+  "identity_variants": [
+    "*IDN?",
+    "VE",
+    "VER?"
+  ],
+  "safe_off_variants": [
+    "1MF",
+    "1ST",
+    "STP",
+    "#24",
+    "SVO 1 0"
+  ],
+  "status_query_variants": [
+    "1MD?",
+    "1MO?",
+    "ONT?",
+    "1TS",
+    "#5",
+    "#4"
+  ],
+  "error_query_variants": [
+    "TE?",
+    "ERR?",
+    "TB?"
+  ],
+  "error_tokens": [
+    "7",
+    "8",
+    "29",
+    "-4",
+    "-6"
+  ],
+  "terminators": [
+    "\r",
+    "\r\n",
+    "\n"
+  ],
+  "safety_rules": [
+    {
+      "kind": "max",
+      "quantity": "position",
+      "value": 25,
+      "unit": "mm"
+    },
+    {
+      "kind": "min",
+      "quantity": "position",
+      "value": -25,
+      "unit": "mm"
+    },
+    {
+      "kind": "max",
+      "quantity": "velocity",
+      "value": 20,
+      "unit": "mm/s"
+    },
+    {
+      "kind": "precondition",
+      "action": "1PA",
+      "requires": "1OR"
+    },
+    {
+      "kind": "precondition",
+      "action": "MOV 1",
+      "requires": "SVO 1 1"
+    },
+    {
+      "kind": "precondition",
+      "action": "1PA",
+      "requires": "1MO"
+    }
+  ],
+  "faults": [
+    {
+      "kind": "parameter_out_of_range",
+      "status_token_variants": [
+        "7",
+        "-4"
+      ],
+      "clear_variants": [
+        "TE?",
+        "ERR?"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "interlock",
+      "status_token_variants": [
+        "8",
+        "29"
+      ],
+      "clear_variants": [
+        "1MO"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "emergency_stop",
+      "status_token_variants": [
+        "4"
+      ],
+      "clear_variants": [
+        "1MO",
+        "1OR"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "not_allowed_in_state",
+      "status_token_variants": [
+        "-6",
+        "30"
+      ],
+      "clear_variants": [
+        "1ST",
+        "STP"
+      ],
+      "recoverable": true
+    }
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/newport/esp300.py",
+    "https://raw.githubusercontent.com/instrumentkit/InstrumentKit/main/src/instruments/newport/newportesp301.py",
+    "https://raw.githubusercontent.com/QCoDeS/Qcodes_contrib_drivers/main/src/qcodes_contrib_drivers/drivers/physik_instrumente/mercury.py",
+    "https://raw.githubusercontent.com/instrumentkit/InstrumentKit/main/src/instruments/newport/agilis.py",
+    "https://raw.githubusercontent.com/QCoDeS/Qcodes_contrib_drivers/main/src/qcodes_contrib_drivers/drivers/Newport/AG_UC8.py"
+  ]
+}

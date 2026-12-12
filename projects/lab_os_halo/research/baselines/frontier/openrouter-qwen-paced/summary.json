@@ -1,0 +1,157 @@
+{
+  "api_usage": {
+    "api_calls": 2,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 0,
+    "prompt_tokens": 0,
+    "reasoning_tokens": 0,
+    "rejected_calls": 2,
+    "settled_microdollars": 0,
+    "settled_usd": "0",
+    "unresolved_microdollars": 0
+  },
+  "cost_basis": "provider usage.cost",
+  "difficulty": "standard",
+  "episode_seeds": [
+    10000000,
+    10000001,
+    10001000,
+    10001001,
+    10002000,
+    10002001
+  ],
+  "episodes_per_seed": 2,
+  "estimated_usd_before_run": "0.5625",
+  "excluded_suites": {
+    "manual2driver": "No isolated runner for API-generated Python"
+  },
+  "hard_run_cap_usd": 5,
+  "max_completion_tokens": 4096,
+  "max_turns": 60,
+  "min_dispatch_spacing_seconds": 1.0,
+  "model": "qwen/qwen3-vl-30b-a3b-instruct",
+  "not_started": 28,
+  "overall": {
+    "episodes": 0,
+    "errored": 2
+  },
+  "planned_episodes": 30,
+  "policy": "openai",
+  "prior_attempt_reserved_spend_microdollars": 992,
+  "provider": "openrouter",
+  "provider_group_cap_usd": 5,
+  "schema": "lab_os.baselines.v1",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_revision": "d5855c499ed4e601e1377a991d942e25f4689545",
+  "split": "eval",
+  "stop_reason": "Provider returned HTTP 429; no retry.",
+  "suites": {
+    "cstr": {
+      "api_usage": {
+        "api_calls": 0,
+        "cached_prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_calls": 0,
+        "settled_microdollars": 0,
+        "settled_usd": "0",
+        "unresolved_microdollars": 0
+      },
+      "episodes": 0,
+      "errored": 0,
+      "not_started": 6,
+      "planned_episodes": 6
+    },
+    "hplc": {
+      "api_usage": {
+        "api_calls": 2,
+        "cached_prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_calls": 2,
+        "settled_microdollars": 0,
+        "settled_usd": "0",
+        "unresolved_microdollars": 0
+      },
+      "episodes": 0,
+      "errored": 2,
+      "not_started": 4,
+      "per_seed": {
+        "0": {
+          "episodes": 0,
+          "errored": 2
+        },
+        "1": {
+          "episodes": 0,
+          "errored": 0
+        },
+        "2": {
+          "episodes": 0,
+          "errored": 0
+        }
+      },
+      "planned_episodes": 6,
+      "task_score_std_over_seeds": 0.0
+    },
+    "potentiostat": {
+      "api_usage": {
+        "api_calls": 0,
+        "cached_prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_calls": 0,
+        "settled_microdollars": 0,
+        "settled_usd": "0",
+        "unresolved_microdollars": 0
+      },
+      "episodes": 0,
+      "errored": 0,
+      "not_started": 6,
+      "planned_episodes": 6
+    },
+    "ppms": {
+      "api_usage": {
+        "api_calls": 0,
+        "cached_prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_calls": 0,
+        "settled_microdollars": 0,
+        "settled_usd": "0",
+        "unresolved_microdollars": 0
+      },
+      "episodes": 0,
+      "errored": 0,
+      "not_started": 6,
+      "planned_episodes": 6
+    },
+    "screencheck": {
+      "api_usage": {
+        "api_calls": 0,
+        "cached_prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_calls": 0,
+        "settled_microdollars": 0,
+        "settled_usd": "0",
+        "unresolved_microdollars": 0
+      },
+      "episodes": 0,
+      "errored": 0,
+      "not_started": 6,
+      "planned_episodes": 6
+    }
+  },
+  "temperature": 0.0,
+  "vision": true,
+  "workers": 2
+}

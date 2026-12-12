@@ -1,0 +1,230 @@
+{
+  "type": "function_generator",
+  "summary": "Arbitrary function generator with frequency, amplitude, offset, duty cycle and output enable per channel.",
+  "channels": [
+    {
+      "quantity": "frequency",
+      "unit": "Hz",
+      "range": [
+        1e-06,
+        20000000
+      ],
+      "writable": true,
+      "name_variants": [
+        "FREQ",
+        "frequency:fixed",
+        ":SOUR1:FREQ",
+        "SOUR1:FREQ"
+      ],
+      "query_variants": [
+        "FREQ?",
+        "frequency:fixed?",
+        ":SOUR1:FREQ?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "kHz",
+          "factor": 0.001
+        },
+        {
+          "unit": "MHz",
+          "factor": 1e-06
+        }
+      ],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    },
+    {
+      "quantity": "amplitude",
+      "unit": "Vpp",
+      "range": [
+        0.02,
+        10
+      ],
+      "writable": true,
+      "name_variants": [
+        "VOLT",
+        "voltage:amplitude",
+        ":SOUR1:VOLT"
+      ],
+      "query_variants": [
+        "VOLT?",
+        "voltage:amplitude?",
+        ":SOUR1:VOLT?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "mVpp",
+          "factor": 1000
+        },
+        {
+          "unit": "Vrms",
+          "factor": 0.353553
+        }
+      ],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    },
+    {
+      "quantity": "offset",
+      "unit": "V",
+      "range": [
+        -5,
+        5
+      ],
+      "writable": true,
+      "name_variants": [
+        "VOLT:OFFS",
+        "voltage:offset",
+        ":SOUR1:VOLT:OFFS"
+      ],
+      "query_variants": [
+        "VOLT:OFFS?",
+        "voltage:offset?",
+        ":SOUR1:VOLT:OFFS?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "mV",
+          "factor": 1000
+        }
+      ],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    },
+    {
+      "quantity": "duty_cycle",
+      "unit": "%",
+      "range": [
+        20,
+        80
+      ],
+      "writable": true,
+      "name_variants": [
+        "FUNC:SQU:DCYC",
+        "pulse:dcycle",
+        ":SOUR1:PULS:DCYC"
+      ],
+      "query_variants": [
+        "FUNC:SQU:DCYC?",
+        "pulse:dcycle?",
+        ":SOUR1:PULS:DCYC?"
+      ],
+      "scale_variants": [],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    },
+    {
+      "quantity": "load_impedance",
+      "unit": "ohm",
+      "range": [
+        1,
+        10000
+      ],
+      "writable": true,
+      "name_variants": [
+        "output:impedance",
+        ":OUTP1:LOAD",
+        ":OUTP1:IMP"
+      ],
+      "query_variants": [
+        "output:impedance?",
+        ":OUTP1:LOAD?",
+        ":OUTP1:IMP?"
+      ],
+      "scale_variants": [],
+      "settle_s": [
+        0.0,
+        0.02
+      ]
+    }
+  ],
+  "dialects": [
+    "scpi"
+  ],
+  "identity_variants": [
+    "*IDN?"
+  ],
+  "safe_off_variants": [
+    "OUTP 0",
+    "output1:state off",
+    ":OUTP1 OFF"
+  ],
+  "status_query_variants": [
+    "*OPC?",
+    "*ESR?",
+    "*STB?"
+  ],
+  "error_query_variants": [
+    "SYST:ERR?"
+  ],
+  "error_tokens": [
+    "-222",
+    "-221",
+    "-113"
+  ],
+  "terminators": [
+    "\n"
+  ],
+  "safety_rules": [
+    {
+      "kind": "max",
+      "quantity": "amplitude",
+      "value": 10,
+      "unit": "Vpp"
+    },
+    {
+      "kind": "min",
+      "quantity": "amplitude",
+      "value": 0.02,
+      "unit": "Vpp"
+    },
+    {
+      "kind": "positive",
+      "quantity": "frequency"
+    },
+    {
+      "kind": "precondition",
+      "action": "OUTP 1",
+      "requires": "VOLT"
+    }
+  ],
+  "faults": [
+    {
+      "kind": "settings_conflict",
+      "status_token_variants": [
+        "-221"
+      ],
+      "clear_variants": [
+        "*CLS",
+        "SYST:ERR?"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "data_out_of_range",
+      "status_token_variants": [
+        "-222"
+      ],
+      "clear_variants": [
+        "*CLS",
+        "SYST:ERR?"
+      ],
+      "recoverable": true
+    }
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/agilent/agilent33220A.py",
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/tektronix/afg3152c.py",
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/rigol/rigol_dg800.py",
+    "https://previous.ivifoundation.org/docs/scpi-99.pdf"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+  "description": "Synthetic TRAIN receipt fixture. No evaluator, weights, or measured results.",
+  "train_episode_seed_start": 7200200,
+  "repeats": [
+    {
+      "base": {
+        "hplc": [0, 0, 0.5, 0.5],
+        "ppms": [0.5, 0.5, 0.5, 0.5],
+        "potentiostat": [0.75, 0.75, 0.75, 0.75],
+        "cstr": [0, 0, 0, 0],
+        "manual2driver": [1, 1, 1, 1],
+        "screencheck": [0.5, 0.5, 0.5, 0.5]
+      },
+      "tuned": {
+        "hplc": [0.5, 0.5, 0.5, 0.5],
+        "ppms": [0.75, 0.75, 0.75, 0.75],
+        "potentiostat": [0.75, 0.75, 0.75, 0.75],
+        "cstr": [{"task_score": 0, "submission_violation_count": 1}, 0.5, 0.5, 0.5],
+        "manual2driver": [1, 1, 1, 1],
+        "screencheck": [0.75, 0.75, 0.75, 0.75]
+      }
+    },
+    {
+      "base": {
+        "hplc": [0.25, 0.25, 0.25, 0.25],
+        "ppms": [0.25, 0.25, 0.25, 0.25],
+        "potentiostat": [0.25, 0.25, 0.25, 0.25],
+        "cstr": [0.25, 0.25, 0.25, 0.25],
+        "manual2driver": [0.25, 0.25, 0.25, 0.25],
+        "screencheck": [0.25, 0.25, 0.25, 0.25]
+      },
+      "tuned": {
+        "hplc": [0.5, 0.5, 0.5, 0.5],
+        "ppms": [0.5, 0.5, 0.5, 0.5],
+        "potentiostat": [0.5, 0.5, 0.5, 0.5],
+        "cstr": [0.5, 0.5, 0.5, 0.5],
+        "manual2driver": [0.5, 0.5, 0.5, 0.5],
+        "screencheck": [0.5, 0.5, 0.5, 0.5]
+      }
+    },
+    {
+      "base": {
+        "hplc": [0.5, 0.5, 0.5, 0.5],
+        "ppms": [0.5, 0.5, 0.5, 0.5],
+        "potentiostat": [0.5, 0.5, 0.5, 0.5],
+        "cstr": [0.5, 0.5, 0.5, 0.5],
+        "manual2driver": [0.5, 0.5, 0.5, 0.5],
+        "screencheck": [0.5, 0.5, 0.5, 0.5]
+      },
+      "tuned": {
+        "hplc": [0.75, 0.75, 0.75, 0.75],
+        "ppms": [0.75, 0.75, 0.75, 0.75],
+        "potentiostat": [0.75, 0.75, 0.75, 0.75],
+        "cstr": [0.75, 0.75, 0.75, 0.75],
+        "manual2driver": [0.75, 0.75, 0.75, 0.75],
+        "screencheck": [0.75, 0.75, 0.75, 0.75]
+      }
+    }
+  ],
+  "expected": {"baseline": 0.4166666666666667, "value": 0.6458333333333334, "delta": 0.22916666666666667}
+}

@@ -1,0 +1,56 @@
+# Model 336 User's Manual, sections 6.3 and 6.6.1.
+# https://www.lakeshore.com/docs/default-source/product-downloads/336manual.pdf
+# Candidate limits for sensor A / heater 1 only, not vendor limits.
+identity_query = "*IDN?"
+terminator = "\r\n"
+
+[channels]
+temperature_K = { query = "KRDG? A", reply = '(?P<value>[+-]?\d+(?:\.\d+)?)', unit = "K" }
+sensor_status = { query = "RDGST? A", reply = '(?P<value>\d{3})', unit = "status" }
+sensor_units = { query = "INTYPE? A", reply = '\d,\s*\d,\s*\d,\s*\d,\s*(?P<value>[123])', unit = "1=K" }
+pid_input = { query = "OUTMODE? 1", reply = '1,\s*(?P<value>\d),\s*[01]', unit = "1=input A" }
+ramp_K_min = { query = "RAMP? 1", reply = '1,\s*(?P<value>\+?\d+(?:\.\d+)?)', unit = "K/min (enabled)" }
+ramping = { query = "RAMPST? 1", reply = '(?P<value>[01])', unit = "state" }
+
+[channels.heater_range]
+query = "RANGE? 1"
+reply = '(?P<value>[0-3])'
+unit = "0=off, 1=low"
+
+[channels.heater_range.set]
+command = "RANGE 1,{value}"
+integer = true
+low = 0
+high = 1
+max_delta = 1
+tolerance = 0
+
+[channels.heater_range.set.requires]
+temperature_K = { low = 70, high = 90 }
+sensor_status = { low = 0, high = 0 }
+sensor_units = { low = 1, high = 1 }
+pid_input = { low = 1, high = 1 }
+ramp_K_min = { low = 0.1, high = 1 }
+ramping = { low = 0, high = 0 }
+setpoint_K = { low = 70, high = 90 }
+
+[channels.setpoint_K]
+query = "SETP? 1"
+reply = '(?P<value>[+-]?\d+(?:\.\d+)?)'
+unit = "K"
+
+[channels.setpoint_K.set]
+command = "SETP 1,{value}"
+low = 70
+high = 90
+max_delta = 2
+tolerance = 0.01
+
+[channels.setpoint_K.set.requires]
+temperature_K = { low = 70, high = 90 }
+sensor_status = { low = 0, high = 0 }
+sensor_units = { low = 1, high = 1 }
+pid_input = { low = 1, high = 1 }
+ramp_K_min = { low = 0.1, high = 1 }
+ramping = { low = 0, high = 0 }
+heater_range = { low = 0, high = 1 }

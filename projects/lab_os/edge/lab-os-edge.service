@@ -1,0 +1,20 @@
+[Unit]
+Description=Lab OS edge - supervised read-only acquisition
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=labos-edge
+SupplementaryGroups=dialout
+WorkingDirectory=/opt/lab-os
+Environment=PYTHONPATH=/opt/lab-os/src
+Environment=PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=/etc/lab-os-edge/instrument.env
+ExecStart=/opt/lab-os/.venv/bin/python -m edge.demo --serial ${LAB_OS_PORT} --baud ${LAB_OS_BAUD} --framing ${LAB_OS_FRAMING} --identity ${LAB_OS_IDENTITY} --profile /etc/lab-os-edge/readonly.toml --json
+TimeoutStartSec=60
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+UMask=0077

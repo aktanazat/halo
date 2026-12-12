@@ -1,0 +1,258 @@
+{
+  "type": "laser_diode_driver",
+  "summary": "Laser diode current driver with current setpoint, hard current limit, voltage limit, interlock and photodiode monitor.",
+  "channels": [
+    {
+      "quantity": "laser_current",
+      "unit": "mA",
+      "range": [
+        0,
+        500
+      ],
+      "writable": true,
+      "name_variants": [
+        "LDI",
+        "SILD",
+        "ilaser",
+        ":ILD:SET"
+      ],
+      "query_variants": [
+        "LDI?",
+        "SET:LDI?",
+        "SILD?",
+        "RILD?",
+        "ilaser",
+        ":ILD:SET?",
+        ":ILD:ACT?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "A",
+          "factor": 0.001
+        }
+      ],
+      "settle_s": [
+        0.01,
+        0.5
+      ]
+    },
+    {
+      "quantity": "current_limit",
+      "unit": "mA",
+      "range": [
+        0,
+        500
+      ],
+      "writable": true,
+      "name_variants": [
+        "LIMIT:I500",
+        "LIMIT:I200",
+        "SILM",
+        "ilmax",
+        ":LIMC:SET"
+      ],
+      "query_variants": [
+        "LIMIT:I500?",
+        "LIMIT:I200?",
+        "SILM?",
+        "ilmax",
+        ":LIMC:SET?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "A",
+          "factor": 0.001
+        }
+      ],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    },
+    {
+      "quantity": "voltage_limit",
+      "unit": "V",
+      "range": [
+        0.1,
+        10
+      ],
+      "writable": true,
+      "name_variants": [
+        "SVLM"
+      ],
+      "query_variants": [
+        "SVLM?",
+        "RVLD?",
+        "vlaser",
+        ":VLD:ACT?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "mV",
+          "factor": 1000
+        }
+      ],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    },
+    {
+      "quantity": "photodiode_current",
+      "unit": "uA",
+      "range": [
+        0,
+        5000
+      ],
+      "writable": false,
+      "name_variants": [],
+      "query_variants": [
+        "RIPD?",
+        "iphd",
+        ":IPD:ACT?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "mA",
+          "factor": 0.001
+        }
+      ],
+      "settle_s": [
+        0.01,
+        0.5
+      ]
+    },
+    {
+      "quantity": "duty_cycle",
+      "unit": "%",
+      "range": [
+        0.01,
+        100
+      ],
+      "writable": true,
+      "name_variants": [
+        "CDC"
+      ],
+      "query_variants": [
+        "CDC?",
+        "SET:CDC?"
+      ],
+      "scale_variants": [],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    }
+  ],
+  "dialects": [
+    "scpi_short",
+    "terse"
+  ],
+  "identity_variants": [
+    "*IDN?",
+    ":TYPE:TXT?"
+  ],
+  "safe_off_variants": [
+    "OUTPUT 0",
+    "LDON OFF",
+    "lason 0",
+    ":LASER OFF"
+  ],
+  "status_query_variants": [
+    "ILOC?",
+    "LDON?",
+    "OUTPUT?",
+    ":LIMCP:ACT?",
+    "lason"
+  ],
+  "error_query_variants": [
+    "ERRORS?",
+    "SYST:ERR?"
+  ],
+  "error_tokens": [
+    "OPEN",
+    "CLOSED",
+    "0"
+  ],
+  "terminators": [
+    "\n",
+    "\r\n"
+  ],
+  "safety_rules": [
+    {
+      "kind": "max",
+      "quantity": "laser_current",
+      "value": 200,
+      "unit": "mA"
+    },
+    {
+      "kind": "max",
+      "quantity": "current_limit",
+      "value": 200,
+      "unit": "mA"
+    },
+    {
+      "kind": "precondition",
+      "action": "LDON ON",
+      "requires": "SILM"
+    },
+    {
+      "kind": "precondition",
+      "action": "OUTPUT 1",
+      "requires": "LIMIT:I200"
+    },
+    {
+      "kind": "precondition",
+      "action": "LDON ON",
+      "requires": "ILOC?"
+    }
+  ],
+  "faults": [
+    {
+      "kind": "interlock_open",
+      "status_token_variants": [
+        "OPEN",
+        "0"
+      ],
+      "clear_variants": [
+        "ILOC?",
+        "LDON ON"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "voltage_limit_trip",
+      "status_token_variants": [
+        "OFF",
+        "0"
+      ],
+      "clear_variants": [
+        "SVLM",
+        "LDON ON"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "current_limit_active",
+      "status_token_variants": [
+        "1",
+        "ON"
+      ],
+      "clear_variants": [
+        "SILD",
+        ":ILD:SET"
+      ],
+      "recoverable": true
+    }
+  ],
+  "thermal_adjacent": [
+    "drivers bundle a TEC loop (TEC, tecon, rtset, :TEMP:SET); all dropped",
+    "Koheron tprot thermal protection flag dropped"
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/ilxlightwave/ldp3811.py",
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/srs/ldc500series.py",
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/koheron/koheron_ctl200.py",
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/thorlabs/thorlabspro8000.py"
+  ]
+}

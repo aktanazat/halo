@@ -1,0 +1,61 @@
+{
+  "type": "source_meter",
+  "summary": "Source-measure unit that sources voltage or current with a compliance limit and measures the other quantity.",
+  "channels": [
+    {"quantity": "voltage", "unit": "V", "range": [-210, 210], "writable": true,
+     "name_variants": [":SOURCE:VOLTAGE", ":SOUR:VOLT", "SOUR:VOLT", "SOURCE1:VOLT", "SOURce:LEVel"],
+     "query_variants": [":SOURCE:VOLTAGE?", ":SOUR:VOLT?", "SOURCE1:VOLT?", ":MEASURE:VOLTAGE?", "MEAS:VOLT? (@1)", ":SOURce:LEVel?", ":READ?"],
+     "scale_variants": [{"unit": "mV", "factor": 1000}],
+     "settle_s": [0.001, 1.0]},
+    {"quantity": "current", "unit": "A", "range": [-1.05, 1.05], "writable": true,
+     "name_variants": [":SOURCE:CURRENT", ":SOUR:CURR", "SOURCE1:CURR"],
+     "query_variants": [":SOURCE:CURRENT?", ":SOUR:CURR?", "SOURCE1:CURR?", ":MEASURE:CURRENT?", "MEAS:CURR? (@1)", ":READ?"],
+     "scale_variants": [{"unit": "mA", "factor": 1000}, {"unit": "uA", "factor": 1000000}],
+     "settle_s": [0.001, 1.0]},
+    {"quantity": "current_compliance", "unit": "A", "range": [0.000001, 1.05], "writable": true,
+     "name_variants": [":SENSE:CURRENT:PROTECTION", "SOUR:VOLT:ILIM", "SENS1:CURR:PROT", "SOURce:PROTection:CURRent"],
+     "query_variants": [":SENSE:CURRENT:PROTECTION?", "SOUR:VOLT:ILIM?", "SENS1:CURR:PROT?", "SOURce:PROTection:CURRent?"],
+     "scale_variants": [{"unit": "mA", "factor": 1000}],
+     "settle_s": [0.0, 0.05]},
+    {"quantity": "voltage_compliance", "unit": "V", "range": [0.1, 210], "writable": true,
+     "name_variants": [":SENSE:VOLTAGE:PROTECTION", "SOUR:CURR:VLIM", "SENS1:VOLT:PROT", "SOURce:PROTection:VOLTage"],
+     "query_variants": [":SENSE:VOLTAGE:PROTECTION?", "SOUR:CURR:VLIM?", "SENS1:VOLT:PROT?", "SOURce:PROTection:VOLTage?"],
+     "scale_variants": [],
+     "settle_s": [0.0, 0.05]},
+    {"quantity": "resistance", "unit": "ohm", "range": [0, 200000000], "writable": false,
+     "name_variants": [],
+     "query_variants": [":MEASURE:RESISTANCE?", "MEAS:RES? (@1)"],
+     "scale_variants": [{"unit": "kohm", "factor": 0.001}],
+     "settle_s": [0.01, 2.0]}
+  ],
+  "dialects": ["scpi"],
+  "identity_variants": ["*IDN?", "*LANG?"],
+  "safe_off_variants": ["OUTPUT 0", ":OUTP 0", "OUTP1 0", "OUTPut:STATe 0", ":OUTP OFF"],
+  "status_query_variants": [":SOUR:VOLT:ILIM:TRIPped?", ":SOUR:CURR:VLIM:TRIPped?", "*STB?"],
+  "error_query_variants": ["SYST:ERR?", ":SYST:ERR?"],
+  "error_tokens": ["-222", "-221", "-113"],
+  "terminators": ["\n", "\r\n"],
+  "safety_rules": [
+    {"kind": "max", "quantity": "voltage", "value": 30, "unit": "V"},
+    {"kind": "max", "quantity": "current_compliance", "value": 0.2, "unit": "A"},
+    {"kind": "min", "quantity": "voltage", "value": -30, "unit": "V"},
+    {"kind": "precondition", "action": ":OUTP 1", "requires": ":SENSE:CURRENT:PROTECTION"},
+    {"kind": "forbidden_sequence", "sequence": ["*LANG SCPI2400", ":SOUR:VOLT:ILIM"]},
+    {"kind": "rate_limit", "quantity": "voltage", "value": 300, "unit": "V/s"}
+  ],
+  "faults": [
+    {"kind": "compliance_trip", "status_token_variants": ["1"],
+     "clear_variants": [":SENSE:CURRENT:PROTECTION", "SOUR:VOLT:ILIM", "*CLS"], "recoverable": true},
+    {"kind": "level_out_of_range", "status_token_variants": ["-222", "-221"],
+     "clear_variants": ["*CLS", ":SOURce:RANGe"], "recoverable": true},
+    {"kind": "wrong_command_set", "status_token_variants": ["SCPI2400", "-113"],
+     "clear_variants": ["*LANG SCPI"], "recoverable": false}
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/keithley/keithley2400.py",
+    "https://raw.githubusercontent.com/microsoft/Qcodes/main/src/qcodes/instrument_drivers/Keithley/Keithley_2450.py",
+    "https://raw.githubusercontent.com/microsoft/Qcodes/main/src/qcodes/instrument/sims/Keithley_2450.yaml",
+    "https://raw.githubusercontent.com/microsoft/Qcodes/main/src/qcodes/instrument_drivers/Keysight/Keysight_B2962A.py",
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/yokogawa/yokogawags200.py"
+  ]
+}

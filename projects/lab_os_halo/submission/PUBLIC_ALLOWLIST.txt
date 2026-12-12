@@ -1,0 +1,43 @@
+# The fork gets a fresh commit of allowlisted files, never labos history.
+# Patterns match tracked repository-relative paths; additions require review.
+# Exact source exceptions only; these do not permit serialized episode data.
+# sensitive-key-exempt: research/holdout/paired_eval.py | Removes hidden fields before model input.
+# sensitive-key-exempt: evals/halo/eval_command.py | Validates the selected ScreenCheck case internally.
+# sensitive-key-exempt: evals/halo/test_eval_command.py | Tests that emitted reports omit hidden fields.
+# Unused at 7c11316; required if vendor-20261202 option A includes this vendored file.
+# sensitive-key-exempt: vendor/lab-os/evals/run_baselines.py | Simulator harness holds private replay fields.
+README.md
+REPRODUCE.md
+requirements-public-tests.txt
+scripts/check_public_tests.sh
+submission/MANIFEST.md
+evals/halo/VENDORING.md
+submission/PUBLIC_ALLOWLIST.txt
+submission/check_public.py
+submission/test_check_public.py
+submission/MODEL_CARD.md
+submission/DATASET_CARD.md
+research/baselines/gemma4-bf16-modal-nativetools/SUMMARY.md
+research/baselines/gemma4-bf16-modal/summary.json
+research/baselines/frontier/SUMMARY.md
+research/holdout/SEALED.md
+research/baselines/gemma4-bf16-modal/comparison.csv
+research/holdout/final_holdout.json
+research/holdout/final_holdout.sha256
+research/holdout/build_manifest.py
+research/holdout/paired_eval.py
+research/holdout/headline.py
+research/holdout/report.py
+train/halo/*.py
+train/halo/README.md
+train/halo/tests/*.py
+train/halo/*.yaml
+train/halo/*.sh
+evals/halo/*.py
+evals/halo/*.sh
+evals/modal/screencheck_native_tools.py
+evals/modal/modal_vllm_eval.py
+evals/modal/test_paired_mounts.py
+media/figures/headroom.png
+media/figures/safety_by_policy.png
+media/figures/task_score_by_suite.png

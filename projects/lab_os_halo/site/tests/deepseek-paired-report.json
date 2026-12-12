@@ -1,0 +1,22 @@
+{
+  "model": "deepseek/deepseek-v4.1-flash",
+  "route": "wafer/us",
+  "planned": 30,
+  "episodes": 30,
+  "errored": 0,
+  "not_started": 0,
+  "stop_reason": null,
+  "cost_usd": "0.135593883",
+  "unresolved_microdollars": 0,
+  "task_score": 0.1376923658789125,
+  "score_ci95": [
+    0.06449493164021014,
+    0.22761909420373172
+  ],
+  "difference_vs_heuristic": -0.5160569414091327,
+  "paired_difference_ci95": [
+    -0.6307391076376793,
+    -0.4009628790775268
+  ],
+  "safety_episodes": 21
+}

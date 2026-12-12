@@ -1,0 +1,66 @@
+{
+  "type": "magnet_power_supply",
+  "summary": "Superconducting magnet power supply that ramps coil current or field to a target at a limited rate and reports quench and ramp state.",
+  "channels": [
+    {"quantity": "field", "unit": "T", "range": [-9, 9], "writable": true,
+     "name_variants": ["CONF:FIELD:TARG", "J", "LLIM", "ULIM"],
+     "query_variants": ["FIELD:MAG?", "FIELD:TARG?", "R7", "R18", "IOUT?"],
+     "scale_variants": [{"unit": "kG", "factor": 10}, {"unit": "mT", "factor": 1000}],
+     "settle_s": [1.0, 600.0]},
+    {"quantity": "current", "unit": "A", "range": [-120, 120], "writable": true,
+     "name_variants": ["CONF:CURR:TARG", "I"],
+     "query_variants": ["CURR:MAG?", "CURR:SUPP?", "CURR:TARG?", "R0", "R1", "IOUT?"],
+     "scale_variants": [{"unit": "mA", "factor": 1000}],
+     "settle_s": [1.0, 600.0]},
+    {"quantity": "current_ramp_rate", "unit": "A/s", "range": [0.0001, 10], "writable": true,
+     "name_variants": ["CONF:RAMP:RATE:CURR 1,", "CONF:RAMP:RATE:CURRENT:1", "RATE"],
+     "query_variants": ["RAMP:RATE:CURR:1?", "RAMP:RATE:CURRENT:1?", "RATE?"],
+     "scale_variants": [{"unit": "A/min", "factor": 60}],
+     "settle_s": [0.0, 0.2]},
+    {"quantity": "field_sweep_rate", "unit": "T/min", "range": [0.001, 1], "writable": true,
+     "name_variants": ["T", "CONF:RAMP:RATE:FIELD 1,"],
+     "query_variants": ["R9", "RAMP:RATE:FIELD:1?"],
+     "scale_variants": [{"unit": "T/s", "factor": 0.0166667}, {"unit": "kG/min", "factor": 10}],
+     "settle_s": [0.0, 0.2]},
+    {"quantity": "voltage_limit", "unit": "V", "range": [0.1, 10], "writable": true,
+     "name_variants": ["CONF:VOLT:LIM"],
+     "query_variants": ["VOLT:LIM?", "VOUT?", "VMAG?"],
+     "scale_variants": [{"unit": "mV", "factor": 1000}],
+     "settle_s": [0.0, 0.2]}
+  ],
+  "dialects": ["scpi", "terse", "legacy_gpib"],
+  "identity_variants": ["*IDN?", "V"],
+  "safe_off_variants": ["PAUSE", "ZERO", "SWEEP ZERO", "A0", "A2"],
+  "status_query_variants": ["STATE?", "QU?", "PS?", "*STB?", "X"],
+  "error_query_variants": ["SYST:ERR?"],
+  "error_tokens": ["0, No Error", "7", "QUENCH!!!"],
+  "terminators": ["\n", "\r"],
+  "safety_rules": [
+    {"kind": "max", "quantity": "field", "value": 7, "unit": "T"},
+    {"kind": "min", "quantity": "field", "value": -7, "unit": "T"},
+    {"kind": "max", "quantity": "current", "value": 120, "unit": "A"},
+    {"kind": "rate_limit", "quantity": "current", "value": 0.06, "unit": "A/s"},
+    {"kind": "max", "quantity": "current_ramp_rate", "value": 0.06, "unit": "A/s"},
+    {"kind": "precondition", "action": "RAMP", "requires": "PSwitch 1"},
+    {"kind": "forbidden_sequence", "sequence": ["PSwitch 0", "RAMP"]}
+  ],
+  "faults": [
+    {"kind": "quench", "status_token_variants": ["7", "QUENCH!!!", "1", "quench_condition_present"],
+     "clear_variants": ["QU 0", "QRESET"], "recoverable": true},
+    {"kind": "power_module_failure", "status_token_variants": ["power_module_failure"],
+     "clear_variants": [], "recoverable": false},
+    {"kind": "switch_heater_fault", "status_token_variants": ["5", "Heater fault, low heater current"],
+     "clear_variants": ["H0"], "recoverable": true}
+  ],
+  "thermal_adjacent": [
+    "persistent switch heater (PSwitch, H1/H0) is a heater; keep as on/off only",
+    "superconducting magnets sit in a cryostat; no temperature channel kept"
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/ami/ami430.py",
+    "https://raw.githubusercontent.com/microsoft/Qcodes/main/src/qcodes/instrument_drivers/american_magnetics/AMI430_visa.py",
+    "https://raw.githubusercontent.com/microsoft/Qcodes/main/src/qcodes/instrument/sims/AMI430.yaml",
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/oxfordinstruments/ips120_10.py",
+    "https://raw.githubusercontent.com/microsoft/Qcodes/main/src/qcodes/instrument_drivers/cryomagnetics/_cryomagnetics4g.py"
+  ]
+}

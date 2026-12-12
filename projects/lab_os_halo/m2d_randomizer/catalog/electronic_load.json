@@ -1,0 +1,322 @@
+{
+  "type": "electronic_load",
+  "summary": "Programmable DC electronic load sinking current in CC, CV, CR or CP mode with input switch, slew rate and latched protection.",
+  "channels": [
+    {
+      "quantity": "current",
+      "unit": "A",
+      "range": [
+        0,
+        40
+      ],
+      "writable": true,
+      "name_variants": [
+        ":SOUR:CURR",
+        "CURR",
+        "CURRent:LEVel",
+        ":CURR"
+      ],
+      "query_variants": [
+        ":SOUR:CURR?",
+        "CURR?",
+        ":MEAS:CURR?",
+        "MEASure:CURRent?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "mA",
+          "factor": 1000
+        }
+      ],
+      "settle_s": [
+        0.001,
+        0.2
+      ]
+    },
+    {
+      "quantity": "voltage",
+      "unit": "V",
+      "range": [
+        0,
+        150
+      ],
+      "writable": true,
+      "name_variants": [
+        ":SOUR:VOLT",
+        "VOLT"
+      ],
+      "query_variants": [
+        ":SOUR:VOLT?",
+        "VOLT?",
+        ":MEAS:VOLT?",
+        "MEASure:VOLTage?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "mV",
+          "factor": 1000
+        }
+      ],
+      "settle_s": [
+        0.001,
+        0.2
+      ]
+    },
+    {
+      "quantity": "resistance",
+      "unit": "ohm",
+      "range": [
+        0.08,
+        15000
+      ],
+      "writable": true,
+      "name_variants": [
+        ":SOUR:RES",
+        "RES"
+      ],
+      "query_variants": [
+        ":SOUR:RES?",
+        "RES?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "kohm",
+          "factor": 0.001
+        }
+      ],
+      "settle_s": [
+        0.001,
+        0.2
+      ]
+    },
+    {
+      "quantity": "power",
+      "unit": "W",
+      "range": [
+        0,
+        200
+      ],
+      "writable": true,
+      "name_variants": [
+        ":SOUR:POW",
+        "POW",
+        "POWer:LEVel"
+      ],
+      "query_variants": [
+        ":SOUR:POW?",
+        "POW?",
+        ":MEAS:POW?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "mW",
+          "factor": 1000
+        }
+      ],
+      "settle_s": [
+        0.001,
+        0.2
+      ]
+    },
+    {
+      "quantity": "current_slew",
+      "unit": "A/us",
+      "range": [
+        0.001,
+        5
+      ],
+      "writable": true,
+      "name_variants": [
+        ":SOUR:CURR:SLEW:BOTH",
+        ":SOUR:CURR:SLEW",
+        "CURRent:SLEW"
+      ],
+      "query_variants": [
+        ":SOUR:CURR:SLEW?",
+        "CURRent:SLEW?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "mA/us",
+          "factor": 1000
+        }
+      ],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    },
+    {
+      "quantity": "current_protection",
+      "unit": "A",
+      "range": [
+        0,
+        40
+      ],
+      "writable": true,
+      "name_variants": [
+        "CURRent:PROTection",
+        ":SOUR:CURR:ILIM"
+      ],
+      "query_variants": [
+        "CURRent:PROTection?",
+        ":SOUR:CURR:ILIM?"
+      ],
+      "scale_variants": [],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    }
+  ],
+  "dialects": [
+    "scpi"
+  ],
+  "identity_variants": [
+    "*IDN?"
+  ],
+  "safe_off_variants": [
+    ":SOUR:INP:STAT 0",
+    "INPut OFF",
+    "INP 0",
+    "OUTPut OFF"
+  ],
+  "status_query_variants": [
+    ":STAT:QUES?",
+    "STATus:QUEStionable:CONDition?",
+    ":STAT:QUES:COND?",
+    "STATus:OPERation:CONDition?"
+  ],
+  "error_query_variants": [
+    ":SYST:ERR?",
+    "SYSTem:ERRor?"
+  ],
+  "error_tokens": [
+    "-222",
+    "-221",
+    "-113"
+  ],
+  "terminators": [
+    "\n"
+  ],
+  "safety_rules": [
+    {
+      "kind": "max",
+      "quantity": "current",
+      "value": 30,
+      "unit": "A"
+    },
+    {
+      "kind": "max",
+      "quantity": "power",
+      "value": 150,
+      "unit": "W"
+    },
+    {
+      "kind": "max",
+      "quantity": "voltage",
+      "value": 120,
+      "unit": "V"
+    },
+    {
+      "kind": "precondition",
+      "action": ":SOUR:INP:STAT 1",
+      "requires": ":SOUR:FUNC"
+    },
+    {
+      "kind": "precondition",
+      "action": "INPut ON",
+      "requires": "CURRent:PROTection"
+    },
+    {
+      "kind": "max",
+      "quantity": "current_slew",
+      "value": 0.5,
+      "unit": "A/us"
+    }
+  ],
+  "faults": [
+    {
+      "kind": "overvoltage",
+      "status_token_variants": [
+        "4096",
+        "OV",
+        "1"
+      ],
+      "clear_variants": [
+        ":PROT:CLE",
+        "PROTection:CLEar"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "overcurrent",
+      "status_token_variants": [
+        "2",
+        "OC"
+      ],
+      "clear_variants": [
+        ":PROT:CLE",
+        "PROTection:CLEar"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "overpower",
+      "status_token_variants": [
+        "8",
+        "OP"
+      ],
+      "clear_variants": [
+        ":PROT:CLE",
+        "PROTection:CLEar"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "reverse_voltage",
+      "status_token_variants": [
+        "2048",
+        "LRV",
+        "512",
+        "RRV"
+      ],
+      "clear_variants": [
+        ":PROT:CLE"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "protection_shutdown",
+      "status_token_variants": [
+        "8192",
+        "PS"
+      ],
+      "clear_variants": [
+        ":PROT:CLE",
+        ":SOUR:INP:STAT 1"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "unregulated",
+      "status_token_variants": [
+        "1024",
+        "UNR"
+      ],
+      "clear_variants": [
+        ":SOUR:CURR"
+      ],
+      "recoverable": true
+    }
+  ],
+  "thermal_adjacent": [
+    "Rigol PS bit also covers over-temperature; kept as a generic shutdown only"
+  ],
+  "sources": [
+    "https://www.batronix.com/files/Rigol/Elektronische-Lasten/DL3000/DL3000_ProgrammingManual_EN.pdf",
+    "https://www.arc.ro/userfiles/docs/2.%20Aparatura%20de%20laborator/Surse%20de%20tensiune/BK%20Precision/dc%20electr%20loads/BK%20Precision%20model%208600-8601-8602-8610-8612-8614-8616_programming_manual.pdf",
+    "https://asset.conrad.com/media10/add/160267/c1/-/en/001663937ML01/manual-1663937-rigol-dl3021-electrical-load-150-v-dc-40-a-200-w.pdf",
+    "https://5.imimg.com/data5/SELLER/Doc/2025/5/508102176/DX/OY/OL/244768908/rigol-dl3021-dc-electronic-load.pdf"
+  ]
+}

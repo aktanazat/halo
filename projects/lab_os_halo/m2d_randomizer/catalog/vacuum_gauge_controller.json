@@ -1,0 +1,242 @@
+{
+  "type": "vacuum_gauge_controller",
+  "summary": "Multi-channel vacuum gauge controller reading Pirani and ion gauges with relay setpoints and sensor power control.",
+  "channels": [
+    {
+      "quantity": "pressure",
+      "unit": "mbar",
+      "range": [
+        1e-10,
+        1000
+      ],
+      "writable": false,
+      "name_variants": [],
+      "query_variants": [
+        "PR1?",
+        "PR1",
+        "0M100",
+        "@253PR1?;FF"
+      ],
+      "scale_variants": [
+        {
+          "unit": "Torr",
+          "factor": 0.750062
+        },
+        {
+          "unit": "Pa",
+          "factor": 100
+        },
+        {
+          "unit": "micron",
+          "factor": 750.062
+        }
+      ],
+      "settle_s": [
+        0.1,
+        5.0
+      ]
+    },
+    {
+      "quantity": "relay_setpoint",
+      "unit": "mbar",
+      "range": [
+        1e-09,
+        1000
+      ],
+      "writable": true,
+      "name_variants": [
+        "SP1!",
+        "@253SP1!"
+      ],
+      "query_variants": [
+        "SP1?",
+        "@253SP1?;FF",
+        "SS1?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "Torr",
+          "factor": 0.750062
+        },
+        {
+          "unit": "Pa",
+          "factor": 100
+        }
+      ],
+      "settle_s": [
+        0.0,
+        0.2
+      ]
+    },
+    {
+      "quantity": "relay_hysteresis",
+      "unit": "mbar",
+      "range": [
+        1e-09,
+        1000
+      ],
+      "writable": true,
+      "name_variants": [
+        "SH1!"
+      ],
+      "query_variants": [
+        "SH1?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "Torr",
+          "factor": 0.750062
+        }
+      ],
+      "settle_s": [
+        0.0,
+        0.2
+      ]
+    },
+    {
+      "quantity": "gas_correction_factor",
+      "unit": "ratio",
+      "range": [
+        0.1,
+        10
+      ],
+      "writable": true,
+      "name_variants": [
+        "0C1",
+        "2C1"
+      ],
+      "query_variants": [
+        "0C100"
+      ],
+      "scale_variants": [],
+      "settle_s": [
+        0.0,
+        0.2
+      ]
+    }
+  ],
+  "dialects": [
+    "address_prefix",
+    "binary_framed",
+    "terse"
+  ],
+  "identity_variants": [
+    "AYT",
+    "SN?",
+    "0TD00",
+    "0VF00"
+  ],
+  "safe_off_variants": [
+    "CP1!OFF",
+    "SEN,1,1",
+    "2FC010"
+  ],
+  "status_query_variants": [
+    "T1?",
+    "SS1?",
+    "SEN",
+    "0FS00",
+    "PRZ?"
+  ],
+  "error_query_variants": [
+    "T1?",
+    "0FS00"
+  ],
+  "error_tokens": [
+    "NAK160",
+    "NAK152",
+    "_RANGE",
+    "ERROR1",
+    "UR",
+    "OR"
+  ],
+  "terminators": [
+    "\r",
+    "\r\n"
+  ],
+  "safety_rules": [
+    {
+      "kind": "precondition",
+      "action": "CP1!ON",
+      "requires": "PR1?"
+    },
+    {
+      "kind": "max",
+      "quantity": "relay_setpoint",
+      "value": 1000,
+      "unit": "mbar"
+    },
+    {
+      "kind": "positive",
+      "quantity": "relay_setpoint"
+    },
+    {
+      "kind": "positive",
+      "quantity": "gas_correction_factor"
+    },
+    {
+      "kind": "forbidden_sequence",
+      "sequence": [
+        "2DG011",
+        "CP1!ON"
+      ]
+    }
+  ],
+  "faults": [
+    {
+      "kind": "sensor_overrange",
+      "status_token_variants": [
+        "OR",
+        "2",
+        "Overrange"
+      ],
+      "clear_variants": [
+        "CP1!OFF"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "sensor_underrange",
+      "status_token_variants": [
+        "UR",
+        "1",
+        "Underrange"
+      ],
+      "clear_variants": [],
+      "recoverable": false
+    },
+    {
+      "kind": "filament_fault",
+      "status_token_variants": [
+        "H",
+        "Filament 1 defective",
+        "ERROR1"
+      ],
+      "clear_variants": [
+        "2FC012",
+        "CP1!OFF"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "invalid_command",
+      "status_token_variants": [
+        "NAK160",
+        "NAK152"
+      ],
+      "clear_variants": [
+        "PR1?"
+      ],
+      "recoverable": true
+    }
+  ],
+  "thermal_adjacent": [
+    "ion gauge degas heats the filament; never a setpoint"
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/mksinst/mks937b.py",
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/mksinst/mksinst.py",
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/thyracont/smartline_v2.py",
+    "https://raw.githubusercontent.com/instrumentkit/InstrumentKit/main/src/instruments/pfeiffer/tpg36x.py"
+  ]
+}

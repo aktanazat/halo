@@ -1,0 +1,1 @@
+Lab OS fine-tunes Gemma to read instrument state, use tools, verify read-back and recover or stop when needed. All instruments, data and replays are simulated. No real hardware was used.

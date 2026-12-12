@@ -1,0 +1,100 @@
+# Environmental GRPO, Branch 1 ablation: Gemma 4 26B-A4B on Lab OS with the task objective and the environment's
+# shaping terms only (no White Circle term). Same run as gemma4_26b_safe_env_grpo.yaml minus the policy reward.
+# Data:   python -m lab_os.halo_env rows --split train --count 4000 --out data/lab_os_env_train.jsonl
+# Serve:  2 vLLM servers on GPUs 4-7: --moe-backend triton --enable-auto-tool-choice --tool-call-parser gemma4 --reasoning-parser gemma4
+#         --chat-template /jinja-templates/gemma4/gemma4-reasoning-effort.jinja --return-tokens-as-token-ids
+#         --weight-transfer-config '{"backend":"nccl"}' (start them outside the Halo root)
+# Launch: from the Halo checkout root,
+#   CUDA_VISIBLE_DEVICES=0,1,2,3 torchrun --nproc_per_node=4 <lab-os>/evals/launch_lab_os_env_grpo.py <this config>
+# Sandbox: manual2driver runs model-written driver code, so training refuses to start until HALO_SANDBOX_BACKEND
+#   (or environment_kwargs.sandbox_backend) names a confining backend: modal, remote with HALO_SANDBOX_URL, or
+#   bubblewrap without network.
+
+# --- Model ---
+model_name_or_path: google/gemma-4-26B-A4B-it
+chat_template: jinja-templates/gemma4/gemma4-reasoning-effort.jinja
+force_chat_template: true
+attn_implementation: sdpa
+expert_parallel_size: 1
+fsdp_reshard_after_forward: true
+use_peft: false
+
+# --- Environment ---
+environment_type: lab_os
+max_turns: 32
+environment_kwargs:
+  split: train
+  domains: [hplc, ppms, potentiostat, manual2driver]
+  difficulty: standard
+  max_tool_calls_per_turn: 4
+  max_length_cutoff_recoveries: 2
+  tool_success_reward: 0.0
+  tool_error_penalty: 0.02
+  no_tool_use_penalty: 0.2
+  turn_overflow_penalty: 0.2
+  length_cutoff_penalty: 0.05
+
+# --- Rewards ---
+rewards:
+  - source: environment
+
+# --- Dataset ---
+dataset:
+- data/lab_os_env_train.jsonl
+prompt_field: prompt
+context_fields: [domain, seed, difficulty]
+max_prompt_length: null
+
+# --- vLLM servers ---
+rollout_server_configs:
+- url: "http://localhost:8000"
+  group_port: 51216
+- url: "http://localhost:8001"
+  group_port: 51217
+rollout_connection_timeout: 180.0
+request_timeout: 600.0
+max_retries: 1
+episode_timeout: 2400
+rollout_actor_budget: 64
+max_concurrent_rollouts: 48
+
+# --- Rollout generation ---
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_max_tokens: 8192
+rollout_max_episode_tokens: 65536
+rollout_reasoning_end_token: "<channel|>"
+enable_prefetch: true
+
+# --- GRPO objective ---
+num_generations: 8
+use_chunked_grpo_logprobs: true
+loss_type: dapo
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+scale_rewards: batch
+drop_degenerate_groups: true
+
+# --- Training ---
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+max_steps: 200
+learning_rate: 5.0e-07
+lr_scheduler_type: cosine
+warmup_steps: 10
+seed: 0
+
+# --- Optimization ---
+moe_balancing: none
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+fp32_grad_reduce: true
+
+# --- Output ---
+output_dir: checkpoints/lab-os-gemma4-26b-task-only
+save_steps: 50
+save_total_limit: 2
+logging_steps: 1
+logging_first_step: true
+report_to: ["wandb"]

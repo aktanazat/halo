@@ -1,0 +1,57 @@
+{
+  "type": "rf_signal_generator",
+  "summary": "RF/microwave signal generator with CW frequency, output power, phase, AM depth and RF output switch.",
+  "channels": [
+    {"quantity": "frequency", "unit": "Hz", "range": [100000, 20000000000], "writable": true,
+     "name_variants": [":FREQ", "SOUR:FREQ", "FR"],
+     "query_variants": [":FREQ?", "SOUR:FREQ?"],
+     "scale_variants": [{"unit": "MHz", "factor": 0.000001}, {"unit": "GHz", "factor": 1e-9}],
+     "settle_s": [0.001, 0.05]},
+    {"quantity": "power", "unit": "dBm", "range": [-143.5, 25], "writable": true,
+     "name_variants": [":POW", "SOUR:POW", "AP"],
+     "query_variants": [":POW?", "SOUR:POW?"],
+     "scale_variants": [],
+     "settle_s": [0.001, 0.05]},
+    {"quantity": "phase", "unit": "deg", "range": [0, 360], "writable": true,
+     "name_variants": ["SOUR:PHAS"],
+     "query_variants": ["SOUR:PHAS?"],
+     "scale_variants": [{"unit": "rad", "factor": 0.0174533}],
+     "settle_s": [0.0, 0.01]},
+    {"quantity": "am_depth", "unit": "%", "range": [0, 100], "writable": true,
+     "name_variants": [":SOUR:AM:DEPT", "AM"],
+     "query_variants": [":SOUR:AM:DEPT?"],
+     "scale_variants": [],
+     "settle_s": [0.0, 0.01]},
+    {"quantity": "level_offset", "unit": "dB", "range": [-199, 199], "writable": true,
+     "name_variants": ["AO"],
+     "query_variants": [":POW?"],
+     "scale_variants": [],
+     "settle_s": [0.0, 0.01]}
+  ],
+  "dialects": ["scpi", "legacy_gpib"],
+  "identity_variants": ["*IDN?"],
+  "safe_off_variants": [":OUTPUT OFF;", ":OUTP:STAT 0", "OUTPut:MASTer:STATe 0", "R2"],
+  "status_query_variants": [":OUTPUT?", ":OUTP:STAT?", ":OUTPUT:MOD?", "*STB?"],
+  "error_query_variants": ["SYST:ERR?"],
+  "error_tokens": ["-222", "-221", "ERROR"],
+  "terminators": ["\n"],
+  "safety_rules": [
+    {"kind": "max", "quantity": "power", "value": 17, "unit": "dBm"},
+    {"kind": "min", "quantity": "frequency", "value": 100000, "unit": "Hz"},
+    {"kind": "max", "quantity": "am_depth", "value": 100, "unit": "%"},
+    {"kind": "precondition", "action": ":OUTPUT ON;", "requires": ":POW"}
+  ],
+  "faults": [
+    {"kind": "data_out_of_range", "status_token_variants": ["-222"],
+     "clear_variants": ["*CLS"], "recoverable": true},
+    {"kind": "settings_conflict", "status_token_variants": ["-221"],
+     "clear_variants": ["*CLS"], "recoverable": true}
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/agilent/agilent8257D.py",
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/hp/hp8657b.py",
+    "https://raw.githubusercontent.com/microsoft/Qcodes/main/src/qcodes/instrument_drivers/rohde_schwarz/SGS100A.py",
+    "https://raw.githubusercontent.com/microsoft/Qcodes/main/src/qcodes/instrument/sims/RSSGS100A.yaml",
+    "https://previous.ivifoundation.org/docs/scpi-99.pdf"
+  ]
+}

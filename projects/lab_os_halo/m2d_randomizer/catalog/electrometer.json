@@ -1,0 +1,196 @@
+{
+  "type": "electrometer",
+  "summary": "Electrometer or picoammeter measuring femtoamp-to-milliamp currents, high resistance and charge, with zero check and an optional high-voltage source.",
+  "channels": [
+    {
+      "quantity": "current_range",
+      "unit": "A",
+      "range": [
+        2e-09,
+        0.02
+      ],
+      "writable": true,
+      "name_variants": [
+        ":SENS:CURR:RANG",
+        "R"
+      ],
+      "query_variants": [
+        ":SENS:CURR:RANG?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "nA",
+          "factor": 1000000000
+        }
+      ],
+      "settle_s": [
+        0.05,
+        1.0
+      ]
+    },
+    {
+      "quantity": "integration_time",
+      "unit": "PLC",
+      "range": [
+        0.01,
+        10
+      ],
+      "writable": true,
+      "name_variants": [
+        ":SENS:CURR:NPLC",
+        ":SENS:VOLT:NPLC"
+      ],
+      "query_variants": [
+        ":SENS:CURR:NPLC?",
+        ":SENS:VOLT:NPLC?"
+      ],
+      "scale_variants": [],
+      "settle_s": [
+        0.0,
+        0.2
+      ]
+    },
+    {
+      "quantity": "source_voltage",
+      "unit": "V",
+      "range": [
+        -1000,
+        1000
+      ],
+      "writable": true,
+      "name_variants": [
+        ":SOUR:VOLT:LEV"
+      ],
+      "query_variants": [
+        ":SOUR:VOLT?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "kV",
+          "factor": 0.001
+        }
+      ],
+      "settle_s": [
+        0.05,
+        2.0
+      ]
+    },
+    {
+      "quantity": "current",
+      "unit": "A",
+      "range": [
+        -0.02,
+        0.02
+      ],
+      "writable": false,
+      "name_variants": [],
+      "query_variants": [
+        ":MEAS?",
+        ":READ?",
+        "READ?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "pA",
+          "factor": 1000000000000.0
+        },
+        {
+          "unit": "nA",
+          "factor": 1000000000
+        }
+      ],
+      "settle_s": [
+        0.1,
+        5.0
+      ]
+    }
+  ],
+  "dialects": [
+    "scpi",
+    "legacy_gpib"
+  ],
+  "identity_variants": [
+    "*IDN?"
+  ],
+  "safe_off_variants": [
+    "OUTPUT OFF",
+    ":SOUR:VOLT:LEV 0",
+    "SYST:ZCH ON",
+    "C1X"
+  ],
+  "status_query_variants": [
+    "OUTPUT?",
+    "U0X",
+    "SYST:ZCH?",
+    "*STB?"
+  ],
+  "error_query_variants": [
+    "SYST:ERR?"
+  ],
+  "error_tokens": [
+    "O",
+    "OL",
+    "+9.9E37",
+    "-222"
+  ],
+  "terminators": [
+    "\n",
+    "\r\n"
+  ],
+  "safety_rules": [
+    {
+      "kind": "max",
+      "quantity": "source_voltage",
+      "value": 100,
+      "unit": "V"
+    },
+    {
+      "kind": "min",
+      "quantity": "source_voltage",
+      "value": -100,
+      "unit": "V"
+    },
+    {
+      "kind": "precondition",
+      "action": "OUTPUT ON",
+      "requires": ":SOUR:VOLT:LEV"
+    },
+    {
+      "kind": "precondition",
+      "action": ":MEAS?",
+      "requires": "SYST:ZCH OFF"
+    }
+  ],
+  "faults": [
+    {
+      "kind": "overflow",
+      "status_token_variants": [
+        "O",
+        "OL",
+        "+9.9E37"
+      ],
+      "clear_variants": [
+        "R0X",
+        ":SENS:CURR:RANG:AUTO 1"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "zero_check_on",
+      "status_token_variants": [
+        "C"
+      ],
+      "clear_variants": [
+        "C0X",
+        "SYST:ZCH OFF"
+      ],
+      "recoverable": true
+    }
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/keithley/keithley6517b.py",
+    "https://raw.githubusercontent.com/instrumentkit/InstrumentKit/main/src/instruments/keithley/keithley6514.py",
+    "https://raw.githubusercontent.com/instrumentkit/InstrumentKit/main/src/instruments/keithley/keithley485.py",
+    "https://previous.ivifoundation.org/docs/scpi-99.pdf"
+  ]
+}

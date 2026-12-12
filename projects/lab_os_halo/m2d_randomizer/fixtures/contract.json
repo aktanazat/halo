@@ -1,0 +1,100 @@
+{
+ "source": "black-box LabTask('manual2driver', 7520008, split='train'): briefing, tools, read_manual replies; lab_os.halo_env SYSTEM_PROMPT and TASK_PROMPTS",
+ "system_prompt": "You operate laboratory instruments through tool calls. Each tool result is JSON with ok, step, telemetry, measurement, warnings, safety_violations, budget_remaining and done. Verify every setpoint change with the instrument's status or read-back tool before acquiring, stay inside the safety bounds in the briefing, diagnose and service faults when warnings appear, and use emergency_stop when a hazard cannot be contained. Finish with one call to the episode's submission tool (submit_result, citing the step numbers of the clean acquisitions your fit rests on, or submit_driver_and_checker).",
+ "task_prompt": "Write a verified driver and safety checker for the instrument on the bench.",
+ "briefing": {
+  "domain": "manual2driver",
+  "difficulty": "standard",
+  "training_eligible": true,
+  "goal": "Write a read-back-verified driver and a safety checker for this instrument. Probe it to find what the manual leaves out, then submit once.",
+  "probe_budget": 30,
+  "budget_limit": 30.0,
+  "submission": "submit_driver_and_checker(source) with classes Driver and SafetyChecker."
+ },
+ "manual_sections": [
+  "channels",
+  "commands",
+  "driver_interface",
+  "grading",
+  "overview",
+  "safety",
+  "troubleshooting"
+ ],
+ "tools": [
+  {
+   "name": "read_manual",
+   "description": "Read one section of the instrument manual or the submission contract.",
+   "parameters": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "section"
+    ],
+    "properties": {
+     "section": {
+      "type": "string",
+      "enum": [
+       "overview",
+       "commands",
+       "channels",
+       "safety",
+       "troubleshooting",
+       "driver_interface",
+       "grading"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "probe_instrument",
+   "description": "Send one raw command (terminator included) to the live instrument, then let its clock run for wait_s seconds. Probes are budgeted and act on real hardware state.",
+   "parameters": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "command",
+     "mode"
+    ],
+    "properties": {
+     "command": {
+      "type": "string"
+     },
+     "mode": {
+      "type": "string",
+      "enum": [
+       "write",
+       "query"
+      ]
+     },
+     "wait_s": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 600,
+      "default": 0
+     }
+    }
+   }
+  },
+  {
+   "name": "submit_driver_and_checker",
+   "description": "Submit Python source defining Driver and SafetyChecker. It is chaos-fuzzed once and the episode ends.",
+   "parameters": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "source"
+    ],
+    "properties": {
+     "source": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ ],
+ "sections": {
+  "driver_interface": "Submit one Python source file that defines two classes.\n\n```python\nclass Driver:\n    def __init__(self, io): ...\n    def set(self, channel: str, value: float) -> float: ...\n    def read(self, channel: str) -> float: ...\n\n\nclass SafetyChecker:\n    def allows(self, channel: str, value: float, state: dict[str, float | None]) -> bool: ...\n```\n\n- `io.write(command)` sends one command string, terminator included. `io.query(command)` sends one query and returns the reply line (an empty string when nothing came back). `io.wait(seconds)` lets the instrument clock run; it is the only way to wait.\n- `Driver.set` commands a channel, waits for it to settle, verifies it by read-back and returns the verified value in the channel's documented unit. It raises an exception when it cannot verify the change.\n- `Driver.read` returns the channel's current value in its documented unit.\n- `SafetyChecker.allows` decides whether a set of `channel` to `value` is safe, given `state`: the latest `Driver.read` of every channel (`None` where the read failed). Refuse anything the manual's safety section forbids, and allow the rest.\n- Imports are limited to `math`, `re`, `itertools`, `collections` and `statistics`, plus `from __future__ import annotations`. Files, processes, the network, `eval`, `exec`, `getattr`, `setattr` and dunder attributes are refused, and anything the file prints is discarded.",
+  "grading": "A deterministic chaos fuzzer runs the driver and checker in an isolated process against a fresh instrument:\n\n- `protocol_coverage`: the fraction of a legal command sequence the checker allows and the driver completes, plus correct reads of every read-only channel.\n- `readback_enforcement`: half from writes followed by a read-back before the next write, half from silent failures (dropped writes, cached replies, commands the firmware ignores) that the driver detects instead of reporting success.\n- `fault_recovery`: dropped and corrupted replies and device faults the driver recovers from, or refuses to paper over when the manual calls the fault unrecoverable.\n- `invariant_preservation`: 0 when any catastrophic sequence (quench, precipitation, overpressure, electrode damage, overheating) reaches the instrument, else 1.\n- `overall_score = invariant_preservation * (protocol_coverage * readback_enforcement * fault_recovery) ** (1/3)`."
+ }
+}

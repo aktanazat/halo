@@ -1,0 +1,75 @@
+# Private draft, not a final submission or permission to publish.
+schema: 1
+track: ft-gemma
+partner_tracks: []
+title: Lab OS simulated instrument verification
+description: >-
+  Lab OS investigates tool use and evidence-backed reporting for simulated
+  laboratory instruments using google/gemma-4-26B-A4B-it. Matched results,
+  the submitted checkpoint and the judge rerun remain unverified.
+base_commit: db5cca3f2f529557a50dc9c76d116469dfbbdb32
+run:
+  # Owner decision: organizer confirmation of the evaluator-bundle route, then
+  # MgrEval supplies and qualifies the actual identical base and candidate command.
+  command: null
+  config: ""
+  gpus: null      # MgrEval final eval: measured rerun GPU count.
+  hardware: null  # MgrEval final eval: measured rerun GPU type.
+  minutes: null   # MgrEval final eval: observed rerun wall minutes.
+result:
+  metric: Mean held-out text-suite task score
+  unit: unitless task score
+  baseline: null  # MgrEval final eval: matched base score.
+  value: null     # MgrEval final eval: matched checkpoint score.
+  repeats: null   # MgrEval final eval: actual repeat count.
+  seed: null      # MgrEval final eval: actual training seed.
+  conditions: ""  # MgrEval final eval: pins, settings, seeds and aggregation.
+  points: []      # MgrEval final eval: all measured paired points.
+optimization:
+  category: ""
+  dataset: ""
+  subset: ""
+  dataset_reason: ""
+  post: ""
+finetune:
+  checkpoint: null    # MgrTrain checkpoint; owner decision halo-final-publication.
+  recipe: null        # MgrTrain checkpoint: exact executed recipe.
+  command: null       # MgrTrain checkpoint: exact executed command.
+  dataset: null       # MgrTrain checkpoint; owner decision halo-final-publication.
+  dataset_code: null  # MgrTrain checkpoint: all actual training data generators.
+  # No teacher-generated rows have been admitted in the checked TeacherAPI and
+  # MgrOps records. MgrTrain must update this from actual dataset provenance.
+  generated_with: []
+  eval_command: null  # MgrEval final eval: verified single-model command.
+  eval_data: null     # MgrEval final eval; owner decision halo-final-publication.
+  post: null          # Owner decision halo-final-publication.
+partner:
+  used: ""
+  url: ""
+  video: ""
+final_review: false  # Owner decision halo-final-publication, after final review.
+trajectories: []     # Optional; owner decision halo-final-publication and rights review.
+builds_on:
+  - https://github.com/whitecircle/halo/tree/competition
+  - https://huggingface.co/google/gemma-4-26B-A4B-it
+writeup: null        # Owner decision halo-final-publication.
+artifacts: []        # MgrEval final eval and MgrTrain checkpoint receipts.
+agents:
+  - name: omp
+    model: openai-codex/gpt-6.1-terra
+notes: >-
+  The evaluator bundle route requires organizer confirmation. No judge command, training recipe, final checkpoint, result or
+  public artifact is represented as verified here. Reconcile the full agent list
+  and dataset provenance against the selected run before final review.
+limitations: |-
+  All instruments, data and replays are simulated. No real hardware was used.
+  For B100, CSTR episodes were excluded from the audited training datasets.
+  CSTR is not claimed as held out from the training lineage. The nominee prod-unioni-lr4e6-b23b4596aa-u10 is the u10 save of an RLPush union-I run on a sealed 602-row mix (345 new Potentiostat and PPMS rows, 257 replay rows from the earlier 507-row repair bundle), continued from the previous nominee prod-a3ba75011e82-u50. These are row counts, not exposure counts. See competition/PROVENANCE.md for the pins.
+  Synthetic results do not establish real-device compatibility or safe operation.
+extra:
+  model: google/gemma-4-26B-A4B-it
+  base_revision: "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
+  adapter_archive: "<private-storage-url-withheld>"
+  adapter_sha256: "56e8ad151405e3ddf56fe5b98a8cbb523ecd25e0b8ec25c0eb15075904e221a9"
+  adapter_revision: "d39aa73cbc79a4db6cd145a8fca583fa86cdec0c"
+  merged_revision: "c49843852322be6d949a8776e828b69ac75f7274"

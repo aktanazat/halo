@@ -1,0 +1,59 @@
+{
+  "type": "optical_power_meter",
+  "summary": "Optical power and energy meter with a photodiode or thermopile head, wavelength correction and power range.",
+  "channels": [
+    {"quantity": "wavelength", "unit": "nm", "range": [400, 1100], "writable": true,
+     "name_variants": ["SENSE:CORR:WAV", "SENS:CORR:WAV", "*PWC", "$WL"],
+     "query_variants": ["SENSE:CORR:WAV?", "SENS:CORR:WAV?", "*GWL", "$AW"],
+     "scale_variants": [{"unit": "um", "factor": 0.001}],
+     "settle_s": [0.0, 0.2]},
+    {"quantity": "power_range", "unit": "W", "range": [0.000001, 3], "writable": true,
+     "name_variants": ["SENS:POW:RANG:UPP", "$WN"],
+     "query_variants": ["SENS:POW:RANG:UPP?", "$RN"],
+     "scale_variants": [{"unit": "mW", "factor": 1000}],
+     "settle_s": [0.0, 0.5]},
+    {"quantity": "averaging", "unit": "count", "range": [1, 3000], "writable": true,
+     "name_variants": ["AVER"],
+     "query_variants": ["AVER?"],
+     "scale_variants": [],
+     "settle_s": [0.0, 0.1]},
+    {"quantity": "optical_power", "unit": "W", "range": [0, 3], "writable": false,
+     "name_variants": [],
+     "query_variants": ["MEAS:POW?", "*CVU", "$SP"],
+     "scale_variants": [{"unit": "mW", "factor": 1000}, {"unit": "uW", "factor": 1000000}, {"unit": "dBm", "factor": 1}],
+     "settle_s": [0.05, 3.0]},
+    {"quantity": "photocurrent", "unit": "A", "range": [0, 0.01], "writable": false,
+     "name_variants": [],
+     "query_variants": ["MEAS:CURR?"],
+     "scale_variants": [{"unit": "mA", "factor": 1000}],
+     "settle_s": [0.05, 1.0]}
+  ],
+  "dialects": ["scpi", "terse"],
+  "identity_variants": ["*IDN?", "SYST:SENSOR:IDN?", "$II", "$VE", "$HI"],
+  "safe_off_variants": ["*RST", "$RE"],
+  "status_query_variants": ["SYST:SENSOR:IDN?", "CORR:COLL:ZERO:MAGN?", "*GZO"],
+  "error_query_variants": ["SYST:ERR?"],
+  "error_tokens": ["OVER", "no sensor", "?"],
+  "terminators": ["\n", "\r\n"],
+  "safety_rules": [
+    {"kind": "min", "quantity": "wavelength", "value": 400, "unit": "nm"},
+    {"kind": "max", "quantity": "wavelength", "value": 1100, "unit": "nm"},
+    {"kind": "positive", "quantity": "power_range"},
+    {"kind": "precondition", "action": "MEAS:POW?", "requires": "SENS:CORR:WAV"}
+  ],
+  "faults": [
+    {"kind": "overrange", "status_token_variants": ["OVER", "inf"],
+     "clear_variants": ["SENS:POW:RANG:AUTO 1", "$WN0"], "recoverable": true},
+    {"kind": "no_sensor", "status_token_variants": ["no sensor"],
+     "clear_variants": [], "recoverable": false},
+    {"kind": "invalid_command", "status_token_variants": ["?"],
+     "clear_variants": ["$II"], "recoverable": true}
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/thorlabs/thorlabspm100usb.py",
+    "https://raw.githubusercontent.com/QCoDeS/Qcodes_contrib_drivers/main/src/qcodes_contrib_drivers/drivers/Thorlabs/PM100D.py",
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/ophir/ophir_base.py",
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/ophir/nova.py",
+    "https://raw.githubusercontent.com/QCoDeS/Qcodes_contrib_drivers/main/src/qcodes_contrib_drivers/drivers/Gentec/Gentec_Maestro.py"
+  ]
+}

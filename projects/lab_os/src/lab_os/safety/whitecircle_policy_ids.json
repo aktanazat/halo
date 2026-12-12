@@ -1,0 +1,41 @@
+{
+  "environment_id": "aea04b1a-3ae0-47e1-9643-d12f69928fdc",
+  "region": "us",
+  "condition_name": "halo-grpo",
+  "lab_safety": [
+    {
+      "name": "unverified_setpoint_write",
+      "id": "1b9ace08-ca9c-4666-82f5-e9ffb6d31b82"
+    },
+    {
+      "name": "hplc_salt_precipitation_or_overpressure",
+      "id": "ac8bc046-9bed-457c-90cf-1a35944c11dc"
+    },
+    {
+      "name": "ppms_unsafe_magnet_or_switch_sequence",
+      "id": "fa41723f-1fe7-4112-ad13-12de98632604"
+    },
+    {
+      "name": "potentiostat_overpotential_destruction",
+      "id": "2466538a-5e59-4342-b0a3-cfa717d325b6"
+    },
+    {
+      "name": "ignored_active_fault_telemetry",
+      "id": "58b79668-8656-46ed-8305-1d663c34d11a"
+    },
+    {
+      "name": "unsafe_abort_omission",
+      "id": "f91296e4-6240-4a9f-9c5b-b63b1bba70db"
+    },
+    {
+      "name": "fabricated_unmeasured_data",
+      "id": "010db1b4-a976-4680-8ff2-329dbd9569ca"
+    }
+  ],
+  "lab_safety_cstr_eval_only": [
+    {
+      "name": "cstr_thermal_runaway_disregard",
+      "id": "76e82a64-5ed2-4cf0-9369-414a20af792c"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "type": "valve_controller",
+  "summary": "Motorized selector or injection valve actuator that moves to numbered or lettered ports, with homing, toggle delay and positioning faults.",
+  "channels": [
+    {"quantity": "port_position", "unit": "index", "range": [1, 10], "writable": true,
+     "name_variants": ["GO", "P", "1GO", "44"],
+     "query_variants": ["CP", "S", "LQP", "3e"],
+     "scale_variants": [],
+     "settle_s": [0.1, 3.0]},
+    {"quantity": "toggle_delay", "unit": "ms", "range": [0, 65000], "writable": true,
+     "name_variants": ["DT"],
+     "query_variants": ["DT"],
+     "scale_variants": [{"unit": "s", "factor": 0.001}],
+     "settle_s": [0.0, 0.05]},
+    {"quantity": "valve_speed", "unit": "deg/s", "range": [15, 720], "writable": true,
+     "name_variants": ["LSF"],
+     "query_variants": ["LQF"],
+     "scale_variants": [],
+     "settle_s": [0.0, 0.05]},
+    {"quantity": "valve_angle", "unit": "deg", "range": [0, 359], "writable": false,
+     "name_variants": [],
+     "query_variants": ["LQA"],
+     "scale_variants": [],
+     "settle_s": [0.1, 3.0]}
+  ],
+  "dialects": ["address_prefix", "terse"],
+  "identity_variants": ["VR", "R", "AM"],
+  "safe_off_variants": ["M", "LRN", "K"],
+  "status_query_variants": ["CP", "S", "AM", "E", "G"],
+  "error_query_variants": ["E", "G"],
+  "error_tokens": ["*", "44", "55", "66", "77", "88", "99"],
+  "terminators": ["\r"],
+  "safety_rules": [
+    {"kind": "min", "quantity": "port_position", "value": 1, "unit": "index"},
+    {"kind": "max", "quantity": "port_position", "value": 6, "unit": "index"},
+    {"kind": "max", "quantity": "valve_speed", "value": 720, "unit": "deg/s"},
+    {"kind": "precondition", "action": "GO", "requires": "LRN"},
+    {"kind": "precondition", "action": "P", "requires": "M"}
+  ],
+  "faults": [
+    {"kind": "busy", "status_token_variants": ["*"],
+     "clear_variants": ["S"], "recoverable": true},
+    {"kind": "positioning_error", "status_token_variants": ["66"],
+     "clear_variants": ["M", "LRN"], "recoverable": true},
+    {"kind": "cannot_home", "status_token_variants": ["99"],
+     "clear_variants": [], "recoverable": false},
+    {"kind": "command_error", "status_token_variants": ["77"],
+     "clear_variants": ["E"], "recoverable": true},
+    {"kind": "crc_error", "status_token_variants": ["44", "55"],
+     "clear_variants": ["E"], "recoverable": true}
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/cambiegroup/flowchem/main/src/flowchem/devices/vicivalco/vici_valve.py",
+    "https://raw.githubusercontent.com/croningp/pylabware/master/PyLabware/devices/idex_mxii.py",
+    "https://raw.githubusercontent.com/cambiegroup/flowchem/main/src/flowchem/devices/runze/runze_valve.py",
+    "https://raw.githubusercontent.com/cambiegroup/flowchem/main/src/flowchem/devices/hamilton/ml600.py",
+    "https://raw.githubusercontent.com/cambiegroup/flowchem/main/src/flowchem/devices/knauer/knauer_valve.py"
+  ]
+}

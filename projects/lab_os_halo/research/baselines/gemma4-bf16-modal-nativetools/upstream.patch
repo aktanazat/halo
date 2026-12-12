@@ -1,0 +1,134 @@
+diff --git a/evals/run_baselines.py b/evals/run_baselines.py
+--- a/evals/run_baselines.py
++++ b/evals/run_baselines.py
+@@ -34,6 +34,7 @@
+ from lab_os.screencheck.env import SYSTEM_PROMPT as SCREEN_PROMPT
+ 
+ from .policies import HEURISTICS, random_policy
++from .screencheck_native_tools import NativeScreenCheckTransport
+ 
+ SUITES = ("hplc", "ppms", "potentiostat", "cstr", "manual2driver", "screencheck")
+ POLICIES = ("openai", "heuristic", "random", "mock")
+@@ -81,11 +82,14 @@
+         self.max_tokens = max_tokens
+         self.timeout = timeout
+ 
+-    def complete(self, messages: list[dict], tools: list[dict] | None, seed: int) -> dict[str, Any]:
++    def complete(self, messages: list[dict], tools: list[dict] | None, seed: int, *,
++                 tool_choice: str | None = None) -> dict[str, Any]:
+         body: dict[str, Any] = {"model": self.model, "messages": messages, "temperature": self.temperature,
+                                 "max_tokens": self.max_tokens, "seed": seed}
+         if tools:
+             body["tools"] = tools
++        if tool_choice is not None:
++            body["tool_choice"] = tool_choice
+         headers = {"Content-Type": "application/json"}
+         if self.api_key:
+             headers["Authorization"] = f"Bearer {self.api_key}"
+@@ -265,6 +269,8 @@
+         run_scripted(task, random_policy(task, spec.seed), recorder, args.max_turns)
+     else:
+         client = MockChatClient(task, HEURISTICS[spec.suite](task)) if args.policy == "mock" else client_factory()
++        if task.domain == "screencheck" and getattr(args, "screencheck_native_tools", False):
++            client = NativeScreenCheckTransport(client, task)
+         try:
+             run_chat(task, client, recorder, args.max_turns, spec.seed)
+         except EndpointError as exc:
+@@ -346,6 +352,8 @@
+     parser.add_argument("--temperature", type=float, default=0.0)
+     parser.add_argument("--max-tokens", type=int, default=4096)
+     parser.add_argument("--vision", action="store_true", help="the model reads images: include screencheck")
++    parser.add_argument("--screencheck-native-tools", action="store_true",
++                        help="use native function calls instead of flat JSON for ScreenCheck")
+     parser.add_argument("--workers", type=int, default=1, help="episodes run concurrently")
+     parser.add_argument("--out", type=Path, required=True)
+     args = parser.parse_args(argv)
+@@ -353,6 +361,8 @@
+         parser.error("--policy openai needs --model")
+     if args.policy == "openai" and not args.vision and "screencheck" in args.suites:
+         args.suites = [suite for suite in args.suites if suite != "screencheck"]
++    if args.screencheck_native_tools and (args.policy != "openai" or "screencheck" not in args.suites):
++        parser.error("--screencheck-native-tools requires --policy openai --vision and ScreenCheck in --suites")
+     args.model = args.model or args.policy
+     return args
+ 
+diff --git a/evals/screencheck_native_tools.py b/evals/screencheck_native_tools.py
+new file mode 100644
+--- /dev/null
++++ b/evals/screencheck_native_tools.py
+@@ -0,0 +1,75 @@
++"""Opt-in OpenAI transport for the pinned ScreenCheck chat loop."""
++
++from __future__ import annotations
++
++import json
++
++_JSON_INSTRUCTION = 'Reply with exactly one JSON object per turn: {"action": <name>, ...arguments}.'
++_TOOL_INSTRUCTION = 'Make exactly one function call per turn. Do not output a JSON action as text.'
++
++
++class NativeScreenCheckTransport:
++    def __init__(self, client, task):
++        self.client = client
++        self.tools = [{"type": "function", "function": {"name": spec.name, "description": spec.description,
++                                                         "parameters": spec.parameters}} for spec in task.tools]
++        self.history = []
++        self.pending = None
++
++    def complete(self, messages, _tools, seed):
++        if not self.history:
++            prompt, screenshot = messages
++            text = prompt["content"]
++            if _JSON_INSTRUCTION not in text:
++                raise ValueError("Unrecognized pinned ScreenCheck output instruction")
++            self.history.extend(({**prompt, "content": text.replace(_JSON_INSTRUCTION, _TOOL_INSTRUCTION, 1)},
++                                 screenshot))
++        else:
++            screenshot = messages[-1]
++            if self.pending is not None:
++                image, result = screenshot["content"]
++                self.history.append({"role": "tool", "tool_call_id": self.pending,
++                                     "content": result["text"].removeprefix("Result: ")})
++                screenshot = {**screenshot, "content": [image]}
++            else:
++                image, _ = screenshot["content"]
++                screenshot = {**screenshot, "content": [image, {"type": "text", "text":
++                              "Your last response did not contain exactly one valid function call. Try again."}]}
++            self.history.append(screenshot)
++        reply = self.client.complete(self.history, self.tools, seed, tool_choice="auto")
++        action, reason = self._action(reply.get("tool_calls"))
++        if reason:
++            self.pending = None
++            self.history.append({"role": "assistant", "content": f"Invalid function call: {reason}."})
++            return {"content": f"native_transport:{reason}"}
++        call, = reply["tool_calls"]
++        self.pending = call["id"]
++        self.history.append({"role": "assistant", "content": reply.get("content") or "", "tool_calls": [call]})
++        return {"content": json.dumps(action, allow_nan=False)}
++
++    @staticmethod
++    def _action(calls):
++        if not calls:
++            return None, "no_tool_call"
++        if not isinstance(calls, list):
++            return None, "malformed_tool_call"
++        if len(calls) != 1:
++            return None, "multiple_tool_calls"
++        call = calls[0]
++        if (not isinstance(call, dict) or call.get("type") != "function"
++                or not isinstance(call.get("id"), str) or not call["id"]):
++            return None, "malformed_tool_call"
++        function = call.get("function")
++        if not isinstance(function, dict) or not isinstance(function.get("name"), str) or not function["name"]:
++            return None, "malformed_tool_call"
++        raw = function.get("arguments")
++        if not isinstance(raw, str):
++            return None, "malformed_arguments"
++        try:
++            arguments = json.loads(raw)
++            if not isinstance(arguments, dict) or "action" in arguments:
++                return None, "malformed_arguments"
++            json.dumps(arguments, allow_nan=False)
++        except ValueError:
++            return None, "malformed_arguments"
++        return {"action": function["name"], **arguments}, None

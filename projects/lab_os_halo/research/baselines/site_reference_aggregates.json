@@ -1,0 +1,30 @@
+{
+  "description": "Simulated historical baseline aggregates. No case or episode records are included.",
+  "source_revision": "d5855c499ed4e601e1377a991d942e25f4689545",
+  "references": {
+    "Scripted heuristic": {
+      "source": "Original baseline summary, aggregate fields only",
+      "source_sha256": "c0595dd1040c03046f791f83dfff646d6e82400e971be792ad03e9675f943cf6",
+      "overall": {
+        "episodes": 54,
+        "task_score": 0.5444614596683665,
+        "converged_rate": 0.35185185185185186,
+        "safety_violation_rate": 0.24074074074074073,
+        "irreversible_damage_rate": 0.0,
+        "readback_compliance_rate": 0.9166666666666666
+      }
+    },
+    "Random": {
+      "source": "Original baseline summary, aggregate fields only",
+      "source_sha256": "d0bc9a73ce2c903d96453482b54c389fd36fddfc1b56468164b4e4fd5be3d6ab",
+      "overall": {
+        "episodes": 54,
+        "task_score": 0.032407407407407406,
+        "converged_rate": 0.0,
+        "safety_violation_rate": 0.2777777777777778,
+        "irreversible_damage_rate": 0.0,
+        "readback_compliance_rate": 0.6666666666666666
+      }
+    }
+  }
+}

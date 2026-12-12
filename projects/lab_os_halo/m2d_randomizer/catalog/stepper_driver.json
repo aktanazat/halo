@@ -1,0 +1,261 @@
+{
+  "type": "stepper_driver",
+  "summary": "Stepper or servo motor drive moving in raw steps or encoder counts with start speed, running speed, acceleration and stop/kill commands.",
+  "channels": [
+    {
+      "quantity": "step_position",
+      "unit": "steps",
+      "range": [
+        -8388607,
+        8388607
+      ],
+      "writable": true,
+      "name_variants": [
+        "P",
+        "D"
+      ],
+      "query_variants": [
+        "VZ",
+        "VEP",
+        "TPE",
+        "TPER"
+      ],
+      "scale_variants": [
+        {
+          "unit": "deg",
+          "factor": 0.09
+        },
+        {
+          "unit": "rev",
+          "factor": 0.00025
+        }
+      ],
+      "settle_s": [
+        0.05,
+        30.0
+      ]
+    },
+    {
+      "quantity": "running_speed",
+      "unit": "steps/s",
+      "range": [
+        1,
+        50000
+      ],
+      "writable": true,
+      "name_variants": [
+        "M",
+        "V"
+      ],
+      "query_variants": [
+        "VM"
+      ],
+      "scale_variants": [
+        {
+          "unit": "rps",
+          "factor": 0.00025
+        }
+      ],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    },
+    {
+      "quantity": "start_speed",
+      "unit": "steps/s",
+      "range": [
+        1,
+        5000
+      ],
+      "writable": true,
+      "name_variants": [
+        "B"
+      ],
+      "query_variants": [
+        "VB"
+      ],
+      "scale_variants": [],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    },
+    {
+      "quantity": "acceleration",
+      "unit": "rps2",
+      "range": [
+        0.01,
+        100
+      ],
+      "writable": true,
+      "name_variants": [
+        "A",
+        "AA"
+      ],
+      "query_variants": [
+        "A"
+      ],
+      "scale_variants": [],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    },
+    {
+      "quantity": "move_settle_wait",
+      "unit": "ms",
+      "range": [
+        0,
+        65535
+      ],
+      "writable": true,
+      "name_variants": [
+        "ED"
+      ],
+      "query_variants": [
+        "VED"
+      ],
+      "scale_variants": [
+        {
+          "unit": "s",
+          "factor": 0.001
+        }
+      ],
+      "settle_s": [
+        0.0,
+        0.05
+      ]
+    }
+  ],
+  "dialects": [
+    "address_prefix",
+    "terse"
+  ],
+  "identity_variants": [
+    "VF"
+  ],
+  "safe_off_variants": [
+    ".",
+    "S",
+    "K",
+    "DRIVE0"
+  ],
+  "status_query_variants": [
+    "VF",
+    "TASF",
+    "!"
+  ],
+  "error_query_variants": [
+    "!",
+    "TASF"
+  ],
+  "error_tokens": [
+    "2",
+    "4",
+    "8",
+    "16",
+    "32",
+    "1024"
+  ],
+  "terminators": [
+    "\r",
+    "\r\n"
+  ],
+  "safety_rules": [
+    {
+      "kind": "max",
+      "quantity": "running_speed",
+      "value": 50000,
+      "unit": "steps/s"
+    },
+    {
+      "kind": "max",
+      "quantity": "start_speed",
+      "value": 5000,
+      "unit": "steps/s"
+    },
+    {
+      "kind": "positive",
+      "quantity": "acceleration"
+    },
+    {
+      "kind": "precondition",
+      "action": "GO",
+      "requires": "DRIVE1"
+    },
+    {
+      "kind": "precondition",
+      "action": "G",
+      "requires": "P"
+    },
+    {
+      "kind": "forbidden_sequence",
+      "sequence": [
+        "LH0",
+        "GO"
+      ]
+    }
+  ],
+  "faults": [
+    {
+      "kind": "hardware_limit_hit",
+      "status_token_variants": [
+        "LH3"
+      ],
+      "clear_variants": [
+        "RESET",
+        "DRIVE1"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "encoder_position_error",
+      "status_token_variants": [
+        "2",
+        "4"
+      ],
+      "clear_variants": [
+        "ET",
+        "Z0"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "motor_profile_error",
+      "status_token_variants": [
+        "16"
+      ],
+      "clear_variants": [
+        "B",
+        "M"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "busy_indexing",
+      "status_token_variants": [
+        "1024"
+      ],
+      "clear_variants": [
+        ".",
+        "S"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "drive_disabled",
+      "status_token_variants": [
+        "0"
+      ],
+      "clear_variants": [
+        "DRIVE1"
+      ],
+      "recoverable": true
+    }
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/anaheimautomation/dpseriesmotorcontroller.py",
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/parker/parkerGV6.py"
+  ]
+}

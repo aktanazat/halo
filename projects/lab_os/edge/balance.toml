@@ -1,0 +1,32 @@
+# Vendor-inspired AB-220 simulator only. Do not use on a real balance.
+identity_query = "*IDN?"
+
+[channels.gross_mass_g]
+query = "SG?"
+reply = 'SG S (?P<value>\d+(?:\.\d+)?) g'
+unit = "g"
+
+[channels.draft_shield]
+query = "SHLD?"
+reply = 'SHLD A (?P<value>[01])'
+unit = "flag"
+
+[channels.net_mass_g]
+query = "S"
+reply = 'S S (?P<value>\d+(?:\.\d+)?) mg'
+unit = "g"
+scale = 0.001
+
+[channels.tare_g]
+query = "TA?"
+reply = 'TA A (?P<value>\d+(?:\.\d+)?) g'
+unit = "g"
+
+[channels.tare_g.set]
+command = "TA {value}"
+low = 0.0
+high = 50.0
+max_delta = 10.0
+tolerance = 0.005
+settle_s = 1.05
+requires = { draft_shield = { low = 0, high = 0 }, net_mass_g = { low = 0, high = 170 } }

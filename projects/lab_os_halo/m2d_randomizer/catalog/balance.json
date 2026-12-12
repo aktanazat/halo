@@ -1,0 +1,227 @@
+{
+  "type": "balance",
+  "summary": "Analytical or precision balance reporting weight with a stability flag, zero, tare and preset tare, and overload/underload replies.",
+  "channels": [
+    {
+      "quantity": "tare_preset",
+      "unit": "g",
+      "range": [
+        0,
+        220
+      ],
+      "writable": true,
+      "name_variants": [
+        "TA",
+        "T"
+      ],
+      "query_variants": [
+        "TA"
+      ],
+      "scale_variants": [
+        {
+          "unit": "mg",
+          "factor": 1000
+        },
+        {
+          "unit": "kg",
+          "factor": 0.001
+        },
+        {
+          "unit": "oz",
+          "factor": 0.035274
+        }
+      ],
+      "settle_s": [
+        0.5,
+        5.0
+      ]
+    },
+    {
+      "quantity": "autoprint_interval",
+      "unit": "s",
+      "range": [
+        1,
+        3600
+      ],
+      "writable": true,
+      "name_variants": [
+        "P",
+        "A"
+      ],
+      "query_variants": [
+        "PM"
+      ],
+      "scale_variants": [],
+      "settle_s": [
+        0.0,
+        0.1
+      ]
+    },
+    {
+      "quantity": "weight",
+      "unit": "g",
+      "range": [
+        -220,
+        220
+      ],
+      "writable": false,
+      "name_variants": [],
+      "query_variants": [
+        "S",
+        "SI",
+        "IP",
+        "SP"
+      ],
+      "scale_variants": [
+        {
+          "unit": "mg",
+          "factor": 1000
+        },
+        {
+          "unit": "kg",
+          "factor": 0.001
+        },
+        {
+          "unit": "oz",
+          "factor": 0.035274
+        }
+      ],
+      "settle_s": [
+        1.0,
+        10.0
+      ]
+    }
+  ],
+  "dialects": [
+    "sics",
+    "terse"
+  ],
+  "identity_variants": [
+    "I1",
+    "I4",
+    "I10",
+    "PV",
+    "V"
+  ],
+  "safe_off_variants": [
+    "@",
+    "0P",
+    "Z"
+  ],
+  "status_query_variants": [
+    "S",
+    "PU",
+    "PM",
+    "LE"
+  ],
+  "error_query_variants": [
+    "LE"
+  ],
+  "error_tokens": [
+    "ES",
+    "ET",
+    "EL",
+    "S I",
+    "S +",
+    "S -",
+    "S D",
+    "?"
+  ],
+  "terminators": [
+    "\r\n"
+  ],
+  "safety_rules": [
+    {
+      "kind": "max",
+      "quantity": "tare_preset",
+      "value": 220,
+      "unit": "g"
+    },
+    {
+      "kind": "min",
+      "quantity": "tare_preset",
+      "value": 0,
+      "unit": "g"
+    },
+    {
+      "kind": "precondition",
+      "action": "S",
+      "requires": "Z"
+    }
+  ],
+  "faults": [
+    {
+      "kind": "unstable",
+      "status_token_variants": [
+        "S D",
+        "D",
+        "?"
+      ],
+      "clear_variants": [
+        "S",
+        "SP"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "overload",
+      "status_token_variants": [
+        "S +",
+        "+"
+      ],
+      "clear_variants": [
+        "Z",
+        "@"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "underload",
+      "status_token_variants": [
+        "S -",
+        "-"
+      ],
+      "clear_variants": [
+        "Z",
+        "@"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "busy",
+      "status_token_variants": [
+        "S I",
+        "I"
+      ],
+      "clear_variants": [
+        "S"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "syntax_error",
+      "status_token_variants": [
+        "ES"
+      ],
+      "clear_variants": [
+        "@"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "logical_error",
+      "status_token_variants": [
+        "EL"
+      ],
+      "clear_variants": [
+        "@"
+      ],
+      "recoverable": true
+    }
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/instrumentkit/InstrumentKit/main/src/instruments/mettler_toledo/mt_sics.py",
+    "https://www.techadv.com.au/literature/ohaus/userguides/83032107-ohaus-rs232-data-interface-user-guide.pdf",
+    "https://ohaus.ca/product/pdf/Instructional-manual.pdf"
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "type": "syringe_pump",
+  "summary": "Syringe pump that infuses or withdraws at a set rate until a target volume, with syringe diameter, force level and stall detection.",
+  "channels": [
+    {
+      "quantity": "flow_rate",
+      "unit": "mL/min",
+      "range": [
+        1.26e-09,
+        88.4
+      ],
+      "writable": true,
+      "name_variants": [
+        "irate",
+        "wrate",
+        "@irate",
+        "set rate"
+      ],
+      "query_variants": [
+        "irate",
+        "wrate",
+        "crate",
+        "view parameter",
+        "status"
+      ],
+      "scale_variants": [
+        {
+          "unit": "uL/min",
+          "factor": 1000
+        },
+        {
+          "unit": "mL/hr",
+          "factor": 60
+        },
+        {
+          "unit": "uL/hr",
+          "factor": 60000
+        },
+        {
+          "unit": "fL/s",
+          "factor": 16666666666.67
+        }
+      ],
+      "settle_s": [
+        0.05,
+        2.0
+      ]
+    },
+    {
+      "quantity": "target_volume",
+      "unit": "mL",
+      "range": [
+        0.0001,
+        60
+      ],
+      "writable": true,
+      "name_variants": [
+        "tvolume",
+        "set volume"
+      ],
+      "query_variants": [
+        "tvolume",
+        "ivolume",
+        "wvolume",
+        "view parameter"
+      ],
+      "scale_variants": [
+        {
+          "unit": "uL",
+          "factor": 1000
+        },
+        {
+          "unit": "fL",
+          "factor": 1000000000000
+        }
+      ],
+      "settle_s": [
+        0.0,
+        0.1
+      ]
+    },
+    {
+      "quantity": "syringe_diameter",
+      "unit": "mm",
+      "range": [
+        0.1,
+        50
+      ],
+      "writable": true,
+      "name_variants": [
+        "diameter",
+        "set diameter"
+      ],
+      "query_variants": [
+        "diameter",
+        "view parameter"
+      ],
+      "scale_variants": [],
+      "settle_s": [
+        0.0,
+        0.1
+      ]
+    },
+    {
+      "quantity": "force",
+      "unit": "%",
+      "range": [
+        1,
+        100
+      ],
+      "writable": true,
+      "name_variants": [
+        "force"
+      ],
+      "query_variants": [
+        "force"
+      ],
+      "scale_variants": [],
+      "settle_s": [
+        0.0,
+        0.1
+      ]
+    }
+  ],
+  "dialects": [
+    "terse",
+    "address_prefix"
+  ],
+  "identity_variants": [
+    "ver",
+    "address"
+  ],
+  "safe_off_variants": [
+    "stop",
+    "pause"
+  ],
+  "status_query_variants": [
+    "status",
+    "poll on"
+  ],
+  "error_query_variants": [
+    "status"
+  ],
+  "error_tokens": [
+    "Command error:",
+    "Argument error:",
+    "*",
+    "4"
+  ],
+  "terminators": [
+    "\r",
+    "\r\n"
+  ],
+  "safety_rules": [
+    {
+      "kind": "max",
+      "quantity": "flow_rate",
+      "value": 26.02,
+      "unit": "mL/min"
+    },
+    {
+      "kind": "positive",
+      "quantity": "flow_rate"
+    },
+    {
+      "kind": "positive",
+      "quantity": "syringe_diameter"
+    },
+    {
+      "kind": "precondition",
+      "action": "irun",
+      "requires": "diameter"
+    },
+    {
+      "kind": "precondition",
+      "action": "start",
+      "requires": "set diameter"
+    },
+    {
+      "kind": "max",
+      "quantity": "force",
+      "value": 100,
+      "unit": "%"
+    }
+  ],
+  "faults": [
+    {
+      "kind": "stall",
+      "status_token_variants": [
+        "*",
+        "S",
+        "4"
+      ],
+      "clear_variants": [
+        "stop",
+        "force",
+        "restart"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "limit_switch",
+      "status_token_variants": [
+        "I",
+        "W"
+      ],
+      "clear_variants": [
+        "wrun",
+        "irun"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "target_reached",
+      "status_token_variants": [
+        "T*",
+        "T"
+      ],
+      "clear_variants": [
+        "ctvolume",
+        "tvolume"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "command_error",
+      "status_token_variants": [
+        "Command error:",
+        "Argument error:"
+      ],
+      "clear_variants": [
+        "ver",
+        "status"
+      ],
+      "recoverable": true
+    }
+  ],
+  "sources": [
+    "https://www.harvardapparatus.com/media/manuals/Product%20Manuals/11%20Elite%20OEM%20Manual_5420-007REV1.0.pdf",
+    "https://www.harvardapparatus.com/media/manuals/Product%20Manuals/11%20Elite%20Manual_5420-002REV1.0.pdf",
+    "https://chemyx.com/resources/knowledge-base/general-syringe-pump-info/computer-control-programs/serial-rs232-commands/",
+    "https://www.chemyx.com/downloads/fusion_4000_updated_serial_commands.pdf"
+  ]
+}

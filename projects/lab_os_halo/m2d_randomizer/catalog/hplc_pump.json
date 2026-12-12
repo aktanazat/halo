@@ -1,0 +1,56 @@
+{
+  "type": "hplc_pump",
+  "summary": "Isocratic HPLC pump with integer flow setpoint, pump-head type, minimum and maximum pressure cut-offs and remote/local lockout.",
+  "channels": [
+    {"quantity": "flow_rate", "unit": "uL/min", "range": [0, 50000], "writable": true,
+     "name_variants": ["FLOW:"],
+     "query_variants": ["FLOW?", "EXTFLOW?"],
+     "scale_variants": [{"unit": "mL/min", "factor": 0.001}],
+     "settle_s": [0.5, 10.0]},
+    {"quantity": "max_pressure", "unit": "0.1MPa", "range": [0, 400], "writable": true,
+     "name_variants": ["PMAX10:", "PMAX50:"],
+     "query_variants": ["PMAX10?", "PMAX50?"],
+     "scale_variants": [{"unit": "bar", "factor": 1}, {"unit": "MPa", "factor": 0.1}, {"unit": "psi", "factor": 14.5038}],
+     "settle_s": [0.0, 0.1]},
+    {"quantity": "min_pressure", "unit": "0.1MPa", "range": [0, 400], "writable": true,
+     "name_variants": ["PMIN10:", "PMIN50:"],
+     "query_variants": ["PMIN10?", "PMIN50?"],
+     "scale_variants": [{"unit": "bar", "factor": 1}],
+     "settle_s": [0.0, 0.1]},
+    {"quantity": "pressure", "unit": "0.1MPa", "range": [0, 400], "writable": false,
+     "name_variants": [],
+     "query_variants": ["PRESSURE?"],
+     "scale_variants": [{"unit": "bar", "factor": 1}, {"unit": "MPa", "factor": 0.1}],
+     "settle_s": [1.0, 30.0]},
+    {"quantity": "motor_current", "unit": "%", "range": [0, 100], "writable": false,
+     "name_variants": [],
+     "query_variants": ["IMOTOR?"],
+     "scale_variants": [],
+     "settle_s": [0.1, 2.0]}
+  ],
+  "dialects": ["terse_colon"],
+  "identity_variants": ["HEADTYPE?"],
+  "safe_off_variants": ["OFF", "FLOW:0"],
+  "status_query_variants": ["ERRORS?", "STARTMODE?", "STARTLEVEL?"],
+  "error_query_variants": ["ERRORS?"],
+  "error_tokens": ["ERROR:1", "ERROR:2", "ERRORS:"],
+  "terminators": ["\r", "\n"],
+  "safety_rules": [
+    {"kind": "max", "quantity": "flow_rate", "value": 10000, "unit": "uL/min"},
+    {"kind": "max", "quantity": "max_pressure", "value": 400, "unit": "0.1MPa"},
+    {"kind": "precondition", "action": "ON", "requires": "PMAX10:"},
+    {"kind": "precondition", "action": "ON", "requires": "PMIN10:"},
+    {"kind": "precondition", "action": "FLOW:", "requires": "REMOTE"}
+  ],
+  "faults": [
+    {"kind": "invalid_message", "status_token_variants": ["ERROR:1"],
+     "clear_variants": ["ERRORS?"], "recoverable": true},
+    {"kind": "setpoint_refused", "status_token_variants": ["ERROR:2"],
+     "clear_variants": ["HEADTYPE?", "FLOW:"], "recoverable": true}
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/cambiegroup/flowchem/main/src/flowchem/devices/knauer/azura_compact.py",
+    "https://raw.githubusercontent.com/cambiegroup/flowchem/main/src/flowchem/devices/knauer/_common.py",
+    "https://github.com/Sawiq/pykpc"
+  ]
+}

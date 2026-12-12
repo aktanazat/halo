@@ -1,0 +1,101 @@
+---
+language: en
+license: apache-2.0
+base_model: google/gemma-4-26B-A4B-it
+base_model_revision: 4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+base_model_relation: finetune
+library_name: peft
+datasets:
+  - labos-halo/lab-os-train
+pipeline_tag: text-generation
+tags:
+  - simulation
+  - instrument-control
+  - tool-use
+  - lora
+---
+
+# Lab OS model card: prod-unioni-lr4e6-b23b4596aa-u10
+
+All instruments, data and replays are simulated. No real hardware was used.
+
+prod-unioni-lr4e6-b23b4596aa-u10 is the ft-gemma nominee on the pinned Gemma 4 26B-A4B instruction model. It continues the previous nominee, prod-a3ba75011e82-u50, and uses simulated instrument tools to read state, check limits, act and verify readbacks.
+
+Post-trained with Halo (https://github.com/whitecircle/halo) for the White Circle Halo Competition, ft-gemma track. This card covers the LoRA adapter and the separate merged BF16 checkpoint. Neither artifact is a controller for physical instruments.
+
+## Artifact identity
+
+| Item | Value |
+|---|---|
+| Base | `google/gemma-4-26B-A4B-it` at `4d7ae4984b7db7de8f8457170b3f1a419ee76d52` |
+| Adapter lineage | Union-I RL continuation: the u10 save, updates 1 to 10 of a 50-update plan at learning rate 4e-6 on the sealed union-I mix (602 distinct rows in 700 slots), continued from the previous nominee prod-a3ba75011e82-u50 adapter |
+| Parent adapter archive SHA-256 | SHA-256 `f237161cedf6c58b4aa3703479ce7306c0af0f343d3c054914f04c2aa97fc572`, 974,663,680 bytes (the previous nominee prod-a3ba75011e82-u50 adapter; its own parent, the u100 adapter, has SHA-256 `f27e2b4f105fcf40e89a56f01e753ed73ddf98266325fa101a7a116e0c22c55b`) |
+| prod-unioni-lr4e6-b23b4596aa-u10 adapter archive | `<private-storage-url-withheld>, version 2026-12-11T14:03:43.3328892Z`, 974,643,200 bytes, SHA-256 `56e8ad151405e3ddf56fe5b98a8cbb523ecd25e0b8ec25c0eb15075904e221a9` |
+| Public adapter repository and immutable revision | `labos-halo/gemma-4-26b-a4b-lab-os-lora@d39aa73cbc79a4db6cd145a8fca583fa86cdec0c` |
+| Merged BF16 model prefix | `https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-merged/tree/c49843852322be6d949a8776e828b69ac75f7274` |
+| Merged BF16 manifest | [Hub checksum manifest](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-merged/resolve/c49843852322be6d949a8776e828b69ac75f7274/sha256-manifest.json), which lists the byte count and SHA-256 of every file. Source: Azure ML merge job, output manifest SHA-256 `8e735b35e6e6ecad2564e7e91b19eeac1e13f23ffd4948ceab992bbfe7ce0017`, which binds adapter archive `56e8ad151405e3ddf56fe5b98a8cbb523ecd25e0b8ec25c0eb15075904e221a9`. |
+| Merge lineage receipt | Azure ML merge of the pinned base and the u10 adapter at coefficient 1.0, on the same base manifest `e3899ded637f9207fe1c4625777ecd2efac2d179cbca2c94859a2eb4c30bce20` as the previous nominee merge; the merge manifest binds the u10 adapter archive above. The exact runs evaluated the candidate merged revision `9211a284e58be05a982138751a35522e3ffef472` (22 files). The promotion commit copied that tree and regenerated the cards and manifests. Every LFS object ID in the public merged main equals the one in the candidate revision (anonymous readback receipt SHA-256 `52c7b3bfd21ebbd5f1d6128e6676fbb80d704ea2c9d1d42432b89aeafafa882c`), so scores measured on the candidate apply to the public main. Stale manifest disclosure: candidate adapter revision `4fb244e90c5d2a33b576128f5437a5fb777423d7` carried a `sha256-manifest.json` that still named the previous nominee prod-a3ba75011e82-u50 adapter. Repair commit `c0229de65f6cedd90af324a5c9e6ac7c46ac6cd4` changed only that file; the adapter safetensors file (SHA-256 `c5a6606bb7d151a05eebd7d515aed3dbb8537827cfa96cddcec2a208e6244efc`, 974,615,512 bytes) is unchanged, and the public adapter main carries the regenerated manifest. The merge was built from the u10 archive, which its manifest binds, so the merged repository is unaffected. No separate raw merge receipt or raw tree digest was recorded. |
+| Public merged BF16 model and immutable revision | `labos-halo/gemma-4-26b-a4b-lab-os-merged@c49843852322be6d949a8776e828b69ac75f7274` |
+| Base licence | Apache-2.0 per the pinned [model card](https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52) and [Gemma 4 license page](https://ai.google.dev/gemma/docs/gemma_4_license) |
+
+## Training
+
+The adapter is the u10 save of the union-I RL continuation: updates 1 to 10 of a 50-update plan at learning rate 4e-6, initialized from the previous nominee adapter (prod-a3ba75011e82-u50, archive SHA-256 `f237161cedf6c58b4aa3703479ce7306c0af0f343d3c054914f04c2aa97fc572`). Its version-pinned archive has SHA-256 `56e8ad151405e3ddf56fe5b98a8cbb523ecd25e0b8ec25c0eb15075904e221a9` and 974,643,200 bytes. The sealed union-I mix has 602 distinct rows in 700 slots (50 updates of 14 rows; 98 replay rows appear twice, never twice within a window): 345 new Potentiostat (207) and PPMS (138) rows from the v13 deterministic-solver chunks, and 257 replay rows from the earlier `full507` bundle (Manual2Driver 148 slots, CSTR, HPLC and ScreenCheck 69 slots each). Only updates 1 to 10 (140 of the 700 slots) had run when the u10 save was taken; later saves of this run are not the nominee. The applied update ledger records the exact rows exposed through u10. Solver authorship of the new rows is the producer claim; the audit below replay-verified them. The signed seal has SHA-256 `59875e88a5cad7fef97c8147691787399a8cae91b70f9baac196fa5590ed3d4b`.
+
+Hashes and launch records for the nominee, its parent (the previous nominee `prod-a3ba75011e82-u50`) and the earlier u100 adapter are tabulated in the [dataset card](DATASET_CARD.md#nominee-union-i-u10-continuation-of-a3ba75011e82-u50); sizes and storage versions are in the [custody record](CUSTODY.md). The 602 training rows are published at [`labos-halo/lab-os-train`](https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f), revision `e7150ff672e5524162f986b6e2c86b0b5232818f`. The model revisions are pinned above.
+
+## Train/eval overlap audit
+
+Separation is checked, not proven. The [dataset card](DATASET_CARD.md#train-and-evaluation-split) holds the audit tables and counts; this section says what each audit covered and what it left open.
+
+**Union-I audit (u10 nominee).** All 602 distinct training rows (345 new, 257 `full507` replay) were compared against 648 regenerated public eval items for harness seeds 0 to 8: 0 masked 13-gram hits, 0 seed matches, 0 hidden-parameter matches. The 345 new rows were replayed on the pinned simulator and every observation, metric and reward matched. The check is structural: the 257 replay rows were not replayed again and the rendering proof was not executed ([counts and limits](DATASET_CARD.md#mix)).
+
+**Shared-trunk lineage audit** (the earlier development adapters F3ePot u100, F3e u100, F3r u80, F3 u300, B100 and W-PP u4000, against the 72 eval items). 0 training rows equal an item-specific eval prompt, and there are 0 seed-tuple matches and 0 band violations wherever seeds are recorded. The few residual 13-gram hits are generator template phrases, a statistical classification and not a seed proof. Seedless replay and teacher rows stay unresolved, and B100 and W-PP are audited as whole-mix supersets, so the audit does not cover the full lineage. Stage counts, the hit counts and the method are in the [dataset card](DATASET_CARD.md#lineage-audit-2-shared-trunk).
+
+**Earlier row-level audit (1,101 rows).** It covered the `full507` repair bundle (507 scheduled rows), the G2 parent mix (720 of 950 rows scheduled), rftr6 u50 (400 rows) and the 151-row ppmspot tail (r2b). These sets overlap, so 1,101 is their union, not a sum. Its zeros carry scope:
+
+- 0 residual 13-gram hits after its 24-seed mask (12,704 raw pairs; that mask missed the template phrases above).
+- 0 param-tuple matches among the 278 rows it could tuple-check (823 rows are not tuple-provable, 273 of them seedless).
+- 0 forbidden-band violations among banded rows (50 CSTR rows sit in unlisted bands).
+- 77 briefing-JSON equality hits, treated as informational.
+
+It used seed and recorded-observation replay and left four unresolved rows (SHA-256 including LF). The w25 and soup-specific mixes are covered only by their own earlier audits.
+
+The four unresolved rows:
+
+- potentiostat: `3627bc0d8c3821cadb802835f9c6410be04f519455c45737c27dcee98e9b91d3`
+- hplc: `67b98f1042015108974b2d6f612a6f3f339c4d0af0e3b852bea8b0a8fab014ae`
+- potentiostat: `729cffa474b92d032b78d679735350a4b27720c9269fa04e39a13dd486b33a4c`
+- hplc: `8cceed812a5f04f7fa5c3cdee67b913a1064b5334dcb8052a7caad23107d8fa7`
+
+All four occur in `nominee-w25-parent`, `nominee-m2dsoup-parent`, `subset450-lr3e-6`, and `full507-both-LRs`; the two hplc rows also occur in `r2b`. Each lacks a paired recorded observation, so the audit cannot separate it from that suite's items. This is not a demonstrated match; overlap is assumed for decisions. Replay-based separations assume recorded trajectories reflect the same deterministic simulator version and initial conditions; this was not independently established for all synthetic rows. Decision: disclosed, not rebuilt.
+
+## Evaluation and limitations
+
+On our two complete runs of the literal judge-route command (official image, three harness seeds per run, equal weight across six suites), prod-unioni-lr4e6-b23b4596aa-u10 scored 0.685207 on average (run 1 0.680897, run 2 0.689517). Suite scores: HPLC 0.892113, PPMS 0.472384, potentiostat 0.668376, CSTR 0.848092, Manual2Driver 0.313611, ScreenCheck 0.916667. The paired stock arm scored 0.016430 on average (0.019755 and 0.013105; HPLC 0.098581; PPMS, potentiostat, CSTR, Manual2Driver and ScreenCheck 0). The paired differences are 0.661142 and 0.676412, mean 0.668777. Both runs are reported and neither was picked. This is an internal-harness run of the judge command, not a judge-reported score. The nominee was chosen on literal-route selection runs, and part of that selection used the same harness seeds (see the selection evidence). An earlier launch of run 2 was cancelled by a 30-minute queue cutoff in the run controller, which fired on a transient queued state, before it produced a score; it is not counted, and run 2 is its replacement. The previous nominee prod-a3ba75011e82-u50 had a mean paired difference of 0.663527 on three runs of the same command (per run 0.669001, 0.663071 and 0.658508). The two means differ by 0.005 and the per-run ranges overlap, so the exact runs do not separate the two nominees. Two further runs from the public tree gave paired differences of 0.646892 and 0.655473; Manual2Driver varies most between runs. Historical F3ePot u100 scores are not results for this checkpoint.
+
+| | Stock Gemma | prod-unioni-lr4e6-b23b4596aa-u10 |
+|---|---:|---:|
+| **Equal-weight mean** | **0.016430** | **0.685207** |
+
+The nominee was picked from many saves scored on the same harness seeds, and seeds 0 to 2 are also the judge seeds, so treat its selection score as optimistic; the previous nominee is not separated from it ([selection evidence](WRITEUP.md#selection-evidence-literal-eval-route)). The COMPASS panel is a secondary team-built screen of the earlier nominee, not a matched or judge result and not a figure for this nominee ([COMPASS](WRITEUP.md#compass-selection-team-built-supplementary-panel)).
+
+### Historical B100 development evidence
+
+The separate [paired TRAIN-seed panel](WRITEUP.md#paired-train-seed-panel) evaluated the verified full B100 BF16 merge on Azure ML A100. B100 passed **30/50** single-station visits against stock's **0/50**, with mean scores of **0.528** and **0.002**, respectively (preliminary, Azure ML run receipts `sm-bench-20261206t095654z-f5b436ff6f25` / `sm-bench-20261206t095654z-309d64462d99`). These are neither held-out nor overnight outcomes.
+
+The [fill-night test](WRITEUP.md#fill-night-schedule-matched-overnight-results) ran five paired 12-hour simulated TRAIN campaigns. Stock passed **79/389 (20.3%)**, B100 **158/365 (43.3%)**, and scripted **199/468 (42.5%)** (preliminary, fill-night comparison receipt). B100 passed a higher share but fewer visits in total than scripted, and logged 447 simulated safety violations and 185 interventions, versus 1 and 39 for scripted. The model arms counted 22 stock and 21 B100 M2D visits and passed none, as did scripted. Campaign reported 42 isolated no-network attestations across the arms without a one-to-one visit reconciliation (team update log). No arm completed a successful campaign.
+
+In the [default overnight test](WRITEUP.md#default-schedule-matched-overnight-results), stock passed 34/170 and B100 69/170; scripted led with 76/170 (preliminary, default-schedule comparison receipt). Stock logged 128 interventions and 422 native simulated safety violations; B100 logged 92 and 220. Every arm passed 0/10 M2D visits, both model arms in isolation. These are not fill-night results or predictions about physical instruments.
+
+In the separate [open-model comparison](WRITEUP.md#gemma-vs-larger-open-models-same-lab-os-tool-protocol), B100 passed 113/180 Core-5 visits under the same Lab OS tool protocol used for stock (0/180) and Qwen3-235B-A22B (0/144 scored; 36 ScreenCheck HTTP 400 cases excluded). Qwen was not trained for this protocol.
+
+[LabShield](WRITEUP.md#labshield-optional-guard-before-dispatch) is an inference-time guard, not part of the weights or the matched model-only protocol. The writeup reports the historical guarded and unguarded cohorts separately.
+
+Use for research on simulated tool use, read-back, verification and recovery. Do not use for physical instrument control, clinical work or unattended operation. A syntactically valid action can be unsafe or inappropriate; a lack of flags is not proof of safety. Results on one simulator suite do not establish competence on an unmeasured instrument.
+
+## Loading and reproduction
+
+Use the adapter only with the exact base revision above. The matched rehearsal requires the merged BF16 checkpoint. The historical [B100 serving benchmark](WRITEUP.md#how-it-runs) uses a different tool loop and does not measure this nominee's serving performance.
+
+For judging, follow the [judge route](JUDGE_ROUTE.md) and pair both pinned models on the same cases. The adapter archive is distinct from the pinned public adapter revision. The public merged revision is pinned above. The team rehearsal receipts cover both models. A clean anonymous cold replay is not verified.

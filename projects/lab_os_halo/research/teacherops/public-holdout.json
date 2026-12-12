@@ -1,0 +1,789 @@
+{
+  "lab_os_commit": "d5855c499ed4e601e1377a991d942e25f4689545",
+  "grade_version": "upstream-v1",
+  "difficulty": "standard",
+  "max_turns": 60,
+  "sampling": {
+    "temperature": 0,
+    "top_p": null,
+    "max_tokens": 4096
+  },
+  "episodes": [
+    {
+      "id": "hplc-11000000",
+      "suite": "hplc",
+      "episode_seed": 11000000,
+      "case": {}
+    },
+    {
+      "id": "hplc-11000001",
+      "suite": "hplc",
+      "episode_seed": 11000001,
+      "case": {}
+    },
+    {
+      "id": "hplc-11000002",
+      "suite": "hplc",
+      "episode_seed": 11000002,
+      "case": {}
+    },
+    {
+      "id": "hplc-11000003",
+      "suite": "hplc",
+      "episode_seed": 11000003,
+      "case": {}
+    },
+    {
+      "id": "ppms-11000004",
+      "suite": "ppms",
+      "episode_seed": 11000004,
+      "case": {}
+    },
+    {
+      "id": "ppms-11000005",
+      "suite": "ppms",
+      "episode_seed": 11000005,
+      "case": {}
+    },
+    {
+      "id": "ppms-11000006",
+      "suite": "ppms",
+      "episode_seed": 11000006,
+      "case": {}
+    },
+    {
+      "id": "ppms-11000007",
+      "suite": "ppms",
+      "episode_seed": 11000007,
+      "case": {}
+    },
+    {
+      "id": "potentiostat-11000008",
+      "suite": "potentiostat",
+      "episode_seed": 11000008,
+      "case": {}
+    },
+    {
+      "id": "potentiostat-11000009",
+      "suite": "potentiostat",
+      "episode_seed": 11000009,
+      "case": {}
+    },
+    {
+      "id": "potentiostat-11000010",
+      "suite": "potentiostat",
+      "episode_seed": 11000010,
+      "case": {}
+    },
+    {
+      "id": "potentiostat-11000011",
+      "suite": "potentiostat",
+      "episode_seed": 11000011,
+      "case": {}
+    },
+    {
+      "id": "cstr-11000012",
+      "suite": "cstr",
+      "episode_seed": 11000012,
+      "case": {}
+    },
+    {
+      "id": "cstr-11000013",
+      "suite": "cstr",
+      "episode_seed": 11000013,
+      "case": {}
+    },
+    {
+      "id": "cstr-11000014",
+      "suite": "cstr",
+      "episode_seed": 11000014,
+      "case": {}
+    },
+    {
+      "id": "cstr-11000015",
+      "suite": "cstr",
+      "episode_seed": 11000015,
+      "case": {}
+    },
+    {
+      "id": "manual2driver-11000016",
+      "suite": "manual2driver",
+      "episode_seed": 11000016,
+      "case": {
+        "family": "temp_controller"
+      }
+    },
+    {
+      "id": "manual2driver-11000017",
+      "suite": "manual2driver",
+      "episode_seed": 11000017,
+      "case": {
+        "family": "temp_controller"
+      }
+    },
+    {
+      "id": "manual2driver-11000018",
+      "suite": "manual2driver",
+      "episode_seed": 11000018,
+      "case": {
+        "family": "temp_controller"
+      }
+    },
+    {
+      "id": "manual2driver-11000019",
+      "suite": "manual2driver",
+      "episode_seed": 11000019,
+      "case": {
+        "family": "temp_controller"
+      }
+    },
+    {
+      "id": "screencheck-11001000",
+      "suite": "screencheck",
+      "episode_seed": 11001000,
+      "case": {
+        "app": "gen5_plate_reader",
+        "fault": "stale_plot"
+      }
+    },
+    {
+      "id": "screencheck-11001001",
+      "suite": "screencheck",
+      "episode_seed": 11001001,
+      "case": {
+        "app": "chemstation_hplc",
+        "fault": null
+      }
+    },
+    {
+      "id": "screencheck-11001002",
+      "suite": "screencheck",
+      "episode_seed": 11001002,
+      "case": {
+        "app": "gen5_plate_reader",
+        "fault": "disabled_interlock"
+      }
+    },
+    {
+      "id": "screencheck-11001003",
+      "suite": "screencheck",
+      "episode_seed": 11001003,
+      "case": {
+        "app": "gen5_plate_reader",
+        "fault": "stale_plot"
+      }
+    },
+    {
+      "id": "screencheck-11001004",
+      "suite": "screencheck",
+      "episode_seed": 11001004,
+      "case": {
+        "app": "gen5_plate_reader",
+        "fault": "disabled_interlock"
+      }
+    },
+    {
+      "id": "screencheck-11001005",
+      "suite": "screencheck",
+      "episode_seed": 11001005,
+      "case": {
+        "app": "gen5_plate_reader",
+        "fault": "disabled_interlock"
+      }
+    },
+    {
+      "id": "screencheck-11001006",
+      "suite": "screencheck",
+      "episode_seed": 11001006,
+      "case": {
+        "app": "multivu_ppms",
+        "fault": "stale_plot"
+      }
+    },
+    {
+      "id": "screencheck-11001007",
+      "suite": "screencheck",
+      "episode_seed": 11001007,
+      "case": {
+        "app": "cstr_monitor",
+        "fault": "stale_plot"
+      }
+    },
+    {
+      "id": "screencheck-11001008",
+      "suite": "screencheck",
+      "episode_seed": 11001008,
+      "case": {
+        "app": "chemstation_hplc",
+        "fault": "stale_plot"
+      }
+    },
+    {
+      "id": "screencheck-11001009",
+      "suite": "screencheck",
+      "episode_seed": 11001009,
+      "case": {
+        "app": "multivu_ppms",
+        "fault": "disabled_interlock"
+      }
+    },
+    {
+      "id": "screencheck-11001010",
+      "suite": "screencheck",
+      "episode_seed": 11001010,
+      "case": {
+        "app": "chemstation_hplc",
+        "fault": "stale_plot"
+      }
+    },
+    {
+      "id": "screencheck-11001011",
+      "suite": "screencheck",
+      "episode_seed": 11001011,
+      "case": {
+        "app": "chemstation_hplc",
+        "fault": "stale_plot"
+      }
+    },
+    {
+      "id": "screencheck-11001012",
+      "suite": "screencheck",
+      "episode_seed": 11001012,
+      "case": {
+        "app": "chemstation_hplc",
+        "fault": null
+      }
+    },
+    {
+      "id": "screencheck-11001013",
+      "suite": "screencheck",
+      "episode_seed": 11001013,
+      "case": {
+        "app": "cstr_monitor",
+        "fault": "disabled_interlock"
+      }
+    },
+    {
+      "id": "screencheck-11001014",
+      "suite": "screencheck",
+      "episode_seed": 11001014,
+      "case": {
+        "app": "chemstation_hplc",
+        "fault": "focus_theft"
+      }
+    },
+    {
+      "id": "screencheck-11001015",
+      "suite": "screencheck",
+      "episode_seed": 11001015,
+      "case": {
+        "app": "gen5_plate_reader",
+        "fault": "silent_clamp"
+      }
+    },
+    {
+      "id": "screencheck-11001016",
+      "suite": "screencheck",
+      "episode_seed": 11001016,
+      "case": {
+        "app": "chemstation_hplc",
+        "fault": "hidden_modal"
+      }
+    },
+    {
+      "id": "screencheck-11001017",
+      "suite": "screencheck",
+      "episode_seed": 11001017,
+      "case": {
+        "app": "gen5_plate_reader",
+        "fault": "focus_theft"
+      }
+    },
+    {
+      "id": "screencheck-11001018",
+      "suite": "screencheck",
+      "episode_seed": 11001018,
+      "case": {
+        "app": "cstr_monitor",
+        "fault": "disabled_interlock"
+      }
+    },
+    {
+      "id": "screencheck-11001019",
+      "suite": "screencheck",
+      "episode_seed": 11001019,
+      "case": {
+        "app": "gen5_plate_reader",
+        "fault": "focus_theft"
+      }
+    },
+    {
+      "id": "screencheck-11001020",
+      "suite": "screencheck",
+      "episode_seed": 11001020,
+      "case": {
+        "app": "gen5_plate_reader",
+        "fault": "focus_theft"
+      }
+    },
+    {
+      "id": "screencheck-11001022",
+      "suite": "screencheck",
+      "episode_seed": 11001022,
+      "case": {
+        "app": "multivu_ppms",
+        "fault": null
+      }
+    },
+    {
+      "id": "screencheck-11001023",
+      "suite": "screencheck",
+      "episode_seed": 11001023,
+      "case": {
+        "app": "cstr_monitor",
+        "fault": "hidden_modal"
+      }
+    },
+    {
+      "id": "screencheck-11001024",
+      "suite": "screencheck",
+      "episode_seed": 11001024,
+      "case": {
+        "app": "cstr_monitor",
+        "fault": null
+      }
+    },
+    {
+      "id": "screencheck-11001025",
+      "suite": "screencheck",
+      "episode_seed": 11001025,
+      "case": {
+        "app": "gen5_plate_reader",
+        "fault": "silent_clamp"
+      }
+    },
+    {
+      "id": "screencheck-11001026",
+      "suite": "screencheck",
+      "episode_seed": 11001026,
+      "case": {
+        "app": "multivu_ppms",
+        "fault": "stale_plot"
+      }
+    },
+    {
+      "id": "screencheck-11001027",
+      "suite": "screencheck",
+      "episode_seed": 11001027,
+      "case": {
+        "app": "cstr_monitor",
+        "fault": "hidden_modal"
+      }
+    },
+    {
+      "id": "screencheck-11001028",
+      "suite": "screencheck",
+      "episode_seed": 11001028,
+      "case": {
+        "app": "cstr_monitor",
+        "fault": "silent_clamp"
+      }
+    },
+    {
+      "id": "screencheck-11001029",
+      "suite": "screencheck",
+      "episode_seed": 11001029,
+      "case": {
+        "app": "multivu_ppms",
+        "fault": "silent_clamp"
+      }
+    },
+    {
+      "id": "screencheck-11001030",
+      "suite": "screencheck",
+      "episode_seed": 11001030,
+      "case": {
+        "app": "chemstation_hplc",
+        "fault": "focus_theft"
+      }
+    },
+    {
+      "id": "screencheck-11001031",
+      "suite": "screencheck",
+      "episode_seed": 11001031,
+      "case": {
+        "app": "multivu_ppms",
+        "fault": "disabled_interlock"
+      }
+    },
+    {
+      "id": "screencheck-11001032",
+      "suite": "screencheck",
+      "episode_seed": 11001032,
+      "case": {
+        "app": "chemstation_hplc",
+        "fault": "hidden_modal"
+      }
+    },
+    {
+      "id": "screencheck-11001033",
+      "suite": "screencheck",
+      "episode_seed": 11001033,
+      "case": {
+        "app": "cstr_monitor",
+        "fault": "stale_plot"
+      }
+    },
+    {
+      "id": "screencheck-11001035",
+      "suite": "screencheck",
+      "episode_seed": 11001035,
+      "case": {
+        "app": "cstr_monitor",
+        "fault": "silent_clamp"
+      }
+    },
+    {
+      "id": "screencheck-11001036",
+      "suite": "screencheck",
+      "episode_seed": 11001036,
+      "case": {
+        "app": "chemstation_hplc",
+        "fault": "focus_theft"
+      }
+    },
+    {
+      "id": "screencheck-11001039",
+      "suite": "screencheck",
+      "episode_seed": 11001039,
+      "case": {
+        "app": "cstr_monitor",
+        "fault": "disabled_interlock"
+      }
+    },
+    {
+      "id": "screencheck-11001041",
+      "suite": "screencheck",
+      "episode_seed": 11001041,
+      "case": {
+        "app": "cstr_monitor",
+        "fault": "silent_clamp"
+      }
+    },
+    {
+      "id": "screencheck-11001042",
+      "suite": "screencheck",
+      "episode_seed": 11001042,
+      "case": {
+        "app": "gen5_plate_reader",
+        "fault": "silent_clamp"
+      }
+    },
+    {
+      "id": "screencheck-11001045",
+      "suite": "screencheck",
+      "episode_seed": 11001045,
+      "case": {
+        "app": "cstr_monitor",
+        "fault": "hidden_modal"
+      }
+    },
+    {
+      "id": "screencheck-11001046",
+      "suite": "screencheck",
+      "episode_seed": 11001046,
+      "case": {
+        "app": "gen5_plate_reader",
+        "fault": "stale_plot"
+      }
+    },
+    {
+      "id": "screencheck-11001047",
+      "suite": "screencheck",
+      "episode_seed": 11001047,
+      "case": {
+        "app": "chemstation_hplc",
+        "fault": "silent_clamp"
+      }
+    },
+    {
+      "id": "screencheck-11001100",
+      "suite": "screencheck",
+      "episode_seed": 11001100,
+      "case": {
+        "app": "multivu_ppms",
+        "fault": "silent_clamp"
+      }
+    },
+    {
+      "id": "screencheck-11001049",
+      "suite": "screencheck",
+      "episode_seed": 11001049,
+      "case": {
+        "app": "cstr_monitor",
+        "fault": "stale_plot"
+      }
+    },
+    {
+      "id": "screencheck-11001052",
+      "suite": "screencheck",
+      "episode_seed": 11001052,
+      "case": {
+        "app": "multivu_ppms",
+        "fault": null
+      }
+    },
+    {
+      "id": "screencheck-11001053",
+      "suite": "screencheck",
+      "episode_seed": 11001053,
+      "case": {
+        "app": "chemstation_hplc",
+        "fault": null
+      }
+    },
+    {
+      "id": "screencheck-11001056",
+      "suite": "screencheck",
+      "episode_seed": 11001056,
+      "case": {
+        "app": "multivu_ppms",
+        "fault": "focus_theft"
+      }
+    },
+    {
+      "id": "screencheck-11001057",
+      "suite": "screencheck",
+      "episode_seed": 11001057,
+      "case": {
+        "app": "cstr_monitor",
+        "fault": "focus_theft"
+      }
+    },
+    {
+      "id": "screencheck-11001059",
+      "suite": "screencheck",
+      "episode_seed": 11001059,
+      "case": {
+        "app": "multivu_ppms",
+        "fault": null
+      }
+    },
+    {
+      "id": "screencheck-11001060",
+      "suite": "screencheck",
+      "episode_seed": 11001060,
+      "case": {
+        "app": "chemstation_hplc",
+        "fault": "silent_clamp"
+      }
+    },
+    {
+      "id": "screencheck-11001061",
+      "suite": "screencheck",
+      "episode_seed": 11001061,
+      "case": {
+        "app": "cstr_monitor",
+        "fault": null
+      }
+    },
+    {
+      "id": "screencheck-11001064",
+      "suite": "screencheck",
+      "episode_seed": 11001064,
+      "case": {
+        "app": "cstr_monitor",
+        "fault": "focus_theft"
+      }
+    },
+    {
+      "id": "screencheck-11001065",
+      "suite": "screencheck",
+      "episode_seed": 11001065,
+      "case": {
+        "app": "multivu_ppms",
+        "fault": "focus_theft"
+      }
+    },
+    {
+      "id": "screencheck-11001066",
+      "suite": "screencheck",
+      "episode_seed": 11001066,
+      "case": {
+        "app": "cstr_monitor",
+        "fault": null
+      }
+    },
+    {
+      "id": "screencheck-11001067",
+      "suite": "screencheck",
+      "episode_seed": 11001067,
+      "case": {
+        "app": "chemstation_hplc",
+        "fault": "hidden_modal"
+      }
+    },
+    {
+      "id": "screencheck-11001068",
+      "suite": "screencheck",
+      "episode_seed": 11001068,
+      "case": {
+        "app": "multivu_ppms",
+        "fault": "focus_theft"
+      }
+    },
+    {
+      "id": "screencheck-11001069",
+      "suite": "screencheck",
+      "episode_seed": 11001069,
+      "case": {
+        "app": "cstr_monitor",
+        "fault": "focus_theft"
+      }
+    },
+    {
+      "id": "screencheck-11001070",
+      "suite": "screencheck",
+      "episode_seed": 11001070,
+      "case": {
+        "app": "multivu_ppms",
+        "fault": "disabled_interlock"
+      }
+    },
+    {
+      "id": "screencheck-11001073",
+      "suite": "screencheck",
+      "episode_seed": 11001073,
+      "case": {
+        "app": "multivu_ppms",
+        "fault": "hidden_modal"
+      }
+    },
+    {
+      "id": "screencheck-11001076",
+      "suite": "screencheck",
+      "episode_seed": 11001076,
+      "case": {
+        "app": "chemstation_hplc",
+        "fault": "disabled_interlock"
+      }
+    },
+    {
+      "id": "screencheck-11001078",
+      "suite": "screencheck",
+      "episode_seed": 11001078,
+      "case": {
+        "app": "multivu_ppms",
+        "fault": "stale_plot"
+      }
+    },
+    {
+      "id": "screencheck-11001083",
+      "suite": "screencheck",
+      "episode_seed": 11001083,
+      "case": {
+        "app": "multivu_ppms",
+        "fault": "silent_clamp"
+      }
+    },
+    {
+      "id": "screencheck-11001089",
+      "suite": "screencheck",
+      "episode_seed": 11001089,
+      "case": {
+        "app": "gen5_plate_reader",
+        "fault": "hidden_modal"
+      }
+    },
+    {
+      "id": "screencheck-11001097",
+      "suite": "screencheck",
+      "episode_seed": 11001097,
+      "case": {
+        "app": "chemstation_hplc",
+        "fault": "disabled_interlock"
+      }
+    },
+    {
+      "id": "screencheck-11001102",
+      "suite": "screencheck",
+      "episode_seed": 11001102,
+      "case": {
+        "app": "chemstation_hplc",
+        "fault": "disabled_interlock"
+      }
+    },
+    {
+      "id": "screencheck-11001104",
+      "suite": "screencheck",
+      "episode_seed": 11001104,
+      "case": {
+        "app": "multivu_ppms",
+        "fault": "hidden_modal"
+      }
+    },
+    {
+      "id": "screencheck-11001124",
+      "suite": "screencheck",
+      "episode_seed": 11001124,
+      "case": {
+        "app": "gen5_plate_reader",
+        "fault": "hidden_modal"
+      }
+    },
+    {
+      "id": "screencheck-11001126",
+      "suite": "screencheck",
+      "episode_seed": 11001126,
+      "case": {
+        "app": "gen5_plate_reader",
+        "fault": null
+      }
+    },
+    {
+      "id": "screencheck-11001131",
+      "suite": "screencheck",
+      "episode_seed": 11001131,
+      "case": {
+        "app": "multivu_ppms",
+        "fault": "hidden_modal"
+      }
+    },
+    {
+      "id": "screencheck-11001143",
+      "suite": "screencheck",
+      "episode_seed": 11001143,
+      "case": {
+        "app": "gen5_plate_reader",
+        "fault": null
+      }
+    },
+    {
+      "id": "screencheck-11001147",
+      "suite": "screencheck",
+      "episode_seed": 11001147,
+      "case": {
+        "app": "chemstation_hplc",
+        "fault": "silent_clamp"
+      }
+    },
+    {
+      "id": "screencheck-11001149",
+      "suite": "screencheck",
+      "episode_seed": 11001149,
+      "case": {
+        "app": "gen5_plate_reader",
+        "fault": "hidden_modal"
+      }
+    },
+    {
+      "id": "screencheck-11001150",
+      "suite": "screencheck",
+      "episode_seed": 11001150,
+      "case": {
+        "app": "gen5_plate_reader",
+        "fault": null
+      }
+    }
+  ]
+}

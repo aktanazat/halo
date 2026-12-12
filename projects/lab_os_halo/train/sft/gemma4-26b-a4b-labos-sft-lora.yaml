@@ -1,0 +1,43 @@
+# PROPOSED ONLY. Do not launch before the data, template, loss-mask and holdout gates pass.
+# Derived from Halo examples/sft/gemma4/gemma4-26b-a4b-ultrachat-ep.yaml.
+# torchrun --nproc_per_node=8 scripts/training/sft.py <this-file>
+model_name_or_path: google/gemma-4-26B-A4B-it
+moe_balancing: none
+
+dataset:
+- /absolute/path/to/SFTTraces/data/train.jsonl
+conversation_field: prompt
+tools_field: tools
+test_size: 0.01
+train_on_completions_only: true
+
+expert_parallel_size: 8
+fp32_experts: true
+attn_implementation: sdpa
+packing: true
+max_length: 40960
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+num_train_epochs: 1.0
+learning_rate: 1.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 0.03
+save_steps: 1000
+eval_strategy: steps
+eval_steps: 300
+save_total_limit: 1
+save_only_model: true
+output_dir: checkpoints/gemma4-26b-a4b-labos-sft-lora
+logging_steps: 1
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2
+use_peft: true
+lora_r: 64
+lora_alpha: 64
+use_rslora: true
+lora_dropout: 0.05
+# Default PEFT Gemma 4 targets q_proj/v_proj; no expert adapter is implied.
+assistant_message_template: "<|turn>model\n"
+pad_token: <pad>

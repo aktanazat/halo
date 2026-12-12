@@ -1,0 +1,8 @@
+# Candidate read-only MT-SICS mapping. Confirm I4, S, serial framing and grams in the vendor manual.
+identity_query = "I4"
+terminator = "\r\n"
+
+[channels.net_mass_g]
+query = "S"
+reply = 'S +S +(?P<value>[+-]?\d+(?:\.\d+)?) +g'
+unit = "g"

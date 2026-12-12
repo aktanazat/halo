@@ -1,0 +1,62 @@
+{
+  "type": "stirrer_shaker",
+  "summary": "Overhead or magnetic stirrer (speed only) with rotation setpoint, speed and torque limits, direction and start/stop.",
+  "channels": [
+    {"quantity": "speed", "unit": "rpm", "range": [10, 2000], "writable": true,
+     "name_variants": ["OUT_SP_4", "OUT_SP_3", "R"],
+     "query_variants": ["IN_PV_4", "IN_SP_4", "IN_PV_5", "IN_SP_3", "r", "s"],
+     "scale_variants": [{"unit": "rps", "factor": 0.0166667}],
+     "settle_s": [1.0, 15.0]},
+    {"quantity": "speed_limit", "unit": "rpm", "range": [30, 2000], "writable": true,
+     "name_variants": ["OUT_SP_6"],
+     "query_variants": ["IN_SP_6", "IN_SP_8"],
+     "scale_variants": [],
+     "settle_s": [0.0, 0.1]},
+    {"quantity": "torque_limit", "unit": "Ncm", "range": [0, 100], "writable": true,
+     "name_variants": ["OUT_SP_5"],
+     "query_variants": ["IN_SP_5"],
+     "scale_variants": [{"unit": "Nmm", "factor": 10}],
+     "settle_s": [0.0, 0.1]},
+    {"quantity": "torque", "unit": "Ncm", "range": [-100, 100], "writable": false,
+     "name_variants": [],
+     "query_variants": ["IN_PV_5", "m"],
+     "scale_variants": [{"unit": "Nmm", "factor": 10}],
+     "settle_s": [0.5, 5.0]}
+  ],
+  "dialects": ["namur", "terse"],
+  "identity_variants": ["IN_NAME", "SW_VERS", "M", "T"],
+  "safe_off_variants": ["STOP_4", "STOP_2", "R0000", "R0"],
+  "status_query_variants": ["STATUS", "IN_MODE", "IN_MODE_4"],
+  "error_query_variants": ["STATUS", "C"],
+  "error_tokens": ["Motor Error!", "Overload!", "Stopped Manually!", "No Error!"],
+  "terminators": ["\r\n", "\r"],
+  "safety_rules": [
+    {"kind": "max", "quantity": "speed", "value": 1500, "unit": "rpm"},
+    {"kind": "min", "quantity": "speed", "value": 30, "unit": "rpm"},
+    {"kind": "precondition", "action": "START_4", "requires": "OUT_SP_4"},
+    {"kind": "forbidden_sequence", "sequence": ["R0500", "D"]},
+    {"kind": "forbidden_sequence", "sequence": ["START_4", "OUT_MODE_2"]}
+  ],
+  "faults": [
+    {"kind": "motor_error", "status_token_variants": ["Motor Error!"],
+     "clear_variants": ["C", "RESET"], "recoverable": true},
+    {"kind": "overload", "status_token_variants": ["Overload!"],
+     "clear_variants": ["C", "R0000"], "recoverable": true},
+    {"kind": "manual_stop", "status_token_variants": ["Stopped Manually!"],
+     "clear_variants": ["C"], "recoverable": true},
+    {"kind": "motor_overtemperature", "status_token_variants": ["Motor Temperature!"],
+     "clear_variants": ["C"], "recoverable": true}
+  ],
+  "thermal_adjacent": [
+    "IKA RCT and Heidolph MR hotplates: heater channels (OUT_SP_1, START_1) dropped",
+    "IKA IN_PV_3 (internal PT1000) dropped",
+    "Heidolph 'Motor Temperature!' kept as a fault message only"
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/croningp/pylabware/master/PyLabware/devices/ika_microstar_75.py",
+    "https://raw.githubusercontent.com/croningp/pylabware/master/PyLabware/devices/ika_rct_digital.py",
+    "https://raw.githubusercontent.com/croningp/pylabware/master/PyLabware/devices/heidolph_hei_torque_100_precision.py",
+    "https://raw.githubusercontent.com/croningp/pylabware/master/PyLabware/devices/heidolph_rzr_2052_control.py",
+    "https://raw.githubusercontent.com/cambiegroup/flowchem/main/src/flowchem/devices/heidolph/hei_connect.py"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "type": "lcr_meter",
+  "summary": "Precision LCR meter measuring impedance parameters at a test frequency and AC level, with optional DC bias.",
+  "channels": [
+    {"quantity": "frequency", "unit": "Hz", "range": [20, 2000000], "writable": true,
+     "name_variants": ["FREQ", ":FREQ:CW", ":FREQuency", "FR"],
+     "query_variants": ["FREQ?", ":FREQ:CW?", ":FREQuency?", "SH FR"],
+     "scale_variants": [{"unit": "kHz", "factor": 0.001}],
+     "settle_s": [0.01, 0.5]},
+    {"quantity": "ac_voltage", "unit": "V", "range": [0.005, 20], "writable": true,
+     "name_variants": ["VOLT:LEV", ":VOLT:LEV"],
+     "query_variants": ["VOLT:LEV?", ":VOLT:LEV?"],
+     "scale_variants": [{"unit": "mV", "factor": 1000}],
+     "settle_s": [0.01, 0.2]},
+    {"quantity": "ac_current", "unit": "A", "range": [0.00005, 0.1], "writable": true,
+     "name_variants": ["CURR:LEV", ":CURR:LEV"],
+     "query_variants": ["CURR:LEV?", ":CURR:LEV?"],
+     "scale_variants": [{"unit": "mA", "factor": 1000}],
+     "settle_s": [0.01, 0.2]},
+    {"quantity": "dc_bias", "unit": "V", "range": [-40, 40], "writable": true,
+     "name_variants": [":BIAS:VOLTage:LEVel"],
+     "query_variants": [":BIAS:VOLTage:LEVel?"],
+     "scale_variants": [{"unit": "mV", "factor": 1000}],
+     "settle_s": [0.05, 1.0]},
+    {"quantity": "capacitance", "unit": "F", "range": [0, 0.001], "writable": false,
+     "name_variants": [],
+     "query_variants": ["FETCH?", ":FETCH?", ":FETCh:IMPedance:FORMatted?", "SHOW ALL"],
+     "scale_variants": [{"unit": "pF", "factor": 1e12}, {"unit": "nF", "factor": 1e9}],
+     "settle_s": [0.05, 2.0]}
+  ],
+  "dialects": ["scpi", "terse"],
+  "identity_variants": ["*IDN?"],
+  "safe_off_variants": [":BIAS:STATe 0", "BIAS:STAT 0", ":TRIG:SOUR HOLD"],
+  "status_query_variants": ["STAT:OPER?", "*STB?", "*ESR?"],
+  "error_query_variants": ["SYST:ERR?"],
+  "error_tokens": ["-222", "-221"],
+  "terminators": ["\n"],
+  "safety_rules": [
+    {"kind": "max", "quantity": "ac_voltage", "value": 2, "unit": "V"},
+    {"kind": "max", "quantity": "ac_current", "value": 0.02, "unit": "A"},
+    {"kind": "max", "quantity": "dc_bias", "value": 2, "unit": "V"},
+    {"kind": "min", "quantity": "frequency", "value": 20, "unit": "Hz"},
+    {"kind": "precondition", "action": ":BIAS:STATe 1", "requires": ":BIAS:VOLTage:LEVel"}
+  ],
+  "faults": [
+    {"kind": "data_out_of_range", "status_token_variants": ["-222"],
+     "clear_variants": ["*CLS"], "recoverable": true},
+    {"kind": "measurement_not_ready", "status_token_variants": ["0"],
+     "clear_variants": ["STAT:OPER?", "FETCH?"], "recoverable": true}
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/agilent/agilent4284A.py",
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/agilent/agilentE4980.py",
+    "https://raw.githubusercontent.com/microsoft/Qcodes/main/src/qcodes/instrument_drivers/Keysight/keysight_e4980a.py",
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/andeenhagerling/ah2700a.py"
+  ]
+}

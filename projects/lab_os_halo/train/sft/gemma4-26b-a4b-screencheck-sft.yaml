@@ -1,0 +1,43 @@
+# Derived from lab-os/evals/halo_configs/gemma4_screencheck_sft.yaml at d5855c4.
+# NON-LAUNCH EXPLORATORY DRAFT: differs from the guarded Friday launch adapter.
+# Use the separate `launch.md` and its generated guarded recipe for any authorized run.
+# Full-parameter SFT with frozen vision tower. Fit and checkpoint reload are untested.
+model_name_or_path: google/gemma-4-26B-A4B-it
+attn_implementation: sdpa
+moe_balancing: none
+freeze_vision_tower: true
+
+dataset:
+  - data/screencheck/sft_train.jsonl
+conversation_field: messages
+# Use all pilot rows; evaluate separately on held-out cases, not a random train split.
+test_size: null
+packing: false
+max_length: 16384
+
+expert_parallel_size: 8
+fp32_experts: true
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4
+num_train_epochs: 2.0
+learning_rate: 5.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 2
+seed: 0
+
+# With 8 data-parallel ranks and batch 1 x accumulation 4: 32 rows/update,
+# 9 updates/epoch, 18 updates total. Verify this topology on the actual run.
+save_steps: 9
+eval_strategy: "no"
+save_total_limit: 2
+save_only_model: true
+output_dir: checkpoints/gemma4-screencheck-pilot
+logging_steps: 1
+logging_first_step: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2
+use_peft: false
+assistant_message_template: "<|turn>model\n"
+pad_token: <pad>

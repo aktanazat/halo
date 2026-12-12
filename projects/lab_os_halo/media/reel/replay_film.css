@@ -1,0 +1,42 @@
+/* Film layout for the replay page. Loaded by capture_replay.py on top of styles.css.
+   The viewport is 1920x1080 and one CSS pixel is one video pixel, so these sizes are final.
+   Colours follow the site contract: zinc neutrals, teal accent, sentence case at weight 600. */
+body.film { height: 1080px; overflow: hidden; }
+.film .shell { width: 1680px; padding-top: 180px; }
+.film .header, .film .intro, .film footer { display: none; }
+
+.film .readouts { margin-bottom: 20px; }
+.film .readout { padding: 16px 24px; }
+.film .readout-label { font-size: 22px; margin-bottom: 6px; }
+.film .readout-value { font-size: 36px; }
+.film .readout-unit { font-size: 22px; margin-left: 8px; }
+
+.film .panel { height: 548px; }
+.film .panel-head { padding: 20px 26px 0; }
+.film h2 { font-size: 28px; }
+.film .panel-head p { margin-top: 4px; font-size: 22px; }
+.film .visual-value { font-size: 28px; }
+.film .flow-stopped { margin-left: 14px; font-size: 22px; }
+.film .visual-body { height: 440px; padding: 12px 26px 20px; }
+.film .visual-body svg text { font-size: 19px; }
+
+.film .manual-row { padding: 14px 4px; font-size: 24px; }
+.film .manual-row.heading { font-size: 22px; }
+
+.film .step-count { font-size: 22px; }
+.film .call-list { padding: 18px 16px; gap: 8px; }
+.film .call { height: 66px; padding: 0 16px; gap: 16px; }
+.film .call-number { width: 36px; font-size: 22px; }
+.film .call-name { font-size: 22px; }
+.film .call-status { font-size: 22px; }
+
+/* ScreenCheck is a recorded interface frame; give it the height of the readouts too. */
+.film.screencheck-capture .readouts { display: none; }
+.film.screencheck-capture .panel { height: 684px; }
+.film.screencheck-capture .visual-body { height: 576px; }
+
+.film-title, .film-sub, .film-caption, .film-note { position: absolute; left: 120px; }
+.film-title { top: 44px; font-size: 48px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+.film-sub { top: 108px; font-size: 28px; color: #a1a1aa; }
+.film-caption { top: 906px; font-size: 34px; line-height: 1.2; font-weight: 600; }
+.film-note { top: 914px; left: auto; right: 120px; font-size: 24px; color: #a1a1aa; }

@@ -34,7 +34,7 @@ At the start of every session, also compare this copy's rules with the branch's 
 Ask the participant, in one message, to confirm each line. Wait for a plain yes. If they have not read the Terms, give them the link and stop until they have.
 
 - They were accepted to the Halo Competition and have read the Competition Terms and the README of this branch.
-- They know the cutoff: Dec 10, 11:59 PM CET (10:59 PM UTC). The final code has to be in their public fork before it, and nothing pushed later counts, on GitHub or on HuggingFace.
+- They know the cutoff: Dec 13, 2026, 11:59 PM PT (Dec 14, 07:59 UTC). The final code has to be in their public fork before it, and nothing pushed later counts, on GitHub or on HuggingFace.
 - They installed the `halo-competition` App on the private copy under "Only select repositories" (it copies at most five private repositories per installation), and they know how the work is recorded: the App copies the pushed branches of the private copy about every 30 minutes and sends no reply.
 - They know that the submission is the final code in the public fork with `competition/submission.yaml` and `competition/SUBMISSION.md` filled in, and that public code and a public writeup are conditions for a prize.
 - On a team: they know the team is the owner of the private copy and its collaborators, four people at most, and that everyone who has committed to the copy since `base_commit` counts toward the four.
@@ -215,7 +215,7 @@ Go through this list with the participant, one line at a time, and do the publis
 6. Trajectories are attached with secrets removed, if the track judges them.
 7. The private copy's collaborators are exactly the team.
 8. No secret is in the repository or its history, no file is over 10 MB, and the changed files stay under 100 MB together.
-9. Everything is pushed well before Dec 10, 11:59 PM CET. What counts is when the App first sees the commit, so do not leave the push to the last minutes, and push nothing after the cutoff, on GitHub or on HuggingFace.
+9. Push everything well before Dec 13, 2026, 11:59 PM PT (Dec 14, 07:59 UTC). What counts is when the App sees the commit, so do not leave the push to the last minutes. Push nothing after the cutoff to GitHub or HuggingFace.
 
 ## Where to ask
 

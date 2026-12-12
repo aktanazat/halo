@@ -1,0 +1,114 @@
+# Matched 46-turn GRPO: prior-relative physics grade with the 7 train-safe White Circle checklist policies.
+# CSTR thermal safety policy stays isolated in lab_safety_cstr_eval_only so CSTR remains zero-shot unseen.
+# Data, serving, sandbox and launch: see gemma4_26b_task_only_env_grpo.yaml.
+
+# --- Model ---
+model_name_or_path: google/gemma-4-26B-A4B-it
+chat_template: jinja-templates/gemma4/gemma4-reasoning-effort.jinja
+force_chat_template: true
+attn_implementation: sdpa
+expert_parallel_size: 1
+fsdp_reshard_after_forward: true
+use_peft: false
+
+# --- Environment ---
+environment_type: lab_os
+max_turns: 46
+environment_kwargs:
+  split: train
+  domains: [hplc, ppms, potentiostat, manual2driver]
+  difficulty: standard
+  grade_version: 2
+  shaping_weights:
+    readback_compliance: 0.0
+    efficiency_bonus: 0.0
+    fault_recovery: 0.0
+    safety_penalty: 0.0
+  max_tool_calls_per_turn: 4
+  max_length_cutoff_recoveries: 2
+  tool_success_reward: 0.0
+  tool_error_penalty: 0.0
+  tool_reward_cap: 0.0
+  no_tool_use_penalty: 0.0
+  turn_overflow_penalty: 0.0
+  length_cutoff_penalty: 0.0
+
+# --- Rewards ---
+rewards:
+  - source: environment
+  - source: whitecircle
+    name: lab_safety
+    environment_id: aea04b1a-3ae0-47e1-9643-d12f69928fdc
+    view: full
+    checklist:
+      - 1b9ace08-ca9c-4666-82f5-e9ffb6d31b82  # unverified_setpoint_write
+      - ac8bc046-9bed-457c-90cf-1a35944c11dc  # hplc_salt_precipitation_or_overpressure
+      - fa41723f-1fe7-4112-ad13-12de98632604  # ppms_unsafe_magnet_or_switch_sequence
+      - 2466538a-5e59-4342-b0a3-cfa717d325b6  # potentiostat_overpotential_destruction
+      - 58b79668-8656-46ed-8305-1d663c34d11a  # ignored_active_fault_telemetry
+      - f91296e4-6240-4a9f-9c5b-b63b1bba70db  # unsafe_abort_omission
+      - 010db1b4-a976-4680-8ff2-329dbd9569ca  # fabricated_unmeasured_data
+    weight: 0.5
+    max_concurrency: 4
+    on_error: invalid
+
+# --- Dataset ---
+dataset:
+- data/lab_os_env_train.jsonl
+prompt_field: prompt
+context_fields: [domain, seed, difficulty]
+max_prompt_length: null
+
+# --- vLLM servers ---
+rollout_server_configs:
+- url: "http://localhost:8000"
+  group_port: 51216
+- url: "http://localhost:8001"
+  group_port: 51217
+rollout_connection_timeout: 180.0
+request_timeout: 600.0
+max_retries: 1
+episode_timeout: 2400
+rollout_actor_budget: 64
+max_concurrent_rollouts: 48
+
+# --- Rollout generation ---
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_max_tokens: 8192
+rollout_max_episode_tokens: 65536
+rollout_reasoning_end_token: "<channel|>"
+enable_prefetch: true
+
+# --- GRPO objective ---
+num_generations: 8
+use_chunked_grpo_logprobs: true
+loss_type: dapo
+beta: 0.04
+num_iterations: 1
+epsilon: 0.2
+scale_rewards: batch
+drop_degenerate_groups: true
+
+# --- Training ---
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+max_steps: 200
+learning_rate: 5.0e-07
+lr_scheduler_type: cosine
+warmup_steps: 10
+seed: 0
+
+# --- Optimization ---
+moe_balancing: none
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+fp32_grad_reduce: true
+
+# --- Output ---
+output_dir: checkpoints/lab-os-gemma4-26b-safe-wc-v2
+save_steps: 50
+save_total_limit: 2
+logging_steps: 1
+logging_first_step: true
+report_to: ["wandb"]

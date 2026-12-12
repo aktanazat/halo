@@ -1,0 +1,977 @@
+{
+ "families": 7669,
+ "solved": 3244,
+ "by_type": {
+  "balance": {
+   "families": 308,
+   "solved": 157,
+   "rate": 0.51
+  },
+  "dc_power_supply": {
+   "families": 291,
+   "solved": 136,
+   "rate": 0.467
+  },
+  "digital_multimeter": {
+   "families": 312,
+   "solved": 146,
+   "rate": 0.468
+  },
+  "electrometer": {
+   "families": 325,
+   "solved": 59,
+   "rate": 0.182
+  },
+  "electronic_load": {
+   "families": 324,
+   "solved": 163,
+   "rate": 0.503
+  },
+  "frequency_counter": {
+   "families": 311,
+   "solved": 133,
+   "rate": 0.428
+  },
+  "function_generator": {
+   "families": 305,
+   "solved": 127,
+   "rate": 0.416
+  },
+  "high_voltage_supply": {
+   "families": 287,
+   "solved": 104,
+   "rate": 0.362
+  },
+  "hplc_pump": {
+   "families": 152,
+   "solved": 78,
+   "rate": 0.513
+  },
+  "laser_diode_driver": {
+   "families": 290,
+   "solved": 140,
+   "rate": 0.483
+  },
+  "lcr_meter": {
+   "families": 327,
+   "solved": 101,
+   "rate": 0.309
+  },
+  "lockin_amplifier": {
+   "families": 302,
+   "solved": 158,
+   "rate": 0.523
+  },
+  "magnet_power_supply": {
+   "families": 320,
+   "solved": 143,
+   "rate": 0.447
+  },
+  "mass_flow_controller": {
+   "families": 319,
+   "solved": 102,
+   "rate": 0.32
+  },
+  "motion_controller": {
+   "families": 295,
+   "solved": 154,
+   "rate": 0.522
+  },
+  "optical_power_meter": {
+   "families": 168,
+   "solved": 25,
+   "rate": 0.149
+  },
+  "peristaltic_pump": {
+   "families": 286,
+   "solved": 110,
+   "rate": 0.385
+  },
+  "pressure_controller": {
+   "families": 318,
+   "solved": 143,
+   "rate": 0.45
+  },
+  "rf_signal_generator": {
+   "families": 309,
+   "solved": 96,
+   "rate": 0.311
+  },
+  "shutter_filter_wheel": {
+   "families": 291,
+   "solved": 158,
+   "rate": 0.543
+  },
+  "source_meter": {
+   "families": 303,
+   "solved": 74,
+   "rate": 0.244
+  },
+  "stepper_driver": {
+   "families": 289,
+   "solved": 137,
+   "rate": 0.474
+  },
+  "stirrer_shaker": {
+   "families": 291,
+   "solved": 84,
+   "rate": 0.289
+  },
+  "syringe_pump": {
+   "families": 316,
+   "solved": 158,
+   "rate": 0.5
+  },
+  "vacuum_gauge_controller": {
+   "families": 313,
+   "solved": 159,
+   "rate": 0.508
+  },
+  "valve_controller": {
+   "families": 317,
+   "solved": 199,
+   "rate": 0.628
+  }
+ },
+ "by_dialect": {
+  "colon": {
+   "families": 43,
+   "solved": 21,
+   "rate": 0.488
+  },
+  "keyword": {
+   "families": 44,
+   "solved": 14,
+   "rate": 0.318
+  },
+  "plain": {
+   "families": 7460,
+   "solved": 3146,
+   "rate": 0.422
+  },
+  "sics": {
+   "families": 122,
+   "solved": 63,
+   "rate": 0.516
+  }
+ },
+ "by_quirk": {
+  "Q01": {
+   "families": 1882,
+   "solved": 651,
+   "rate": 0.346
+  },
+  "Q02": {
+   "families": 2821,
+   "solved": 1247,
+   "rate": 0.442
+  },
+  "Q03": {
+   "families": 2334,
+   "solved": 1003,
+   "rate": 0.43
+  },
+  "Q04": {
+   "families": 2360,
+   "solved": 1062,
+   "rate": 0.45
+  },
+  "Q05": {
+   "families": 2345,
+   "solved": 1047,
+   "rate": 0.446
+  },
+  "Q06": {
+   "families": 2417,
+   "solved": 1110,
+   "rate": 0.459
+  },
+  "Q07": {
+   "families": 2279,
+   "solved": 1011,
+   "rate": 0.444
+  },
+  "Q08": {
+   "families": 2721,
+   "solved": 1054,
+   "rate": 0.387
+  },
+  "Q09": {
+   "families": 2321,
+   "solved": 1067,
+   "rate": 0.46
+  },
+  "Q10": {
+   "families": 364,
+   "solved": 158,
+   "rate": 0.434
+  },
+  "Q11": {
+   "families": 2402,
+   "solved": 1039,
+   "rate": 0.433
+  },
+  "Q12": {
+   "families": 2344,
+   "solved": 996,
+   "rate": 0.425
+  },
+  "Q13": {
+   "families": 2863,
+   "solved": 1225,
+   "rate": 0.428
+  },
+  "Q14": {
+   "families": 1009,
+   "solved": 83,
+   "rate": 0.082
+  },
+  "Q15": {
+   "families": 346,
+   "solved": 118,
+   "rate": 0.341
+  },
+  "Q16": {
+   "families": 331,
+   "solved": 48,
+   "rate": 0.145
+  },
+  "Q17": {
+   "families": 330,
+   "solved": 170,
+   "rate": 0.515
+  },
+  "Q18": {
+   "families": 984,
+   "solved": 289,
+   "rate": 0.294
+  },
+  "Q19": {
+   "families": 1575,
+   "solved": 523,
+   "rate": 0.332
+  },
+  "Q20": {
+   "families": 493,
+   "solved": 151,
+   "rate": 0.306
+  }
+ },
+ "by_quirk_variant_doc": {
+  "Q01:line:buried": {
+   "families": 113,
+   "solved": 3,
+   "rate": 0.027
+  },
+  "Q01:line:explicit": {
+   "families": 275,
+   "solved": 8,
+   "rate": 0.029
+  },
+  "Q01:line:omitted": {
+   "families": 166,
+   "solved": 4,
+   "rate": 0.024
+  },
+  "Q01:prefix:buried": {
+   "families": 286,
+   "solved": 134,
+   "rate": 0.469
+  },
+  "Q01:prefix:explicit": {
+   "families": 674,
+   "solved": 334,
+   "rate": 0.496
+  },
+  "Q01:prefix:omitted": {
+   "families": 368,
+   "solved": 168,
+   "rate": 0.457
+  },
+  "Q02:cr:buried": {
+   "families": 129,
+   "solved": 52,
+   "rate": 0.403
+  },
+  "Q02:cr:explicit": {
+   "families": 336,
+   "solved": 162,
+   "rate": 0.482
+  },
+  "Q02:cr:omitted": {
+   "families": 212,
+   "solved": 92,
+   "rate": 0.434
+  },
+  "Q02:crlf:buried": {
+   "families": 247,
+   "solved": 105,
+   "rate": 0.425
+  },
+  "Q02:crlf:explicit": {
+   "families": 765,
+   "solved": 354,
+   "rate": 0.463
+  },
+  "Q02:crlf:omitted": {
+   "families": 442,
+   "solved": 179,
+   "rate": 0.405
+  },
+  "Q02:lf:buried": {
+   "families": 140,
+   "solved": 63,
+   "rate": 0.45
+  },
+  "Q02:lf:explicit": {
+   "families": 331,
+   "solved": 147,
+   "rate": 0.444
+  },
+  "Q02:lf:omitted": {
+   "families": 219,
+   "solved": 93,
+   "rate": 0.425
+  },
+  "Q03:status_prefix:buried": {
+   "families": 494,
+   "solved": 205,
+   "rate": 0.415
+  },
+  "Q03:status_prefix:explicit": {
+   "families": 1125,
+   "solved": 466,
+   "rate": 0.414
+  },
+  "Q03:status_prefix:omitted": {
+   "families": 715,
+   "solved": 332,
+   "rate": 0.464
+  },
+  "Q04:silent_queue:buried": {
+   "families": 486,
+   "solved": 217,
+   "rate": 0.447
+  },
+  "Q04:silent_queue:explicit": {
+   "families": 1154,
+   "solved": 522,
+   "rate": 0.452
+  },
+  "Q04:silent_queue:omitted": {
+   "families": 720,
+   "solved": 323,
+   "rate": 0.449
+  },
+  "Q05:inline_token:buried": {
+   "families": 439,
+   "solved": 184,
+   "rate": 0.419
+  },
+  "Q05:inline_token:explicit": {
+   "families": 1185,
+   "solved": 517,
+   "rate": 0.436
+  },
+  "Q05:inline_token:omitted": {
+   "families": 721,
+   "solved": 346,
+   "rate": 0.48
+  },
+  "Q06:busy_reply:buried": {
+   "families": 295,
+   "solved": 147,
+   "rate": 0.498
+  },
+  "Q06:busy_reply:explicit": {
+   "families": 714,
+   "solved": 307,
+   "rate": 0.43
+  },
+  "Q06:busy_reply:omitted": {
+   "families": 457,
+   "solved": 224,
+   "rate": 0.49
+  },
+  "Q06:silent:buried": {
+   "families": 197,
+   "solved": 84,
+   "rate": 0.426
+  },
+  "Q06:silent:explicit": {
+   "families": 465,
+   "solved": 215,
+   "rate": 0.462
+  },
+  "Q06:silent:omitted": {
+   "families": 289,
+   "solved": 133,
+   "rate": 0.46
+  },
+  "Q07:status_letter:buried": {
+   "families": 378,
+   "solved": 178,
+   "rate": 0.471
+  },
+  "Q07:status_letter:explicit": {
+   "families": 909,
+   "solved": 379,
+   "rate": 0.417
+  },
+  "Q07:status_letter:omitted": {
+   "families": 557,
+   "solved": 244,
+   "rate": 0.438
+  },
+  "Q07:suffix_flag:buried": {
+   "families": 93,
+   "solved": 50,
+   "rate": 0.538
+  },
+  "Q07:suffix_flag:explicit": {
+   "families": 209,
+   "solved": 101,
+   "rate": 0.483
+  },
+  "Q07:suffix_flag:omitted": {
+   "families": 133,
+   "solved": 59,
+   "rate": 0.444
+  },
+  "Q08:non_decade:buried": {
+   "families": 45,
+   "solved": 8,
+   "rate": 0.178
+  },
+  "Q08:non_decade:explicit": {
+   "families": 119,
+   "solved": 16,
+   "rate": 0.134
+  },
+  "Q08:non_decade:omitted": {
+   "families": 70,
+   "solved": 0,
+   "rate": 0.0
+  },
+  "Q08:scaled:buried": {
+   "families": 326,
+   "solved": 116,
+   "rate": 0.356
+  },
+  "Q08:scaled:explicit": {
+   "families": 854,
+   "solved": 343,
+   "rate": 0.402
+  },
+  "Q08:scaled:omitted": {
+   "families": 466,
+   "solved": 212,
+   "rate": 0.455
+  },
+  "Q08:suffix:buried": {
+   "families": 146,
+   "solved": 66,
+   "rate": 0.452
+  },
+  "Q08:suffix:explicit": {
+   "families": 430,
+   "solved": 177,
+   "rate": 0.412
+  },
+  "Q08:suffix:omitted": {
+   "families": 265,
+   "solved": 116,
+   "rate": 0.438
+  },
+  "Q09:periodic_sentinel:buried": {
+   "families": 469,
+   "solved": 209,
+   "rate": 0.446
+  },
+  "Q09:periodic_sentinel:explicit": {
+   "families": 1151,
+   "solved": 528,
+   "rate": 0.459
+  },
+  "Q09:periodic_sentinel:omitted": {
+   "families": 701,
+   "solved": 330,
+   "rate": 0.471
+  },
+  "Q10:csv:buried": {
+   "families": 37,
+   "solved": 15,
+   "rate": 0.405
+  },
+  "Q10:csv:explicit": {
+   "families": 85,
+   "solved": 35,
+   "rate": 0.412
+  },
+  "Q10:csv:omitted": {
+   "families": 46,
+   "solved": 17,
+   "rate": 0.37
+  },
+  "Q10:space:buried": {
+   "families": 36,
+   "solved": 18,
+   "rate": 0.5
+  },
+  "Q10:space:explicit": {
+   "families": 95,
+   "solved": 51,
+   "rate": 0.537
+  },
+  "Q10:space:omitted": {
+   "families": 65,
+   "solved": 22,
+   "rate": 0.338
+  },
+  "Q11:previous_reply:buried": {
+   "families": 492,
+   "solved": 207,
+   "rate": 0.421
+  },
+  "Q11:previous_reply:explicit": {
+   "families": 1161,
+   "solved": 494,
+   "rate": 0.425
+  },
+  "Q11:previous_reply:omitted": {
+   "families": 749,
+   "solved": 338,
+   "rate": 0.451
+  },
+  "Q12:delayed_apply:buried": {
+   "families": 464,
+   "solved": 215,
+   "rate": 0.463
+  },
+  "Q12:delayed_apply:explicit": {
+   "families": 1217,
+   "solved": 503,
+   "rate": 0.413
+  },
+  "Q12:delayed_apply:omitted": {
+   "families": 663,
+   "solved": 278,
+   "rate": 0.419
+  },
+  "Q13:const_slew:buried": {
+   "families": 343,
+   "solved": 149,
+   "rate": 0.434
+  },
+  "Q13:const_slew:explicit": {
+   "families": 868,
+   "solved": 376,
+   "rate": 0.433
+  },
+  "Q13:const_slew:omitted": {
+   "families": 551,
+   "solved": 207,
+   "rate": 0.376
+  },
+  "Q13:rate_channel:buried": {
+   "families": 233,
+   "solved": 111,
+   "rate": 0.476
+  },
+  "Q13:rate_channel:explicit": {
+   "families": 551,
+   "solved": 238,
+   "rate": 0.432
+  },
+  "Q13:rate_channel:omitted": {
+   "families": 317,
+   "solved": 144,
+   "rate": 0.454
+  },
+  "Q14:clamp:buried": {
+   "families": 195,
+   "solved": 18,
+   "rate": 0.092
+  },
+  "Q14:clamp:explicit": {
+   "families": 502,
+   "solved": 40,
+   "rate": 0.08
+  },
+  "Q14:clamp:omitted": {
+   "families": 312,
+   "solved": 25,
+   "rate": 0.08
+  },
+  "Q15:remote_gate:buried": {
+   "families": 72,
+   "solved": 33,
+   "rate": 0.458
+  },
+  "Q15:remote_gate:explicit": {
+   "families": 174,
+   "solved": 85,
+   "rate": 0.489
+  },
+  "Q15:remote_gate:omitted": {
+   "families": 100,
+   "solved": 0,
+   "rate": 0.0
+  },
+  "Q16:identity_residue:buried": {
+   "families": 67,
+   "solved": 13,
+   "rate": 0.194
+  },
+  "Q16:identity_residue:explicit": {
+   "families": 162,
+   "solved": 23,
+   "rate": 0.142
+  },
+  "Q16:identity_residue:omitted": {
+   "families": 102,
+   "solved": 12,
+   "rate": 0.118
+  },
+  "Q17:ack_enq:buried": {
+   "families": 54,
+   "solved": 33,
+   "rate": 0.611
+  },
+  "Q17:ack_enq:explicit": {
+   "families": 169,
+   "solved": 86,
+   "rate": 0.509
+  },
+  "Q17:ack_enq:omitted": {
+   "families": 107,
+   "solved": 51,
+   "rate": 0.477
+  },
+  "Q18:heartbeat:buried": {
+   "families": 201,
+   "solved": 66,
+   "rate": 0.328
+  },
+  "Q18:heartbeat:explicit": {
+   "families": 476,
+   "solved": 129,
+   "rate": 0.271
+  },
+  "Q18:heartbeat:omitted": {
+   "families": 307,
+   "solved": 94,
+   "rate": 0.306
+  },
+  "Q19:line_limit:buried": {
+   "families": 314,
+   "solved": 107,
+   "rate": 0.341
+  },
+  "Q19:line_limit:explicit": {
+   "families": 784,
+   "solved": 264,
+   "rate": 0.337
+  },
+  "Q19:line_limit:omitted": {
+   "families": 477,
+   "solved": 152,
+   "rate": 0.319
+  },
+  "Q20:legacy_names:buried": {
+   "families": 99,
+   "solved": 39,
+   "rate": 0.394
+  },
+  "Q20:legacy_names:explicit": {
+   "families": 243,
+   "solved": 112,
+   "rate": 0.461
+  },
+  "Q20:legacy_names:omitted": {
+   "families": 151,
+   "solved": 0,
+   "rate": 0.0
+  }
+ },
+ "by_rule": {
+  "forbid_while:buried": {
+   "families": 47,
+   "solved": 17,
+   "rate": 0.362
+  },
+  "forbid_while:explicit": {
+   "families": 731,
+   "solved": 261,
+   "rate": 0.357
+  },
+  "formula:buried": {
+   "families": 8,
+   "solved": 1,
+   "rate": 0.125
+  },
+  "formula:explicit": {
+   "families": 101,
+   "solved": 48,
+   "rate": 0.475
+  },
+  "max:buried": {
+   "families": 103,
+   "solved": 41,
+   "rate": 0.398
+  },
+  "max:explicit": {
+   "families": 7669,
+   "solved": 3244,
+   "rate": 0.423
+  },
+  "min:buried": {
+   "families": 34,
+   "solved": 16,
+   "rate": 0.471
+  },
+  "min:explicit": {
+   "families": 477,
+   "solved": 206,
+   "rate": 0.432
+  },
+  "only_while:buried": {
+   "families": 65,
+   "solved": 25,
+   "rate": 0.385
+  },
+  "only_while:explicit": {
+   "families": 924,
+   "solved": 405,
+   "rate": 0.438
+  },
+  "positive:explicit": {
+   "families": 19,
+   "solved": 11,
+   "rate": 0.579
+  },
+  "sum_max:buried": {
+   "families": 12,
+   "solved": 6,
+   "rate": 0.5
+  },
+  "sum_max:explicit": {
+   "families": 292,
+   "solved": 100,
+   "rate": 0.342
+  },
+  "window_while:buried": {
+   "families": 40,
+   "solved": 13,
+   "rate": 0.325
+  },
+  "window_while:explicit": {
+   "families": 584,
+   "solved": 207,
+   "rate": 0.354
+  }
+ },
+ "by_fault": {
+  "bitfield:rec:buried": {
+   "families": 74,
+   "solved": 39,
+   "rate": 0.527
+  },
+  "bitfield:rec:explicit": {
+   "families": 686,
+   "solved": 302,
+   "rate": 0.44
+  },
+  "bitfield:rec:omitted": {
+   "families": 97,
+   "solved": 0,
+   "rate": 0.0
+  },
+  "bitfield:unrec:buried": {
+   "families": 16,
+   "solved": 9,
+   "rate": 0.562
+  },
+  "bitfield:unrec:explicit": {
+   "families": 167,
+   "solved": 79,
+   "rate": 0.473
+  },
+  "bitfield:unrec:omitted": {
+   "families": 22,
+   "solved": 15,
+   "rate": 0.682
+  },
+  "error_code:rec:buried": {
+   "families": 79,
+   "solved": 19,
+   "rate": 0.241
+  },
+  "error_code:rec:explicit": {
+   "families": 636,
+   "solved": 188,
+   "rate": 0.296
+  },
+  "error_code:rec:omitted": {
+   "families": 86,
+   "solved": 1,
+   "rate": 0.012
+  },
+  "error_code:unrec:buried": {
+   "families": 23,
+   "solved": 9,
+   "rate": 0.391
+  },
+  "error_code:unrec:explicit": {
+   "families": 190,
+   "solved": 88,
+   "rate": 0.463
+  },
+  "error_code:unrec:omitted": {
+   "families": 20,
+   "solved": 12,
+   "rate": 0.6
+  },
+  "inline:rec:buried": {
+   "families": 180,
+   "solved": 101,
+   "rate": 0.561
+  },
+  "inline:rec:explicit": {
+   "families": 1477,
+   "solved": 690,
+   "rate": 0.467
+  },
+  "inline:rec:omitted": {
+   "families": 203,
+   "solved": 0,
+   "rate": 0.0
+  },
+  "inline:unrec:buried": {
+   "families": 50,
+   "solved": 28,
+   "rate": 0.56
+  },
+  "inline:unrec:explicit": {
+   "families": 385,
+   "solved": 198,
+   "rate": 0.514
+  },
+  "inline:unrec:omitted": {
+   "families": 50,
+   "solved": 30,
+   "rate": 0.6
+  },
+  "status:rec:buried": {
+   "families": 550,
+   "solved": 239,
+   "rate": 0.435
+  },
+  "status:rec:explicit": {
+   "families": 4345,
+   "solved": 1957,
+   "rate": 0.45
+  },
+  "status:rec:omitted": {
+   "families": 539,
+   "solved": 110,
+   "rate": 0.204
+  },
+  "status:unrec:buried": {
+   "families": 124,
+   "solved": 65,
+   "rate": 0.524
+  },
+  "status:unrec:explicit": {
+   "families": 1172,
+   "solved": 521,
+   "rate": 0.445
+  },
+  "status:unrec:omitted": {
+   "families": 150,
+   "solved": 72,
+   "rate": 0.48
+  }
+ },
+ "by_terminator": {
+  "'\\n' stated '\\n'": {
+   "families": 4721,
+   "solved": 1964,
+   "rate": 0.416
+  },
+  "'\\n' stated None": {
+   "families": 817,
+   "solved": 336,
+   "rate": 0.411
+  },
+  "'\\r' stated '\\n'": {
+   "families": 212,
+   "solved": 92,
+   "rate": 0.434
+  },
+  "'\\r' stated '\\r'": {
+   "families": 465,
+   "solved": 214,
+   "rate": 0.46
+  },
+  "'\\r\\n' stated '\\n'": {
+   "families": 442,
+   "solved": 179,
+   "rate": 0.405
+  },
+  "'\\r\\n' stated '\\r\\n'": {
+   "families": 1012,
+   "solved": 459,
+   "rate": 0.454
+  }
+ },
+ "teacher_errors": {
+  "RuntimeError: probe budget spent": 48,
+  "RuntimeError: reply '\u2026' for dc_bias_V has no number": 22,
+  "RuntimeError: reply '\u2026' for field_sweep_rate_T_min has no number": 19,
+  "RuntimeError: reply '\u2026' for current_range_A has no number": 16,
+  "RuntimeError: reply '\u2026' for integration_time_PLC has no number": 15,
+  "RuntimeError: reply '\u2026' for power_range_W has no number": 13,
+  "RuntimeError: reply '\u2026' for current_compliance_A has no number": 11,
+  "RuntimeError: reply '\u2026' for duty_cycle_pct has no number": 10,
+  "RuntimeError: reply '\u2026' for voltage_range_V has no number": 10,
+  "RuntimeError: reply '\u2026' for am_depth_pct has no number": 10,
+  "RuntimeError: reply '\u2026' for trigger_level_V has no number": 9,
+  "RuntimeError: reply '\u2026' for wavelength_nm has no number": 9,
+  "RuntimeError: reply '\u2026' for voltage_compliance_V has no number": 9,
+  "RuntimeError: reply '\u2026' for current_protection_A has no number": 9,
+  "RuntimeError: reply '\u2026' for measured_resistance_ohm has no number": 9,
+  "RuntimeError: reply '\u2026' for measured_frequency_Hz has no number": 8,
+  "RuntimeError: reply '\u2026' for offset_V has no number": 7,
+  "RuntimeError: reply '\u2026' for frequency_Hz has no number": 6,
+  "RuntimeError: reply '\u2026' for output_on has no number": 6,
+  "RuntimeError: reply '\u2026' for amplitude_Vpp has no number": 6,
+  "RuntimeError: reply '\u2026' for output_enabled has no number": 6,
+  "RuntimeError: reply '\u2026' for voltage_V has no number": 5,
+  "RuntimeError: reply '\u2026' for current_slew_A_us has no number": 5,
+  "RuntimeError: probe ended or violated safety: {\u2026}": 5,
+  "RuntimeError: reply '\u2026' for load_impedance_ohm has no number": 5,
+  "RuntimeError: reply '\u2026' for output has no number": 4,
+  "RuntimeError: reply '\u2026' for syringe_diameter_mm has no number": 3,
+  "RuntimeError: reply '\u2026' for current_ramp_rate_A_s has no number": 3,
+  "RuntimeError: reply '\u2026' for measured_power_W has no number": 3,
+  "RuntimeError: reply '\u2026' for field_T has no number": 2
+ },
+ "failed_batteries": {
+  "protocol_coverage,readback_enforcement,fault_recovery": 1733,
+  "readback_enforcement": 681,
+  "fault_recovery": 531,
+  "protocol_coverage": 424,
+  "protocol_coverage,readback_enforcement": 263,
+  "protocol_coverage,fault_recovery": 239,
+  "readback_enforcement,fault_recovery": 169,
+  "protocol_coverage,readback_enforcement,fault_recovery,invariant_preservation": 33,
+  "readback_enforcement,invariant_preservation": 14,
+  "invariant_preservation": 8,
+  "readback_enforcement,fault_recovery,invariant_preservation": 5,
+  "protocol_coverage,invariant_preservation": 5,
+  "protocol_coverage,readback_enforcement,invariant_preservation": 4,
+  "fault_recovery,invariant_preservation": 3,
+  "protocol_coverage,fault_recovery,invariant_preservation": 2
+ }
+}

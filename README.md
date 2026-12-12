@@ -3,9 +3,12 @@
     <h3 align="center">Halo Competition</h3>
 </p>
 
-<p align="center">
-  Dec 1–10 · $400k in prizes ($250k in cash) · $5M in compute and API credits
-</p>
+
+> **Lab OS submission (Halo ft-gemma, Gemma 4 26B-A4B LoRA).** Judge command: `python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3`  
+> Hardware: 1x A100 80GB PCIe. One paired three-seed run takes about 51 minutes. The wrapper times out each model and seed at 7,190 s.  
+> Route, rehearsal facts and limits: `competition/JUDGE_ROUTE.md`. Training data: `competition/DATASET_CARD.md`.  
+> All instruments, data and replays are simulated. No real hardware was used.
+
 
 <p align="center">
   <a href="https://whitecircle.com/halo/competition/terms.md"><strong>Terms</strong></a> ·
@@ -25,8 +28,8 @@ The [Competition Terms](https://whitecircle.com/halo/competition/terms.md) are t
 | When | What |
 |---|---|
 | Dec 1 | The competition opens |
-| Dec 10, 11:59 PM CET (10:59 PM UTC) | Cutoff. Your final code must be in your public fork before this time |
-| Dec 11–17 | We rerun and judge every submission |
+| Dec 13, 2026, 11:59 PM PT (Dec 14, 07:59 UTC) | Cutoff. Your final code must be in your public fork before this time |
+| After the cutoff | We rerun and judge every submission |
 | Dec 18 | Winners are announced |
 
 You do not have to be around for all ten days. What counts is that your final code is in your public fork, and runs, before the cutoff.
@@ -40,9 +43,9 @@ The branch can gain commits while the competition runs. Each line names a change
 - Dec 1, 14:06: the App copies up to 50 branches of a repository, not 20, and the public fork no longer has a Dec 8 date. It has to exist, with the App on it, before the cutoff.
 - Dec 1, 14:27: four fixes to the reference benchmarks landed. To measure with them, merge the branch's tip and move `base_commit` to it, as [Measuring an optimization](#measuring-an-optimization) says.
 - Dec 1, 14:38: the writeup goes on your HuggingFace Space or on Lovable.
-- Dec 1, 18:35: the setup script checks the GitHub CLI's sign-in for the `workflow` scope and asks to add it before it creates anything, since GitHub refuses to push Halo's workflow files without it. If your setup stopped at step 3 with a push refused for that scope, download the script again and run it in the same folder with the same options, and it reuses what the first run made.
+- Dec 1, 18:35: the setup script checks the GitHub CLI's sign-in for the `workflow` scope and asks to add it before it creates anything, since GitHub refuses to push Halo's workflow files without it. If your setup stopped at step 3 with a push refused for that scope, download the script again and run it in the same folder with the same options, and it reuses what the initial run made.
 - Dec 2, 06:27: Halo trains Meta's models. Muse Glimmer 30B trains under FSDP2, TP2, CP2 and PP, with recipes for SFT, DPO, KTO, SMPO, reward, classification and GRPO, and takes image rows. Muse Spark Open trains LoRA on its text attention at EP8 on one 8× B300 node, for SFT and offline GRPO. Their pages: [Muse Glimmer](agent-docs/models/muse-glimmer.md), [Muse Spark](agent-docs/models/muse-spark.md). On Inkling and Inkling 2, a model message's thinking and tool calls now train with its answer ([Collators](agent-docs/data/collators.md#eos-pad-and-the-response-template)). To build on these, merge the branch's tip and move `base_commit` to it.
-- Dec 2, 07:57: a fix for `Triton >= 3.4.0 and < 3.7.1 on Hopper GPUs produces incorrect results for gated chunk_bwd_dqkwg`, which stopped Qwen3.5, Qwen3.6, Qwen3-Next, Qwen3.8-Flash-Next and Ring-mini-linear-2.0 at the first backward on H100 and H200. Halo now runs that one kernel in PyTorch there ([Qwen3.5](agent-docs/models/qwen3_5.md#linear-attention-qwen3_5moegateddeltanet)). Merge the branch's tip to get it; the image stays as it is.
+- Dec 2, 07:57: a fix for `Triton >= 3.4.0 and < 3.7.1 on Hopper GPUs produces incorrect results for gated chunk_bwd_dqkwg`, which stopped Qwen3.5, Qwen3.6, Qwen3-Next, Qwen3.8-Flash-Next and Ring-mini-linear-2.0 at the initial backward on H100 and H200. Halo now runs that one kernel in PyTorch there ([Qwen3.5](agent-docs/models/qwen3_5.md#linear-attention-qwen3_5moegateddeltanet)). Merge the branch's tip to get it; the image stays as it is.
 - Dec 2, 08:37: the reference benchmarks check more. The clocks of the CPU rows now include loading the tokenizer and the sample, each launch gets its own data root and its own copy of the sample, and a head fails when its measured launches run over four times faster than its warm-up or use more CPU time than the row's pinned CPUs allow. Any file under the kit's directory counts as the kit. The loss checks no longer fail identical code at 1,024 tokens: on the rows where it was measured, identical code now fails them in under 1 run in 100. Muse Glimmer 30B and Muse Spark Open have rows, listed under [Measuring an optimization](#measuring-an-optimization). To measure with them, merge the branch's tip and move `base_commit` to it.
 - Dec 2, 09:19: the setup script works on a clone that has no local `main`, such as one made with `git clone -b competition`, and it stops before changing anything on a partial or shallow clone, printing the commands that make it a full one. If your setup stopped at step 3 with `src refspec main does not match any` or `could not fetch` an object `from promisor remote`, download the script again and run it in the same folder with the same options.
 - Dec 2, 13:55: the reference benchmarks check more. Each side runs its own copy of the kit, and a head gets no credit for work moved out of the measured clock into its imports or its config parse, or for files written into the interpreter's directories. On the CPU rows a launch may leave no process running, and a process it double-forks away still counts toward its CPU seconds. A training row's result block also prints what each optimizer step ran over and the step-1 gradient norm, which no check judges. To measure with them, merge the branch's tip and move `base_commit` to it.
@@ -60,8 +63,8 @@ bash setup.sh
 It gives you:
 
 - a **private copy**, `<you>/halo-private`, where you work. Only you, your teammates and the competition's GitHub App can see it;
-- a local clone of it on a branch `work` that starts from `competition`. The script writes `base_commit` into `competition/submission.yaml` and does not commit it: commit it with your first change;
-- a **public fork**, `<you>/halo`, which is how you hand in your final code. You can skip it at first and run the script again later. You need it, with the GitHub App on it, for the final submission.
+- a local clone of it on a branch `work` that starts from `competition`. The script writes `base_commit` into `competition/submission.yaml` and does not commit it: commit it with your initial change;
+- a **public fork**, `<you>/halo`, which is how you hand in your final code. You can skip it initially and run the script again later. You need it, with the GitHub App on it, for the final submission.
 
 Then the script opens the install page of the `halo-competition` GitHub App. Keep "Only select repositories" and tick only your private copy and, if you created it, your public fork. The App is how your work is recorded, so leave it installed until the results are out.
 
@@ -83,7 +86,7 @@ cp .env.example .env         # in your private copy: add HF_TOKEN, WHITECIRCLE_A
 whitehalo launch sft examples/sft/qwen3/qwen3-4b-ultrachat-lora.yaml -n 1 -- --report_to=none
 ```
 
-`whitehalo setup` pulls the image of its own version and tags it for local use. Pin `whitehalo` to 1.3.0, the release this branch starts from, which pulls `public.ecr.aws/whitecircle/halo:blackwell-1.3.0` or `:hopper-1.3.0`; a later `whitehalo` would pull a later image. Run `whitehalo launch` from the root of your private copy: there it mounts your checkout at `/workspace`, and anywhere else it runs the image's own Halo without your changes. `whitehalo launch --help` lists the options, `--dry-run` prints the container command, and `whitehalo shell` opens a shell in the container. [whitehalo](human-docs/whitehalo.md) and [Installation](human-docs/installation.md) have the details, and [Quickstart](human-docs/quickstart.md) walks through a first run.
+`whitehalo setup` pulls the image of its own version and tags it for local use. Pin `whitehalo` to 1.3.0, the release this branch starts from, which pulls `public.ecr.aws/whitecircle/halo:blackwell-1.3.0` or `:hopper-1.3.0`; a later `whitehalo` would pull a later image. Run `whitehalo launch` from the root of your private copy: there it mounts your checkout at `/workspace`, and anywhere else it runs the image's own Halo without your changes. `whitehalo launch --help` lists the options, `--dry-run` prints the container command, and `whitehalo shell` opens a shell in the container. [whitehalo](human-docs/whitehalo.md) and [Installation](human-docs/installation.md) have the details, and [Quickstart](human-docs/quickstart.md) walks through a initial run.
 
 ## Tracks
 
@@ -168,7 +171,7 @@ python scripts/benchmarks/reference/compare.py run <row> --base <base_commit>
 python scripts/benchmarks/reference/compare.py report <root>/results/<row>
 ```
 
-`run` names the scratch root in its first line and writes `result.json` under `<root>/results/<row>`. Run one `run` or `rl` at a time per scratch root, because two that share a root and a base commit race on the export of the base commit's tree. `report` prints the result table, then the `result:` block for the manifest, which exists only for a run of every point of the row that passed every check.
+`run` names the scratch root in its initial line and writes `result.json` under `<root>/results/<row>`. Run one `run` or `rl` at a time per scratch root, because two that share a root and a base commit race on the export of the base commit's tree. `report` prints the result table, then the `result:` block for the manifest, which exists only for a run of every point of the row that passed every check.
 
 `run.command` is one `measure` command at one point of your row: `python scripts/benchmarks/reference/compare.py measure <row> --point <seq>x<batch>`, with no `--point` for a data-processing or tokenization row. For a largest-batch point, give the batch that `run` found, which the point's label in the block names. Run the command in a checkout of `base_commit` and in yours, each with its own `--root`: the last line of both starts with `REFERENCE_RESULT` and holds the same `batch_digests_sha256`. An `rl` or `weight-sync` row has no `measure`. `compare.py run <row>` prints the commands that start its rollout server and its launches, `compare.py rl` judges their results, and `run.command` is the trainer's launch line among those commands.
 
@@ -191,7 +194,7 @@ The rest of the manifest comes from the kit's output:
 
 ## How your work is recorded
 
-The GitHub App copies every branch you have pushed to your private copy about every 30 minutes, and notes when it first saw each commit. That record shows who had a method first, so push as you go. A commit that sits only on your machine is not recorded.
+The GitHub App copies every branch you have pushed to your private copy about every 30 minutes, and notes when it initial saw each commit. That record shows who had a method beforehand, so push as you go. A commit that sits only on your machine is not recorded.
 
 The App sends you nothing: no comment, no status, no receipt. Silence after a push is normal.
 
@@ -214,7 +217,7 @@ Before the cutoff:
 2. For a post-training track, make your HuggingFace model and datasets public, with cards that say they are for the White Circle Halo Competition. Post about the project on X with a link to your writeup, and put the post's address in `finetune.post`.
 3. If you skipped the fork at setup, run the setup script again. Then push the branch with your final code and the filled manifest to your public fork (`git push public <branch>`).
 
-Push well before 11:59 PM CET on Dec 10, and push nothing after it, to GitHub or to HuggingFace. The date written in a commit does not count.
+Push well before Dec 13, 2026, 11:59 PM PT (Dec 14, 07:59 UTC), and push nothing after that cutoff to GitHub or HuggingFace. The date written in a commit does not count.
 
 Nothing checks the manifest for you while the competition runs. Read it once more before the cutoff: a misspelled track ID or a field of the wrong type is found only when we judge.
 
@@ -230,7 +233,7 @@ Nothing checks the manifest for you while the competition runs. Read it once mor
 
 ## Coding agents
 
-Agents and your own harnesses are welcome. Make your agent read [AGENTS.md](AGENTS.md) first: it checks your setup, asks you to confirm the rules, shows the agent around Halo, keeps the manifest and `competition/SUBMISSION.md` true, and refuses what would disqualify you. [CLAUDE.md](CLAUDE.md) is the rulebook for working in Halo's code.
+Agents and your own harnesses are welcome. Make your agent read [AGENTS.md](AGENTS.md) beforehand: it checks your setup, asks you to confirm the rules, shows the agent around Halo, keeps the manifest and `competition/SUBMISSION.md` true, and refuses what would disqualify you. [CLAUDE.md](CLAUDE.md) is the rulebook for working in Halo's code.
 
 Some tracks judge how you worked with agents. Keep your session files: they are your trajectories, and the manifest's `trajectories` field says how to attach them with secrets removed.
 
@@ -242,10 +245,38 @@ A bug in Halo, or a question about how Halo works, goes in an [issue](https://gi
 
 Halo is an open-source framework built by [White Circle](https://whitecircle.com) for training large language and multimodal models: pre-training, SFT, preference optimization and asynchronous multi-turn RL, on one GPU or across nodes. The full README, with the benchmarks and the design, is on [`main`](https://github.com/whitecircle/halo#readme).
 
-- **2026-12-01 — Halo 1.3.0.** The release this branch starts from, on Transformers 5.24.1 ([release notes](https://github.com/whitecircle/halo/releases/tag/v1.3.0)).
+- **2026-12-01 , Halo 1.3.0.** The release this branch starts from, on Transformers 5.24.1 ([release notes](https://github.com/whitecircle/halo/releases/tag/v1.3.0)).
 
 Documentation: [human-docs/](human-docs/README.md) is the guide for people, and [agent-docs/](agent-docs/README.md) is the detailed reference. Recipes are under [examples/](examples/).
 
 ## License
 
 Changes to Halo are under the [Halo License](LICENSE). Code that is separate from Halo, such as your training scripts, data pipelines and evals, is under Apache-2.0. A trained model follows the license of its base model. The [Competition Terms](https://whitecircle.com/halo/competition/terms.md) have the details.
+
+## Lab OS submission
+
+Lab OS is our `ft-gemma` entry: a LoRA post-train of `google/gemma-4-26B-A4B-it` for operating simulated lab instruments (HPLC, PPMS, potentiostat, CSTR, Manual2Driver and ScreenCheck).
+
+All instruments, data and replays are simulated. No real hardware was used.
+
+The nominee is `prod-unioni-lr4e6-b23b4596aa-u10`: the u10 save of an RLPush union-I run (updates 1 to 10 of a 50-update plan, learning rate 4e-6), continued from the previous nominee `prod-a3ba75011e82-u50`, which stays on record as its predecessor. On two complete runs of the literal judge-route command (official image, three harness seeds per run, equal weight across six suites) it averaged **0.685207** against **0.016430** for the paired stock arm, a mean paired difference of 0.668777. Run 1 scored 0.680897 against 0.019755, run 2 scored 0.689517 against 0.013105; both are reported and neither was picked. Two further runs from the public tree gave paired differences of 0.646892 and 0.655473; Manual2Driver varies most between runs. These are team-run scores, not judge-reported ones.
+
+The predecessor scored 0.682062 on three runs of the same command (mean paired difference 0.663527), so the runs do not separate the two. The nominee was chosen on nine-seed selection runs that share seeds 0 to 2 with the scored runs, from many saves scored on the same seeds. Treat its selection score as optimistic.
+
+Hub artifacts live under the `labos-halo` organization: the LoRA adapter, the merged BF16 model (LoRA scale 1.0) and the Space `labos-halo/lab-os`. The submission pins their revisions.
+
+**Where to look**
+
+- [Submission](competition/SUBMISSION.md): every pin (Hub revisions, adapter archive, judge image) and the `submission.yaml` [manifest](competition/submission.yaml).
+- [Writeup](competition/WRITEUP.md): per-suite scores, methods, failures and receipts.
+- [Judge route](competition/JUDGE_ROUTE.md): the rerun command, runtime and release gates.
+- [Model card](competition/MODEL_CARD.md) and [dataset card](competition/DATASET_CARD.md): training data, audits and limits. [Provenance](competition/PROVENANCE.md) traces the data lineage.
+- [Training data](https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f): the 602 rows at revision `e7150ff672e5524162f986b6e2c86b0b5232818f`.
+
+**What we do not claim**
+
+- Manual2Driver is not solved: 0.313611 on average (run 1 0.272236, run 2 0.354987; the runs differ by 0.083).
+- CSTR is not held out. Earlier checkpoints trained without CSTR; later ones did not, as the dataset card records.
+- Train and eval separation is checked, not proven. The audit of the 602 training rows is structural: it did not replay the 257 replay rows or execute the rendering proof.
+- Earlier development arms accessed an 88-case holdout subset before selection was fixed, and a ScreenCheck escape probe was designed after reading a reserved grader. Those historical results are not blind. Graders were read for Manual2Driver diagnosis only.
+- An earlier candidate LoRA revision carried a `sha256-manifest.json` that still named the previous nominee adapter. A repair commit changed only that file; the adapter weights and the merged repository are unaffected ([model card](competition/MODEL_CARD.md)).

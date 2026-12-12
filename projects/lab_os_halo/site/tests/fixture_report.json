@@ -1,0 +1,15 @@
+{
+  "fixture": true,
+  "schema": "labos.paired_holdout.report.v2",
+  "primary": "overall",
+  "source": {"manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "supplement_manifest_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "seeds": [0, 1, 2], "primary_eligible": true, "primary_ineligibility_reasons": []},
+  "status": {"primary": {"partial": false, "primary_eligible": true, "primary_ineligibility_reasons": []}, "supplement": {"partial": false}},
+  "overall": {"metrics": {"task_score": {"base": 0.4, "tuned": 0.5, "delta": 0.1, "ci95": [0.01, 0.19], "episodes": 92, "paired_runs": 276}}},
+  "primary_task_score_ci": {"method": "paired_t", "n": 92, "df": 91, "ci95": [0.02, 0.18]},
+  "strata": {
+    "text": {"requested_pairs": 60, "metrics": {"task_score": {"base": 0.4, "tuned": 0.5, "delta": 0.1, "ci95": [0.01, 0.19], "episodes": 20, "paired_runs": 60}}},
+    "screencheck_a": {"requested_pairs": 108, "metrics": {"task_score": {"base": 0.4, "tuned": 0.5, "delta": 0.1, "ci95": [0.01, 0.19], "episodes": 36, "paired_runs": 108}}},
+    "screencheck_b": {"requested_pairs": 108, "metrics": {"task_score": {"base": 0.4, "tuned": 0.5, "delta": 0.1, "ci95": [0.01, 0.19], "episodes": 36, "paired_runs": 108}}},
+    "text_supp": {"metrics": {"task_score": {"base": 0.4, "tuned": 0.5, "delta": 0.1, "ci95": [0.01, 0.19], "episodes": 40, "paired_runs": 120}}}
+  }
+}

@@ -1,0 +1,52 @@
+# Optional 1-GPU (RTX 6000 Pro / H200 / B200) LoRA multimodal SFT option for ScreenCheck-VLM on the
+# Thinking Machines Inkling-2-Mini track. Mirrors Halo's examples/sft/inkling2/inkling2-mini-1gpu-lora.yaml
+# with freeze_vision_tower enabled and packing disabled for image trajectories.
+# Data:   python -m lab_os.screencheck.dataset build --out data/screencheck --train 600 --eval 120
+# Launch: CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python scripts/training/sft.py <this config>
+
+# --- Model ---
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+pad_token: "<|endoftext|>"
+moe_balancing: none
+freeze_vision_tower: true
+
+# --- LoRA (r=16 on the text tower attention with frozen quantized experts) ---
+use_peft: true
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+# --- Dataset ---
+dataset:
+- data/screencheck/sft_train.jsonl
+conversation_field: messages
+assistant_message_template: "<|message_model|>"
+test_size: 0.02
+packing: false
+max_length: 8192
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 16
+num_train_epochs: 2.0
+seed: 0
+
+# --- Checkpointing & eval ---
+output_dir: checkpoints/inkling2-mini-screencheck-sft
+save_steps: 100
+eval_strategy: steps
+eval_steps: 100
+save_total_limit: 2
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: wandb
+remove_unused_columns: false
+dataloader_num_workers: 2

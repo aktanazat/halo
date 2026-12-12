@@ -1,0 +1,40 @@
+{
+  "note": "Copied unchanged from the named revisions of the team labos repository.",
+  "files": [
+    {
+      "path": "projects/lab_os_halo/train/halo/sft_labos.yaml",
+      "source_rev": "af1be12",
+      "source_path": "train/halo/sft_labos.yaml",
+      "sha256": "f6215844107207f15f0a37ab122f587feed747a7f3c8fd56a320b3c47b16b7e3",
+      "bytes": 1113
+    },
+    {
+      "path": "projects/lab_os_halo/research/teacherops/generate.py",
+      "source_rev": "892671e",
+      "source_path": "research/teacherops/generate.py",
+      "sha256": "a6a2ca858b2e3524dfdf27a03ddb4f74862350b213c55508e9389bd6ad3dd32a",
+      "bytes": 9095
+    },
+    {
+      "path": "projects/lab_os_halo/research/teacherops/score.py",
+      "source_rev": "892671e",
+      "source_path": "research/teacherops/score.py",
+      "sha256": "f6745477eafe3ea4b8cfd7a312059d0940d882dd2b96e67dcb21701b5ab2e2d8",
+      "bytes": 15092
+    },
+    {
+      "path": "projects/lab_os_halo/research/teacherops/estimators.py",
+      "source_rev": "892671e",
+      "source_path": "research/teacherops/estimators.py",
+      "sha256": "055bd82fab79ec6b6dcfccee60072ffc10b9300de8d8e7abccef221b05bb03bc",
+      "bytes": 17013
+    },
+    {
+      "path": "projects/lab_os_halo/research/teacherops/public-holdout.json",
+      "source_rev": "892671e",
+      "source_path": "research/teacherops/public-holdout.json",
+      "sha256": "0c5af3d863ff4402cc0bd63ea793345bdee822b2241f4d1a32fab1910bdc5d6d",
+      "bytes": 17174
+    }
+  ]
+}

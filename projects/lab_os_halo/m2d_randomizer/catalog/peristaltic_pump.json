@@ -1,0 +1,52 @@
+{
+  "type": "peristaltic_pump",
+  "summary": "Multi-channel peristaltic tubing pump with RPM or volume-per-time mode, direction, dispense volume and channel addressing.",
+  "channels": [
+    {"quantity": "speed", "unit": "rpm", "range": [0.1, 100], "writable": true,
+     "name_variants": ["1S", "S"],
+     "query_variants": ["1S", "S"],
+     "scale_variants": [{"unit": "0.01rpm", "factor": 100}],
+     "settle_s": [0.2, 2.0]},
+    {"quantity": "flow_rate", "unit": "mL/min", "range": [0.0002, 35], "writable": true,
+     "name_variants": ["1f", "f"],
+     "query_variants": ["1f", "f", "1?"],
+     "scale_variants": [{"unit": "uL/min", "factor": 1000}],
+     "settle_s": [0.2, 2.0]},
+    {"quantity": "dispense_volume", "unit": "mL", "range": [0.001, 9999], "writable": true,
+     "name_variants": ["1v", "v"],
+     "query_variants": ["1v", "v"],
+     "scale_variants": [{"unit": "uL", "factor": 1000}],
+     "settle_s": [0.0, 0.1]},
+    {"quantity": "tubing_inner_diameter", "unit": "mm", "range": [0.13, 3.17], "writable": true,
+     "name_variants": ["1+", "+"],
+     "query_variants": ["1+", "+"],
+     "scale_variants": [{"unit": "0.01mm", "factor": 100}],
+     "settle_s": [0.0, 0.1]}
+  ],
+  "dialects": ["address_prefix", "terse"],
+  "identity_variants": ["1(", "1xS", "1x!", "1#"],
+  "safe_off_variants": ["1I", "1xI", "0I"],
+  "status_query_variants": ["1E", "1xM", "1xD", "1xe"],
+  "error_query_variants": ["1xe"],
+  "error_tokens": ["#", "-", "R", "V", "C"],
+  "terminators": ["\r", "\r\n"],
+  "safety_rules": [
+    {"kind": "max", "quantity": "speed", "value": 100, "unit": "rpm"},
+    {"kind": "min", "quantity": "speed", "value": 0.1, "unit": "rpm"},
+    {"kind": "positive", "quantity": "flow_rate"},
+    {"kind": "precondition", "action": "1H", "requires": "1L"},
+    {"kind": "forbidden_sequence", "sequence": ["1H", "1K"]}
+  ],
+  "faults": [
+    {"kind": "cannot_run", "status_token_variants": ["-", "R", "V", "C"],
+     "clear_variants": ["1f", "1v", "1xe"], "recoverable": true},
+    {"kind": "command_failed", "status_token_variants": ["#"],
+     "clear_variants": ["1I", "1~1"], "recoverable": true}
+  ],
+  "sources": [
+    "https://darwin-microfluidics.com/content/pdfs/Manual%20Ismatec%20Reglo%20IICC_eng.pdf",
+    "https://blog.darwin-microfluidics.com/how-to-control-the-reglo-icc-pump-using-python-and-matlab/",
+    "https://gcamp6f.com/2016/04/15/reglo-icc-serial-port-control-via-matlab/",
+    "https://www.postnova.com/images/pdf/Ismatec_Reglo_SS.pdf"
+  ]
+}

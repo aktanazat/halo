@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lab-os"
+version = "0.1.0"
+description = "Autonomous closed-loop lab instrument OS, physics RL environments, verified drivers, and safety checkers"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "pydantic>=2.9",
+    "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-xdist>=3.6",
+    "ruff==0.17.6",  # exact pin: new ruff releases change the default rule set
+    "pyyaml>=6.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lab_os"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+markers = ["slow: test call measured over one second in serial runs"]
+
+[tool.ruff]
+src = ["src"]
+line-length = 100
+target-version = "py312"

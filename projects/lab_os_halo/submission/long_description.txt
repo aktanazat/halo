@@ -1,0 +1,5 @@
+Lab OS is a Halo ft-gemma entry for simulated instrument tool use, read-back and recovery. The final nominee is `prod-unioni-lr4e6-b23b4596aa-u10`. Its judge-route results, the stock comparison and the limits are documented in competition/WRITEUP.md.
+
+For the earlier B100 adapter, CSTR episodes were excluded from the audited training datasets. Later CSTR work uses separate TRAIN cases. The writeup discloses both Manual2Driver grading-path incidents.
+
+All instruments, data and replays are simulated. No real hardware was used.

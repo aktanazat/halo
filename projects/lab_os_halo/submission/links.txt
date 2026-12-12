@@ -1,0 +1,10 @@
+Code and final public fork: https://github.com/aktanazat/halo/tree/lab-os-ft-gemma (the judged commit is the last commit on this branch at the cutoff)
+Public writeup: https://labos-halo-lab-os.static.hf.space/writeup.html
+Model or adapter: https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-merged/tree/c49843852322be6d949a8776e828b69ac75f7274 and https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-lora/tree/d39aa73cbc79a4db6cd145a8fca583fa86cdec0c
+Full training dataset: https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f (described in competition/DATASET_CARD.md)
+Evaluation dataset and case manifest: competition/JUDGE_ROUTE.md (public protocol; protected case material is not shipped)
+Post linking to writeup: none (no X post for this submission)
+
+Builds on:
+https://github.com/whitecircle/halo/tree/competition
+https://huggingface.co/google/gemma-4-26B-A4B-it

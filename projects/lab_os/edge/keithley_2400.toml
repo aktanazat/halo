@@ -1,0 +1,78 @@
+# Series 2400 SourceMeter User's Manual, Rev. K, sections 14, 16-18.
+# https://download.tek.com/manual/2400S-900-01_K-Sep2011_User.pdf
+# RS-232 transmit terminator CR, flow control NONE; candidate limits, not device ratings.
+identity_query = "*IDN?"
+terminator = "\r"
+shutdown_command = ":OUTP OFF"
+
+[channels]
+auto_clear = { query = ":SOUR:CLR:AUTO?", reply = '(?P<value>[01])', unit = "state" }
+arm_count = { query = ":ARM:COUN?", reply = '(?P<value>\d+)', unit = "count" }
+trigger_count = { query = ":TRIG:COUN?", reply = '(?P<value>\d+)', unit = "count" }
+
+[channels.output]
+query = ":OUTP?"
+reply = '(?P<value>[01])'
+unit = "0=off, 1=on"
+
+[channels.output.set]
+command = ":OUTP {value}" # SCPI boolean 1 is ON
+integer = true
+low = 0
+high = 1
+max_delta = 1
+tolerance = 0
+
+[channels.output.set.requires]
+output = { low = 0, high = 0 }
+compliance_A = { low = 1e-6, high = 1e-3 }
+voltage_V = { low = -1, high = 1 }
+auto_clear = { low = 0, high = 0 }
+arm_count = { low = 1, high = 1 }
+trigger_count = { low = 1, high = 1 }
+
+[channels.output.set.requires_reply]
+":SOUR:FUNC?" = 'VOLT(?:AGE)?'
+":SOUR:VOLT:MODE?" = 'FIX(?:ED)?'
+":ARM:SOUR?" = 'IMM(?:EDIATE)?'
+":TRIG:SOUR?" = 'IMM(?:EDIATE)?'
+":FORM:ELEM?" = 'CURR(?:ENT)?,\s*STAT(?:US)?'
+':SENS:FUNC:STAT? "CURR"' = '1'
+':SENS:FUNC:STAT? "RES"' = '0'
+
+[channels.output.set.sample]
+name = "current_A"
+query = ":READ?"
+reply = '(?P<value>[+-]?\d+(?:\.\d+)?(?:[Ee][+-]?\d+)?),\s*(?P<status>[+-]?\d+(?:\.\d+)?(?:[Ee][+-]?\d+)?)'
+unit = "A"
+low = -1e-3
+high = 1e-3
+# OFLO, real compliance, OVP, auto-ohms, range compliance (bits 0, 3, 4, 10, 16).
+reject_status = 66585
+
+[channels.voltage_V]
+query = ":SOUR:VOLT?"
+reply = '(?P<value>[+-]?\d+(?:\.\d+)?(?:[Ee][+-]?\d+)?)'
+unit = "V"
+
+[channels.voltage_V.set]
+command = ":SOUR:VOLT {value}"
+low = -1
+high = 1
+max_delta = 0.25
+tolerance = 1e-4
+requires = { output = { low = 0, high = 0 } }
+requires_reply = { ":SOUR:FUNC?" = 'VOLT(?:AGE)?', ":SOUR:VOLT:MODE?" = 'FIX(?:ED)?' }
+
+[channels.compliance_A]
+query = ":SENS:CURR:PROT?"
+reply = '(?P<value>[+-]?\d+(?:\.\d+)?(?:[Ee][+-]?\d+)?)'
+unit = "A"
+
+[channels.compliance_A.set]
+command = ":SENS:CURR:PROT {value}"
+low = 1e-6
+high = 1e-3
+max_delta = 1e-3
+tolerance = 1e-8
+requires = { output = { low = 0, high = 0 } }

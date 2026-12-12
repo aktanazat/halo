@@ -1,0 +1,212 @@
+{
+  "type": "high_voltage_supply",
+  "summary": "High-voltage DC supply (kV range) with voltage and current setpoints, often programmed in raw 12-bit DAC counts, with arc and interlock faults.",
+  "channels": [
+    {
+      "quantity": "voltage",
+      "unit": "kV",
+      "range": [
+        0,
+        50
+      ],
+      "writable": true,
+      "name_variants": [
+        "10,",
+        "S",
+        "VOLT"
+      ],
+      "query_variants": [
+        "14",
+        "60",
+        "Q",
+        "VOLT?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "counts",
+          "factor": 81.9
+        },
+        {
+          "unit": "V",
+          "factor": 1000
+        }
+      ],
+      "settle_s": [
+        0.5,
+        10.0
+      ]
+    },
+    {
+      "quantity": "current",
+      "unit": "mA",
+      "range": [
+        0,
+        7.5
+      ],
+      "writable": true,
+      "name_variants": [
+        "11,",
+        "S"
+      ],
+      "query_variants": [
+        "15",
+        "19",
+        "Q"
+      ],
+      "scale_variants": [
+        {
+          "unit": "counts",
+          "factor": 546
+        },
+        {
+          "unit": "uA",
+          "factor": 1000
+        }
+      ],
+      "settle_s": [
+        0.5,
+        10.0
+      ]
+    },
+    {
+      "quantity": "low_voltage",
+      "unit": "V",
+      "range": [
+        -101,
+        101
+      ],
+      "writable": true,
+      "name_variants": [
+        "VOLT"
+      ],
+      "query_variants": [
+        "VOLT?"
+      ],
+      "scale_variants": [
+        {
+          "unit": "mV",
+          "factor": 1000
+        }
+      ],
+      "settle_s": [
+        0.01,
+        0.2
+      ]
+    }
+  ],
+  "dialects": [
+    "binary_framed",
+    "terse"
+  ],
+  "identity_variants": [
+    "*IDN?",
+    "V",
+    "23"
+  ],
+  "safe_off_variants": [
+    "SOUT 0",
+    "10,0",
+    "11,0"
+  ],
+  "status_query_variants": [
+    "Q",
+    "OVLD?",
+    "ALRM?",
+    "19",
+    "27"
+  ],
+  "error_query_variants": [
+    "Q"
+  ],
+  "error_tokens": [
+    "E1",
+    "E2",
+    "E5",
+    "1",
+    "2",
+    "5"
+  ],
+  "terminators": [
+    "\r",
+    "\r\n"
+  ],
+  "safety_rules": [
+    {
+      "kind": "max",
+      "quantity": "voltage",
+      "value": 40,
+      "unit": "kV"
+    },
+    {
+      "kind": "max",
+      "quantity": "current",
+      "value": 7.5,
+      "unit": "mA"
+    },
+    {
+      "kind": "max",
+      "quantity": "low_voltage",
+      "value": 10.1,
+      "unit": "V"
+    },
+    {
+      "kind": "precondition",
+      "action": "SOUT 1",
+      "requires": "RNGE"
+    }
+  ],
+  "faults": [
+    {
+      "kind": "current_limit",
+      "status_token_variants": [
+        "1"
+      ],
+      "clear_variants": [
+        "VOLT",
+        "SOUT 0"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "illegal_while_fault",
+      "status_token_variants": [
+        "5",
+        "E5"
+      ],
+      "clear_variants": [
+        "S"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "checksum_error",
+      "status_token_variants": [
+        "2",
+        "E2"
+      ],
+      "clear_variants": [
+        "Q"
+      ],
+      "recoverable": true
+    },
+    {
+      "kind": "undefined_command",
+      "status_token_variants": [
+        "1",
+        "E1"
+      ],
+      "clear_variants": [
+        "Q"
+      ],
+      "recoverable": true
+    }
+  ],
+  "thermal_adjacent": [
+    "Spellman XRV reports a temperature monitor and X-ray filament preheat; dropped"
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/spellmanhv/spellmanXRV.py",
+    "https://raw.githubusercontent.com/instrumentkit/InstrumentKit/main/src/instruments/glassman/glassmanfr.py",
+    "https://raw.githubusercontent.com/pymeasure/pymeasure/master/pymeasure/instruments/srs/dc205.py"
+  ]
+}

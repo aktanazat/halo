@@ -1,0 +1,63 @@
+{
+  "type": "mass_flow_controller",
+  "summary": "Thermal mass flow controller with setpoint in units or percent of full scale, gas selection, alarm limits and valve override.",
+  "channels": [
+    {"quantity": "flow_setpoint", "unit": "sccm", "range": [0, 1000], "writable": true,
+     "name_variants": ["V4=", "*02 V4="],
+     "query_variants": ["V4", "V8", "F", "*02 F"],
+     "scale_variants": [{"unit": "slm", "factor": 0.001}],
+     "settle_s": [0.5, 5.0]},
+    {"quantity": "flow_setpoint_percent", "unit": "%FS", "range": [0, 100], "writable": true,
+     "name_variants": ["V5=", "*99 V5="],
+     "query_variants": ["V5", "V9", "FS"],
+     "scale_variants": [{"unit": "counts", "factor": 320}],
+     "settle_s": [0.5, 5.0]},
+    {"quantity": "high_alarm_limit", "unit": "%FS", "range": [0, 100], "writable": true,
+     "name_variants": ["G10="],
+     "query_variants": ["G10"],
+     "scale_variants": [],
+     "settle_s": [0.0, 0.1]},
+    {"quantity": "softstart_rate", "unit": "%FS/s", "range": [0, 100], "writable": true,
+     "name_variants": ["V13="],
+     "query_variants": ["V13"],
+     "scale_variants": [],
+     "settle_s": [0.0, 0.1]},
+    {"quantity": "valve_position", "unit": "%", "range": [0, 100], "writable": false,
+     "name_variants": [],
+     "query_variants": ["V3", "V27"],
+     "scale_variants": [],
+     "settle_s": [0.1, 2.0]}
+  ],
+  "dialects": ["address_prefix", "keyword_eq", "binary_framed"],
+  "identity_variants": ["S1", "SL"],
+  "safe_off_variants": ["V5=0", "V4=0", "F0"],
+  "status_query_variants": ["STATUS", "SS", "ML", "HISTORY"],
+  "error_query_variants": ["STATUS", "HISTORY"],
+  "error_tokens": ["ACCESS DENIED", "0x0008", "0x0004", "0x0002", "0x0001", "6"],
+  "terminators": ["\r"],
+  "safety_rules": [
+    {"kind": "max", "quantity": "flow_setpoint_percent", "value": 100, "unit": "%FS"},
+    {"kind": "min", "quantity": "flow_setpoint", "value": 0, "unit": "sccm"},
+    {"kind": "precondition", "action": "V5=", "requires": "G10="},
+    {"kind": "forbidden_sequence", "sequence": ["*99 F", "*99 STATUS"]}
+  ],
+  "faults": [
+    {"kind": "valve_latch_error", "status_token_variants": ["0x0008", "VALVE_LATCH_ERROR"],
+     "clear_variants": ["SS1", "CLEAR HISTORY"], "recoverable": true},
+    {"kind": "tracking_error", "status_token_variants": ["0x0004", "TRACKING_ERROR"],
+     "clear_variants": ["V5=", "CLEAR HISTORY"], "recoverable": true},
+    {"kind": "gas_high_alarm", "status_token_variants": ["0x0002", "GAS_HIGH_ALARM_ERROR"],
+     "clear_variants": ["V5=0", "CLEAR HISTORY"], "recoverable": true},
+    {"kind": "system_failure", "status_token_variants": ["6"],
+     "clear_variants": ["STATUS", "SS1"], "recoverable": true},
+    {"kind": "access_denied", "status_token_variants": ["ACCESS DENIED"],
+     "clear_variants": ["UNLOCK"], "recoverable": true}
+  ],
+  "thermal_adjacent": ["Hastings TEMP query and G22 reference temperature dropped"],
+  "sources": [
+    "https://www.idealvac.com/files/cataloghelpfiles/Teledyne-Hastings_Digital_300_Manual.pdf",
+    "https://raw.githubusercontent.com/cambiegroup/flowchem/main/src/flowchem/devices/bronkhorst/el_flow.py",
+    "https://bronkhorst-propar.readthedocs.io/en/latest/propar.html",
+    "https://bronkhorst-propar.readthedocs.io/en/latest/examples.html"
+  ]
+}
