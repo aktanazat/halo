@@ -22,6 +22,7 @@
     if (view === 'run2' && r.stockRun2 !== undefined) return r.stockRun2;
     return r.stock;
   }
+  function stockKind(r) { return state.view !== 'mean' && r.id === 'all' ? 'paired stock' : 'stock mean of 2 runs'; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
   /* chart rows */
@@ -73,7 +74,7 @@
       rg.style.setProperty('--a', Math.min(r.run1, r.run2));
       rg.style.setProperty('--b', Math.max(r.run1, r.run2));
       el.querySelector('.val').textContent = f3(nom);
-      var lab = ', nominee ' + f6(nom) + ', stock ' + f6(st);
+      var lab = ', nominee ' + f6(nom) + ', ' + stockKind(r) + ' ' + f6(st);
       if (meanView && r.prev !== undefined) lab += ', previous nominee ' + f6(r.prev);
       el.querySelector('.sr').textContent = lab + '. ' + viewLabel() + '.';
     });
@@ -82,7 +83,8 @@
     var st = stockFor(r, state.view);
     dn.textContent = r.full;
     var gain = nom - st, signedGain = (gain >= 0 ? '+' : '') + f6(gain);
-    bigsub.textContent = 'Nominee, ' + viewLabel().toLowerCase() + '. Gain over stock ' + signedGain + '.';
+    var gainLabel = 'Difference vs. ' + stockKind(r);
+    bigsub.textContent = 'Nominee, ' + viewLabel().toLowerCase() + '. ' + gainLabel + ': ' + signedGain + '.';
     big.textContent = f6(nom);
     var stockLbl = (r.id === 'all') ? (meanView ? 'Stock, mean of 2 paired arms' : 'Stock, paired arm of ' + viewLabel().toLowerCase()) : 'Stock, mean of 2 runs';
     var spread = Math.abs(r.run1 - r.run2);
@@ -90,7 +92,7 @@
       '<dt>Nominee, run 1</dt><dd>' + f6(r.run1) + '</dd>' +
       '<dt>Nominee, run 2</dt><dd>' + f6(r.run2) + '</dd>' +
       '<dt>Nominee, mean of 2</dt><dd>' + f6(r.mean) + '</dd>' +
-      '<dt>Gain over stock, ' + viewLabel().toLowerCase() + '</dt><dd' + (gain >= 0 ? ' class="pos"' : '') + '>' + signedGain + '</dd>' +
+      '<dt>' + gainLabel + '</dt><dd' + (gain >= 0 ? ' class="pos"' : '') + '>' + signedGain + '</dd>' +
       '<dt>Run 1 to run 2 spread</dt><dd>' + f6(spread) + '</dd>';
     if (r.prev !== undefined) {
       d2 += '<dt>Previous nominee, mean of 3</dt><dd>' + f6(r.prev) + '</dd>' +

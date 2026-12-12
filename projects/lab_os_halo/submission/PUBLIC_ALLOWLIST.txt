@@ -40,6 +40,8 @@ train/halo/union_i/grid_plan.py
 train/halo/union_i/grid_train.py
 train/halo/union_i/kit/r1.yaml
 train/halo/union_i/kit/restore.py
+train/halo/union_i/plan.public.json
+train/halo/union_i/public_plan.py
 train/halo/union_i/recipe.json
 train/halo/union_i/replay_union_i.py
 train/halo/union_i/rl_rows.py

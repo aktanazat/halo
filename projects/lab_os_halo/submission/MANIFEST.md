@@ -1,6 +1,6 @@
 # Submission package manifest
 
-This manifest inventories the helper scripts and package text kept for compatibility checks. For the competition submission, see [competition/submission.yaml](../../../competition/submission.yaml) and the [writeup](../../../competition/WRITEUP.md) for the current results, the CSTR training split and the Manual2Driver grading-path incidents. The final judge rerun is pending.
+This manifest inventories helper scripts and package text for compatibility checks. See [competition/submission.yaml](../../../competition/submission.yaml) for the submission and [competition/WRITEUP.md](../../../competition/WRITEUP.md) for the two-run headline, separate public-tree reruns and evaluation limitations. The X post URL field stays blank until posted, then must be filled before cutoff.
 
 All instruments, data and replays are simulated. No real hardware was used.
 
@@ -19,7 +19,7 @@ Hashes are SHA-256 of the file bytes, relative to this directory.
 | `DATASET_CARD.md` | `f13e5a782364012c1e35f05c67a21fbea65462fa533d27706421b136da586a97` |
 | `check_public.py` | `0a75265b9e8fe87a2ea7b4a0d1a5428086e8dfe8265cfc1b96c0a600b1aaf0f0` |
 | `test_check_public.py` | `bee0b7357d0b5959f75b01362016be2cf07ed56317a55b4411dbe981cb04f574` |
-| `PUBLIC_ALLOWLIST.txt` | `553d09d59daac9f18cd09e7276dfb32f9baf07f3a0e4ad4104cc039208cc45c1` |
+| `PUBLIC_ALLOWLIST.txt` | `af19e39587291bd84c4b8e439e2047e9c1273501a033681a271eab870d6d3fbd` |
 | `EFFICIENCY.md` | `141abc1972cc975954969c9f06d33d4ccb7b135c299070f2b05007d11d0d61cb` |
 | `candidate/SUBMISSION.md` | `ec0acedd2268cc085c7a17a7b02cdbeea5d9673b160606df4d6d5defc9bed94e` |
 | `candidate/submission.yaml` | `88bede7e3332ecd81630c077cef5a6184d917e173ba38b329c6fcfffdcbcf2cd` |

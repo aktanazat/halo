@@ -3,10 +3,10 @@
 All instruments, data and replays are simulated. No real hardware was used.
 
 **Result:** A LoRA-tuned Gemma 4 scores 0.685 versus 0.016 for stock on matched cases (paired difference 0.669). The score weights six simulated lab suites equally.  
-**Runs:** Two team runs; two later public-tree reruns are reported separately.  
+**Runs:** Two headline team runs; three later public-tree reruns are reported separately.  
 **Reproduce:** `python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3`  
 **Caveat:** Selection reused harness seeds; Manual2Driver cases lack per-case filesystem and network isolation.  
-**Evidence:** [Project overview](projects/lab_os_halo/README.md), [results](competition/results/RESULTS.yaml) and [judge route](competition/JUDGE_ROUTE.md).
+**Evidence:** [Project overview](projects/lab_os_halo/README.md), [results](competition/results/RESULTS.yaml), [judge route](competition/JUDGE_ROUTE.md) and [GPU-free preview](projects/lab_os_halo/REPRODUCE.md#preview-the-judge-command-without-a-gpu).
 
 ### Efficiency and simulator checks
 
@@ -279,7 +279,7 @@ Lab OS is our `ft-gemma` entry: a LoRA post-train of `google/gemma-4-26B-A4B-it`
 
 All instruments, data and replays are simulated. No real hardware was used.
 
-The nominee is `prod-unioni-lr4e6-b23b4596aa-u10`: the u10 save of Union-I completion-only LoRA supervised fine-tuning (50 updates completed, learning rate 4e-6), continued from the previous nominee `prod-a3ba75011e82-u50`, which stays on record as its predecessor. On two complete runs of the literal judge-route command (official image, three harness seeds per run, equal weight across six suites) it averaged **0.685207** against **0.016430** for the paired stock arm, a mean paired difference of 0.668777. Run 1 scored 0.680897 against 0.019755, run 2 scored 0.689517 against 0.013105; both are reported and neither was picked. Two further runs from the public tree gave paired differences of 0.646892 and 0.655473; Manual2Driver varies most between runs. These are team-run scores, not judge-reported ones.
+The nominee is `prod-unioni-lr4e6-b23b4596aa-u10`: the u10 save of Union-I completion-only LoRA supervised fine-tuning (50 updates completed, learning rate 4e-6), continued from the previous nominee `prod-a3ba75011e82-u50`, which stays on record as its predecessor. On two complete runs of the literal judge-route command (official image, three harness seeds per run, equal weight across six suites) it averaged **0.685207** against **0.016430** for the paired stock arm, a mean paired difference of 0.668777. Run 1 scored 0.680897 against 0.019755, run 2 scored 0.689517 against 0.013105; both are reported and neither was picked. Three later public-tree reruns gave paired differences of 0.646892, 0.655473 and 0.685190, separate from the two-run headline. These are team-run scores, not judge-reported ones.
 
 The predecessor scored 0.682062 on three runs of the same command (mean paired difference 0.663527), so the runs do not separate the two. The nominee was chosen on nine-seed selection runs that share seeds 0 to 2 with the scored runs, from many saves scored on the same seeds. Treat its selection score as optimistic.
 

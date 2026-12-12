@@ -3,7 +3,7 @@
 All instruments, data and replays are simulated. No real hardware was used.
 
 **Result:** Paired difference 0.669; tuned 0.685 versus stock 0.016 across six simulated suites.  
-**Runs:** Two team runs; two later public-tree reruns are reported separately.  
+**Runs:** Two headline team runs; three later public-tree reruns are reported separately.  
 **Reproduce:** `python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3`  
 **Caveat:** Selection reused harness seeds; Manual2Driver cases lack per-case filesystem and network isolation.  
 **Evidence:** [Results](results/RESULTS.yaml) and [judge route](JUDGE_ROUTE.md).
@@ -23,7 +23,7 @@ Lab OS tests whether one post-trained Gemma 4 26B-A4B can read simulated instrum
 
 prod-unioni-lr4e6-b23b4596aa-u10 scores 0.685207 on the equal-weight mean of six simulated lab suites; stock Gemma scores 0.016430. Two full runs of the literal judge command on the judge image, three harness seeds each, give a paired difference of 0.668777.
 
-Per suite, tuned versus stock: HPLC 0.892113, PPMS 0.472384, potentiostat 0.668376, CSTR 0.848092, Manual2Driver 0.313611, ScreenCheck 0.916667 (tuned); HPLC 0.098581; PPMS, potentiostat, CSTR, Manual2Driver and ScreenCheck 0 (stock). These are the team's own runs, not judge-reported scores. Two further runs from the public tree gave paired differences of 0.646892 and 0.655473; Manual2Driver varies most between runs.
+Per suite, tuned versus stock: HPLC 0.892113, PPMS 0.472384, potentiostat 0.668376, CSTR 0.848092, Manual2Driver 0.313611, ScreenCheck 0.916667 (tuned); HPLC 0.098581; PPMS, potentiostat, CSTR, Manual2Driver and ScreenCheck 0 (stock). These are the team's own runs, not judge-reported scores. Three later public-tree reruns gave paired differences of 0.646892, 0.655473 and 0.685190, separate from the two-run headline. See the [third rerun summary](results/PUBLIC-TREE-RERUN-3.json).
 
 **Why this nominee.** The literal-route comparison with the previous nominee `prod-a3ba75011e82-u50` is in the [writeup](WRITEUP.md#selection-evidence-literal-eval-route). The two are not separated. The nominee was picked from many saves scored on the same harness seeds, and seeds 0 to 2 are also the judge seeds, so treat its selection score as optimistic. These are internal selection runs, not judge scores. The COMPASS panel is a secondary team-built screen of the earlier nominee, not a matched or judge result ([writeup](WRITEUP.md#compass-selection-team-built-supplementary-panel)).
 
@@ -31,7 +31,7 @@ Per suite, tuned versus stock: HPLC 0.892113, PPMS 0.472384, potentiostat 0.6683
 
 One paired run uses one A100 80GB PCIe and took about 51 minutes in our rehearsals on Azure ML.
 
-- **Judge scores.** On the digest-pinned Halo image, on a host that passes the Bubblewrap preflight (the preflight checks the host; the Manual2Driver drivers still run as host subprocesses without per-case network or filesystem confinement), run the literal `finetune.eval_command` from the checkout root: `python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3`. It needs no other input: it uses the pinned merged model, runs both models on the same cases and decoding, and writes to a fresh output directory. The [judge route](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases) lists the optional environment overrides and one caveat to read before accepting an aggregate: a missing jail can skip Manual2Driver and still exit 0.
+- **Judge scores.** On the digest-pinned Halo image, on a host that passes the Bubblewrap preflight (the preflight checks the host; the Manual2Driver drivers still run as host subprocesses without per-case network or filesystem confinement), run the literal `finetune.eval_command` from the checkout root: `python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3`. No extra arguments or environment variables are needed with the documented prerequisites. The command uses the pinned merged model, runs both models on the same cases and decoding, and writes to a fresh output directory. The [judge route](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases) lists the prerequisites and optional environment overrides. A failed preflight can leave Manual2Driver ungraded while the command still exits 0.
 - **Static replay.** Browse the [submission site](https://labos-halo-lab-os.static.hf.space/) for recorded evidence; it makes no live model call. For the legacy benchmark page, run `python -m http.server 8847 --bind 127.0.0.1` from `projects/lab_os_halo/site` and open `http://127.0.0.1:8847/`.
 - **If the GPU vanishes mid-run** (`Failed to initialize NVML: Unknown Error`, or vLLM exiting with `Failed to infer device type`): under Docker's `systemd` cgroup driver, a host `systemctl daemon-reload` drops GPU access from a running `--gpus all` container. Set `native.cgroupdriver=cgroupfs` before starting, then recreate the container and rerun. On cgroupfs the literal command gave evaluator rc 0 on two cold replays, one with a reload during the run.
 
@@ -48,9 +48,9 @@ One paired run uses one A100 80GB PCIe and took about 51 minutes in our rehearsa
 
 Manual2Driver reads differently in the two places. In the default-schedule development test every arm (stock, the earlier adapter, scripted) passed 0/10 visits and none completed a successful campaign. On the judge route the final nominee's Manual2Driver suite mean is 0.313611 against 0 for stock. These are different measurements, and the [writeup](WRITEUP.md) keeps default, fill-night, single-station TRAIN, LabShield and judge-route results apart. No development result is a judge score or a safety claim.
 
-**Final training stage.** The [manifest](submission.yaml) gives the original Halo config, training seed and executed Azure ML command. The [judge route](JUDGE_ROUTE.md#final-training-stage) gives a separate single-node replay from the pinned predecessor LoRA and lists inputs still needed. The pinned dataset revision is private pending release and its raw bytes differ from the sealed training input. Section 2 is the judged eval command (see `run.*` in the manifest). It ran twice on the judge image on one A100 80GB PCIe, measured on Azure ML: about 51 minutes per paired run, with the stock arm (no adapter) and the tuned arm scored in the same job. The training command is not replayed on the base: no qualified base-compatible command, anonymous inputs or cold and warm timing exist.
+**Final training stage.** The [manifest](submission.yaml) gives the original Halo config, training seed and executed Azure ML command. The [training route](JUDGE_ROUTE.md#final-training-stage) describes single-node continuation from the pinned predecessor LoRA and lists the exact input requirements. This is not a stock-to-nominee training recipe. Section 2 records the judged eval command (see `run.*` in the manifest). The two headline runs took about 51 minutes per paired run on one A100 80GB PCIe on the judge image. The evaluator is not present in the Halo base checkout. The separate final-stage training route has not been replayed and requires approved input bytes.
 
-**Data.** See the [dataset card](DATASET_CARD.md#published-dataset) for the pinned 602-row training mix, access status and rights. The writeup URL is in the manifest. No X post is part of this submission.
+**Data.** See the [dataset card](DATASET_CARD.md#pinned-dataset-and-access) for the pinned 602-row training mix, access status and rights. The manifest lists the writeup URL. The X post URL field stays blank until posted, then must be filled before cutoff.
 
 ## Acknowledgment
 

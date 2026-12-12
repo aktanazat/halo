@@ -254,7 +254,7 @@
     <div class="section-head reveal">
       <p class="status"><span class="lamp lamp-amber" aria-hidden="true" data-run-lamp></span><span data-run-status></span></p>
       <h2 id="tuned-title" class="h2">Fine-tuned Gemma 4 <span class="nw">26B-A4B.</span> Nominee u10.</h2>
-      <p class="body-m">The nominee is prod-unioni-lr4e6-b23b4596aa-u10, the u10 save of an RLPush union-I run continued from the previous nominee prod-a3ba75011e82-u50, which stays on record as its predecessor. On two complete team runs of the literal judge-route command (three seeds each) it scored 0.685207 on average (run 1 0.680897, run 2 0.689517) against 0.016430 for the paired stock arm, a mean paired difference of 0.668777. The previous nominee scored 0.682062 on three runs of the same command. These are team-run results, not judge scores. The nominee was picked from many saves scored on selection runs that share harness seeds 0 to 2 with the scored runs.<span data-pending-copy> The paired sealed-holdout report is not available, so the chart below stays empty until that report is approved.</span></p>
+      <p class="body-m">The nominee is prod-unioni-lr4e6-b23b4596aa-u10, the u10 save from Union-I completion-only LoRA supervised fine-tuning, continued from the previous nominee adapter prod-a3ba75011e82-u50. On two complete team runs of the literal judge-route command (three seeds each) it scored 0.685207 on average (run 1 0.680897, run 2 0.689517) against 0.016430 for the paired stock arm, a mean paired difference of 0.668777. The previous nominee scored 0.682062 on three runs of the same command. These are team-run results, not judge scores. The nominee was picked from many saves scored on selection runs that share harness seeds 0 to 2 with the scored runs.<span data-pending-copy> The paired sealed-holdout report is not available, so the chart below stays empty until that report is approved.</span></p>
     </div>
     <div class="results-block reveal">
       <p class="caption">Judge-route mean task score per suite over two team runs, u10 nominee. Adapter SHA-256 56e8ad151405, Hub organization labos-halo.</p>
@@ -299,7 +299,7 @@
     </div>
     <dl class="facts reveal">
       <div><dt>Training data</dt><dd>The sealed union-I mix has 602 distinct rows in 700 slots: 345 new Potentiostat and PPMS rows from deterministic-solver chunks and 257 replay rows from the earlier 507-row repair bundle. The row audit is structural and did not replay the 257 replay rows.</dd></div>
-      <div><dt>Method</dt><dd>prod-unioni-lr4e6-b23b4596aa-u10 is the u10 save of a continued RLPush run at learning rate 4e-6, initialized from prod-a3ba75011e82-u50. An earlier candidate LoRA revision carried a stale manifest file; a repair commit changed only that file and left the weights unchanged.</dd></div>
+      <div><dt>Method</dt><dd>prod-unioni-lr4e6-b23b4596aa-u10 is the u10 save from Union-I completion-only LoRA supervised fine-tuning at learning rate 4e-6, continued from the previous nominee adapter prod-a3ba75011e82-u50. An earlier candidate LoRA revision carried a stale manifest file; a repair commit changed only that file and left the weights unchanged.</dd></div>
       <div><dt>Other case sets</dt><dd>Text supplement of 40 cases, reported separately. The original frozen 92-case holdout is historical and not independent.</dd></div>
     </dl>
   </div>

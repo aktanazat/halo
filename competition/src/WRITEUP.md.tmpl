@@ -3,7 +3,7 @@
 All instruments, data and replays are simulated. No real hardware was used.
 
 **Result:** Paired difference 0.669; tuned 0.685 versus stock 0.016 across six simulated suites.  
-**Runs:** Two team runs; two later public-tree reruns are reported separately.  
+**Runs:** Two headline team runs; three later public-tree reruns are reported separately.  
 **Reproduce:** `python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3`  
 **Caveat:** Selection reused harness seeds; Manual2Driver cases lack per-case filesystem and network isolation.  
 **Evidence:** [Results](results/RESULTS.yaml) and [judge route](JUDGE_ROUTE.md).
@@ -331,7 +331,7 @@ The campaign-burst row ends when its longest episode ends, so it does not measur
 
 **Training:** Union-I completion-only LoRA supervised fine-tuning ran all 50 updates at learning rate 4e-6 over 602 distinct rows, starting from the R1v3 u50 adapter. We selected the u10 save. R1v3 was a separate completion-only LoRA supervised fine-tuning stage: 50 updates on the `full507` repair bundle at learning rate 1e-5 from G2 u100. The [manifest](submission.yaml) names the original Halo config and executed guest command. The [training route](JUDGE_ROUTE.md#final-training-stage) documents the portable final stage and the exact input gates. It is not a stock-to-nominee replay or a demonstration of Section 2 compatibility.
 
-**Data.** See the [dataset card](DATASET_CARD.md#published-dataset) for the pinned 602-row training mix, access status and rights.
+**Data.** See the [dataset card](DATASET_CARD.md#pinned-dataset-and-access) for the pinned 602-row training mix, access status and rights.
 
 ## Platforms used
 

@@ -646,6 +646,8 @@
     var r = $('traj-range');
     r.max = String(mx);
     r.value = String(S.step);
+    r.disabled = mx === 0;
+    $('traj-prev').disabled = $('traj-play').disabled = $('traj-next').disabled = r.disabled;
     $('traj-step').textContent = 'step ' + S.step + ' of ' + mx;
     setNum('n-traj', (v.adapter.calls || []).length + ' / ' + (v.stock.calls || []).length, 'Tool calls for this visit, n=1 simulated replay each');
     fill('traj-pair', armPanel('Earlier adapter', v.adapter, S.step, true), armPanel('Stock model', v.stock, S.step, false));

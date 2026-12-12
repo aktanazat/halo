@@ -17,7 +17,7 @@ model:
     adapter_bytes: '974,643,200'
     merge_prefix: '`https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-merged/tree/c49843852322be6d949a8776e828b69ac75f7274`'
     merge_manifest: '[Hub checksum manifest](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-merged/resolve/c49843852322be6d949a8776e828b69ac75f7274/sha256-manifest.json), which lists the byte count and SHA-256 of every file. Source: Azure ML merge job, output manifest SHA-256 `8e735b35e6e6ecad2564e7e91b19eeac1e13f23ffd4948ceab992bbfe7ce0017`, which binds adapter archive `56e8ad151405e3ddf56fe5b98a8cbb523ecd25e0b8ec25c0eb15075904e221a9`.'
-    merge_receipt: 'Azure ML merge of the pinned base and the u10 adapter at coefficient 1.0, on the same base manifest `e3899ded637f9207fe1c4625777ecd2efac2d179cbca2c94859a2eb4c30bce20` as the previous nominee merge; the merge manifest binds the u10 adapter archive above. The exact runs evaluated the candidate merged revision `9211a284e58be05a982138751a35522e3ffef472` (22 files). The promotion commit copied that tree and regenerated the cards and manifests. Every LFS object ID in the public merged main equals the one in the candidate revision (anonymous readback receipt SHA-256 `52c7b3bfd21ebbd5f1d6128e6676fbb80d704ea2c9d1d42432b89aeafafa882c`), so scores measured on the candidate apply to the public main. Stale manifest disclosure: candidate adapter revision `4fb244e90c5d2a33b576128f5437a5fb777423d7` carried a `sha256-manifest.json` that still named the previous nominee prod-a3ba75011e82-u50 adapter. Repair commit `c0229de65f6cedd90af324a5c9e6ac7c46ac6cd4` changed only that file; the adapter safetensors file (SHA-256 `c5a6606bb7d151a05eebd7d515aed3dbb8537827cfa96cddcec2a208e6244efc`, 974,615,512 bytes) is unchanged, and the public adapter main carries the regenerated manifest. The merge was built from the u10 archive, which its manifest binds, so the merged repository is unaffected. No separate raw merge receipt or raw tree digest was recorded.'
+    merge_receipt: 'Azure ML merge of the pinned base and the u10 adapter at coefficient 1.0, on the same base manifest `e3899ded637f9207fe1c4625777ecd2efac2d179cbca2c94859a2eb4c30bce20` as the previous nominee merge; the merge manifest binds the u10 adapter archive above. The two headline runs evaluated the candidate merged revision `9211a284e58be05a982138751a35522e3ffef472` (22 files). The promotion regenerated the cards and manifests. Every LFS object ID in the public merged main equals the one in the candidate revision (anonymous readback receipt SHA-256 `52c7b3bfd21ebbd5f1d6128e6676fbb80d704ea2c9d1d42432b89aeafafa882c`). The public-tree reruns are reported separately; matching weight objects are not a measurement of the full serving route. Stale manifest disclosure: candidate adapter revision `4fb244e90c5d2a33b576128f5437a5fb777423d7` carried a `sha256-manifest.json` that still named the previous nominee prod-a3ba75011e82-u50 adapter. Repair commit `c0229de65f6cedd90af324a5c9e6ac7c46ac6cd4` changed only that file; the adapter safetensors file (SHA-256 `c5a6606bb7d151a05eebd7d515aed3dbb8537827cfa96cddcec2a208e6244efc`, 974,615,512 bytes) is unchanged, and the public adapter main carries the regenerated manifest. The merge was built from the u10 archive, which its manifest binds, so the merged repository is unaffected. No separate raw merge receipt or raw tree digest was recorded.'
     card_intro: 'prod-unioni-lr4e6-b23b4596aa-u10 is the ft-gemma nominee on the pinned Gemma 4 26B-A4B instruction model. It continues the previous nominee, prod-a3ba75011e82-u50, and uses simulated instrument tools to read state, check limits, act and verify readbacks.'
     training: 'Union-I completion-only LoRA supervised fine-tuning used a fixed, ordered mix of deterministic simulator-solver demonstrations and replayed trajectories. The optimizer used next-token cross-entropy on assistant completions, with no reward weights or rollouts during training. The adapter is the u10 save of a completed 50-update schedule at learning rate 4e-6, initialized from the previous nominee adapter (prod-a3ba75011e82-u50, archive SHA-256 `f237161cedf6c58b4aa3703479ce7306c0af0f343d3c054914f04c2aa97fc572`). Its version-pinned archive has SHA-256 `56e8ad151405e3ddf56fe5b98a8cbb523ecd25e0b8ec25c0eb15075904e221a9` and 974,643,200 bytes. The sealed union-I mix has 602 distinct rows in 700 slots (50 updates of 14 rows; 98 replay rows appear twice, never twice within a window): 345 new Potentiostat (207) and PPMS (138) rows from the v13 deterministic-solver chunks, and 257 replay rows from the earlier `full507` bundle (Manual2Driver 148 slots, CSTR, HPLC and ScreenCheck 69 slots each). Only updates 1 to 10 (140 of the 700 slots) had run when the u10 save was taken; later saves of this run are not the nominee. The applied update ledger records the exact rows exposed through u10. Solver authorship of the new rows is the producer claim; the audit below replay-verified them. The signed seal has SHA-256 `59875e88a5cad7fef97c8147691787399a8cae91b70f9baac196fa5590ed3d4b`.'
     article_lineage: '**Training-data lineage.** Union-I completion-only LoRA supervised fine-tuning used 345 new Potentiostat and PPMS demonstrations attributed to deterministic solvers and 257 fixed replay rows from the `full507` bundle. The replay includes Gemma rollouts selected offline by simulator outcomes. Those scores determined which examples were kept, not how the optimizer weighted their tokens. The [model card](MODEL_CARD.md) records the checkpoint hashes and the train/eval overlap audit, including its structural limits.'
@@ -307,7 +307,7 @@ release:
   values:
     submission_fork: '`aktanazat/halo` (`lab-os-ft-gemma`); the judged commit is the last commit on that branch at the cutoff.'
     submission_artifacts: 'Published model repositories: `labos-halo/gemma-4-26b-a4b-lab-os-lora` (adapter) and `labos-halo/gemma-4-26b-a4b-lab-os-merged` (merged weights). The 602-row union-I training mix is pinned at `labos-halo/lab-os-train`, revision `e7150ff672e5524162f986b6e2c86b0b5232818f`; rights and overlap clearance for the wider lineage is not complete.'
-    submission_approval: 'The writeup URL is in the manifest. No X post is part of this submission.'
+    submission_approval: 'The manifest lists the writeup URL. The X post URL field stays blank until posted, then must be filled before cutoff.'
     base_id: google/gemma-4-26B-A4B-it
     base_revision: 4d7ae4984b7db7de8f8457170b3f1a419ee76d52
     adapter_storage: '<private-storage-url-withheld>, version 2026-12-11T14:03:43.3328892Z'
@@ -332,14 +332,14 @@ release:
     article_url: null
     post_url: null
 judge:
-  source: competition/JUDGE_ROUTE.md; READINESS.md rows 6 and 7
+  source: competition/JUDGE_ROUTE.md and team rehearsal summaries below
   protocol: Matched six-suite judge route, model-only; Manual2Driver drivers run as host subprocesses with time limits only
   n: null
   arm: stock Gemma / selected merged revision
-  freeze_source: Approved same-case cold receipts, three or more complete paired repeats, all six suite scores and timings
+  freeze_source: Cold qualification not established; see the two team rehearsals below for the current Section 3 figures
   values:
     submission_match: |-
-      Run 1 scored 0.680897 against 0.019755 for stock and run 2 scored 0.689517 against 0.013105, so the paired differences are 0.661142 and 0.676412. Both runs are reported and neither was picked. They are internal-harness runs of the judge command, not judge-reported scores, and the nominee was chosen on literal-route selection runs that partly used the same harness seeds. An earlier launch of run 2 was cancelled by a 30-minute queue cutoff in the run controller, which fired on a transient queued state, before it produced a score; it is not counted, and run 2 is its replacement. The previous nominee prod-a3ba75011e82-u50 had a mean paired difference of 0.663527 on three runs of the same command (per run 0.669001, 0.663071 and 0.658508). The two means differ by 0.005 and the per-run ranges overlap, so the exact runs do not separate the two nominees. See [the manifest](submission.yaml) for the matched protocol and [the judge route](JUDGE_ROUTE.md) for separate cold qualification.
+      Run 1 scored 0.680897 against 0.019755 for stock and run 2 scored 0.689517 against 0.013105, so the paired differences are 0.661142 and 0.676412. Both runs are reported and neither was picked. They are internal-harness runs of the judge command, not judge-reported scores, and the nominee was chosen on literal-route selection runs that partly used the same harness seeds. An earlier launch of run 2 was cancelled by a 30-minute queue cutoff in the run controller, which fired on a transient queued state, before it produced a score; it is not counted, and run 2 is its replacement. The previous nominee prod-a3ba75011e82-u50 had a mean paired difference of 0.663527 on three runs of the same command (per run 0.669001, 0.663071 and 0.658508). The two means differ by 0.005 and the per-run ranges overlap, so the exact runs do not separate the two nominees.
     article: 'The matched six-suite rehearsal summarizes our internal model-only runs; the run receipts are not included: Manual2Driver behind a Bubblewrap preflight (its drivers run as host subprocesses without per-case confinement), matching case identities, three harness seeds per run and all per-suite scores.'
     card: |-
       {{rehearsal.summary}} {{rehearsal.public_tree_run}} Historical F3ePot u100 scores are not results for this checkpoint.
@@ -351,13 +351,13 @@ rehearsal:
   protocol: Literal eval_command, three harness seeds per run, equal weight across six suites; values are means over the two runs
   n: 2
   arm: 'stock Gemma / prod-unioni-lr4e6-b23b4596aa-u10 BF16 merge'
-  freeze_source: Exact-run receipts with matching case identities, not cold qualification
+  freeze_source: Team-reported matching case identities; raw receipts are not included, and cold qualification was not verified
   values:
     stock_mean: '0.016430'
     nominee_mean: '0.685207'
     nominee_suites: 'HPLC 0.892113, PPMS 0.472384, potentiostat 0.668376, CSTR 0.848092, Manual2Driver 0.313611, ScreenCheck 0.916667'
-    public_tree_run: 'Two further runs from the public tree gave paired differences of 0.646892 and 0.655473; Manual2Driver varies most between runs.'
-    public_tree_source: 'Two literal eval_command runs from the public tree before the public push, on the judge image, exit code 0 each time, with the same evaluation code in both'
+    public_tree_run: 'Three later public-tree reruns gave paired differences of 0.646892, 0.655473 and 0.685190, separate from the two-run headline. See the [third rerun summary]({{rehearsal.public_tree_run3_receipt}}).'
+    public_tree_source: 'Three literal eval_command runs on public-tree candidates, on the judge image, exit code 0 each time. The third used f78609b8; the evaluator entrypoints and runtime bytes are unchanged in dc2f322e. Raw receipts are not included.'
     public_tree_run1_stock_mean: '0.019602'
     public_tree_run1_nominee_mean: '0.666494'
     public_tree_run1_difference: '0.646892'
@@ -368,6 +368,10 @@ rehearsal:
     public_tree_run2_difference: '0.655473'  # Last digit can differ when subtracting the rounded arm means.
     public_tree_run2_nominee_suites: 'HPLC 0.896925, PPMS 0.483507, potentiostat 0.678359, CSTR 0.859355, Manual2Driver 0.221761, ScreenCheck 0.916667'
     public_tree_run2_stock_suites: 'HPLC 0.118728, PPMS 0.005007; potentiostat, CSTR, Manual2Driver and ScreenCheck 0'
+    public_tree_run3_stock_mean: '0.014689'
+    public_tree_run3_nominee_mean: '0.699879'
+    public_tree_run3_difference: '0.685190'
+    public_tree_run3_receipt: 'results/PUBLIC-TREE-RERUN-3.json'
     stock_suites: 'HPLC 0.098581; PPMS, potentiostat, CSTR, Manual2Driver and ScreenCheck 0'
     summary: 'On our two complete runs of the literal judge-route command (official image, three harness seeds per run, equal weight across six suites), {{model.label}} scored {{rehearsal.nominee_mean}} on average (run 1 0.680897, run 2 0.689517). Suite scores: {{rehearsal.nominee_suites}}. The paired stock arm scored {{rehearsal.stock_mean}} on average (0.019755 and 0.013105; {{rehearsal.stock_suites}}). The paired differences are 0.661142 and 0.676412, mean 0.668777. Both runs are reported and neither was picked. This is an internal-harness run of the judge command, not a judge-reported score. The nominee was chosen on literal-route selection runs, and part of that selection used the same harness seeds (see the selection evidence). An earlier launch of run 2 was cancelled by a 30-minute queue cutoff in the run controller, which fired on a transient queued state, before it produced a score; it is not counted, and run 2 is its replacement. The previous nominee prod-a3ba75011e82-u50 had a mean paired difference of 0.663527 on three runs of the same command (per run 0.669001, 0.663071 and 0.658508). The two means differ by 0.005 and the per-run ranges overlap, so the exact runs do not separate the two nominees.'
     receipt: |-
@@ -391,7 +395,7 @@ rehearsal:
       Each run used the official image, case identities identical across the two runs, and one A100 80GB PCIe. The stock arm differs between runs, so differences are paired per run; the mean difference is the tuned mean minus the stock mean. For comparison, the previous nominee prod-a3ba75011e82-u50 had stock 0.018535, tuned 0.682062 and difference 0.663527 on three runs of the same command.
 selection:
   source: Literal-route selection runs for the nominee swap
-  protocol: Literal eval route, harness seeds 0 to 8, 12 episodes per suite, many saves from the Union-I training sweep scored on the same seeds
+  protocol: Literal eval route, harness seeds 0 to 8 in three blocks, many saves from the Union-I training sweep scored on the same seeds
   n: 9
   arm: 'prod-unioni-lr4e6-b23b4596aa-u10'
   freeze_source: Internal selection runs, not judge scoring; the nominee is the best-scoring save that cleared the contender bar
@@ -420,16 +424,15 @@ compass:
     floor_status: 'Promotion floors held in all five replicas'
     summary: '{{compass.label}}: the earlier nominee {{compass.earlier_label}} scored {{compass.nominee_mean}}. {{compass.floor_status}}. This is a team-built supplementary TRAIN screen of the earlier nominee. It is secondary: it is not a matched or judge result and not a figure for {{model.label}}.'
 replay:
-  source: competition/JUDGE_ROUTE.md; rel-RelEval/INFER-JOBSPEC.md
-  protocol: Clean Section 2 training replay, separate from judge scoring and archived demo
+  source: competition/JUDGE_ROUTE.md; projects/lab_os_halo/train/halo/README.md
+  protocol: Section 2 evaluation, distinct from final-stage training replay and archived demos
   n: null
   arm: selected release
-  freeze_source: Verified equivalent base and submission trainer commands and cold/warm timing with anonymous inputs, actual
-    seed and topology
+  freeze_source: Section 2 base-checkout parity is not established. The portable final-stage route uses the pinned redacted dataset and shipped placement plan. Training replay has not been run.
   values:
-    submission_timing: 'Section 2 is the judged eval command (see `run.*` in the manifest). It ran twice on the judge image on one A100 80GB PCIe, measured on Azure ML: about 51 minutes per paired run, with the stock arm (no adapter) and the tuned arm scored in the same job. The training command is not replayed on the base: no qualified base-compatible command, anonymous inputs or cold and warm timing exist.'
+    submission_timing: 'Section 2 records the judged eval command (see `run.*` in the manifest). The two headline runs took about 51 minutes per paired run on one A100 80GB PCIe on the judge image. The evaluator is not present in the Halo base checkout. The separate final-stage training route has not been replayed and requires approved input bytes.'
     static_port: 8847
-    article: 'Section 2 is the judged eval command, measured on one A100 80GB PCIe. The training replay is not verified: the same command, exact ordered inputs, actual seed and topology are not pinned and tested cold and warm on both checkouts.'
+    article: 'Section 2 gives the judged eval command, measured on one A100 80GB PCIe. It needs the submitted checkout and does not run on the Halo base. The separate final-stage route uses the pinned redacted dataset and shipped ordered plan. Training replay has not been run.'
 panel:
   source: READINESS.md; no FinalPanel receipt is reported
   protocol: Held-out TRAIN selection and matched development comparisons

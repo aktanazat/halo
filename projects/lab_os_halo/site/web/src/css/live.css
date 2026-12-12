@@ -140,10 +140,11 @@
 .live-tabs button:hover,.live-tabs button[aria-pressed="true"]{color:var(--ink)}
 .live-tabs button[aria-pressed="true"]::after{transform:none}
 .live-btn{appearance:none;min-height:36px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;background:transparent;font:400 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);cursor:pointer;transition:color .2s,border-color .2s,background-color .2s}
-.live-btn:hover{color:var(--ink);border-color:var(--ink-3)}
+.live-btn:not(:disabled):hover{color:var(--ink);border-color:var(--ink-3)}
 .live-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .live-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:18px}
 .live-ctrl input[type="range"]{flex:1 1 200px;min-width:160px;height:28px;accent-color:var(--ink)}
+.live-ctrl :disabled{opacity:.5;cursor:default}
 .live-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 @media (min-width:821px){.live-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .live-arm{display:grid;grid-template-rows:auto auto 1fr auto;min-width:0;overflow:hidden;border:1px solid var(--line);border-top:2px solid var(--line-2);background:var(--bg-2)}

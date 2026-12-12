@@ -1,0 +1,45 @@
+{
+  "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+  "scope": "Team-reported third public-tree rerun, not an official judge score or part of the two-run headline. This summary does not include raw case records.",
+  "commit": "f78609b80865c2ccde523f73cb5da78b696d279b",
+  "tree": "7393357323235375d6e1ce7df6fd719013c9bee8",
+  "argv": ["python3", "-B", "projects/lab_os_halo/submission/eval_command.py", "--seeds", "3"],
+  "evaluator_exit_code": 0,
+  "evaluator_wall_seconds": 2945.713,
+  "hardware": "1x A100 80GB PCIe",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+  "case_identities_match_both_prior_public_reruns": true,
+  "case_outcomes": 144,
+  "stock_model_failures_scored_as_zero": 6,
+  "stock": 0.01468873292389988,
+  "tuned": 0.699878601843776,
+  "delta": 0.6851898689198762,
+  "seeds": [
+    {
+      "seed": 0,
+      "stock": 0.019966198443764842,
+      "tuned": 0.6571249665174286,
+      "delta": 0.6371587680736638,
+      "case_identity_sha256": "7e31fa73bd56020813659c01f3b4f30b6dc9e170dc1ab38dc9291478d790bd2e",
+      "dispositions": {"base": {"scored": 23, "model_failure": 1}, "tuned": {"scored": 24}}
+    },
+    {
+      "seed": 1,
+      "stock": 0.015357989204337093,
+      "tuned": 0.7123223887149429,
+      "delta": 0.6969643995106058,
+      "case_identity_sha256": "a8276b1b93221a657ec1dbe9eb59ed6304608df1ec11bdf4f8395bb3a9a546e2",
+      "dispositions": {"base": {"scored": 22, "model_failure": 2}, "tuned": {"scored": 24}}
+    },
+    {
+      "seed": 2,
+      "stock": 0.008742011123597706,
+      "tuned": 0.7301884502989566,
+      "delta": 0.7214464391753589,
+      "case_identity_sha256": "f40166303ef667bc276183f946524139627b4a2546696de65f93217e709046d5",
+      "dispositions": {"base": {"scored": 21, "model_failure": 3}, "tuned": {"scored": 24}}
+    }
+  ],
+  "receipt_sha256": "076d344bb64b593c72c687612b79f5d2dca42dc493c37fe95d44beea09f8adc4",
+  "literal_log_sha256": "b754a2d752efddcb71e8ff3f7266f919d9dcf17edab3dca16241ab24a7d6810c"
+}

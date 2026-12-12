@@ -15,7 +15,7 @@ tags:
 All instruments, data and replays are simulated. No real hardware was used.
 
 **Result:** Paired difference 0.669; tuned 0.685 versus stock 0.016 across six simulated suites.  
-**Runs:** Two team runs; two later public-tree reruns are reported separately.  
+**Runs:** Two headline team runs; three later public-tree reruns are reported separately.  
 **Reproduce:** `python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3`  
 **Caveat:** Selection reused harness seeds; Manual2Driver cases lack per-case filesystem and network isolation.  
 **Evidence:** [Results](results/RESULTS.yaml) and [judge route](JUDGE_ROUTE.md).
@@ -30,14 +30,14 @@ Base model: `google/gemma-4-26B-A4B-it@4d7ae4984b7db7de8f8457170b3f1a419ee76d52`
 
 The 602 distinct rows of the union-I mix are pinned at [`labos-halo/lab-os-train`](https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f), revision `e7150ff672e5524162f986b6e2c86b0b5232818f`. They fill 700 scheduled slots over 50 updates.
 
-The pinned 602-row dataset is private pending release. Anonymous access has not been verified.
+The pinned dataset is private pending release, scheduled to become public on 2026-12-13. Anonymous access has not been verified.
 
 | Item | SHA-256 |
 |---|---|
 | Sealed original mix | `8ed8f332f54d7abdc5bd9cc82a873b9277726f0611e4b276bf8b20839e6d5619` |
 | Pinned rows, concatenated in order | `f8d67b885770b09d23db42e2fcfff42f9b3bcde5199abced5c27ea2cd83233f7` |
 
-In 50 CSTR rows the value of the `source` field is replaced with `<internal>`; the other 552 rows are byte-identical to the seal. The dataset's own provenance note gives the reconstruction rule and the release checks. The rights, overlap and lineage limits below still apply to these rows.
+All 602 rows are retained. Only the `source` field of 50 CSTR rows was replaced with `<internal>`. A CPU audit found that all 700 scheduled placements render token-identically under the pinned preprocessing. That checks the model-facing inputs, not training replay, gradients, weights or scores. The dataset's provenance note gives the reconstruction rule and release checks. The rights, overlap and lineage limits below still apply.
 
 ## Lineage at a glance
 
@@ -98,7 +98,7 @@ Byte sizes and storage versions for these artifacts are in the [custody record](
 
 The 345 new rows have seeds `7391105` to `8457098`. None is at or above 10,000,000 and none is in the held range 6,539,000 up to 6,540,000 (end excluded). Before selection, 414 v13 Potentiostat rows whose seed matched a new-row seed of the earlier packs A to H were dropped. The selected rows share no seed, item id or row hash with the ten earlier packs that were checked. No PPMS or Potentiostat replay rows are in the mix; the 257 replay rows are the `full507` rows described below.
 
-**Authorship.** The 345 new rows come from the deterministic solver in the v13 chunks, not from model rollouts. That is the producer's claim: the audit replayed every new row on the pinned simulator and every replay matched, but a replay does not prove who or what wrote the rows. The training runtime was a fork of the R6 V4 runtime with its own seal. The rendering proof passed on the 602 rows, 98 extra repeats and saves 10 to 50; the audit did not execute it.
+**Authorship.** The producer attributes the 345 new rows to the deterministic solver in the v13 chunks, not to model rollouts. The row audit replayed every new row on the pinned simulator and every replay matched, but this does not establish authorship. The training runtime was a fork of the R6 V4 runtime with its own seal. The team reports that the historical rendering proof passed on the 602 rows, 98 extra repeats and saves 10 to 50. The row audit did not rerun that proof. A [separate CPU check](JUDGE_ROUTE.md#final-training-stage) compared the sealed and redacted inputs after preprocessing; it did not run training.
 
 **Replay generation and selection.** Of the 257 inherited rows, 107 Manual2Driver rows came from Gemma rollouts with team LoRA overlays. The pool kept exact simulator successes, then removed near-duplicates. Of the 50 CSTR rows, 47 came from repeated greedy Gemma rollouts, retaining one completed, violation-free submit per qualifying seed; three came from scripted balance demonstrations. The 50 HPLC and 50 ScreenCheck rows came from the earlier heuristic, scripted and recovery sources listed below. These trajectories were fixed before the Union-I job. Simulator outcomes were used to verify or select examples, not as optimizer rewards.
 
@@ -256,7 +256,7 @@ The inherited W-PP and R6d-B stages record local `google/gemma-4-26B-A4B-it` at 
 | W-PP parent: C1, clean-v1b, fault-delta, heur-full, ScreenCheck probe and screen6 | The C1 scripted text entry point was `train/sft/gen_scale.py` at `605e2c807d61d371d067f1e073df53df5c7b0303`. Historical ScreenCheck generation used `train/sft/screencheck_vlm.py` and `train/sft/screencheck_vlm_dataset.py`. `wpp/build_candidates.py`, `wpp/build_fallback_r3.py` and `wpp/package_candidates.py` are the preserved W-PP admission, window/render and packaging paths in the dataset-code bundle, not files in the checked-in baseline. | Deterministic simulator policies; some ScreenCheck experts used privileged frame metadata. Original simulator `d5855c499ed4e601e1377a991d942e25f4689545`. See the training manifest's W-PP source classification and reproduction receipts. |
 | R6d-B: 5,453 W-PP anchors, 632 HPLC DAgger rows, 1,500 scripted submits, 1,297 scripted post-warning prefixes | The [repository generator index](../projects/lab_os/ft_gemma/dataset_code/README.md) maps `projects/lab_os/ft_gemma/dataset_code/dagger/{export,expert}.py` and the earlier replay mix code. The historical release bundle preserves `r6d/generate_clean_evidence.py`, `r6d/build_r6d.py` and `r6d/process_r6d.py` for deterministic HPLC generation, mixing and rendered filtering; the generator SHA-256 is `694e247b71172801aae0b026be0759500f7f7b68adb07149c1ae24430576e19b`. | Reused anchors keep their parent origin. The continuation source census accounts for every packaged row. The DAgger source manifest pins the local Gemma adapter, not an external model service. The repository index alone is not the executed source bundle. |
 | a3ba75011e82-u50 `full507` repair: 400 shared rows and 107 Manual2Driver EI rows | Source labels are the `source` field of the sealed mix (table above). Generation code per label is not re-derived here. The 107 Manual2Driver rows carry the label `lab_os_halo/manual2driver/m2dei_gemma4_overlay_sweep`; the receipt names M2DGen as row author. | Manual2Driver text: the generator above. The row-audit text scan found 0 rows naming another model family. |
-| prod-unioni-lr4e6-b23b4596aa-u10: 345 new rows (207 Potentiostat, 138 PPMS) | v13 deterministic-solver chunks, as claimed by the producer (see Authorship above): solver rows, not model rollouts. | Replayed on the pinned simulator, every observation, metric and reward matching. The 257 replay rows are the `full507` rows. |
+| prod-unioni-lr4e6-b23b4596aa-u10: 345 new rows (207 Potentiostat, 138 PPMS) | v13 deterministic-solver chunks, as reported by the producer: solver rows, not model rollouts. The public generator index documents earlier stages; this record does not identify the exact v13 generator revision or the command that selected the 345 rows. | Replayed on the pinned simulator, every observation, metric and reward matching. The 257 replay rows are the `full507` rows. |
 
 **Authorship statement.** Traced through scripts and receipts, all assistant text in the training lineage comes from Gemma-4-26B-A4B-it samples (with LabOS adapters) or from scripted generators and heuristic expert policies. No banned-family or OpenAI model produced training targets, and a text scan found no banned-family strings. The B100 source manifests and continuation census document **no OpenAI or GPT teacher rows**: parent sources are classified as scripted, and the sole recorded model-visited source is the admitted HPLC DAgger pack. The separate OpenAI-teacher overlay is not in C1's documented inputs. OpenAI Codex is recorded as a coding and orchestration assistant, not a data generator, and comparison model outputs are evaluation only. Limits: this was traced from scripts and receipts, not by re-reading every executed cloud object, and the HPLC DAgger replay share inside one inherited draw is estimated, not counted. It is a provenance finding, not an independent rerun of every source episode.
 

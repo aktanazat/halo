@@ -6,7 +6,7 @@ Model scores come from the [judge route](../../competition/JUDGE_ROUTE.md). The 
 
 ## Preview the judge command without a GPU
 
-From the repository root, print the launch plan without starting a model or writing a run receipt:
+From the repository root, print the launch plan without starting a model or writing a run receipt. The preview reads the pinned model from the manifest and needs Python with PyYAML. If PyYAML is not installed, use the public CPU environment below, then return to the repository root before running this command:
 
 ```sh
 python3 -B projects/lab_os_halo/submission/eval_command.py --dry-run --seeds 3
@@ -44,7 +44,7 @@ For simulated overnight shifts, replays and paired arm comparisons, see the [wri
 
 ## Historical corpus regeneration (final_holdout.json)
 
-These are historical commands and provenance, not a runnable public recipe. The generator source and simulator are present in this checkout. The frozen manifest is [`research/holdout/final_holdout.json`](research/holdout/final_holdout.json), SHA-256 `0c5af3d863ff4402cc0bd63ea793345bdee822b2241f4d1a32fab1910bdc5d6d`. The historical holdout notes are not included. The commands used an isolated environment and a writable `WORK` directory:
+These are historical commands and provenance, not a runnable public recipe. The generator source and simulator are present in this checkout. The frozen manifest is [`research/holdout/final_holdout.json`](research/holdout/final_holdout.json), SHA-256 `0c5af3d863ff4402cc0bd63ea793345bdee822b2241f4d1a32fab1910bdc5d6d`. The historical holdout notes describe this manifest; the sealed holdout below is a separate protocol. The commands used an isolated environment and a writable `WORK` directory:
 
 ```sh
 set -eu
@@ -89,6 +89,6 @@ Total generation and audit time was 50 s, excluding setup and artifact transfer.
 
 ## Training and evaluation
 
-- **Training.** The [manifest](../../competition/submission.yaml) records the historical guest command and Halo config for the Union-I job. The nominee is its update-10 save, initialized from the R1v3 u50 adapter. The [portable final-stage route](train/halo/README.md#single-node-command) targets one A100 80 GB and requires the approved original mix and ordered plan, which are not shipped. The pinned redacted dataset cannot replace them. The launcher dry-run checks source pins and prints the command; it does not train or verify a replay.
+- **Training.** The [manifest](../../competition/submission.yaml) records the historical guest command and Halo config for the Union-I job. The nominee is its update-10 save, initialized from the R1v3 u50 adapter. The [portable final-stage route](train/halo/README.md#single-node-command) targets one A100 80 GB and uses the pinned redacted dataset and shipped ordered plan. The dataset is private pending release, scheduled public on 2026-12-13. `--dry-run` checks source pins and prints the command; `--verify-plan` checks all 700 placements on CPU without model weights. Neither runs training or checks scores.
 - **Evaluation.** Use the [judge route](../../competition/JUDGE_ROUTE.md) (`finetune.eval_command`). The sealed holdout used for earlier paired runs is not in the public set; its protocol is in [`research/holdout/SEALED.md`](research/holdout/SEALED.md). Do not use it for filtering, selection, probes, training or tuning.
 - **Earlier scorer.** The [Halo scorer](evals/halo/VENDORING.md) covered 88 of the 92 sealed cases. It excluded Manual2Driver because that suite needs a code-execution sandbox, not because of its outcomes.

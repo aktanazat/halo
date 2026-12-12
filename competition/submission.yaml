@@ -38,7 +38,7 @@ description: >-
   The nominee (a LoRA on gemma-4-26B-A4B-it, merged for serving) scores 0.685207 on the equal-weight mean of the six simulated suites, against 0.016430 for stock. Two full runs of the literal eval_command on the judge image gave a paired difference of 0.668777. These are internal-harness runs by the team, not judge-reported scores.
   The nominee was selected using runs that partly reused these harness seeds, so the score is not a blind holdout estimate.
   Per suite, tuned versus stock (RESULTS.yaml, mean of the two runs): HPLC 0.892113 vs 0.098581, PPMS 0.472384 vs 0, potentiostat 0.668376 vs 0, CSTR 0.848092 vs 0, Manual2Driver 0.313611 vs 0, ScreenCheck 0.916667 vs 0.
-  Two further runs from the public tree gave paired differences of 0.646892 and 0.655473; Manual2Driver varies most between runs.
+  Three later public-tree reruns gave paired differences of 0.646892, 0.655473 and 0.685190, separate from the two-run headline.
   Training: Union-I completed 50 updates on the sealed mix of 602 distinct rows (345 new solver-generated rows, 257 replay rows), starting from the R1v3 u50 adapter. The save at update 10 was selected. DATASET_CARD.md traces the assistant text in the training lineage to Gemma-4-26B-A4B-it samples or scripted generators.
   All instruments, data and replays are simulated. No real hardware was used.
   Development evidence only, not the judge score: an earlier development adapter (B100) passed 69/170 default-schedule visits against 34/170 for stock on ten matched TRAIN shifts (preliminary receipt).
@@ -79,7 +79,7 @@ result:
   unit: "score (0-1)"
   # Control: unmodified stock Gemma from extra.model at extra.base_revision, with no adapter.
   # Use the same command, case identities, runtime, prompts and decoding as the tuned arm.
-  baseline: 0.016430 # Mean of the stock arms of two complete literal-command runs (0.019755, 0.013105); receipts in competition/WRITEUP.md.
+  baseline: 0.016430 # Mean of stock arms from the two headline runs (0.019755, 0.013105). See competition/WRITEUP.md for aggregates and receipt hashes; underlying headline receipts are not included.
   value: 0.685207 # Mean of the nominee arms of the same two runs (0.680897, 0.689517); mean paired difference 0.668777.
   repeats: 2
   seed: 6530000 # Trainer seed for the final continuation; the evaluator uses harness indices 0, 1 and 2.
@@ -130,17 +130,18 @@ finetune:
   recipe: "projects/lab_os_halo/train/halo/union_i/kit/r1.yaml"
   # Literal historical Azure ML guest command. See JUDGE_ROUTE.md for the distinct local replay and input gates.
   command: 'python -B rl_guest.py launch.json ${{outputs.native}}'
-  # Redacted Hub release; exact training inputs are separately pinned in recipe.json.
+  # Private pending release, scheduled public 2026-12-13. Only the source field of 50 CSTR rows was replaced with <internal>; all 602 rows are retained.
+  # A CPU audit found token-identical rendering at all 700 placements under pinned preprocessing. The original input bytes are pinned separately in recipe.json.
   dataset: "labos-halo/lab-os-train@e7150ff672e5524162f986b6e2c86b0b5232818f"
-  dataset_code: "projects/lab_os_halo/train/sft/"
+  dataset_code: "projects/lab_os_halo/train/sft/" # Historical generators only; see competition/DATASET_CARD.md#generation-code-and-generating-models for the remaining provenance.
   generated_with: ["local: google/gemma-4-26B-A4B-it revision 4d7ae4984b7db7de8f8457170b3f1a419ee76d52 with earlier team LoRA adapters", "code teachers: deterministic simulated Potentiostat and PPMS solvers, with earlier scripted and heuristic replay sources"] # See the dataset card for scope.
   # Use the approved public merged model ID and full revision, not the adapter archive.
-  # The wrapper's --seeds value is a count from zero, not a seed list. The wrapper times out at 7,190 s.
+  # The wrapper's --seeds value is a count from zero, not a seed list. Timeout is per model-and-seed invocation.
   # The notes bind a team rehearsal; see JUDGE_ROUTE.md for separate cold qualification.
   eval_command: >-
     python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
   eval_data: "competition/JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases" # Public protocol only; protected case material is not shipped.
-  post: ""          # Optional X post address; none.
+  post: "" # X post URL field stays blank until posted, then must be filled before cutoff.
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
@@ -192,7 +193,7 @@ builds_on:
   - "https://www.palmsens.com/knowledgebase-article/cyclic-voltammetry/"
   - "https://www.agilent.com/en/support/liquid-chromatography/hplc-troubleshooting-guide"
 writeup: "https://labos-halo-lab-os.static.hf.space/writeup.html"
-# Historical TRAIN replay and development evidence only. Do not substitute for judge or training receipts.
+# Team-reported result summaries and historical development evidence; raw judge and training receipts are not included.
 artifacts:
   - "competition/results/RESULTS.yaml"
 agents:

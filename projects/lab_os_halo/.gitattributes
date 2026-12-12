@@ -1,2 +1,8 @@
 *.sh text eol=lf
 *.py text eol=lf
+
+# Preserve the exact bytes used by the Union-I source-pin check.
+train/halo/union_i/kit/r1.yaml -text
+train/halo/union_i/plan.public.json -text
+train/halo/union_i/recipe.json -text
+train/halo/union_i/source-pins.json -text
