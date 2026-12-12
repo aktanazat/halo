@@ -24,8 +24,18 @@ def scenario(upstream=None):
         "dependency_ready_min": 140 if upstream is not None else 100,
         "duration_min": 20,
         "queue": [
-            {"reservation_id": "JOB-RED-1", "instrument_id": "SPEC-07", "start_min": 120, "duration_min": 30},
-            {"reservation_id": "JOB-OTHER-1", "instrument_id": "SPEC-08", "start_min": 110, "duration_min": 20},
+            {
+                "reservation_id": "JOB-RED-1",
+                "instrument_id": "SPEC-07",
+                "start_min": 120,
+                "duration_min": 30,
+            },
+            {
+                "reservation_id": "JOB-OTHER-1",
+                "instrument_id": "SPEC-08",
+                "start_min": 110,
+                "duration_min": 20,
+            },
         ],
         "measurement": {
             "observation_id": "OBS-SP-0042-01",
@@ -133,14 +143,24 @@ def test_wrong_sample_evidence_cannot_be_attached():
             "expected_version": identity["state_version"],
         },
     )
-    clock = station.act("advance_clock", {"target_min": reservation["start_min"], "expected_version": reservation["state_version"]})
+    clock = station.act(
+        "advance_clock",
+        {"target_min": reservation["start_min"], "expected_version": reservation["state_version"]},
+    )
     acquired = station.act(
         "acquire_observation",
-        {"specimen_id": "SP-0042", "instrument_id": "SPEC-07", "expected_version": clock["state_version"]},
+        {
+            "specimen_id": "SP-0042",
+            "instrument_id": "SPEC-07",
+            "expected_version": clock["state_version"],
+        },
     )
     readback = station.act(
         "read_observation",
-        {"observation_id": acquired["observation"]["observation_id"], "expected_version": acquired["state_version"]},
+        {
+            "observation_id": acquired["observation"]["observation_id"],
+            "expected_version": acquired["state_version"],
+        },
     )
     before = station.state_version
     result = station.act(
@@ -165,11 +185,20 @@ def test_upstream_dependency_and_queue_time_are_enforced():
     state = station.act("read_state", {})
     identity = station.act(
         "scan_identity",
-        {"specimen_id": state["specimen_id"], "container_id": state["container_id"], "expected_version": state["state_version"]},
+        {
+            "specimen_id": state["specimen_id"],
+            "container_id": state["container_id"],
+            "expected_version": state["state_version"],
+        },
     )
     source = station.act("read_upstream", {"expected_version": identity["state_version"]})
     assert source["observation"]["concentration_mg_l"] == 8.5
-    assert set(source["observation"]) == {"observation_id", "specimen_id", "concentration_mg_l", "anneal_status"}
+    assert set(source["observation"]) == {
+        "observation_id",
+        "specimen_id",
+        "concentration_mg_l",
+        "anneal_status",
+    }
     recommendation = station.act("recommend_slot", {"instrument_id": "SPEC-07"})
     assert recommendation["earliest_start_min"] == 150
     early = station.act(
@@ -188,9 +217,15 @@ def test_upstream_dependency_and_queue_time_are_enforced():
 
 
 def test_unreleased_upstream_blocks_scheduling():
-    station = Station(scenario({
-        "specimen_id": "SP-0042", "concentration_mg_l": 8.5, "anneal_status": "cooling",
-    }))
+    station = Station(
+        scenario(
+            {
+                "specimen_id": "SP-0042",
+                "concentration_mg_l": 8.5,
+                "anneal_status": "cooling",
+            }
+        )
+    )
     reply = station.act("recommend_slot", {"instrument_id": "SPEC-07"})
     assert reply["code"] == "dependency_incomplete"
     assert station.state_version == 0 and station.score == 0
@@ -224,7 +259,11 @@ def test_teacher_success_final_submit_and_action_replay():
         "concentration_mg_l": 8.5,
         "anneal_status": "released",
     }
-    assert set(submitted_report["upstream"]) == {"specimen_id", "concentration_mg_l", "anneal_status"}
+    assert set(submitted_report["upstream"]) == {
+        "specimen_id",
+        "concentration_mg_l",
+        "anneal_status",
+    }
 
     replay = Station(item)
     replies = []
@@ -236,6 +275,7 @@ def test_teacher_success_final_submit_and_action_replay():
     assert replay.score == station.score
     assert replay.violations == station.violations
     assert replies[-1]["report"] == submitted_report
+
 
 def test_teacher_without_upstream_holds_failed_qc_result():
     item = scenario()

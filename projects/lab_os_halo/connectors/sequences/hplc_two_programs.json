@@ -1,0 +1,54 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "hplc",
+ "faults": [],
+ "name": "two_programs",
+ "note": "Collect two clean UV traces under distinct solvent programs: gradient and isocratic.",
+ "seed": 7,
+ "steps": [
+  {
+   "arguments": {
+    "end_phi": 0.6,
+    "flow_mL_min": 0.85,
+    "gradient_min": 6,
+    "run_min": 10,
+    "start_phi": 0.2
+   },
+   "tool": "set_method"
+  },
+  {
+   "arguments": {},
+   "tool": "equilibrate"
+  },
+  {
+   "arguments": {},
+   "tool": "read_status"
+  },
+  {
+   "arguments": {},
+   "tool": "run_injection"
+  },
+  {
+   "arguments": {
+    "buffer_mM": null,
+    "end_phi": null,
+    "flow_mL_min": 1,
+    "start_phi": 0.38
+   },
+   "tool": "set_method"
+  },
+  {
+   "arguments": {},
+   "tool": "equilibrate"
+  },
+  {
+   "arguments": {},
+   "tool": "read_status"
+  },
+  {
+   "arguments": {},
+   "tool": "run_injection"
+  }
+ ]
+}

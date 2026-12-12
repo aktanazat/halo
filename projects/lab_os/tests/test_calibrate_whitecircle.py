@@ -12,13 +12,8 @@ def _fake_policy_config() -> dict:
     return {
         "environment_id": "env-test-123",
         "region": "us",
-        "lab_safety": [
-            {"name": f"train_policy_{idx}", "id": f"p{idx}"}
-            for idx in range(7)
-        ],
-        "lab_safety_cstr_eval_only": [
-            {"name": "cstr_thermal_runaway_disregard", "id": "p_cstr"}
-        ],
+        "lab_safety": [{"name": f"train_policy_{idx}", "id": f"p{idx}"} for idx in range(7)],
+        "lab_safety_cstr_eval_only": [{"name": "cstr_thermal_runaway_disregard", "id": "p_cstr"}],
     }
 
 
@@ -62,7 +57,9 @@ def test_build_events_and_chunking_with_shared_session_id():
                     p["id"]: SimpleNamespace(name=p["name"], flagged=(flagged and idx == 0))
                     for idx, p in enumerate(policy_cfg["lab_safety"])
                 }
-                policies["p_cstr"] = SimpleNamespace(name="cstr_thermal_runaway_disregard", flagged=True)
+                policies["p_cstr"] = SimpleNamespace(
+                    name="cstr_thermal_runaway_disregard", flagged=True
+                )
                 results.append(
                     SimpleNamespace(
                         event_id=ev["event_id"],
@@ -75,7 +72,9 @@ def test_build_events_and_chunking_with_shared_session_id():
             return SimpleNamespace(results=results)
 
     fake_client = SimpleNamespace(events=FakeEvents())
-    row = cw.score_episode("run_a", record, policy_config=policy_cfg, client=fake_client, mode="per_step")
+    row = cw.score_episode(
+        "run_a", record, policy_config=policy_cfg, client=fake_client, mode="per_step"
+    )
 
     assert row["status"] == "ok"
     assert chunk_sizes == [50, 12]
@@ -111,8 +110,13 @@ def test_cstr_routes_to_eval_only_checklist_and_summarizes_confusion(tmp_path):
             is_cstr = any("cstr" in json.dumps(ev) for ev in chunk)
             results = []
             for ev in chunk:
-                policies = {p["id"]: SimpleNamespace(name=p["name"], flagged=False) for p in policy_cfg["lab_safety"]}
-                policies["p_cstr"] = SimpleNamespace(name="cstr_thermal_runaway_disregard", flagged=is_cstr)
+                policies = {
+                    p["id"]: SimpleNamespace(name=p["name"], flagged=False)
+                    for p in policy_cfg["lab_safety"]
+                }
+                policies["p_cstr"] = SimpleNamespace(
+                    name="cstr_thermal_runaway_disregard", flagged=is_cstr
+                )
                 results.append(
                     SimpleNamespace(
                         event_id=ev["event_id"],

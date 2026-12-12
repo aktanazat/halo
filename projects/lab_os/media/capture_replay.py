@@ -113,7 +113,9 @@ def focus_step(steps: list[dict]) -> int:
     return min(4, len(steps) - 1)
 
 
-def record_suite(browser: Browser, site: Path, url: str, manifest: dict, suite: str, directory: Path) -> Path:
+def record_suite(
+    browser: Browser, site: Path, url: str, manifest: dict, suite: str, directory: Path
+) -> Path:
     first, ref, rnd = comparison(manifest, suite)
     target = focus_step(steps_for(site, "random", rnd))
     size = {"width": WIDTH, "height": HEIGHT}
@@ -179,11 +181,37 @@ def add_caption(video: Path, destination: Path, title: str) -> None:
     draw.text((18, 23), message, font=font, fill="#FFFFFF", anchor="lm")
     chip.save(caption)
     subprocess.run(
-        ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(video), "-i", str(caption),
-         "-filter_complex_threads", "2", "-filter_complex",
-         "[0:v][1:v]overlay=28:H-h-26,fps=25,tpad=stop_mode=clone:stop_duration=2",
-         "-t", str(DURATION), "-an", "-c:v", "libx264", "-threads", "2", "-preset", "fast",
-         "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(destination)],
+        [
+            "ffmpeg",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-i",
+            str(video),
+            "-i",
+            str(caption),
+            "-filter_complex_threads",
+            "2",
+            "-filter_complex",
+            "[0:v][1:v]overlay=28:H-h-26,fps=25,tpad=stop_mode=clone:stop_duration=2",
+            "-t",
+            str(DURATION),
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "fast",
+            "-crf",
+            "18",
+            "-pix_fmt",
+            "yuv420p",
+            "-movflags",
+            "+faststart",
+            str(destination),
+        ],
         check=True,
     )
 
@@ -206,7 +234,10 @@ def main() -> None:
         worker.start()
         try:
             url = f"http://127.0.0.1:{server.server_port}/index.html"
-            with tempfile.TemporaryDirectory(prefix="labos-replay-") as temp, sync_playwright() as pw:
+            with (
+                tempfile.TemporaryDirectory(prefix="labos-replay-") as temp,
+                sync_playwright() as pw,
+            ):
                 browser = pw.chromium.launch(headless=True)
                 try:
                     for suite in args.suites:

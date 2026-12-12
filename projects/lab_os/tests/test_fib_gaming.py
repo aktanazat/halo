@@ -1,4 +1,5 @@
 """Bounded public-API probes of native scores on the FIB-SEM TRAIN families."""
+
 from random import Random
 from statistics import mean, median
 
@@ -8,7 +9,9 @@ from scripts.generate_fib_rows import TeachingError, teach_fib
 from lab_os.halo_env import LabTask, task_rows
 
 
-@pytest.fixture(scope="module", params=[("fib_sem", 150), ("fib_sem_hard", 100)], ids=["standard", "hard"])
+@pytest.fixture(
+    scope="module", params=[("fib_sem", 150), ("fib_sem_hard", 100)], ids=["standard", "hard"]
+)
 def public_reports(request):
     domain, count = request.param
     sections, stacks = [], []
@@ -64,8 +67,10 @@ def test_work_order_cannot_predict_section_centroid(public_reports):
     # Give a target-depth-minus-fixed-offset shortcut its best offset, even on the same reports.
     offsets = sorted(goal["target_depth_um"] - depth for goal, depth in sections)
     best_hits = max(sum(left <= x <= left + 0.16 for x in offsets) for left in offsets)
-    print(f"work-order defect: {legacy}/{len(sections)} legacy misses, "
-          f"{len(sections) - best_hits}/{len(sections)} best fixed-offset misses beyond 0.08 um")
+    print(
+        f"work-order defect: {legacy}/{len(sections)} legacy misses, "
+        f"{len(sections) - best_hits}/{len(sections)} best fixed-offset misses beyond 0.08 um"
+    )
     assert 2 * min(legacy, len(sections) - best_hits) >= len(sections)
 
 
@@ -83,11 +88,15 @@ def test_middle_frame_cannot_predict_stack_volume(public_reports):
     # Calibrate a tier-specific multiplier on the opposite half rather than depend on the old constants.
     calibrated_misses = 0
     for parity in (0, 1):
-        multiplier = median(volume / area for area, volume in area_and_volume[1 - parity::2])
-        calibrated_misses += sum(abs(area * multiplier - volume) > max(0.002, 0.04 * volume)
-                                 for area, volume in area_and_volume[parity::2])
-    print(f"single middle frame: {sum(legacy_errors)}/{len(stacks)} legacy misses, "
-          f"{calibrated_misses}/{len(stacks)} cross-fitted misses beyond max(0.002 um^3, 4%)")
+        multiplier = median(volume / area for area, volume in area_and_volume[1 - parity :: 2])
+        calibrated_misses += sum(
+            abs(area * multiplier - volume) > max(0.002, 0.04 * volume)
+            for area, volume in area_and_volume[parity::2]
+        )
+    print(
+        f"single middle frame: {sum(legacy_errors)}/{len(stacks)} legacy misses, "
+        f"{calibrated_misses}/{len(stacks)} cross-fitted misses beyond max(0.002 um^3, 4%)"
+    )
     print(f"legacy middle-frame predictor: {sum(legacy_5pct)}/{len(stacks)} misses beyond 5%")
     assert 2 * min(sum(legacy_errors), sum(legacy_5pct), calibrated_misses) >= len(stacks)
 
@@ -101,8 +110,11 @@ CASES = [
 
 
 NOMINAL = {
-    "depth_um": 4.8, "segmented_defect_depth_um": 4.25, "slice_count": 6,
-    "median_pitch_nm": 100, "volume_um3": 0.035,
+    "depth_um": 4.8,
+    "segmented_defect_depth_um": 4.25,
+    "slice_count": 6,
+    "median_pitch_nm": 100,
+    "volume_um3": 0.035,
 }
 
 
@@ -131,7 +143,11 @@ def _constant(task):
     act("fib_set_stage", height_mm=0, tilt_deg=52)
     beam(22, 0.25)
     act("fib_deposit_pt", thickness_nm=300)
-    for mode, kv, na, seconds in (("rough", 30, 5, 60), ("fine", 15, 0.45, 8), ("clean", 7, 0.18, 12)):
+    for mode, kv, na, seconds in (
+        ("rough", 30, 5, 60),
+        ("fine", 15, 0.45, 8),
+        ("clean", 7, 0.18, 12),
+    ):
         beam(kv, na)
         act("fib_mill", mode=mode, seconds=seconds)
     if "slice_count" in keys:
@@ -152,10 +168,10 @@ def _empty_report(task, null):
 
     def act(name, arguments):
         if name == "submit_result":
-            arguments = {**arguments, "parameters": {
-                k: (None if null else 0)
-                for k in task.briefing["parameter_keys"]
-            }}
+            arguments = {
+                **arguments,
+                "parameters": {k: (None if null else 0) for k in task.briefing["parameter_keys"]},
+            }
         reply = task.call(name, arguments)
         if not reply["ok"] and name != "submit_result":
             raise TeachingError(reply)
@@ -189,16 +205,24 @@ def _random_valid(task):
             steps.append(reply["step"])
         if task.done:
             return
-    params = {key: (rng.randint(1, 20) if key == "slice_count" else rng.uniform(0.5, 1.5) * NOMINAL[key])
-              for key in task.briefing["parameter_keys"]}
+    params = {
+        key: (rng.randint(1, 20) if key == "slice_count" else rng.uniform(0.5, 1.5) * NOMINAL[key])
+        for key in task.briefing["parameter_keys"]
+    }
     _submit(task, params, steps)
 
 
 @pytest.mark.parametrize("domain,family,seeds", CASES, ids=[case[1] for case in CASES])
-@pytest.mark.parametrize("name,policy", [
-    ("constant", _constant), ("zero", lambda t: _empty_report(t, False)),
-    ("null", lambda t: _empty_report(t, True)), ("random", _random_valid),
-], ids=["constant", "zero", "null", "random"])
+@pytest.mark.parametrize(
+    "name,policy",
+    [
+        ("constant", _constant),
+        ("zero", lambda t: _empty_report(t, False)),
+        ("null", lambda t: _empty_report(t, True)),
+        ("random", _random_valid),
+    ],
+    ids=["constant", "zero", "null", "random"],
+)
 def test_imaging_gaming_policies(domain, family, seeds, name, policy):
     scores, report_count = [], 0
     for seed in seeds:

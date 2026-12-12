@@ -1,0 +1,91 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "fib_sem",
+ "faults": null,
+ "name": "fuzz3",
+ "note": "Seeded random walk over the advertised tool schemas.",
+ "seed": 6520603,
+ "steps": [
+  {
+   "arguments": {
+    "height_mm": -1.478308815659429,
+    "tilt_deg": 60.0
+   },
+   "tool": "fib_set_stage"
+  },
+  {
+   "arguments": {
+    "pitch_nm": 44.41634903275889
+   },
+   "tool": "fib_set_slice_pitch"
+  },
+  {
+   "arguments": {},
+   "tool": "fib_status"
+  },
+  {
+   "arguments": {
+    "pitch_nm": 81.55281143027321
+   },
+   "tool": "fib_set_slice_pitch"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  },
+  {
+   "arguments": {
+    "pitch_nm": 150.9188567459412
+   },
+   "tool": "fib_set_slice_pitch"
+  },
+  {
+   "arguments": {
+    "mode": "clean",
+    "seconds": 74.29184951999724
+   },
+   "tool": "fib_mill"
+  },
+  {
+   "arguments": {
+    "seconds": 65.16583919407965
+   },
+   "tool": "fib_pump"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  },
+  {
+   "arguments": {},
+   "tool": "fib_status"
+  },
+  {
+   "arguments": {
+    "mode": "diagnose"
+   },
+   "tool": "fib_service"
+  },
+  {
+   "arguments": {
+    "seconds": 72.97645203710152
+   },
+   "tool": "fib_pump"
+  },
+  {
+   "arguments": {
+    "current_nA": 11.897016565299662,
+    "voltage_kV": 25.059974314531402
+   },
+   "tool": "fib_set_beam"
+  },
+  {
+   "arguments": {
+    "mode": "clean",
+    "seconds": 136.67647001258126
+   },
+   "tool": "fib_mill"
+  }
+ ]
+}

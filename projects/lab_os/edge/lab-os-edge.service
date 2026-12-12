@@ -5,7 +5,7 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
-User=labos-edge
+User=lab-os-edge
 SupplementaryGroups=dialout
 WorkingDirectory=/opt/lab-os
 Environment=PYTHONPATH=/opt/lab-os/src

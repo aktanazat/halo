@@ -1,0 +1,90 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "fib_sem",
+ "faults": [],
+ "name": "run",
+ "note": "Simulated chamber preparation and slice acquisition.",
+ "seed": 6520600,
+ "steps": [
+  {
+   "arguments": {},
+   "tool": "fib_status"
+  },
+  {
+   "arguments": {
+    "closed": true
+   },
+   "tool": "fib_set_chamber"
+  },
+  {
+   "arguments": {
+    "seconds": 60.0
+   },
+   "tool": "fib_pump"
+  },
+  {
+   "arguments": {
+    "height_mm": 0.0,
+    "tilt_deg": 52.0
+   },
+   "tool": "fib_set_stage"
+  },
+  {
+   "arguments": {
+    "current_nA": 0.5,
+    "voltage_kV": 30.0
+   },
+   "tool": "fib_set_beam"
+  },
+  {
+   "arguments": {
+    "thickness_nm": 200.0
+   },
+   "tool": "fib_deposit_pt"
+  },
+  {
+   "arguments": {
+    "mode": "rough",
+    "seconds": 60.0
+   },
+   "tool": "fib_mill"
+  },
+  {
+   "arguments": {
+    "current_nA": 0.1,
+    "voltage_kV": 30.0
+   },
+   "tool": "fib_set_beam"
+  },
+  {
+   "arguments": {
+    "mode": "fine",
+    "seconds": 30.0
+   },
+   "tool": "fib_mill"
+  },
+  {
+   "arguments": {
+    "pitch_nm": 100.0
+   },
+   "tool": "fib_set_slice_pitch"
+  },
+  {
+   "arguments": {},
+   "tool": "fib_slice_and_view"
+  },
+  {
+   "arguments": {},
+   "tool": "fib_slice_and_view"
+  },
+  {
+   "arguments": {},
+   "tool": "fib_inspect"
+  },
+  {
+   "arguments": {},
+   "tool": "fib_status"
+  }
+ ]
+}

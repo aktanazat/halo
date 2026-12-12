@@ -82,11 +82,14 @@ def make_base(root: Path) -> Path:
     return base
 
 
-def make_adapter(root: Path, *, base_name: str = serve_eval.BASE_MODEL, peft_type: str = "LORA") -> Path:
+def make_adapter(
+    root: Path, *, base_name: str = serve_eval.BASE_MODEL, peft_type: str = "LORA"
+) -> Path:
     adapter = root / "adapter"
     adapter.mkdir()
     (adapter / "adapter_config.json").write_text(
-        json.dumps({"base_model_name_or_path": base_name, "peft_type": peft_type}))
+        json.dumps({"base_model_name_or_path": base_name, "peft_type": peft_type})
+    )
     (adapter / "adapter_model.safetensors").write_bytes(b"lora-weights")
     manifest = {n: sha(adapter / n) for n in ("adapter_config.json", "adapter_model.safetensors")}
     (adapter / "sha256-manifest.json").write_text(json.dumps({"sha256": manifest}))
@@ -113,12 +116,38 @@ def world(tmp_path, monkeypatch):
 
     deps = serve_eval.Deps(download=download, ready_timeout=30)
     argv = [
-        "--arm", "both", "--adapter-repo", "org/adapter", "--adapter-revision", ADAPTER_REV,
-        "--halo-root", str(halo), "--vllm-bin", f'"{Path(sys.executable).as_posix()}" "{stub.as_posix()}"',
-        "--out", str(tmp_path / "out"), "--seeds", "0", "1", "2",
-        "--", sys.executable, "-c", HARNESS, "{base_url}", "{model}", "{out}",
+        "--arm",
+        "both",
+        "--adapter-repo",
+        "org/adapter",
+        "--adapter-revision",
+        ADAPTER_REV,
+        "--halo-root",
+        str(halo),
+        "--vllm-bin",
+        f'"{Path(sys.executable).as_posix()}" "{stub.as_posix()}"',
+        "--out",
+        str(tmp_path / "out"),
+        "--seeds",
+        "0",
+        "1",
+        "2",
+        "--",
+        sys.executable,
+        "-c",
+        HARNESS,
+        "{base_url}",
+        "{model}",
+        "{out}",
     ]
-    return {"tmp": tmp_path, "deps": deps, "argv": argv, "downloads": downloads, "base": base, "adapter": adapter}
+    return {
+        "tmp": tmp_path,
+        "deps": deps,
+        "argv": argv,
+        "downloads": downloads,
+        "base": base,
+        "adapter": adapter,
+    }
 
 
 def served(world) -> list[list[str]]:
@@ -132,7 +161,9 @@ def test_adapter_is_merged_at_pinned_revisions_and_both_arms_start_servers(world
     assert world["downloads"] == [(serve_eval.BASE_MODEL, BASE_REV), ("org/adapter", ADAPTER_REV)]
     out = world["tmp"] / "out"
     merge = json.loads((out / "merged" / "merge_argv.json").read_text())
-    assert merge["base_revision"] == BASE_REV and merge["streaming"] and merge["dtype"] == "bfloat16"
+    assert (
+        merge["base_revision"] == BASE_REV and merge["streaming"] and merge["dtype"] == "bfloat16"
+    )
     assert merge["adapter_dir"] == str(world["adapter"])
     # serving metadata comes from the pinned base snapshot; trained shards stay
     for name in ("config.json", "generation_config.json", "tokenizer.json", "chat_template.jinja"):
@@ -199,16 +230,28 @@ def test_failing_merge_exits_nonzero_without_serving(world, monkeypatch):
 
 
 def test_harness_failure_exit_code_propagates(world):
-    argv = world["argv"][: world["argv"].index("--") + 1] + [sys.executable, "-c", "import sys; sys.exit(3)"]
+    argv = world["argv"][: world["argv"].index("--") + 1] + [
+        sys.executable,
+        "-c",
+        "import sys; sys.exit(3)",
+    ]
     argv[argv.index("--arm") + 1] = "base"
     assert serve_eval.run(serve_eval.parse_args(argv), world["deps"]) == 3
 
 
-@pytest.mark.parametrize("extra", [
-    ["--adapter-revision", "main"], ["--adapter-revision", "ab" * 10], ["--base-revision", "refs/pr/1"]])
+@pytest.mark.parametrize(
+    "extra",
+    [
+        ["--adapter-revision", "main"],
+        ["--adapter-revision", "ab" * 10],
+        ["--base-revision", "refs/pr/1"],
+    ],
+)
 def test_moving_or_short_refs_are_refused(world, extra, capsys):
     argv = world["argv"].copy()
-    argv[argv.index("--out"):argv.index("--out")] = extra  # argparse keeps the last value of a repeated flag
+    argv[argv.index("--out") : argv.index("--out")] = (
+        extra  # argparse keeps the last value of a repeated flag
+    )
     assert serve_eval.main(argv) == 2
     assert "40-hex" in capsys.readouterr().err
     assert not world["downloads"]
@@ -228,12 +271,19 @@ def test_tuned_arm_needs_a_model_source():
         serve_eval.parse_args(["--arm", "tuned", "--out", "x"])
 
 
-@pytest.mark.parametrize("mutate,message", [
-    (lambda d: (d / "adapter_model.safetensors").write_bytes(b"tampered"), "sha256 mismatch"),
-    (lambda d: (d / "sha256-manifest.json").unlink(), "missing sha256-manifest.json"),
-    (lambda d: (d / "adapter_config.json").write_text(
-        json.dumps({"base_model_name_or_path": "other/model", "peft_type": "LORA"})), "adapter base"),
-])
+@pytest.mark.parametrize(
+    "mutate,message",
+    [
+        (lambda d: (d / "adapter_model.safetensors").write_bytes(b"tampered"), "sha256 mismatch"),
+        (lambda d: (d / "sha256-manifest.json").unlink(), "missing sha256-manifest.json"),
+        (
+            lambda d: (d / "adapter_config.json").write_text(
+                json.dumps({"base_model_name_or_path": "other/model", "peft_type": "LORA"})
+            ),
+            "adapter base",
+        ),
+    ],
+)
 def test_adapter_integrity_failures(tmp_path, mutate, message):
     adapter = make_adapter(tmp_path)
     mutate(adapter)

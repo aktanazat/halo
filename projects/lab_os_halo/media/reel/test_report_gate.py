@@ -90,7 +90,9 @@ def test_eligible_report_accepts_paired_t_interval(tmp_path, valid_production_re
 
 
 @pytest.mark.parametrize("bounds", [[-0.1, 0.1], [0.1, 0.1], [0, 1], [-0.2, -0.05]])
-def test_primary_interval_accepts_any_finite_ordered_bounds(tmp_path, bounds, valid_production_report):
+def test_primary_interval_accepts_any_finite_ordered_bounds(
+    tmp_path, bounds, valid_production_report
+):
     report = valid_production_report
     report["primary_task_score_ci"]["ci95"] = bounds
     path, digest = save(tmp_path, report)
@@ -121,7 +123,9 @@ def test_eligible_report_without_primary_interval_never_falls_back_to_bootstrap(
 
 
 @pytest.mark.parametrize("key", ["method", "n", "df", "ci95"])
-def test_eligible_report_requires_every_primary_interval_field(tmp_path, key, valid_production_report):
+def test_eligible_report_requires_every_primary_interval_field(
+    tmp_path, key, valid_production_report
+):
     report = valid_production_report
     del report["primary_task_score_ci"][key]
     path, digest = save(tmp_path, report)
@@ -165,7 +169,9 @@ def test_eligible_report_requires_every_primary_interval_field(tmp_path, key, va
     ],
     ids=lambda overrides: repr(overrides),
 )
-def test_eligible_report_rejects_invalid_paired_t_metadata(tmp_path, overrides, valid_production_report):
+def test_eligible_report_rejects_invalid_paired_t_metadata(
+    tmp_path, overrides, valid_production_report
+):
     report = valid_production_report
     report["primary_task_score_ci"].update(overrides)
     path, digest = save(tmp_path, report)
@@ -174,7 +180,9 @@ def test_eligible_report_rejects_invalid_paired_t_metadata(tmp_path, overrides, 
 
 
 @pytest.mark.parametrize("state", ["ineligible", "partial"])
-def test_only_eligible_complete_reports_carry_a_primary_interval(tmp_path, state, valid_production_report):
+def test_only_eligible_complete_reports_carry_a_primary_interval(
+    tmp_path, state, valid_production_report
+):
     report = valid_production_report
     for item in (report["source"], report["status"]["primary"]):
         item["primary_eligible"] = False

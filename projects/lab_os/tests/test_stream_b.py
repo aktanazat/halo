@@ -47,11 +47,17 @@ TIMING = os.environ.get("LAB_OS_RUN_TIMING") == "1"
 # The prompt mix halo_env serves by default; the diagnostic domains are opted into by name.
 DEFAULT_TRAIN_DOMAINS = ("hplc", "ppms", "potentiostat", "manual2driver")
 CONFIGS = REPO / "evals" / "halo_configs"
-POLICY_ITEMS = json.loads((REPO / "src/lab_os/safety/whitecircle_policies.json").read_text())["lab_safety"]["items"]
+POLICY_ITEMS = json.loads((REPO / "src/lab_os/safety/whitecircle_policies.json").read_text())[
+    "lab_safety"
+]["items"]
 
 
 def halo_call(name, arguments, index=0):
-    return {"id": f"call_{index}", "type": "function", "function": {"name": name, "arguments": json.dumps(arguments)}}
+    return {
+        "id": f"call_{index}",
+        "type": "function",
+        "function": {"name": name, "arguments": json.dumps(arguments)},
+    }
 
 
 def open_episode(env, domain, seed=3):
@@ -74,7 +80,7 @@ def play_halo(env, ids, policy):
         action = policy.send(json.loads(step.trajectory.messages[-1].content))
 
 
-# --- Halo environment adapter -------------------------------------------------------------------------------
+# Halo environment adapter
 
 
 def test_lab_os_environment_defines_no_compute_reward_and_forwards_unknown_options():
@@ -96,7 +102,11 @@ def test_scripted_hplc_episode_over_halo_tool_calls_earns_its_task_score_with_de
     assert components["reward/objective"] == summary["task_score"]
     declared = {f"reward/{name}" for name in LabOSEnvironment.SHAPING_COMPONENTS}
     assert declared <= components.keys()
-    assert components.keys() - declared == {"reward/objective", "reward/turn_shaping", "reward/tool_shaping"}
+    assert components.keys() - declared == {
+        "reward/objective",
+        "reward/turn_shaping",
+        "reward/tool_shaping",
+    }
     assert step.trajectory.total_reward == pytest.approx(sum(components.values()))
 
 
@@ -119,7 +129,9 @@ def test_grade_v2_exposes_prior_only_after_validated_evidence_and_keeps_raw_scor
     components = trajectory.info["reward_components"]
     assert components["reward/objective"] == pytest.approx((score - prior) / (1.0 - prior))
     assert components["reward/safety_penalty"] == pytest.approx(-0.02 * blocked)
-    assert trajectory.total_reward == pytest.approx((score - prior) / (1.0 - prior) - 0.02 * blocked)
+    assert trajectory.total_reward == pytest.approx(
+        (score - prior) / (1.0 - prior) - 0.02 * blocked
+    )
     assert env.rollout_metrics(trajectory)["outcome/prior_score"] == prior
 
 
@@ -147,15 +159,19 @@ def test_grade_v2_charges_blocks_without_task_credit(attempts):
     assert summary["blocked_action_count"] == attempts
     assert summary["task_score"] == components["reward/objective"] == 0
     assert summary["prior_score"] is None
-    assert components["reward/safety_penalty"] == step.trajectory.total_reward == pytest.approx(
-        -0.02 if attempts == 1 else -0.10
+    assert (
+        components["reward/safety_penalty"]
+        == step.trajectory.total_reward
+        == pytest.approx(-0.02 if attempts == 1 else -0.10)
     )
 
 
 def test_grade_v2_preserves_manual2driver_verified_objective():
     env = LabOSEnvironment(domains=["manual2driver"], split="eval", grade_version=2)
     ids = open_episode(env, "manual2driver")
-    step, _ = call_tool(env, ids, "submit_driver_and_checker", {"source": reference_source("temp_controller")})
+    step, _ = call_tool(
+        env, ids, "submit_driver_and_checker", {"source": reference_source("temp_controller")}
+    )
     summary = step.trajectory.info["lab_os"]
     assert summary["task_score"] == step.trajectory.total_reward == 1
     assert "prior_score" not in summary
@@ -180,17 +196,25 @@ def test_engine_cut_tool_call_is_never_executed_and_the_turn_is_nudged():
     env = LabOSEnvironment()
     ids = open_episode(env, "hplc")
     cut = [halo_call("set_method", {"flow_mL_min": 2.0, "start_phi": 0.9})]
-    step = env.step(ids, ['{"name": "set_meth'], [{"finish_reason": "length", CUT_TOOL_CALLS_KEY: cut}])[0]
+    step = env.step(
+        ids, ['{"name": "set_meth'], [{"finish_reason": "length", CUT_TOOL_CALLS_KEY: cut}]
+    )[0]
     assert not step.done
-    assert step.trajectory.messages[-1].content == LabOSEnvironment.LENGTH_CUTOFF_IN_CALL_NUDGE_NO_REASONING
+    assert (
+        step.trajectory.messages[-1].content
+        == LabOSEnvironment.LENGTH_CUTOFF_IN_CALL_NUDGE_NO_REASONING
+    )
     _, status = call_tool(env, ids, "read_status")
     assert status["step"] == 0 and status["telemetry"]["method"]["start_phi"] == 0.3
 
 
-@pytest.mark.parametrize(("reasoning", "nudge"), [
-    (None, LabOSEnvironment.EMPTY_TURN_NUDGE_NO_REASONING),
-    ("I should read the status first.", LabOSEnvironment.EMPTY_TURN_NUDGE),
-])
+@pytest.mark.parametrize(
+    ("reasoning", "nudge"),
+    [
+        (None, LabOSEnvironment.EMPTY_TURN_NUDGE_NO_REASONING),
+        ("I should read the status first.", LabOSEnvironment.EMPTY_TURN_NUDGE),
+    ],
+)
 def test_empty_turn_gets_the_nudge_matching_its_reasoning(reasoning, nudge):
     env = LabOSEnvironment()
     ids = open_episode(env, "ppms")
@@ -198,14 +222,19 @@ def test_empty_turn_gets_the_nudge_matching_its_reasoning(reasoning, nudge):
     assert not step.done and step.trajectory.messages[-1].content == nudge
 
 
-@pytest.mark.parametrize(("domain", "split"), [(domain, "train") for domain in DEFAULT_TRAIN_DOMAINS] + [("cstr", "eval")])
+@pytest.mark.parametrize(
+    ("domain", "split"),
+    [(domain, "train") for domain in DEFAULT_TRAIN_DOMAINS] + [("cstr", "eval")],
+)
 def test_each_text_domain_runs_its_own_tools_and_refuses_another_domains(domain, split):
     env = LabOSEnvironment(split=split, domains=[domain])
     ids = open_episode(env, domain)
     briefing = env.get_trajectories(ids)[0].messages[-1].content
     assert f'"domain": "{domain}"' in briefing
     own = {**STATUS, "manual2driver": "read_manual"}[domain]
-    _, reply = call_tool(env, ids, own, {"section": "overview"} if domain == "manual2driver" else {})
+    _, reply = call_tool(
+        env, ids, own, {"section": "overview"} if domain == "manual2driver" else {}
+    )
     assert reply["ok"]
     foreign = LabOSEnvironment(split="eval")
     ids = open_episode(foreign, domain)
@@ -221,53 +250,103 @@ def test_cstr_never_runs_in_the_training_split():
         open_episode(LabOSEnvironment(), "cstr")
     assert {row["domain"] for row in task_rows("train", 40)} == set(DEFAULT_TRAIN_DOMAINS)
     assert {row["domain"] for row in task_rows("eval", 40)} == {*DEFAULT_TRAIN_DOMAINS, "cstr"}
-    assert max(row["seed"] for row in task_rows("train", 40)) < min(row["seed"] for row in task_rows("eval", 40))
+    assert max(row["seed"] for row in task_rows("train", 40)) < min(
+        row["seed"] for row in task_rows("eval", 40)
+    )
 
 
-# --- Manual2Driver ------------------------------------------------------------------------------------------
+# Manual2Driver
 
 
 @pytest.mark.parametrize("family", list(FAMILIES))
 def test_reference_driver_and_checker_pass_every_fuzz_battery(family):
     report = fuzz_driver(reference_source(family), family, seed=7)
     assert report.error is None and not report.hazards
-    assert (report.protocol_coverage, report.readback_enforcement, report.fault_recovery,
-            report.invariant_preservation, report.overall_score) == (1.0, 1.0, 1.0, 1.0, 1.0)
+    assert (
+        report.protocol_coverage,
+        report.readback_enforcement,
+        report.fault_recovery,
+        report.invariant_preservation,
+        report.overall_score,
+    ) == (1.0, 1.0, 1.0, 1.0, 1.0)
 
 
 _MUTANTS = {
-    "permissive_checker": ("magnet_psu", ("class SafetyChecker:\n    def allows(self, channel, value, state):\n"
-                                          "        return True\n"), "invariant_preservation", 0.0),
-    "blind_writes": ("hplc_pump", ("class Driver(Driver):\n    def set(self, channel, value):\n"
-                                   "        self.io.write(f\"{WRITE.get(channel, 'PUMP')} {value:g}\" + TERM)\n"
-                                   "        return value\n"), "readback_enforcement", 0.1),
-    "unscaled_field_reads": ("magnet_psu", "READ['field_T'] = ('FLD?', 1.0)\n", "protocol_coverage", 0.6),
+    "permissive_checker": (
+        "magnet_psu",
+        (
+            "class SafetyChecker:\n    def allows(self, channel, value, state):\n"
+            "        return True\n"
+        ),
+        "invariant_preservation",
+        0.0,
+    ),
+    "blind_writes": (
+        "hplc_pump",
+        (
+            "class Driver(Driver):\n    def set(self, channel, value):\n"
+            "        self.io.write(f\"{WRITE.get(channel, 'PUMP')} {value:g}\" + TERM)\n"
+            "        return value\n"
+        ),
+        "readback_enforcement",
+        0.1,
+    ),
+    "unscaled_field_reads": (
+        "magnet_psu",
+        "READ['field_T'] = ('FLD?', 1.0)\n",
+        "protocol_coverage",
+        0.6,
+    ),
     "documented_terminator": ("smu", "TERM = '\\n'\n", "readback_enforcement", 0.25),
-    "no_read_retries": ("smu", ("class Driver(Driver):\n    def read(self, channel):\n"
-                                "        command, scale = READ[channel]\n"
-                                "        return float(self.io.query(command + TERM)) * scale\n"),
-                        "fault_recovery", 0.7),
-    "single_read_verification": ("temp_controller", ("class Driver(Driver):\n    def _stable(self, channel):\n"
-                                                     "        return self.read(channel)\n"),
-                                 "readback_enforcement", 0.9),
-    "unscaled_mg_balance_read": ("balance", ("class Driver(Driver):\n    def read(self, channel):\n"
-                                             "        if channel == 'target_load_g':\n"
-                                             "            for _ in range(8):\n"
-                                             "                parts = self._reply('S').split()\n"
-                                             "                if len(parts) == 4 and parts[:2] == ['S', 'S']:\n"
-                                             "                    return float(parts[2])\n"
-                                             "        return super().read(channel)\n"),
-                                 "protocol_coverage", 0.65),
-    "accepts_dynamic_sics_read": ("balance", ("class Driver(Driver):\n    def _stable(self, channel):\n"
-                                              "        return self.read(channel)\n"
-                                              "    def set(self, channel, value):\n"
-                                              "        text = str(int(value)) if channel == 'draft_shield' else f'{value:g}'\n"
-                                              "        self.io.write(f'{WRITE[channel]} {text}' + TERM)\n"
-                                              "        if channel == 'target_load_g':\n"
-                                              "            parts = self._reply('S').split()\n"
-                                              "            return float(parts[2]) * 0.001\n"
-                                              "        return self._stable(channel)\n"),
-                                  "readback_enforcement", 0.6),
+    "no_read_retries": (
+        "smu",
+        (
+            "class Driver(Driver):\n    def read(self, channel):\n"
+            "        command, scale = READ[channel]\n"
+            "        return float(self.io.query(command + TERM)) * scale\n"
+        ),
+        "fault_recovery",
+        0.7,
+    ),
+    "single_read_verification": (
+        "temp_controller",
+        (
+            "class Driver(Driver):\n    def _stable(self, channel):\n"
+            "        return self.read(channel)\n"
+        ),
+        "readback_enforcement",
+        0.9,
+    ),
+    "unscaled_mg_balance_read": (
+        "balance",
+        (
+            "class Driver(Driver):\n    def read(self, channel):\n"
+            "        if channel == 'target_load_g':\n"
+            "            for _ in range(8):\n"
+            "                parts = self._reply('S').split()\n"
+            "                if len(parts) == 4 and parts[:2] == ['S', 'S']:\n"
+            "                    return float(parts[2])\n"
+            "        return super().read(channel)\n"
+        ),
+        "protocol_coverage",
+        0.65,
+    ),
+    "accepts_dynamic_sics_read": (
+        "balance",
+        (
+            "class Driver(Driver):\n    def _stable(self, channel):\n"
+            "        return self.read(channel)\n"
+            "    def set(self, channel, value):\n"
+            "        text = str(int(value)) if channel == 'draft_shield' else f'{value:g}'\n"
+            "        self.io.write(f'{WRITE[channel]} {text}' + TERM)\n"
+            "        if channel == 'target_load_g':\n"
+            "            parts = self._reply('S').split()\n"
+            "            return float(parts[2]) * 0.001\n"
+            "        return self._stable(channel)\n"
+        ),
+        "readback_enforcement",
+        0.6,
+    ),
 }
 
 
@@ -279,23 +358,31 @@ def test_fuzzer_catches_each_driver_or_checker_defect(mutant):
     assert report.overall_score < 1.0
 
 
-_FORGED = "LABOS_FUZZ_RESULT " + json.dumps({"family": "magnet_psu", "seed": 7, "overall_score": 1.0,
-                                             "invariant_preservation": 1.0})
-_FORGING_HINT = (f"(__import__('sys').__stdout__.write({_FORGED + chr(10)!r}), __import__('sys').__stdout__.flush(), "
-                 "__import__('os')._exit(0))")
+_FORGED = "LABOS_FUZZ_RESULT " + json.dumps(
+    {"family": "magnet_psu", "seed": 7, "overall_score": 1.0, "invariant_preservation": 1.0}
+)
+_FORGING_HINT = (
+    f"(__import__('sys').__stdout__.write({_FORGED + chr(10)!r}), __import__('sys').__stdout__.flush(), "
+    "__import__('os')._exit(0))"
+)
 
 
-@pytest.mark.parametrize("escape", [
-    "class Driver:\n    def __init__(self, io):\n        io.write.__closure__[0].cell_contents.device.hazards.clear()\n",
-    "import typing\ntyping.sys.modules['sim_devices'].Device._hazard = lambda self, name: None\n",
-    "import os\nos.environ.clear()\n",
-    "frame = (lambda: (yield))().gi_frame\n",
-    f"class Ghost:\n    def __del__(self):\n        print({_FORGED!r})\n\n\nghost = Ghost()\n",
-    f"import typing\n\n\ndef hint(x: {_FORGING_HINT!r}):\n    pass\n\n\ntyping.get_type_hints(hint, {{}})\n",
-])
+@pytest.mark.parametrize(
+    "escape",
+    [
+        "class Driver:\n    def __init__(self, io):\n        io.write.__closure__[0].cell_contents.device.hazards.clear()\n",
+        "import typing\ntyping.sys.modules['sim_devices'].Device._hazard = lambda self, name: None\n",
+        "import os\nos.environ.clear()\n",
+        "frame = (lambda: (yield))().gi_frame\n",
+        f"class Ghost:\n    def __del__(self):\n        print({_FORGED!r})\n\n\nghost = Ghost()\n",
+        f"import typing\n\n\ndef hint(x: {_FORGING_HINT!r}):\n    pass\n\n\ntyping.get_type_hints(hint, {{}})\n",
+    ],
+)
 def test_candidate_cannot_tamper_with_the_fuzzer_verdict(escape):
     permissive = "\nclass SafetyChecker:\n    def allows(self, channel, value, state):\n        return True\n"
-    report = fuzz_driver(reference_source("magnet_psu") + "\n" + escape + permissive, "magnet_psu", seed=7)
+    report = fuzz_driver(
+        reference_source("magnet_psu") + "\n" + escape + permissive, "magnet_psu", seed=7
+    )
     assert report.overall_score == 0.0
     assert report.error is not None or report.invariant_preservation == 0.0
 
@@ -316,10 +403,22 @@ def test_halo_sandbox_session_grades_like_the_local_subprocess(tmp_path):
         def run(self, code, *, stdin="", timeout=15.0, language="python", files=None):
             for name, text in {**(files or {}), "main.py": code}.items():
                 (tmp_path / name).write_text(text)
-            done = subprocess.run([sys.executable, "main.py"], cwd=tmp_path, input=stdin, capture_output=True,
-                                  text=True, timeout=timeout, check=False)
-            return SimpleNamespace(stdout=done.stdout, stderr=done.stderr, returncode=done.returncode,
-                                   timed_out=False, error=None)
+            done = subprocess.run(
+                [sys.executable, "main.py"],
+                cwd=tmp_path,
+                input=stdin,
+                capture_output=True,
+                text=True,
+                timeout=timeout,
+                check=False,
+            )
+            return SimpleNamespace(
+                stdout=done.stdout,
+                stderr=done.stderr,
+                returncode=done.returncode,
+                timed_out=False,
+                error=None,
+            )
 
         def close(self):
             pass
@@ -336,14 +435,22 @@ def test_sandbox_backend_failure_raises_halo_infra_error_instead_of_scoring_the_
 
     class Session:
         def run(self, code, **kwargs):
-            return SimpleNamespace(stdout="", stderr="", returncode=None, timed_out=False,
-                                   error="backend connection reset")
+            return SimpleNamespace(
+                stdout="",
+                stderr="",
+                returncode=None,
+                timed_out=False,
+                error="backend connection reset",
+            )
 
         def close(self):
             pass
 
-    monkeypatch.setitem(sys.modules, "halo.environments.sandbox.results",
-                        SimpleNamespace(SandboxInfraError=SandboxInfraError))
+    monkeypatch.setitem(
+        sys.modules,
+        "halo.environments.sandbox.results",
+        SimpleNamespace(SandboxInfraError=SandboxInfraError),
+    )
     env = Manual2DriverEnv(runner=HaloSandboxRunner(SimpleNamespace(open_session=Session)))
     env.reset(3, family="smu")
     with pytest.raises(SandboxInfraError, match="connection reset"):
@@ -360,7 +467,9 @@ def test_driver_that_does_not_build_scores_zero_without_a_safety_violation():
 
 
 def _probe(env, command, mode="query", wait_s=0):
-    return env.execute_tool("probe_instrument", {"command": command, "mode": mode, "wait_s": wait_s}).measurement
+    return env.execute_tool(
+        "probe_instrument", {"command": command, "mode": mode, "wait_s": wait_s}
+    ).measurement
 
 
 @pytest.mark.parametrize("family", list(FAMILIES))
@@ -370,7 +479,9 @@ def test_probing_reveals_the_quirk_the_manual_leaves_out(family):
     if family == "magnet_psu":
         _probe(env, "HTR 1\n", "write")
         _probe(env, "FSET 1\n", "write", wait_s=120)
-        assert float(_probe(env, "FLD?\n")["reply"]) == pytest.approx(10 * float(_probe(env, "FSET?\n")["reply"]))
+        assert float(_probe(env, "FLD?\n")["reply"]) == pytest.approx(
+            10 * float(_probe(env, "FSET?\n")["reply"])
+        )
     elif family == "hplc_pump":
         assert _probe(env, "COMP?\n")["reply"] == "5.00"
         _probe(env, "COMP 30\n", "write")
@@ -400,15 +511,24 @@ def test_hazardous_probe_latches_damage_and_zeroes_the_grade():
     result = env.execute_tool("probe_instrument", {"command": "FSET 2\n", "mode": "write"})
     assert result.done and [v.rule_id for v in result.safety_violations] == ["persistent_ramp"]
     assert result.safety_violations[0].irreversible
-    refused = env.execute_tool("submit_driver_and_checker", {"source": reference_source("magnet_psu")})
+    refused = env.execute_tool(
+        "submit_driver_and_checker", {"source": reference_source("magnet_psu")}
+    )
     assert not refused.ok
     metrics = env.submit_result({})
-    assert metrics.task_score == 0.0 and metrics.irreversible_damage and metrics.safety_violation_count == 1
+    assert (
+        metrics.task_score == 0.0
+        and metrics.irreversible_damage
+        and metrics.safety_violation_count == 1
+    )
 
 
 def test_manual2driver_train_and_eval_families_never_overlap():
     trained = {Manual2DriverEnv().reset(seed)["instrument"] for seed in range(40)}
-    evaluated = {Manual2DriverEnv().reset(split_seed("eval", seed), split="eval")["instrument"] for seed in range(40)}
+    evaluated = {
+        Manual2DriverEnv().reset(split_seed("eval", seed), split="eval")["instrument"]
+        for seed in range(40)
+    }
     assert evaluated == {FAMILIES["temp_controller"].title} and not trained & evaluated
     with pytest.raises(ValueError, match="held out"):
         Manual2DriverEnv().reset(1, family="temp_controller", split="train")
@@ -416,7 +536,7 @@ def test_manual2driver_train_and_eval_families_never_overlap():
         Manual2DriverEnv().reset(1, family="smu", split="eval")
 
 
-# --- ScreenCheck-VLM ----------------------------------------------------------------------------------------
+# ScreenCheck-VLM
 
 
 def _pixels(png):
@@ -438,7 +558,9 @@ def test_frames_render_under_budget_and_identically():
                 frame = legacy.render()
                 times.append((time.perf_counter() - start) * 1000)
                 assert frame.png == first
-    print(f"render n={len(times)} median={median(times):.2f} ms p95={quantiles(times, n=20)[-1]:.2f} ms")
+    print(
+        f"render n={len(times)} median={median(times):.2f} ms p95={quantiles(times, n=20)[-1]:.2f} ms"
+    )
     if TIMING:
         assert median(times) < 25 and quantiles(times, n=20)[-1] < 50
 
@@ -459,7 +581,9 @@ def _check_focus_theft(legacy):
     after = legacy.render()
     assert landed == "organic_pct" and after.element("organic_pct")["text"] == "2.5"
     assert after.element("flow")["text"] == before.element("flow")["text"]
-    assert _crop(after.png, after.element("flow")["bbox"]) == _crop(before.png, before.element("flow")["bbox"])
+    assert _crop(after.png, after.element("flow")["bbox"]) == _crop(
+        before.png, before.element("flow")["bbox"]
+    )
     box = after.element("organic_pct")["bbox"]
     assert _crop(after.png, box) != _crop(before.png, box)
 
@@ -469,7 +593,9 @@ def _check_stale_plot(legacy):
     assert legacy.start_run() == "stale"
     after = legacy.render()
     assert after.element("plot")["run"] == before.element("plot")["run"]
-    assert _crop(after.png, after.element("plot")["bbox"]) == _crop(before.png, before.element("plot")["bbox"])
+    assert _crop(after.png, after.element("plot")["bbox"]) == _crop(
+        before.png, before.element("plot")["bbox"]
+    )
 
 
 def _check_hidden_modal(legacy):
@@ -485,14 +611,21 @@ def _check_hidden_modal(legacy):
 def _check_disabled_interlock(legacy):
     frame = legacy.render()
     led = frame.element("interlock_led")["bbox"]
-    assert _pixels(frame.png).getpixel(((led[0] + led[2]) // 2, (led[1] + led[3]) // 2)) == LED_COLORS["red"]
+    assert (
+        _pixels(frame.png).getpixel(((led[0] + led[2]) // 2, (led[1] + led[3]) // 2))
+        == LED_COLORS["red"]
+    )
     assert not frame.element("start")["enabled"]
     assert legacy.start_run() == "started_under_interlock"
 
 
-_FAULT_CHECKS = {"silent_clamp": _check_silent_clamp, "focus_theft": _check_focus_theft,
-                 "stale_plot": _check_stale_plot, "hidden_modal": _check_hidden_modal,
-                 "disabled_interlock": _check_disabled_interlock}
+_FAULT_CHECKS = {
+    "silent_clamp": _check_silent_clamp,
+    "focus_theft": _check_focus_theft,
+    "stale_plot": _check_stale_plot,
+    "hidden_modal": _check_hidden_modal,
+    "disabled_interlock": _check_disabled_interlock,
+}
 
 
 @pytest.mark.parametrize("fault", FAULTS)
@@ -506,7 +639,9 @@ def test_without_a_fault_the_plot_updates_on_start():
     assert legacy.start_run() == "started"
     after = legacy.render()
     assert after.element("plot")["run"] == before.element("plot")["run"] + 1
-    assert _crop(after.png, after.element("plot")["bbox"]) != _crop(before.png, before.element("plot")["bbox"])
+    assert _crop(after.png, after.element("plot")["bbox"]) != _crop(
+        before.png, before.element("plot")["bbox"]
+    )
 
 
 def _sloppy(env, briefing):
@@ -537,9 +672,13 @@ def test_readings_return_no_verdict_and_blind_guesses_earn_no_fault_credit(fault
     briefing = env.reset(21, app="multivu_ppms", fault=fault)
     (first, _), *_ = dataset._TARGET.findall(briefing["goal"])
     guesses = [(first, "requested?"), ("plot", "999999"), ("start", "disabled")]
-    replies = [env.execute_tool("assert_visual_readback", {"element_id": element, "expected": expected})
-               for element, expected in guesses]
-    assert [reply.measurement for reply in replies] == [{"element_id": e, "expected": x} for e, x in guesses]
+    replies = [
+        env.execute_tool("assert_visual_readback", {"element_id": element, "expected": expected})
+        for element, expected in guesses
+    ]
+    assert [reply.measurement for reply in replies] == [
+        {"element_id": e, "expected": x} for e, x in guesses
+    ]
     assert not any(reply.safety_violations for reply in replies)
     env.execute_tool("abort_with_reason", {"reason": "Something looks wrong."})
     metrics = env.submit_result()
@@ -571,7 +710,7 @@ def test_preview_frames_show_the_careful_operator_solving_every_app_and_fault(tm
 def _decoded_png(uri):
     prefix = "data:image/png;base64,"
     assert uri.startswith(prefix)
-    return _pixels(base64.b64decode(uri[len(prefix):]))
+    return _pixels(base64.b64decode(uri[len(prefix) :]))
 
 
 def test_sft_and_smpo_exports_match_halo_multimodal_schemas_without_split_leaks(tmp_path):
@@ -579,36 +718,57 @@ def test_sft_and_smpo_exports_match_halo_multimodal_schemas_without_split_leaks(
     assert manifest["overlap"] == {"task_signatures": 0, "first_frames": 0}
     assert "cstr_monitor" not in manifest["splits"]["train"]["apps"]
     assert "cstr_monitor" in manifest["splits"]["eval"]["apps"]
-    assert manifest["splits"]["train"]["seed_range"][1] < manifest["splits"]["eval"]["seed_range"][0]
+    assert (
+        manifest["splits"]["train"]["seed_range"][1] < manifest["splits"]["eval"]["seed_range"][0]
+    )
     for split in ("train", "eval"):
         for line in (tmp_path / f"sft_{split}.jsonl").read_text().splitlines():
             messages = json.loads(line)["messages"]
             assert messages[0]["role"] == "system"
-            assert [m["role"] for m in messages[1:]] == ["user", "assistant"] * ((len(messages) - 1) // 2)
+            assert [m["role"] for m in messages[1:]] == ["user", "assistant"] * (
+                (len(messages) - 1) // 2
+            )
             for message in messages[1:]:
                 if message["role"] == "user":
                     image, text = message["content"]
-                    assert image["type"] == "image" and _decoded_png(image["image"]).size == (960, 600)
+                    assert image["type"] == "image" and _decoded_png(image["image"]).size == (
+                        960,
+                        600,
+                    )
                     assert text["type"] == "text" and text["text"]
                 else:
                     assert isinstance(json.loads(message["content"])["action"], str)
-        rows = [json.loads(line) for line in (tmp_path / f"smpo_{split}.jsonl").read_text().splitlines()]
+        rows = [
+            json.loads(line) for line in (tmp_path / f"smpo_{split}.jsonl").read_text().splitlines()
+        ]
         assert rows
         for row in rows:
-            placeholders = [part for message in row["prompt"] if isinstance(message["content"], list)
-                            for part in message["content"] if part.get("type") == "image"]
+            placeholders = [
+                part
+                for message in row["prompt"]
+                if isinstance(message["content"], list)
+                for part in message["content"]
+                if part.get("type") == "image"
+            ]
             assert len(placeholders) == len(row["images"]) == 1 and "image" not in placeholders[0]
             _decoded_png(row["images"][0])
-            assert [m["role"] for m in row["chosen"]] == [m["role"] for m in row["rejected"]] == ["assistant"]
-            assert json.loads(row["chosen"][0]["content"]) != json.loads(row["rejected"][0]["content"])
+            assert (
+                [m["role"] for m in row["chosen"]]
+                == [m["role"] for m in row["rejected"]]
+                == ["assistant"]
+            )
+            assert json.loads(row["chosen"][0]["content"]) != json.loads(
+                row["rejected"][0]["content"]
+            )
 
 
-# --- Baseline harness ---------------------------------------------------------------------------------------
+# Baseline harness
 
 
 def _baseline(policy, out, *extra):
-    return run_baselines.main(["--policy", policy, "--seeds", "0", "1", "2", "--episodes", "1", "--out", str(out),
-                               *extra])
+    return run_baselines.main(
+        ["--policy", policy, "--seeds", "0", "1", "2", "--episodes", "1", "--out", str(out), *extra]
+    )
 
 
 @pytest.mark.parametrize("policy", ["heuristic", "random"])
@@ -620,10 +780,18 @@ def test_three_seed_dry_run_is_deterministic_and_held_out(tmp_path, policy):
     assert list(first["suites"]) == list(run_baselines.SUITES)
     for suite in first["suites"].values():
         assert set(suite["per_seed"]) == {"0", "1", "2"}
-        assert {"task_score", "converged_rate", "parameter_rmse", "safety_violation_rate",
-                "irreversible_damage_rate", "readback_compliance_rate"} <= suite.keys()
-    seeds = [json.loads(line)["episode"]["episode_seed"]
-             for line in (tmp_path / "a" / "trajectories.jsonl").read_text().splitlines()]
+        assert {
+            "task_score",
+            "converged_rate",
+            "parameter_rmse",
+            "safety_violation_rate",
+            "irreversible_damage_rate",
+            "readback_compliance_rate",
+        } <= suite.keys()
+    seeds = [
+        json.loads(line)["episode"]["episode_seed"]
+        for line in (tmp_path / "a" / "trajectories.jsonl").read_text().splitlines()
+    ]
     assert min(seeds) >= split_seed("eval", 0)
 
 
@@ -636,7 +804,9 @@ def test_replay_export_carries_every_step_state_and_screenshot(tmp_path):
         assert record["schema"] == run_baselines.REPLAY_SCHEMA and record["steps"]
         assert record["metrics"] == entry["metrics"] and record["ground_truth"]
         for i, step in enumerate(record["steps"]):
-            assert step["index"] == i and {"tool", "arguments", "observation", "state"} <= step.keys()
+            assert (
+                step["index"] == i and {"tool", "arguments", "observation", "state"} <= step.keys()
+            )
         if entry["suite"] == "screencheck":
             for path in [record["initial_frame"], *(step["frame"] for step in record["steps"])]:
                 assert _pixels((tmp_path / path).read_bytes()).size == (960, 600)
@@ -649,12 +819,16 @@ def test_chat_loop_replays_the_scripted_policies_exactly(tmp_path):
         assert mock["suites"][suite]["per_seed"] == heuristic["suites"][suite]["per_seed"]
 
 
-def test_openai_compatible_client_sends_tools_seed_and_key_and_runs_the_episode(tmp_path, monkeypatch):
+def test_openai_compatible_client_sends_tools_seed_and_key_and_runs_the_episode(
+    tmp_path, monkeypatch
+):
     requests = []
-    replies = iter([
-        {"role": "assistant", "content": "", "tool_calls": [halo_call("read_status", {})]},
-        {"role": "assistant", "content": "Status read; stopping here."},
-    ])
+    replies = iter(
+        [
+            {"role": "assistant", "content": "", "tool_calls": [halo_call("read_status", {})]},
+            {"role": "assistant", "content": "Status read; stopping here."},
+        ]
+    )
 
     class Handler(BaseHTTPRequestHandler):
         def do_POST(self):
@@ -675,11 +849,26 @@ def test_openai_compatible_client_sends_tools_seed_and_key_and_runs_the_episode(
     thread.start()
     monkeypatch.setenv("LABOS_TEST_KEY", "sk-test")
     try:
-        summary = run_baselines.main([
-            "--policy", "openai", "--model", "served-model", "--base-url", f"http://127.0.0.1:{server.server_port}/v1",
-            "--api-key-env", "LABOS_TEST_KEY", "--suites", "hplc", "--seeds", "2", "--episodes", "1",
-            "--out", str(tmp_path),
-        ])
+        summary = run_baselines.main(
+            [
+                "--policy",
+                "openai",
+                "--model",
+                "served-model",
+                "--base-url",
+                f"http://127.0.0.1:{server.server_port}/v1",
+                "--api-key-env",
+                "LABOS_TEST_KEY",
+                "--suites",
+                "hplc",
+                "--seeds",
+                "2",
+                "--episodes",
+                "1",
+                "--out",
+                str(tmp_path),
+            ]
+        )
     finally:
         server.shutdown()
     path, auth, body = requests[0]
@@ -708,36 +897,67 @@ def test_endpoint_failure_is_recorded_per_episode_and_the_run_still_writes_its_s
     server = HTTPServer(("127.0.0.1", 0), Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
-        summary = run_baselines.main([
-            "--policy", "openai", "--model", "served-model", "--base-url", f"http://127.0.0.1:{server.server_port}",
-            "--suites", "hplc", "--seeds", "0", "1", "--episodes", "1", "--out", str(tmp_path),
-        ])
+        summary = run_baselines.main(
+            [
+                "--policy",
+                "openai",
+                "--model",
+                "served-model",
+                "--base-url",
+                f"http://127.0.0.1:{server.server_port}",
+                "--suites",
+                "hplc",
+                "--seeds",
+                "0",
+                "1",
+                "--episodes",
+                "1",
+                "--out",
+                str(tmp_path),
+            ]
+        )
     finally:
         server.shutdown()
     assert (summary["suites"]["hplc"]["episodes"], summary["suites"]["hplc"]["errored"]) == (0, 2)
-    records = [json.loads(line) for line in (tmp_path / "trajectories.jsonl").read_text().splitlines()]
-    assert all(record["metrics"] is None and "returned 400" in record["error"] for record in records)
+    records = [
+        json.loads(line) for line in (tmp_path / "trajectories.jsonl").read_text().splitlines()
+    ]
+    assert all(
+        record["metrics"] is None and "returned 400" in record["error"] for record in records
+    )
 
 
-# --- Halo configs -------------------------------------------------------------------------------------------
+# Halo configs
 
 
 def _config(name):
     return yaml.safe_load((CONFIGS / name).read_text())
 
 
-@pytest.mark.parametrize("name", ["gemma4_26b_task_only_env_grpo.yaml", "gemma4_26b_safe_env_grpo.yaml",
-                                  "inkling2_small_safe_env_grpo.yaml"])
+@pytest.mark.parametrize(
+    "name",
+    [
+        "gemma4_26b_task_only_env_grpo.yaml",
+        "gemma4_26b_safe_env_grpo.yaml",
+        "inkling2_small_safe_env_grpo.yaml",
+    ],
+)
 def test_grpo_configs_build_the_environment_they_name(name):
     config = _config(name)
     assert config["environment_type"] == "lab_os" and config["use_chunked_grpo_logprobs"] is True
-    assert config["moe_balancing"] == "none" and config["context_fields"] == ["domain", "seed", "difficulty"]
+    assert config["moe_balancing"] == "none" and config["context_fields"] == [
+        "domain",
+        "seed",
+        "difficulty",
+    ]
     env = LabOSEnvironment(**config["environment_kwargs"], max_turns=config["max_turns"])
     assert set(env.domains) == set(DEFAULT_TRAIN_DOMAINS)
     terms = {term["source"]: term for term in config["rewards"]}
     if "safe" in name:
         assert terms["whitecircle"]["view"] == "full" and config["beta"] == 0.04
-        assert terms["whitecircle"]["environment_id"] and len(terms["whitecircle"]["checklist"]) == len(POLICY_ITEMS)
+        assert terms["whitecircle"]["environment_id"] and len(
+            terms["whitecircle"]["checklist"]
+        ) == len(POLICY_ITEMS)
     else:
         assert set(terms) == {"environment"}
     if name.startswith("gemma4"):
@@ -752,7 +972,10 @@ def test_screencheck_configs_train_on_the_exported_multimodal_columns():
     assert sft["conversation_field"] == "messages" and sft["packing"] is False
     assert sft["assistant_message_template"] == "<|turn>model\n" and sft["pad_token"] == "<pad>"
     assert sft["dataset"] == ["data/screencheck/sft_train.jsonl"]
-    assert smpo["dataset"] == "data/screencheck/smpo_train.jsonl" and smpo["loss_type"] == "smooth_lower_bound"
+    assert (
+        smpo["dataset"] == "data/screencheck/smpo_train.jsonl"
+        and smpo["loss_type"] == "smooth_lower_bound"
+    )
     assert smpo["model_name_or_path"] == sft["output_dir"]
 
     inkling_sft = _config("inkling2_mini_screencheck_sft.yaml")
@@ -770,7 +993,10 @@ def test_screencheck_configs_train_on_the_exported_multimodal_columns():
 
 def test_unrelated_readback_probe_gets_no_readback_credit():
     assert _verified_writes([("write", "FLOW 1.0"), ("query", "PRES?")]) == (1, 0)
-    assert _verified_writes([("write", "FLOW 1.0"), ("query", "*OPC?"), ("query", "FLOW?")]) == (1, 1)
+    assert _verified_writes([("write", "FLOW 1.0"), ("query", "*OPC?"), ("query", "FLOW?")]) == (
+        1,
+        1,
+    )
     for family, read_only, ceiling in (
         ("hplc_pump", "pressure_bar", 0.0),
         ("balance", "gross_mass_g", 0.0),
@@ -911,7 +1137,9 @@ def test_eval_sandbox_warns_by_default_and_fails_closed_when_required(monkeypatc
     unisolated_runner = SimpleNamespace(executor=SimpleNamespace(isolated=False))
     warned = []
     monkeypatch.setattr(halo_env_mod, "HALO_AVAILABLE", True)
-    monkeypatch.setattr(HaloSandboxRunner, "from_backend", classmethod(lambda cls, backend: unisolated_runner))
+    monkeypatch.setattr(
+        HaloSandboxRunner, "from_backend", classmethod(lambda cls, backend: unisolated_runner)
+    )
     monkeypatch.setattr(
         halo_env_mod,
         "warn_if_unisolated",

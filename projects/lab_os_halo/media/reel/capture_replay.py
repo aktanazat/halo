@@ -72,7 +72,7 @@ def capture(edge, stills):
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(PAGE)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
-        with tempfile.TemporaryDirectory(prefix="edge-") as profile:
+        with tempfile.TemporaryDirectory(prefix="lab-os-edge-") as profile:
             for still in stills:
                 query = {
                     "capture": "",

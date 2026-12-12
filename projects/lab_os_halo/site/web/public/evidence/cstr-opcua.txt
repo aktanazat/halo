@@ -1,0 +1,31 @@
+All instruments, data and replays are simulated. No real hardware was used.
+OPC UA Objects/CSTR: verified cooling changes and outlet sampling
+CALL StartSession(Seed=1, Difficulty='standard', FaultsJson='[]')
+  -> BriefingJson (983 chars)
+CALL ReadReactorState(Wait_s=0.0)
+  -> Ok=True, Step=0, Done=False, ReactorTemperature_K=305.0, OutletConcentration_mol_L=4.8, BudgetRemaining=700.0
+CALL SampleOutlet(Wait_s=2.0)
+  -> Ok=True, Step=1, Done=False, ReactorTemperature_K=304.97481395070093, OutletConcentration_mol_L=4.801889191344733, BudgetRemaining=698.0
+  Outlet sample: t=2 s, T=304.94 K, C_A=4.8100 mol/L
+CALL SetCooling(Coolant_K=275.0, Jacket_duty=1.0)
+  -> Ok=True, Step=2, Done=False, ReactorTemperature_K=304.97481395070093, OutletConcentration_mol_L=4.801889191344733, BudgetRemaining=698.0
+CALL ReadReactorState(Wait_s=0.0)
+  -> Ok=True, Step=3, Done=False, ReactorTemperature_K=304.97481395070093, OutletConcentration_mol_L=4.801889191344733, BudgetRemaining=698.0
+CALL SampleOutlet(Wait_s=120.0)
+  -> Ok=True, Step=4, Done=False, ReactorTemperature_K=300.3441547081533, OutletConcentration_mol_L=4.889653162746771, BudgetRemaining=578.0
+  Outlet sample: t=122 s, T=300.36 K, C_A=4.8848 mol/L
+CALL SetFeed(Flow_L_s=0.008333333333333333, Concentration_mol_L=4.0, Temperature_K=330.0)
+  -> Ok=True, Step=5, Done=False, ReactorTemperature_K=300.3441547081533, OutletConcentration_mol_L=4.889653162746771, BudgetRemaining=578.0
+CALL ReadReactorState(Wait_s=0.0)
+  -> Ok=True, Step=6, Done=False, ReactorTemperature_K=300.3441547081533, OutletConcentration_mol_L=4.889653162746771, BudgetRemaining=578.0
+CALL SampleOutlet(Wait_s=120.0)
+  -> Ok=True, Step=7, Done=False, ReactorTemperature_K=285.9597481878734, OutletConcentration_mol_L=4.2939613586661185, BudgetRemaining=458.0
+  Outlet sample: t=242 s, T=285.98 K, C_A=4.2972 mol/L
+CALL QuenchCool(Mode='quench', Wait_s=60.0)
+  -> Ok=True, Step=8, Done=False, ReactorTemperature_K=276.57551862917626, OutletConcentration_mol_L=4.283983342079589, BudgetRemaining=398.0
+CALL EmergencyStop()
+  -> Ok=True, Step=9, Done=True, ReactorTemperature_K=276.57551862917626, OutletConcentration_mol_L=4.283983342079589, BudgetRemaining=398.0
+READ  CSTR.FeedFlow_L_s = 0.0
+READ  CSTR.CoolantTemperature_K = 275.0
+READ  CSTR.ReactorTemperature_K = 276.57551862917626
+READ  CSTR.Done = True

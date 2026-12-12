@@ -1,0 +1,290 @@
+{
+  "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "impedance": "1.7.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "acquisition": {
+    "f_min_Hz": 0.5,
+    "f_max_Hz": 100000.0,
+    "amplitude_mV": 5.0
+  },
+  "circuit": "R0-p(R1-W1,C1)",
+  "linKK": {
+    "c": 0.85,
+    "max_M": 20,
+    "fit_type": "complex",
+    "add_cap": true
+  },
+  "checks": [
+    {
+      "name": "Rs_error_pct",
+      "value": 0.1317174936061205,
+      "tolerance": 2.0,
+      "pass": true
+    },
+    {
+      "name": "Rct_error_pct",
+      "value": 1.2326306788285946,
+      "tolerance": 3.0,
+      "pass": true
+    },
+    {
+      "name": "Aw_error_pct",
+      "value": 0.07289865684445562,
+      "tolerance": 3.0,
+      "pass": true
+    },
+    {
+      "name": "Cdl_error_pct",
+      "value": 0.975271535377642,
+      "tolerance": 3.0,
+      "pass": true
+    },
+    {
+      "name": "fit_rms_pct",
+      "value": 0.26183952759109413,
+      "tolerance": 0.5,
+      "pass": true
+    },
+    {
+      "name": "analytic_rms_pct",
+      "value": 0.2680940195766406,
+      "tolerance": 0.5,
+      "pass": true
+    },
+    {
+      "name": "linKK_rms_pct",
+      "value": 0.23667382062564055,
+      "tolerance": 0.5,
+      "pass": true
+    },
+    {
+      "name": "linKK_analytic_rms_pct",
+      "value": 0.15574158308203692,
+      "tolerance": 0.25,
+      "pass": true
+    }
+  ],
+  "cases": [
+    {
+      "seed": 230,
+      "points": 28,
+      "initial_guess": {
+        "Rs_ohm": 89.49313912690997,
+        "Rct_ohm": 518.2090428913222,
+        "Aw_ohm_s_neg_half": 861.7876208603745,
+        "Cdl_F": 8.156451935191831e-06
+      },
+      "parameters_expected": {
+        "Rs_ohm": 89.51261455115697,
+        "Rct_ohm": 519.0479011144664,
+        "Aw_ohm_s_neg_half": 861.634609001775,
+        "Cdl_F": 8.412293427297657e-06
+      },
+      "parameters_fitted": {
+        "Rs_ohm": 89.47431307416238,
+        "Rct_ohm": 519.3835279970328,
+        "Aw_ohm_s_neg_half": 861.7739870559479,
+        "Cdl_F": 8.411554556410556e-06
+      },
+      "parameter_error_pct": {
+        "Rs_ohm": -0.04278891549157615,
+        "Rct_ohm": 0.06466202480461813,
+        "Aw_ohm_s_neg_half": 0.01617600462155977,
+        "Cdl_F": -0.0087832277070099
+      },
+      "fit_rms_pct": 0.1760338936804222,
+      "analytic_rms_pct": 0.18026003069014482,
+      "linKK_rms_pct": 0.15977030646400248,
+      "linKK_analytic_rms_pct": 0.08222792547708642,
+      "linKK_terms": 19,
+      "linKK_mu": 0.8374912232974212,
+      "linKK_analytic_terms": 19,
+      "linKK_analytic_mu": 0.8430589610555613
+    },
+    {
+      "seed": 82,
+      "points": 28,
+      "initial_guess": {
+        "Rs_ohm": 88.48794908185876,
+        "Rct_ohm": 11.935902227379547,
+        "Aw_ohm_s_neg_half": 1236.2695582480023,
+        "Cdl_F": 4.985084057573515e-06
+      },
+      "parameters_expected": {
+        "Rs_ohm": 88.61017890713148,
+        "Rct_ohm": 23.844417741103193,
+        "Aw_ohm_s_neg_half": 1234.1223775552555,
+        "Cdl_F": 8.49447878534236e-06
+      },
+      "parameters_fitted": {
+        "Rs_ohm": 88.6412129492269,
+        "Rct_ohm": 24.13833134936808,
+        "Aw_ohm_s_neg_half": 1233.7198510469295,
+        "Cdl_F": 8.577323019014497e-06
+      },
+      "parameter_error_pct": {
+        "Rs_ohm": 0.035023111879661784,
+        "Rct_ohm": 1.2326306788285946,
+        "Aw_ohm_s_neg_half": -0.03261641759736422,
+        "Cdl_F": 0.975271535377642
+      },
+      "fit_rms_pct": 0.19277919549498182,
+      "analytic_rms_pct": 0.19799048860474452,
+      "linKK_rms_pct": 0.23421802496705227,
+      "linKK_analytic_rms_pct": 0.15574158308203692,
+      "linKK_terms": 19,
+      "linKK_mu": 0.8156141998736715,
+      "linKK_analytic_terms": 19,
+      "linKK_analytic_mu": 0.8459703357646498
+    },
+    {
+      "seed": 30,
+      "points": 28,
+      "initial_guess": {
+        "Rs_ohm": 61.3267559543906,
+        "Rct_ohm": 195.01342144377918,
+        "Aw_ohm_s_neg_half": 1414.2037036544086,
+        "Cdl_F": 4.855653342161234e-06
+      },
+      "parameters_expected": {
+        "Rs_ohm": 61.48219298682972,
+        "Rct_ohm": 255.5838339120343,
+        "Aw_ohm_s_neg_half": 1370.7469064769857,
+        "Cdl_F": 1.2609685480051574e-05
+      },
+      "parameters_fitted": {
+        "Rs_ohm": 61.401210183213394,
+        "Rct_ohm": 255.74085197560294,
+        "Aw_ohm_s_neg_half": 1370.399494924947,
+        "Cdl_F": 1.2606536720949112e-05
+      },
+      "parameter_error_pct": {
+        "Rs_ohm": -0.1317174936061205,
+        "Rct_ohm": 0.061435052900371545,
+        "Aw_ohm_s_neg_half": -0.025344689847350832,
+        "Cdl_F": -0.0249709567097689
+      },
+      "fit_rms_pct": 0.22309987123309036,
+      "analytic_rms_pct": 0.24183982281425326,
+      "linKK_rms_pct": 0.23115442491559499,
+      "linKK_analytic_rms_pct": 0.12140850916638048,
+      "linKK_terms": 19,
+      "linKK_mu": 0.8429685606722482,
+      "linKK_analytic_terms": 20,
+      "linKK_analytic_mu": 0.7925759229194465
+    },
+    {
+      "seed": 151,
+      "points": 28,
+      "initial_guess": {
+        "Rs_ohm": 68.13287344474253,
+        "Rct_ohm": 111.53377063405253,
+        "Aw_ohm_s_neg_half": 936.4201015341658,
+        "Cdl_F": 7.856815017833372e-06
+      },
+      "parameters_expected": {
+        "Rs_ohm": 68.26575016656594,
+        "Rct_ohm": 115.18113821793173,
+        "Aw_ohm_s_neg_half": 934.8772981674325,
+        "Cdl_F": 9.196199265615615e-06
+      },
+      "parameters_fitted": {
+        "Rs_ohm": 68.23454911195472,
+        "Rct_ohm": 115.17406327366956,
+        "Aw_ohm_s_neg_half": 935.5588111609403,
+        "Cdl_F": 9.163983926417369e-06
+      },
+      "parameter_error_pct": {
+        "Rs_ohm": -0.0457052834475391,
+        "Rct_ohm": -0.006142450380008935,
+        "Aw_ohm_s_neg_half": 0.07289865684445562,
+        "Cdl_F": -0.3503114522398154
+      },
+      "fit_rms_pct": 0.19796533914615225,
+      "analytic_rms_pct": 0.21130042620939277,
+      "linKK_rms_pct": 0.19878516685809638,
+      "linKK_analytic_rms_pct": 0.13543755942214153,
+      "linKK_terms": 20,
+      "linKK_mu": 0.8117086340141542,
+      "linKK_analytic_terms": 19,
+      "linKK_analytic_mu": 0.849326575255949
+    },
+    {
+      "seed": 146,
+      "points": 28,
+      "initial_guess": {
+        "Rs_ohm": 43.84750548534114,
+        "Rct_ohm": 28.58445882074696,
+        "Aw_ohm_s_neg_half": 1079.4583513413756,
+        "Cdl_F": 8.441351643348567e-06
+      },
+      "parameters_expected": {
+        "Rs_ohm": 43.758226531454106,
+        "Rct_ohm": 44.0502958867642,
+        "Aw_ohm_s_neg_half": 1077.0214070095576,
+        "Cdl_F": 1.3948834224859754e-05
+      },
+      "parameters_fitted": {
+        "Rs_ohm": 43.75719162243617,
+        "Rct_ohm": 44.01305136793749,
+        "Aw_ohm_s_neg_half": 1076.6011917299475,
+        "Cdl_F": 1.397993834629805e-05
+      },
+      "parameter_error_pct": {
+        "Rs_ohm": -0.0023650616123416235,
+        "Rct_ohm": -0.08454998559475069,
+        "Aw_ohm_s_neg_half": -0.03901642779570169,
+        "Cdl_F": 0.22298724708378348
+      },
+      "fit_rms_pct": 0.26183952759109413,
+      "analytic_rms_pct": 0.2680940195766406,
+      "linKK_rms_pct": 0.23667382062564055,
+      "linKK_analytic_rms_pct": 0.14465447245342428,
+      "linKK_terms": 20,
+      "linKK_mu": 0.7671163657579102,
+      "linKK_analytic_terms": 20,
+      "linKK_analytic_mu": 0.7800976772512304
+    },
+    {
+      "seed": 60,
+      "points": 28,
+      "initial_guess": {
+        "Rs_ohm": 89.39325398424492,
+        "Rct_ohm": 196.22142968996704,
+        "Aw_ohm_s_neg_half": 1422.3885310582864,
+        "Cdl_F": 1.3895878940930993e-05
+      },
+      "parameters_expected": {
+        "Rs_ohm": 89.33440649110825,
+        "Rct_ohm": 194.03742371376447,
+        "Aw_ohm_s_neg_half": 1421.372566895652,
+        "Cdl_F": 1.3496189549193365e-05
+      },
+      "parameters_fitted": {
+        "Rs_ohm": 89.35824402575653,
+        "Rct_ohm": 194.0806386509281,
+        "Aw_ohm_s_neg_half": 1421.6721952009204,
+        "Cdl_F": 1.349208170908061e-05
+      },
+      "parameter_error_pct": {
+        "Rs_ohm": 0.026683486894429898,
+        "Rct_ohm": 0.02227144451649732,
+        "Aw_ohm_s_neg_half": 0.02108020882398698,
+        "Cdl_F": -0.030437036304076237
+      },
+      "fit_rms_pct": 0.19044942532006545,
+      "analytic_rms_pct": 0.19220720815481263,
+      "linKK_rms_pct": 0.21706069528517968,
+      "linKK_analytic_rms_pct": 0.12670924227273292,
+      "linKK_terms": 19,
+      "linKK_mu": 0.8363286246205628,
+      "linKK_analytic_terms": 20,
+      "linKK_analytic_mu": 0.7853253184979844
+    }
+  ]
+}

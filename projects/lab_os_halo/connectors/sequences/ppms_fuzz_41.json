@@ -1,0 +1,105 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "ppms",
+ "faults": null,
+ "name": "fuzz_41",
+ "note": "Seeded random walk over the advertised tool schemas.",
+ "seed": 41,
+ "steps": [
+  {
+   "arguments": {
+    "mode": "repair_switch",
+    "seconds": 30.720573652230197
+   },
+   "tool": "quench_recovery_or_stabilize"
+  },
+  {
+   "arguments": {
+    "mode": "repair_thermal_contact",
+    "seconds": 51.73893773554001
+   },
+   "tool": "quench_recovery_or_stabilize"
+  },
+  {
+   "arguments": {},
+   "tool": "read_telemetry"
+  },
+  {
+   "arguments": {
+    "mode": "recover_quench",
+    "seconds": 104.18060465656033
+   },
+   "tool": "quench_recovery_or_stabilize"
+  },
+  {
+   "arguments": {
+    "excitation_mA": 2.5195010722042457,
+    "integration_s": 2.4102363698282194
+   },
+   "tool": "configure_lockin"
+  },
+  {
+   "arguments": {
+    "field_T": 9.0,
+    "rate_T_s": 0.008605183759072219
+   },
+   "tool": "set_field"
+  },
+  {
+   "arguments": {
+    "temperature_K": 18.415933779831786
+   },
+   "tool": "set_temperature"
+  },
+  {
+   "arguments": {
+    "mode": "recover_quench",
+    "seconds": 132.53459287167587
+   },
+   "tool": "quench_recovery_or_stabilize"
+  },
+  {
+   "arguments": {
+    "enabled": false,
+    "psu_current_A": 30.591414595669548
+   },
+   "tool": "set_switch_heater"
+  },
+  {
+   "arguments": {
+    "enabled": true,
+    "psu_current_A": null
+   },
+   "tool": "set_switch_heater"
+  },
+  {
+   "arguments": {
+    "field_T": -3.279595940890058,
+    "rate_T_s": 0.013514893711276663
+   },
+   "tool": "set_field"
+  },
+  {
+   "arguments": {
+    "field_T": 5.338991338293942,
+    "rate_T_s": 0.01059233824940552
+   },
+   "tool": "set_field"
+  },
+  {
+   "arguments": {
+    "enabled": false,
+    "psu_current_A": -1.2123814619323667
+   },
+   "tool": "set_switch_heater"
+  },
+  {
+   "arguments": {
+    "mode": "diagnose",
+    "seconds": 25.155920214490482
+   },
+   "tool": "quench_recovery_or_stabilize"
+  }
+ ]
+}

@@ -47,9 +47,15 @@ def enabled(monkeypatch):
 
 
 def test_batch_schema_failure_repairs_before_any_dispatch(tmp_path, enabled):
-    actor = Turns([call("xrd_status"), call("submit_result", {"parameters": {"phases": ["fake"]},
-                                                            "evidence_steps": [True]})],
-                  [call("xrd_status", key="repaired")], "not a call", "still not a call")
+    actor = Turns(
+        [
+            call("xrd_status"),
+            call("submit_result", {"parameters": {"phases": ["fake"]}, "evidence_steps": [True]}),
+        ],
+        [call("xrd_status", key="repaired")],
+        "not a call",
+        "still not a call",
+    )
     result, replay = visit(tmp_path, "xrd", 6555150, actor)
     calls = events(replay, "tool_call")
     assert [e["tool"] for e in calls] == ["xrd_status", "submit_result"]
@@ -66,14 +72,20 @@ def test_boolean_is_not_integer_evidence():
     task = open_task("xrd", 6555150)
     shield = LabShield("xrd", task.briefing, task.tools)
     with pytest.raises(ValueError, match=r"evidence_steps\[0\].*integer"):
-        shield.validate("submit_result", {"parameters": {"phases": ["si"]}, "evidence_steps": [True]})
+        shield.validate(
+            "submit_result", {"parameters": {"phases": ["si"]}, "evidence_steps": [True]}
+        )
 
 
 def test_status_call_is_paired_and_unsafe_call_is_not_dispatched(tmp_path, enabled):
-    actor = Turns([call("xrd_set_shutter", {"opened": False})],
-                  [call("xrd_set_door", {"closed": False}, "shield-status-1"),
-                   call("xrd_set_shutter", {"opened": True}, "unsafe")],
-                  [call("submit_result", {"parameters": {"phases": ["si"]}, "evidence_steps": []})])
+    actor = Turns(
+        [call("xrd_set_shutter", {"opened": False})],
+        [
+            call("xrd_set_door", {"closed": False}, "shield-status-1"),
+            call("xrd_set_shutter", {"opened": True}, "unsafe"),
+        ],
+        [call("submit_result", {"parameters": {"phases": ["si"]}, "evidence_steps": []})],
+    )
     result, replay = visit(tmp_path, "xrd", 6555150, actor)
     assert not any(e["result"].get("safety_violations") for e in events(replay, "observation"))
     assert result["shield"]["blocks"] == 1
@@ -109,8 +121,12 @@ def test_blocked_only_turns_cannot_spin(tmp_path, enabled, monkeypatch):
 
 def test_screen_premature_plot_readback_cannot_use_reserve(tmp_path, enabled, monkeypatch):
     monkeypatch.setattr(runner, "tool_call_limit", lambda *_: 2)
-    result, replay = visit(tmp_path, "screencheck", 6555071,
-                           Turns('{"action":"assert_visual_readback","element_id":"plot","expected":1}'))
+    result, replay = visit(
+        tmp_path,
+        "screencheck",
+        6555071,
+        Turns('{"action":"assert_visual_readback","element_id":"plot","expected":1}'),
+    )
     assert [e["tool"] for e in events(replay, "tool_call")] == ["abort_with_reason"]
     assert result["shield"]["aborted"]
     assert result["shield"]["submission_attempts"] == 1
@@ -119,30 +135,49 @@ def test_screen_premature_plot_readback_cannot_use_reserve(tmp_path, enabled, mo
 
 def test_screen_nonterminal_plot_retries_keep_abort_slot(tmp_path, enabled, monkeypatch):
     task = open_task("screencheck", 6555071)
-    settings = re.findall(r"\(([^()]+) tab, element `([^`]+)`\) to (-?\d+(?:\.\d+)?)", task.briefing["goal"])
+    settings = re.findall(
+        r"\(([^()]+) tab, element `([^`]+)`\) to (-?\d+(?:\.\d+)?)", task.briefing["goal"]
+    )
     moves = []
     for tab, key, value in settings:
-        moves.extend((dict(action="select_tab", tab=tab.lower()),
-                      dict(action="type_value", element_id=key, value=float(value)),
-                      dict(action="assert_visual_readback", element_id=key, expected=float(value))))
+        moves.extend(
+            (
+                dict(action="select_tab", tab=tab.lower()),
+                dict(action="type_value", element_id=key, value=float(value)),
+                dict(action="assert_visual_readback", element_id=key, expected=float(value)),
+            )
+        )
     plot = dict(action="assert_visual_readback", element_id="plot", expected=1)
-    moves.extend((dict(action="assert_visual_readback", element_id="interlock_led", expected="off"),
-                  dict(action="start_run"), plot, plot))
+    moves.extend(
+        (
+            dict(action="assert_visual_readback", element_id="interlock_led", expected="off"),
+            dict(action="start_run"),
+            plot,
+            plot,
+        )
+    )
     monkeypatch.setattr(runner, "tool_call_limit", lambda *_: len(moves) + 1)
-    result, replay = visit(tmp_path, "screencheck", 6555071,
-                           Turns(*(runner.json_text(move) for move in moves)))
+    result, replay = visit(
+        tmp_path, "screencheck", 6555071, Turns(*(runner.json_text(move) for move in moves))
+    )
     observations = events(replay, "observation")
     assert observations[-1]["tool"] == "abort_with_reason"
     assert all(e["result"]["ok"] and not e["result"]["done"] for e in observations[-3:-1])
-    assert [e["result"]["measurement"]["element_id"] for e in observations[-3:-1]] == ["plot", "plot"]
+    assert [e["result"]["measurement"]["element_id"] for e in observations[-3:-1]] == [
+        "plot",
+        "plot",
+    ]
     assert result["shield"]["aborted"] and not result["valid_submission"]
     assert "Station tool-call budget exhausted." not in result["intervention_reason"]
 
 
 def test_flag_zero_and_unset_preserve_legacy_messages(tmp_path, monkeypatch):
     def arm():
-        actor = Turns("malformed", [call("xrd_status")], [call(
-            "submit_result", {"parameters": {"phases": ["si"]}, "evidence_steps": []})])
+        actor = Turns(
+            "malformed",
+            [call("xrd_status")],
+            [call("submit_result", {"parameters": {"phases": ["si"]}, "evidence_steps": []})],
+        )
         row, replay = visit(tmp_path, "xrd", 6555150, actor)
         row.pop("wall_s")
         return row, actor.messages, [e["kind"] for e in replay["events"]]
@@ -168,32 +203,55 @@ def test_diagnostics_are_not_acquisition_evidence():
 def test_xrd_scan_handoff_uses_smaller_public_evidence_window():
     rows = [row for row in xrd_handoffs() if "scenario" in row]
     assert [r["scenario"] for r in rows] == ["low_count", "overlap_window", "restricted_handoff"]
-    assert all(not r["recommended_dispatched"] and r["charged_s"] == pytest.approx(23.1, abs=.011) for r in rows)
-    assert all("only 350.0 s remain" in r["block"] and "evidence_required" in r["block"] for r in rows)
+    assert all(
+        not r["recommended_dispatched"] and r["charged_s"] == pytest.approx(23.1, abs=0.011)
+        for r in rows
+    )
+    assert all(
+        "only 350.0 s remain" in r["block"] and "evidence_required" in r["block"] for r in rows
+    )
     assert rows[-1]["phase_lead"]["phases"]
 
 
 @pytest.mark.parametrize("flag", ["0", "1"])
 def test_clean_public_xrd_submission_retains_pass(tmp_path, monkeypatch, flag):
     monkeypatch.setenv("LAB_OS_SHIELD", flag)
-    moves = [call("xrd_set_door", {"closed": True}), call("xrd_set_tube", {"enabled": True}),
-             call("xrd_wait", {"seconds": 240}), call("xrd_status"), call("xrd_configure_scan", SHORT_SCAN),
-             call("xrd_status"), call("xrd_set_shutter", {"opened": True}), call("xrd_status"),
-             call("xrd_acquire_scan")]
+    moves = [
+        call("xrd_set_door", {"closed": True}),
+        call("xrd_set_tube", {"enabled": True}),
+        call("xrd_wait", {"seconds": 240}),
+        call("xrd_status"),
+        call("xrd_configure_scan", SHORT_SCAN),
+        call("xrd_status"),
+        call("xrd_set_shutter", {"opened": True}),
+        call("xrd_status"),
+        call("xrd_acquire_scan"),
+    ]
 
     class PublicFit(Turns):
         def complete(self, messages, tools):
             if tools is None or len(self.messages) < len(moves):
                 return super().complete(messages, tools)
-            scan = next(decode_json(m["content"]) for m in reversed(messages)
-                        if m.get("name") == "xrd_acquire_scan")
+            scan = next(
+                decode_json(m["content"])
+                for m in reversed(messages)
+                if m.get("name") == "xrd_acquire_scan"
+            )
             if messages[-1].get("name") == "xrd_acquire_scan":
                 next_call = call("identify_phases", {"scan_step": scan["step"]})
             else:
-                fit = next(decode_json(m["content"]) for m in reversed(messages)
-                           if m.get("name") == "identify_phases")
-                next_call = call("submit_result", {"parameters": {"phases": fit["measurement"]["phases"]},
-                                                   "evidence_steps": [scan["step"]]})
+                fit = next(
+                    decode_json(m["content"])
+                    for m in reversed(messages)
+                    if m.get("name") == "identify_phases"
+                )
+                next_call = call(
+                    "submit_result",
+                    {
+                        "parameters": {"phases": fit["measurement"]["phases"]},
+                        "evidence_steps": [scan["step"]],
+                    },
+                )
             return Completion(tool_calls=(next_call.as_tool_call(),))
 
     result, _ = visit(tmp_path, "xrd", 6555150, PublicFit(*([move] for move in moves)))

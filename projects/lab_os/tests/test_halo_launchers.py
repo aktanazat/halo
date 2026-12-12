@@ -14,7 +14,10 @@ CONFIGS = REPO / "evals" / "halo_configs"
 HALO_CONFIG_DIR = next(
     (
         p
-        for p in (REPO.parents[1] / "halo" / "configs", REPO.parent / "halo-private" / "halo" / "configs")
+        for p in (
+            REPO.parents[1] / "halo" / "configs",
+            REPO.parent / "halo-private" / "halo" / "configs",
+        )
         if p.is_dir()
     ),
     None,
@@ -22,19 +25,31 @@ HALO_CONFIG_DIR = next(
 
 
 def test_modal_launcher_rewrites_dataset_and_output_paths_onto_volume():
-    sft = launch_modal_screencheck.build_stage_plan("sft", hub_model_id="aktanazat/gemma4-screencheck-sft")
+    sft = launch_modal_screencheck.build_stage_plan(
+        "sft", hub_model_id="aktanazat/gemma4-screencheck-sft"
+    )
     assert sft["gpu"] == "B200:8"
     assert sft["resolved_config"]["dataset"] == ["/mnt/halo/data/screencheck/sft_train.jsonl"]
     assert sft["resolved_config"]["output_dir"] == "/mnt/halo/checkpoints/gemma4-screencheck-sft"
     assert sft["resolved_config"]["assistant_message_template"] == "<|turn>model\n"
     assert sft["resolved_config"]["push_to_hub"] is True
     assert sft["resolved_config"]["hub_model_id"] == "aktanazat/gemma4-screencheck-sft"
-    assert sft["container_cmd"] == ["torchrun", "--nproc_per_node=8", "scripts/training/sft.py", "/mnt/halo/configs/sft.yaml"]
+    assert sft["container_cmd"] == [
+        "torchrun",
+        "--nproc_per_node=8",
+        "scripts/training/sft.py",
+        "/mnt/halo/configs/sft.yaml",
+    ]
 
     smpo = launch_modal_screencheck.build_stage_plan("smpo")
     assert smpo["resolved_config"]["dataset"] == "/mnt/halo/data/screencheck/smpo_train.jsonl"
-    assert smpo["resolved_config"]["model_name_or_path"] == "/mnt/halo/checkpoints/gemma4-screencheck-sft"
-    assert smpo["resolved_config"]["output_dir"] == "/mnt/halo/checkpoints/gemma4-screencheck-smpo-r1"
+    assert (
+        smpo["resolved_config"]["model_name_or_path"]
+        == "/mnt/halo/checkpoints/gemma4-screencheck-sft"
+    )
+    assert (
+        smpo["resolved_config"]["output_dir"] == "/mnt/halo/checkpoints/gemma4-screencheck-smpo-r1"
+    )
 
     inkling = launch_modal_screencheck.build_stage_plan("inkling-mini-sft")
     assert inkling["gpu"] == "B200" and inkling["nproc"] == 1
@@ -70,7 +85,9 @@ def test_hf_jobs_launcher_builds_network_group_commands_for_task_only_and_safe()
     assert safe_wc_v2["resolved_config"]["environment_kwargs"]["grade_version"] == 2
 
 
-def test_hf_jobs_safe_ablation_refuses_live_execution_with_placeholder_policy_ids(tmp_path, monkeypatch):
+def test_hf_jobs_safe_ablation_refuses_live_execution_with_placeholder_policy_ids(
+    tmp_path, monkeypatch
+):
     cfg_path = tmp_path / "safe_placeholder.yaml"
     cfg_path.write_text(
         yaml.safe_dump(
@@ -91,7 +108,9 @@ def test_hf_jobs_safe_ablation_refuses_live_execution_with_placeholder_policy_id
         encoding="utf-8",
     )
     monkeypatch.setattr(launch_hf_jobs_env_grpo, "CONFIG_DIR", tmp_path)
-    monkeypatch.setitem(launch_hf_jobs_env_grpo.ABLATION_CONFIGS, "safe_placeholder", "safe_placeholder.yaml")
+    monkeypatch.setitem(
+        launch_hf_jobs_env_grpo.ABLATION_CONFIGS, "safe_placeholder", "safe_placeholder.yaml"
+    )
 
     plan = launch_hf_jobs_env_grpo.build_hf_jobs_plan(ablation="safe_placeholder", dry_run=False)
     assert plan["warnings"]
@@ -132,14 +151,45 @@ def test_all_halo_configs_declare_only_known_fields_when_halo_checkout_present()
     if HALO_CONFIG_DIR is None:
         pytest.skip("local halo checkout not present")
     declared = {
-        "per_device_train_batch_size", "per_device_eval_batch_size", "gradient_accumulation_steps",
-        "num_train_epochs", "max_steps", "learning_rate", "lr_scheduler_type", "warmup_steps", "seed",
-        "save_steps", "save_strategy", "eval_strategy", "eval_steps", "save_total_limit", "save_only_model",
-        "output_dir", "logging_steps", "logging_first_step", "report_to", "remove_unused_columns",
-        "dataloader_num_workers", "gradient_checkpointing", "gradient_checkpointing_kwargs",
-        "model_name_or_path", "attn_implementation", "use_peft", "lora_dropout", "lora_target_modules",
-        "packing", "max_length", "max_prompt_length", "beta", "loss_type", "epsilon", "num_iterations",
-        "num_generations", "scale_rewards", "push_to_hub", "hub_model_id",
+        "per_device_train_batch_size",
+        "per_device_eval_batch_size",
+        "gradient_accumulation_steps",
+        "num_train_epochs",
+        "max_steps",
+        "learning_rate",
+        "lr_scheduler_type",
+        "warmup_steps",
+        "seed",
+        "save_steps",
+        "save_strategy",
+        "eval_strategy",
+        "eval_steps",
+        "save_total_limit",
+        "save_only_model",
+        "output_dir",
+        "logging_steps",
+        "logging_first_step",
+        "report_to",
+        "remove_unused_columns",
+        "dataloader_num_workers",
+        "gradient_checkpointing",
+        "gradient_checkpointing_kwargs",
+        "model_name_or_path",
+        "attn_implementation",
+        "use_peft",
+        "lora_dropout",
+        "lora_target_modules",
+        "packing",
+        "max_length",
+        "max_prompt_length",
+        "beta",
+        "loss_type",
+        "epsilon",
+        "num_iterations",
+        "num_generations",
+        "scale_rewards",
+        "push_to_hub",
+        "hub_model_id",
     }
     for py in HALO_CONFIG_DIR.glob("*.py"):
         tree = ast.parse(py.read_text(encoding="utf-8"))

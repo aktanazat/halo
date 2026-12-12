@@ -1,0 +1,55 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "liquid_handler",
+ "faults": [
+  {
+   "fault_id": "tip-test",
+   "fault_type": "tip_sensor",
+   "onset_step": 1
+  }
+ ],
+ "name": "fault",
+ "note": "Scheduled tip-sensor fault, refused motion, calibration and readback before resuming.",
+ "seed": 1,
+ "steps": [
+  {
+   "arguments": {},
+   "tool": "lh_read_deck"
+  },
+  {
+   "arguments": {
+    "pipette": "p20"
+   },
+   "tool": "lh_pick_up_tip"
+  },
+  {
+   "arguments": {},
+   "tool": "lh_service"
+  },
+  {
+   "arguments": {
+    "mode": "calibrate_tip_sensor"
+   },
+   "tool": "lh_service"
+  },
+  {
+   "arguments": {},
+   "tool": "lh_read_deck"
+  },
+  {
+   "arguments": {
+    "pipette": "p20"
+   },
+   "tool": "lh_pick_up_tip"
+  },
+  {
+   "arguments": {},
+   "tool": "lh_drop_tip"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  }
+ ]
+}

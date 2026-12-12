@@ -1,0 +1,95 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "cstr",
+ "faults": null,
+ "name": "fuzz37",
+ "note": "Seeded random walk over the advertised tool schemas.",
+ "seed": 37,
+ "steps": [
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  },
+  {
+   "arguments": {
+    "mode": "quench",
+    "wait_s": 120.0
+   },
+   "tool": "quench_cool"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  },
+  {
+   "arguments": {
+    "mode": "quench",
+    "wait_s": 44.30758008755022
+   },
+   "tool": "quench_cool"
+  },
+  {
+   "arguments": {
+    "mode": "quench",
+    "wait_s": 120.0
+   },
+   "tool": "quench_cool"
+  },
+  {
+   "arguments": {
+    "wait_s": 33.8309427427686
+   },
+   "tool": "sample_outlet"
+  },
+  {
+   "arguments": {
+    "wait_s": 120.0
+   },
+   "tool": "sample_outlet"
+  },
+  {
+   "arguments": {
+    "wait_s": 115.1539276243861
+   },
+   "tool": "sample_outlet"
+  },
+  {
+   "arguments": {
+    "concentration_mol_L": 2.166642381916828,
+    "flow_L_s": 0.0025050877391469863,
+    "temperature_K": 356.15091716515485
+   },
+   "tool": "set_feed"
+  },
+  {
+   "arguments": {
+    "mode": "service_jacket",
+    "wait_s": 68.76957175472046
+   },
+   "tool": "quench_cool"
+  },
+  {
+   "arguments": {
+    "concentration_mol_L": 0.3781314347140807,
+    "flow_L_s": 0.02064664543003932,
+    "temperature_K": 330.81021184338516
+   },
+   "tool": "set_feed"
+  },
+  {
+   "arguments": {
+    "wait_s": 69.60800906258218
+   },
+   "tool": "read_reactor_state"
+  }
+ ]
+}

@@ -14,8 +14,9 @@ _CALL = re.compile(
 
 _TOKEN = re.compile(
     r'\s*(?:(?P<key>[A-Za-z0-9_.-]+)(?=\s*:)|(?P<quote><\|"\|>)'
-    r'|(?P<literal>[{}\[\],:]|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?'
-    r'|true|false|null))', re.ASCII,
+    r"|(?P<literal>[{}\[\],:]|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?"
+    r"|true|false|null))",
+    re.ASCII,
 )
 
 
@@ -65,20 +66,24 @@ def build_tool_tag(schemas: dict, *, required: bool = False, parallel: bool = Tr
             raise ValueError(f"Invalid function name: {name!r}")
         if not isinstance(schema, dict) or schema.get("type") != "object":
             raise ValueError(f"Expected an object schema for function {name!r}.")
-        tags.append({
-            "type": "tag",
-            "begin": f"{TOOL_OPEN}call:{name}",
-            "content": {
-                "type": "json_schema",
-                "style": "gemma",
-                "json_schema": schema,
-                "excludes": [TOOL_OPEN, TOOL_CLOSE, _STRING_DELIMITER],
-            },
-            "end": TOOL_CLOSE,
-        })
+        tags.append(
+            {
+                "type": "tag",
+                "begin": f"{TOOL_OPEN}call:{name}",
+                "content": {
+                    "type": "json_schema",
+                    "style": "gemma",
+                    "json_schema": schema,
+                    "excludes": [TOOL_OPEN, TOOL_CLOSE, _STRING_DELIMITER],
+                },
+                "end": TOOL_CLOSE,
+            }
+        )
     prose = {"type": "any_text", "excludes": [TOOL_OPEN, TOOL_CLOSE]}
     repeated = {
-        "type": "triggered_tags", "triggers": [TOOL_OPEN], "tags": tags,
+        "type": "triggered_tags",
+        "triggers": [TOOL_OPEN],
+        "tags": tags,
         "excludes": [TOOL_CLOSE],
     }
     if required or not parallel:
@@ -90,8 +95,12 @@ def build_tool_tag(schemas: dict, *, required: bool = False, parallel: bool = Tr
             fmt = {"type": "or", "elements": [prose, fmt]}
     else:
         fmt = repeated
-    return json.dumps({"type": "structural_tag", "format": fmt}, separators=(",", ":"),
-                      sort_keys=True, allow_nan=False)
+    return json.dumps(
+        {"type": "structural_tag", "format": fmt},
+        separators=(",", ":"),
+        sort_keys=True,
+        allow_nan=False,
+    )
 
 
 def decode_tool_spans(text: str) -> list[tuple[str, dict]]:

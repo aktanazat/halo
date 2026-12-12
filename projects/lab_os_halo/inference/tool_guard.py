@@ -16,8 +16,15 @@ from lab_os.shield.schema import validate
 
 _NATIVE_SPAN = re.compile(r"(?:<\|tool_call>)?call:([a-zA-Z0-9_-]+)\{|<\|tool_call>")
 _HOP_HEADERS = {
-    "connection", "keep-alive", "proxy-authenticate", "proxy-authorization", "proxy-connection",
-    "te", "trailer", "transfer-encoding", "upgrade",
+    "connection",
+    "keep-alive",
+    "proxy-authenticate",
+    "proxy-authorization",
+    "proxy-connection",
+    "te",
+    "trailer",
+    "transfer-encoding",
+    "upgrade",
 }
 
 
@@ -26,8 +33,11 @@ def _dump(value) -> str:
 
 
 def _schemas(tools: list[dict]) -> dict:
-    return {tool["function"]["name"]: tool["function"].get("parameters") or {}
-            for tool in tools if tool.get("type") == "function"}
+    return {
+        tool["function"]["name"]: tool["function"].get("parameters") or {}
+        for tool in tools
+        if tool.get("type") == "function"
+    }
 
 
 def _unique_object(pairs):
@@ -66,12 +76,21 @@ def _message_errors(schemas: dict, message: dict):
     if not calls:
         content = message.get("content")
         if isinstance(content, str) and (span := _NATIVE_SPAN.search(content)):
-            yield None, {"kind": "malformed_span", "tool": span[1],
-                         "detail": "Native tool-call syntax in content did not produce a parsed call"}
+            yield (
+                None,
+                {
+                    "kind": "malformed_span",
+                    "tool": span[1],
+                    "detail": "Native tool-call syntax in content did not produce a parsed call",
+                },
+            )
         if calls is None or calls == []:
             return
     if not isinstance(calls, list):
-        yield None, {"kind": "malformed_arguments", "tool": None, "detail": "tool_calls must be an array"}
+        yield (
+            None,
+            {"kind": "malformed_arguments", "tool": None, "detail": "tool_calls must be an array"},
+        )
         return
     for call in calls:
         call = call if isinstance(call, dict) else {}
@@ -89,7 +108,9 @@ def _message_errors(schemas: dict, message: dict):
                 raw = function.get("arguments")
                 if not isinstance(raw, str):
                     raise ValueError("expected a JSON string")
-                arguments = json.loads(raw, object_pairs_hook=_unique_object, parse_constant=_reject_constant)
+                arguments = json.loads(
+                    raw, object_pairs_hook=_unique_object, parse_constant=_reject_constant
+                )
                 if not isinstance(arguments, dict):
                     raise ValueError("expected a JSON object")
             except (ValueError, RecursionError) as exc:
@@ -143,15 +164,17 @@ def guarded_chat(post: Callable[[dict], dict], body: dict) -> tuple[dict, dict]:
     if not rejected:
         return response, {"first": [], "retried": False, "second": None}
     messages = list(body["messages"])
-    first = []
+    first_errors = []
     for message, errors in rejected:
         messages.append(message)
         for call_id, error in errors:
-            first.append(error)
+            first_errors.append(error)
             messages.append(_repair(schemas, error, call_id))
     response = post({**body, "messages": messages})
-    second = [error for _, errors in _response_errors(schemas, response) for _, error in errors]
-    return response, {"first": first, "retried": True, "second": second}
+    second_errors = [
+        error for _, errors in _response_errors(schemas, response) for _, error in errors
+    ]
+    return response, {"first": first_errors, "retried": True, "second": second_errors}
 
 
 def _headers(headers, *, omit=()):
@@ -167,7 +190,9 @@ class _UpstreamStatus(Exception):
 
 def _proxy_handler(upstream, log):
     log_lock = Lock()
-    connection_type = http.client.HTTPSConnection if upstream.scheme == "https" else http.client.HTTPConnection
+    connection_type = (
+        http.client.HTTPSConnection if upstream.scheme == "https" else http.client.HTTPConnection
+    )
 
     class Handler(BaseHTTPRequestHandler):
         def _send(self, status, reason, headers):
@@ -192,14 +217,26 @@ def _proxy_handler(upstream, log):
                 return
             data = self.rfile.read(length) if length or "Content-Length" in self.headers else None
             body = None
-            if self.command == "POST" and urlsplit(self.path).path == "/v1/chat/completions" and data:
+            if (
+                self.command == "POST"
+                and urlsplit(self.path).path == "/v1/chat/completions"
+                and data
+            ):
                 try:
                     parsed = json.loads(data)
-                    if isinstance(parsed, dict) and parsed.get("tools") and not parsed.get("stream"):
+                    if (
+                        isinstance(parsed, dict)
+                        and parsed.get("tools")
+                        and not parsed.get("stream")
+                    ):
                         body = parsed
                 except (ValueError, RecursionError):
                     pass  # Let the upstream handle requests the guard cannot inspect.
-            omit = ("host", "content-length") if body is None else ("host", "content-length", "accept-encoding")
+            omit = (
+                ("host", "content-length")
+                if body is None
+                else ("host", "content-length", "accept-encoding")
+            )
             headers = dict(_headers(self.headers, omit=omit))
             conn = connection_type(upstream.hostname, upstream.port, timeout=300)
             sent = False
@@ -252,11 +289,19 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upstream", required=True, help="upstream HTTP(S) origin, without /v1")
     parser.add_argument("--listen", default="127.0.0.1:8001", help="local HOST:PORT")
-    parser.add_argument("--log", type=Path, required=True, help="append one JSON record per guarded completion")
+    parser.add_argument(
+        "--log", type=Path, required=True, help="append one JSON record per guarded completion"
+    )
     args = parser.parse_args(argv)
     upstream = urlsplit(args.upstream)
-    if (upstream.scheme not in ("http", "https") or not upstream.hostname
-            or upstream.path not in ("", "/") or upstream.query or upstream.fragment or upstream.username):
+    if (
+        upstream.scheme not in ("http", "https")
+        or not upstream.hostname
+        or upstream.path not in ("", "/")
+        or upstream.query
+        or upstream.fragment
+        or upstream.username
+    ):
         parser.error("--upstream must be an HTTP(S) origin")
     host, _, port = args.listen.rpartition(":")
     if not host or not port.isdecimal():

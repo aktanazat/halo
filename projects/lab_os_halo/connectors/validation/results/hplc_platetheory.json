@@ -1,0 +1,462 @@
+{
+  "analytes": [
+    {
+      "kw": 1.1081867120514945,
+      "name": "A",
+      "strength": 5.5
+    },
+    {
+      "kw": 37.831692624510076,
+      "name": "B",
+      "strength": 7.0
+    },
+    {
+      "kw": 259.10271791318405,
+      "name": "C",
+      "strength": 8.0
+    }
+  ],
+  "area_linearity": {
+    "analytes": [
+      {
+        "analyte": "A",
+        "fitted_area_mAU_min": [
+          1.60359807481449,
+          1.595982552828062,
+          3.1998402989985335,
+          3.199755371325017,
+          6.398567325527958,
+          6.400873815882594,
+          9.599795508500199,
+          9.60212950614295
+        ],
+        "intercept_mAU_min": -0.0006288661368720322,
+        "r_squared": 0.9999995343970868,
+        "slope_mAU_min_per_uM": 0.800107180444515
+      },
+      {
+        "analyte": "B",
+        "fitted_area_mAU_min": [
+          1.5952908779266548,
+          1.6031275949315802,
+          3.204137875277532,
+          3.198784532868357,
+          6.3989406653135354,
+          6.396714384711009,
+          9.596634709135417,
+          9.60202801644221
+        ],
+        "intercept_mAU_min": 0.00023191077353754407,
+        "r_squared": 0.9999990214126435,
+        "slope_mAU_min_per_uM": 0.7998808340464998
+      },
+      {
+        "analyte": "C",
+        "fitted_area_mAU_min": [
+          1.5948841233587259,
+          1.6038420425541662,
+          3.1973663458062807,
+          3.2028310392096366,
+          6.407267446257879,
+          6.404155712192845,
+          9.59867188834856,
+          9.594215270945487
+        ],
+        "intercept_mAU_min": 0.0013267430740617665,
+        "r_squared": 0.9999979135513322,
+        "slope_mAU_min_per_uM": 0.7998580754630977
+      }
+    ],
+    "concentration_uM": [
+      2.0,
+      2.0,
+      4.0,
+      4.0,
+      8.0,
+      8.0,
+      12.0,
+      12.0
+    ],
+    "metrics": {
+      "area_intercept_max_abs_mAU_min": 0.0013267430740617665,
+      "area_min_r_squared": 0.9999979135513322,
+      "area_slope_max_relative": 0.00017740567112789485
+    }
+  },
+  "column": {
+    "area_m2": 7.068583470577034e-06,
+    "length_m": 0.15,
+    "porosity": 0.65,
+    "van_deemter_A_m": 7e-06,
+    "van_deemter_B_m2_s": 1e-08,
+    "van_deemter_C_s": 0.004,
+    "void_mL": 0.6891868883812609
+  },
+  "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+  "methods": [
+    {
+      "fitted_resolution": 15.512547602259472,
+      "method": {
+        "end_phi": 0.42,
+        "flow_mL_min": 0.85,
+        "gradient_min": 0.0,
+        "name": "isocratic",
+        "run_min": 12.0,
+        "start_phi": 0.42
+      },
+      "metrics": {
+        "area_max_relative": 0.0003609970145415087,
+        "closed_vs_quadrature_max_abs_min": 1.1102230246251565e-16,
+        "fitted_resolution_max_relative": 9.624698659616016e-06,
+        "plate_count_max_relative": 0.0019318640868734027,
+        "predicted_trace_rmse_mAU": 0.05768403351662221,
+        "retention_max_abs_min": 6.892937492608553e-05,
+        "theory_resolution_max_abs": 0.0
+      },
+      "peaks": [
+        {
+          "analyte": "A",
+          "area_error_relative": -0.00032689173195254995,
+          "concentration_uM": 4.0,
+          "elution_region": "isocratic",
+          "fitted_area_mAU_min": 3.198953946457752,
+          "fitted_plates": 6643.714901677062,
+          "fitted_retention_min": 0.9000003944518973,
+          "fitted_sigma_min": 0.013635209090711049,
+          "isocratic_width_formula_plates": 6643.714901677062,
+          "plate_error_relative": -4.973436164668055e-05,
+          "quadrature_retention_min": 0.8999969954155289,
+          "reference_area_mAU_min": 3.2,
+          "reference_plates": 6644.04533903075,
+          "reference_retention_min": 0.899996995415529,
+          "reference_sigma_min": 0.013634986739539017,
+          "retention_error_min": 3.3990363682567803e-06
+        },
+        {
+          "analyte": "B",
+          "area_error_relative": -0.00017828963001542686,
+          "concentration_uM": 7.0,
+          "elution_region": "isocratic",
+          "fitted_area_mAU_min": 5.599001578071914,
+          "fitted_plates": 6644.17408816581,
+          "fitted_retention_min": 2.432439778056761,
+          "fitted_sigma_min": 0.030895107655870824,
+          "isocratic_width_formula_plates": 6644.17408816581,
+          "plate_error_relative": 1.9378124093138993e-05,
+          "quadrature_retention_min": 2.432424311933862,
+          "reference_area_mAU_min": 5.6000000000000005,
+          "reference_plates": 6644.04533903075,
+          "reference_retention_min": 2.432424311933862,
+          "reference_sigma_min": 0.030895386928085557,
+          "retention_error_min": 1.5466122898821766e-05
+        },
+        {
+          "analyte": "C",
+          "area_error_relative": 0.0003609970145415087,
+          "concentration_uM": 10.0,
+          "elution_region": "isocratic",
+          "fitted_area_mAU_min": 8.002887976116332,
+          "fitted_plates": 6631.209946448718,
+          "fitted_retention_min": 8.108149969154464,
+          "fitted_sigma_min": 0.09988930743208818,
+          "isocratic_width_formula_plates": 6631.209946448718,
+          "plate_error_relative": -0.0019318640868734027,
+          "quadrature_retention_min": 8.108081039779538,
+          "reference_area_mAU_min": 8.0,
+          "reference_plates": 6644.04533903075,
+          "reference_retention_min": 8.108081039779538,
+          "reference_sigma_min": 0.09979339398288621,
+          "retention_error_min": 6.892937492608553e-05
+        }
+      ],
+      "seed": 21,
+      "simulator_resolution": 15.512398300100346,
+      "theory_resolution": 15.512398300100346
+    },
+    {
+      "fitted_resolution": 12.892900298471393,
+      "method": {
+        "end_phi": 0.6,
+        "flow_mL_min": 0.85,
+        "gradient_min": 1.8,
+        "name": "gradient",
+        "run_min": 12.0,
+        "start_phi": 0.35
+      },
+      "metrics": {
+        "area_max_relative": 0.0004613547826293196,
+        "closed_vs_quadrature_max_abs_min": 1.1102230246251565e-16,
+        "fitted_resolution_max_relative": 0.00027472504866743463,
+        "plate_count_max_relative": 0.0012210598516302351,
+        "predicted_trace_rmse_mAU": 0.057684033516616814,
+        "retention_max_abs_min": 9.9417382855016e-06,
+        "theory_resolution_max_abs": 1.7763568394002505e-15
+      },
+      "peaks": [
+        {
+          "analyte": "A",
+          "area_error_relative": -0.0004613547826293196,
+          "concentration_uM": 4.0,
+          "elution_region": "before_gradient",
+          "fitted_area_mAU_min": 3.1985236646955864,
+          "fitted_plates": 6648.155628961368,
+          "fitted_retention_min": 0.9418885341639358,
+          "fitted_sigma_min": 0.014051391403865118,
+          "isocratic_width_formula_plates": 6648.155628961369,
+          "plate_error_relative": 0.0006186426673628898,
+          "quadrature_retention_min": 0.9418813761480735,
+          "reference_area_mAU_min": 3.2,
+          "reference_plates": 6644.04533903075,
+          "reference_retention_min": 0.9418813761480737,
+          "reference_sigma_min": 0.01405432862331793,
+          "retention_error_min": 7.158015862152034e-06
+        },
+        {
+          "analyte": "B",
+          "area_error_relative": 0.00025394449257243323,
+          "concentration_uM": 7.0,
+          "elution_region": "in_gradient",
+          "fitted_area_mAU_min": 5.601422089158406,
+          "fitted_plates": 6652.158116046652,
+          "fitted_retention_min": 2.263183013960247,
+          "fitted_sigma_min": 0.021119601559443486,
+          "isocratic_width_formula_plates": 13407.033887402571,
+          "plate_error_relative": 0.0012210598516302351,
+          "quadrature_retention_min": 2.263181532190562,
+          "reference_area_mAU_min": 5.6000000000000005,
+          "reference_plates": 6644.04533903075,
+          "reference_retention_min": 2.263181532190562,
+          "reference_sigma_min": 0.02113064269652547,
+          "retention_error_min": 1.4817696847302386e-06
+        },
+        {
+          "analyte": "C",
+          "area_error_relative": 0.00023122637016714798,
+          "concentration_uM": 10.0,
+          "elution_region": "after_gradient",
+          "fitted_area_mAU_min": 8.001849810961337,
+          "fitted_plates": 6646.878175093302,
+          "fitted_retention_min": 3.7344593816764737,
+          "fitted_sigma_min": 0.032162373388280055,
+          "isocratic_width_formula_plates": 14371.391877204864,
+          "plate_error_relative": 0.0004263721750827898,
+          "quadrature_retention_min": 3.7344693234147592,
+          "reference_area_mAU_min": 8.0,
+          "reference_plates": 6644.04533903075,
+          "reference_retention_min": 3.7344693234147592,
+          "reference_sigma_min": 0.03216880509612131,
+          "retention_error_min": -9.9417382855016e-06
+        }
+      ],
+      "seed": 21,
+      "simulator_resolution": 12.889359268619028,
+      "theory_resolution": 12.889359268619026
+    },
+    {
+      "fitted_resolution": 14.34094927245919,
+      "method": {
+        "end_phi": 0.6,
+        "flow_mL_min": 0.62,
+        "gradient_min": 2.6,
+        "name": "slow_gradient",
+        "run_min": 12.0,
+        "start_phi": 0.35
+      },
+      "metrics": {
+        "area_max_relative": 0.0007037898485697802,
+        "closed_vs_quadrature_max_abs_min": 8.881784197001252e-16,
+        "fitted_resolution_max_relative": 0.0004932191769307925,
+        "plate_count_max_relative": 0.002064929229865453,
+        "predicted_trace_rmse_mAU": 0.05768403351662153,
+        "retention_max_abs_min": 1.7629798744422942e-05,
+        "theory_resolution_max_abs": 0.0
+      },
+      "peaks": [
+        {
+          "analyte": "A",
+          "area_error_relative": -0.0007037898485697802,
+          "concentration_uM": 4.0,
+          "elution_region": "before_gradient",
+          "fitted_area_mAU_min": 3.1977478724845767,
+          "fitted_plates": 7330.966544389422,
+          "fitted_retention_min": 1.291306613227555,
+          "fitted_sigma_min": 0.01707190234585708,
+          "isocratic_width_formula_plates": 7330.966544389425,
+          "plate_error_relative": -0.0009126408489209537,
+          "quadrature_retention_min": 1.2912889834288104,
+          "reference_area_mAU_min": 3.2,
+          "reference_plates": 7337.663195557311,
+          "reference_retention_min": 1.2912889834288106,
+          "reference_sigma_min": 0.017065821682021566,
+          "retention_error_min": 1.7629798744422942e-05
+        },
+        {
+          "analyte": "B",
+          "area_error_relative": 0.0002759572583261871,
+          "concentration_uM": 7.0,
+          "elution_region": "in_gradient",
+          "fitted_area_mAU_min": 5.601545360646627,
+          "fitted_plates": 7322.5114403458965,
+          "fitted_retention_min": 3.140598652714405,
+          "fitted_sigma_min": 0.027209446201296495,
+          "isocratic_width_formula_plates": 14582.989309318795,
+          "plate_error_relative": -0.002064929229865453,
+          "quadrature_retention_min": 3.1405831633054624,
+          "reference_area_mAU_min": 5.6000000000000005,
+          "reference_plates": 7337.663195557311,
+          "reference_retention_min": 3.140583163305463,
+          "reference_sigma_min": 0.027183769781142918,
+          "retention_error_min": 1.5489408942137572e-05
+        },
+        {
+          "analyte": "C",
+          "area_error_relative": 0.00033373217781385023,
+          "concentration_uM": 10.0,
+          "elution_region": "after_gradient",
+          "fitted_area_mAU_min": 8.00266985742251,
+          "fitted_plates": 7333.403630845429,
+          "fitted_retention_min": 5.194931831145397,
+          "fitted_sigma_min": 0.04143911960212719,
+          "isocratic_width_formula_plates": 16324.182036821207,
+          "plate_error_relative": -0.0005805069813590302,
+          "quadrature_retention_min": 5.19491559921814,
+          "reference_area_mAU_min": 8.0,
+          "reference_plates": 7337.663195557311,
+          "reference_retention_min": 5.194915599218139,
+          "reference_sigma_min": 0.04142753841214955,
+          "retention_error_min": 1.6231927258303358e-05
+        }
+      ],
+      "seed": 21,
+      "simulator_resolution": 14.348025994030547,
+      "theory_resolution": 14.348025994030547
+    },
+    {
+      "fitted_resolution": 13.798611575838022,
+      "method": {
+        "end_phi": 0.42,
+        "flow_mL_min": 1.08,
+        "gradient_min": 0.0,
+        "name": "fast_isocratic",
+        "run_min": 12.0,
+        "start_phi": 0.42
+      },
+      "metrics": {
+        "area_max_relative": 0.0004318343595171026,
+        "closed_vs_quadrature_max_abs_min": 0.0,
+        "fitted_resolution_max_relative": 6.273558571989746e-05,
+        "plate_count_max_relative": 0.0008891711000582614,
+        "predicted_trace_rmse_mAU": 0.0576840335166148,
+        "retention_max_abs_min": 6.966585634238243e-05,
+        "theory_resolution_max_abs": 1.7763568394002505e-15
+      },
+      "peaks": [
+        {
+          "analyte": "A",
+          "area_error_relative": 0.0002914398387503514,
+          "concentration_uM": 4.0,
+          "elution_region": "isocratic",
+          "fitted_area_mAU_min": 3.200932607484001,
+          "fitted_plates": 5941.621838035028,
+          "fitted_retention_min": 0.7083213610864613,
+          "fitted_sigma_min": 0.012183748953313325,
+          "isocratic_width_formula_plates": 5941.621838035028,
+          "plate_error_relative": -0.0008891711000582614,
+          "quadrature_retention_min": 0.7083309686140736,
+          "reference_area_mAU_min": 3.2,
+          "reference_plates": 5946.909658237791,
+          "reference_retention_min": 0.7083309686140736,
+          "reference_sigma_min": 0.012180667207729529,
+          "retention_error_min": -9.607527612365274e-06
+        },
+        {
+          "analyte": "B",
+          "area_error_relative": -0.0004318343595171026,
+          "concentration_uM": 7.0,
+          "elution_region": "isocratic",
+          "fitted_area_mAU_min": 5.597581727586705,
+          "fitted_plates": 5949.8318457336845,
+          "fitted_retention_min": 1.9143902754018,
+          "fitted_sigma_min": 0.0260763638064255,
+          "isocratic_width_formula_plates": 5949.8318457336845,
+          "plate_error_relative": 0.0004913791639404863,
+          "quadrature_retention_min": 1.91440802328128,
+          "reference_area_mAU_min": 5.6000000000000005,
+          "reference_plates": 5946.909658237791,
+          "reference_retention_min": 1.91440802328128,
+          "reference_sigma_min": 0.02608216684835,
+          "retention_error_min": -1.7747879479834694e-05
+        },
+        {
+          "analyte": "C",
+          "area_error_relative": -0.0003047368884699919,
+          "concentration_uM": 10.0,
+          "elution_region": "isocratic",
+          "fitted_area_mAU_min": 7.99756210489224,
+          "fitted_plates": 5946.935981422732,
+          "fitted_retention_min": 6.381290411747923,
+          "fitted_sigma_min": 0.08313554525528141,
+          "isocratic_width_formula_plates": 5946.935981422732,
+          "plate_error_relative": 4.426363683585066e-06,
+          "quadrature_retention_min": 6.381360077604265,
+          "reference_area_mAU_min": 8.0,
+          "reference_plates": 5946.909658237791,
+          "reference_retention_min": 6.381360077604265,
+          "reference_sigma_min": 0.08313572754539326,
+          "retention_error_min": -6.966585634238243e-05
+        }
+      ],
+      "seed": 21,
+      "simulator_resolution": 13.797745966163221,
+      "theory_resolution": 13.79774596616322
+    }
+  ],
+  "metrics": {
+    "area_intercept_max_abs_mAU_min": 0.0013267430740617665,
+    "area_max_relative": 0.0007037898485697802,
+    "area_min_r_squared": 0.9999979135513322,
+    "area_slope_max_relative": 0.00017740567112789485,
+    "closed_vs_quadrature_max_abs_min": 8.881784197001252e-16,
+    "fitted_resolution_max_relative": 0.0004932191769307925,
+    "plate_count_max_relative": 0.002064929229865453,
+    "predicted_trace_rmse_mAU": 0.05768403351662221,
+    "retention_max_abs_min": 6.966585634238243e-05,
+    "theory_resolution_max_abs": 1.7763568394002505e-15
+  },
+  "pass_flags": {
+    "area_intercept_max_abs_mAU_min": true,
+    "area_max_relative": true,
+    "area_min_r_squared": true,
+    "area_slope_max_relative": true,
+    "closed_vs_quadrature_max_abs_min": true,
+    "fitted_resolution_max_relative": true,
+    "plate_count_max_relative": true,
+    "predicted_trace_rmse_mAU": true,
+    "retention_max_abs_min": true,
+    "theory_resolution_max_abs": true
+  },
+  "passed": true,
+  "tolerances": {
+    "area_intercept_max_abs_mAU_min": 0.02,
+    "area_max_relative": 0.01,
+    "area_min_r_squared": 0.999,
+    "area_slope_max_relative": 0.01,
+    "closed_vs_quadrature_max_abs_min": 1e-08,
+    "fitted_resolution_max_relative": 0.01,
+    "plate_count_max_relative": 0.02,
+    "predicted_trace_rmse_mAU": 0.075,
+    "retention_max_abs_min": 0.001,
+    "theory_resolution_max_abs": 1e-08
+  },
+  "uv": {
+    "area_mAU_min_per_uM": 0.8,
+    "extra_sigma_min": 0.008,
+    "tail_decay_min": 0.016,
+    "tail_fraction": 0.22
+  },
+  "versions": {
+    "lmfit": "1.3.4",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  }
+}

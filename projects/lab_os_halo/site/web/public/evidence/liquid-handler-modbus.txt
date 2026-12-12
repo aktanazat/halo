@@ -1,0 +1,26 @@
+All instruments, data and replays are simulated. No real hardware was used.
+Modbus TCP unit 1: stage tool arguments, trigger the coil, read the receipt
+WRITE HR[16]=[0, 0, 0, 1, 2, 2]; HR[32]=[23389]; HR[0]=1; COIL[0]=1; READ HR[1]=done seq=1; HR[4096] 1455 bytes
+WRITE HR[0]=16; COIL[0]=1; READ HR[1]=done seq=2; HR[4096] 325 bytes
+WRITE HR[2576]=[1]; HR[0]=17; COIL[0]=1; READ HR[1]=done seq=3; HR[4096] 190 bytes
+WRITE HR[2608]=[2, 0, 16428, 0, 0, 0]; HR[0]=19; COIL[0]=1; READ HR[1]=done seq=4; HR[4096] 187 bytes
+WRITE HR[2624]=[1, 0, 16428, 0, 0, 0]; HR[0]=20; COIL[0]=1; READ HR[1]=done seq=5; HR[4096] 187 bytes
+WRITE HR[0]=18; COIL[0]=1; READ HR[1]=done seq=6; HR[4096] 187 bytes
+WRITE HR[2576]=[2]; HR[0]=17; COIL[0]=1; READ HR[1]=done seq=7; HR[4096] 190 bytes
+WRITE HR[2608]=[3, 0, 16457, 32768, 0, 0]; HR[0]=19; COIL[0]=1; READ HR[1]=done seq=8; HR[4096] 187 bytes
+WRITE HR[2624]=[1, 0, 16457, 32768, 0, 0]; HR[0]=20; COIL[0]=1; READ HR[1]=done seq=9; HR[4096] 187 bytes
+WRITE HR[2640]=[1, 0, 16454, 49152, 0, 0, 0, 0, 0, 4]; HR[0]=21; COIL[0]=1; READ HR[1]=done seq=10; HR[4096] 182 bytes
+WRITE HR[0]=18; COIL[0]=1; READ HR[1]=done seq=11; HR[4096] 187 bytes
+WRITE HR[2576]=[1]; HR[0]=17; COIL[0]=1; READ HR[1]=done seq=12; HR[4096] 191 bytes
+WRITE HR[2608]=[2, 0, 16422, 0, 0, 0]; HR[0]=19; COIL[0]=1; READ HR[1]=done seq=13; HR[4096] 188 bytes
+WRITE HR[2624]=[2, 0, 16422, 0, 0, 0]; HR[0]=20; COIL[0]=1; READ HR[1]=done seq=14; HR[4096] 188 bytes
+WRITE HR[0]=18; COIL[0]=1; READ HR[1]=done seq=15; HR[4096] 188 bytes
+WRITE HR[2576]=[2]; HR[0]=17; COIL[0]=1; READ HR[1]=done seq=16; HR[4096] 191 bytes
+WRITE HR[2608]=[3, 0, 16460, 32768, 0, 0]; HR[0]=19; COIL[0]=1; READ HR[1]=done seq=17; HR[4096] 188 bytes
+WRITE HR[2624]=[2, 0, 16460, 32768, 0, 0]; HR[0]=20; COIL[0]=1; READ HR[1]=done seq=18; HR[4096] 188 bytes
+WRITE HR[2640]=[2, 0, 16455, 52428, 52428, 52428, 0, 0, 0, 4]; HR[0]=21; COIL[0]=1; READ HR[1]=done seq=19; HR[4096] 183 bytes
+WRITE HR[0]=18; COIL[0]=1; READ HR[1]=done seq=20; HR[4096] 188 bytes
+WRITE HR[0]=22; COIL[0]=1; READ HR[1]=done seq=21; HR[4096] 376 bytes
+  B1 inspection: 65 uL, dye=21.54%, mixed=99.19%
+  B2 inspection: 68 uL, dye=16.18%, mixed=99.19%
+READ  IR[22]=B1 65 uL; IR[26]=B2 68 uL

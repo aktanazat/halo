@@ -1,0 +1,30 @@
+/* Lab OS stage layer styles. All instruments, data and replays are simulated. No real hardware was used. */
+
+/* nav thumb: no transition while it is placed on load */
+.nav.nt .nav-links ul::before{transition:none}
+
+/* section counter, bottom right */
+.sec-ind{position:fixed;right:var(--pad);bottom:18px;z-index:90;display:flex;align-items:center;gap:12px;height:44px;padding:0 18px;font:600 12px/1 var(--f);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);opacity:0;transform:translateY(10px);transition:opacity .35s,transform .45s var(--ease);pointer-events:none}
+.sec-ind.on{opacity:1;transform:none}
+.sec-ind b{width:4em;text-align:center;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.sec-ind span{width:15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:640px){.sec-ind span{display:none}.sec-ind{bottom:12px}}
+
+/* word-by-word headings */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .05em .16em;margin:0 -.05em -.16em}
+.w>i{display:inline-block;font-style:normal}
+.js:not(.rm) .w>i{transform:translateY(112%);transition:transform 1.05s var(--ease) calc(var(--wi,0) * 60ms + var(--d,0ms))}
+.js:not(.rm) .split.in .w>i{transform:none}
+.js:not(.rm) .split[data-r]{opacity:1;transform:none;transition:none;animation:none}
+
+/* hero: wordmark focus pull, field fade-in */
+.js:not(.rm) .stage .wordmark{animation:lo-focus 1.6s var(--ease) both}
+@keyframes lo-focus{from{opacity:.2;filter:blur(30px);transform:scale(1.05)}}
+.js:not(.rm) .field{animation:lo-fade 1.8s ease-out both}
+@keyframes lo-fade{from{opacity:0}}
+
+/* demo sections: same rhythm as result sections */
+[data-demo]{min-height:46rem;color:var(--fg);font-family:var(--font-sans)}
+[data-demo][data-mounted]{min-height:0}
+[data-demo] .demo-fallback{padding:20px 0;color:var(--muted);font-size:14.5px;max-width:60ch}
+@media (max-width:700px){[data-demo]{min-height:34rem}}

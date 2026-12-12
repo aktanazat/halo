@@ -1,0 +1,43 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "hplc",
+ "faults": [
+  {
+   "fault_id": "vial",
+   "fault_type": "missing_vial",
+   "onset_step": 0
+  }
+ ],
+ "name": "missing_vial",
+ "note": "A scheduled missing vial produces a blank UV trace. Diagnose, replace the vial and reacquire.",
+ "seed": 7,
+ "steps": [
+  {
+   "arguments": {},
+   "tool": "read_status"
+  },
+  {
+   "arguments": {},
+   "tool": "run_injection"
+  },
+  {
+   "arguments": {},
+   "tool": "diagnose_or_purge"
+  },
+  {
+   "arguments": {
+    "mode": "replace_vial"
+   },
+   "tool": "diagnose_or_purge"
+  },
+  {
+   "arguments": {},
+   "tool": "read_status"
+  },
+  {
+   "arguments": {},
+   "tool": "run_injection"
+  }
+ ]
+}

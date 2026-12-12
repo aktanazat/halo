@@ -1,0 +1,54 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "hplc",
+ "faults": [],
+ "name": "salt_interlock",
+ "note": "Reject an out-of-range flow, then interlock on residual salt until the line is flushed.",
+ "seed": 7,
+ "steps": [
+  {
+   "arguments": {
+    "flow_mL_min": 5,
+    "start_phi": 0.2
+   },
+   "tool": "set_method"
+  },
+  {
+   "arguments": {
+    "buffer_mM": 0,
+    "flow_mL_min": 0.85,
+    "start_phi": 0.7
+   },
+   "tool": "set_method"
+  },
+  {
+   "arguments": {},
+   "tool": "flush_line"
+  },
+  {
+   "arguments": {
+    "buffer_mM": 0,
+    "flow_mL_min": 0.85,
+    "start_phi": 0.7
+   },
+   "tool": "set_method"
+  },
+  {
+   "arguments": {},
+   "tool": "equilibrate"
+  },
+  {
+   "arguments": {},
+   "tool": "read_status"
+  },
+  {
+   "arguments": {},
+   "tool": "run_injection"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  }
+ ]
+}

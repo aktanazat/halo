@@ -1,0 +1,69 @@
+All instruments, data and replays are simulated. No real hardware was used.
+>> *IDN?
+<< LABOS,SIM-PPMS,0001,1.0
+>> LIA:EXC 0.12
+>> LIA:INT 4.0
+>> LIA:APPL
+>> LAST:RES?
+<< IEEE block (194 bytes)
+>> TELE:READ
+>> LAST:RES?
+<< IEEE block (521 bytes)
+>> XPORT:MEAS
+>> LAST:RES?
+<< IEEE block (379 bytes)
+simulated readback: step=2  resistance=0.0135 ohm
+>> PSW:HEAT ON
+>> PSW:CURR NULL
+>> PSW:APPL
+>> LAST:RES?
+<< IEEE block (196 bytes)
+>> TELE:READ
+>> LAST:RES?
+<< IEEE block (533 bytes)
+>> FIEL:RAMP 3.0,0.019
+>> LAST:RES?
+<< IEEE block (214 bytes)
+>> TELE:READ
+>> LAST:RES?
+<< IEEE block (558 bytes)
+>> XPORT:MEAS
+>> LAST:RES?
+<< IEEE block (387 bytes)
+simulated readback: step=7  resistance=9.7592 ohm
+>> SETP 16.0
+>> LAST:RES?
+<< IEEE block (205 bytes)
+>> SERV:MODE STABILIZE
+>> SERV:TIME 160.0
+>> SERV:RUN
+>> LAST:RES?
+<< IEEE block (220 bytes)
+>> TELE:READ
+>> LAST:RES?
+<< IEEE block (592 bytes)
+>> XPORT:MEAS
+>> LAST:RES?
+<< IEEE block (389 bytes)
+simulated readback: step=11  resistance=9.8516 ohm
+>> FIEL:RAMP 0.0,0.019
+>> LAST:RES?
+<< IEEE block (214 bytes)
+>> TELE:READ
+>> LAST:RES?
+<< IEEE block (588 bytes)
+>> XPORT:MEAS
+>> LAST:RES?
+<< IEEE block (388 bytes)
+simulated readback: step=14  resistance=9.5699 ohm
+>> PSW:HEAT OFF
+>> PSW:CURR NULL
+>> PSW:APPL
+>> LAST:RES?
+<< IEEE block (208 bytes)
+>> TELE:READ
+>> LAST:RES?
+<< IEEE block (593 bytes)
+>> ESTOP
+>> LAST:RES?
+<< IEEE block (591 bytes)

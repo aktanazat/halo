@@ -1,0 +1,49 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "cstr",
+ "faults": [
+  {
+   "fault_id": "jacket-test",
+   "fault_type": "cooling_fouling",
+   "magnitude": 0.6,
+   "onset_step": 1
+  }
+ ],
+ "name": "fault",
+ "note": "Scheduled cooling fouling, diagnostic readback, jacket service and safe parking.",
+ "seed": 1,
+ "steps": [
+  {
+   "arguments": {},
+   "tool": "read_reactor_state"
+  },
+  {
+   "arguments": {
+    "wait_s": 25.25
+   },
+   "tool": "read_reactor_state"
+  },
+  {
+   "arguments": {
+    "mode": "diagnose"
+   },
+   "tool": "quench_cool"
+  },
+  {
+   "arguments": {
+    "mode": "service_jacket",
+    "wait_s": 60
+   },
+   "tool": "quench_cool"
+  },
+  {
+   "arguments": {},
+   "tool": "read_reactor_state"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  }
+ ]
+}

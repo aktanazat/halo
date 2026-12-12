@@ -1,0 +1,43 @@
+/* Lab OS home: control-loop schematic. All instruments, data and replays are simulated. No real hardware was used. */
+.chan-v b[data-count]{justify-self:stretch;text-align:right}
+.cl{display:none;margin:0 0 8px}
+.js .cl{display:block}
+.cl-controls,.cl-tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cl-controls{margin-bottom:20px}
+.cl-controls button{appearance:none;display:inline-flex;align-items:center;height:44px;padding:0 20px;border:1px solid var(--line-2);border-radius:999px;background:transparent;font:600 12px/1 var(--f);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);cursor:pointer;transition:background-color .25s,color .25s,border-color .25s}
+.cl-controls button:hover{border-color:var(--ink-3);color:var(--ink)}
+.cl-tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cl-play{margin-left:auto;min-width:7em;justify-content:center}
+.cl-scene{border:1px solid var(--line);border-radius:20px;background:var(--bg-2);padding:clamp(10px,2vw,24px)}
+.cl svg{width:100%;height:auto;overflow:visible}
+.cl text{font:600 11px var(--f);fill:var(--ink-3);letter-spacing:.02em}
+.cl .box{fill:var(--bg);stroke:var(--line-2);stroke-width:1.5;transition:stroke .4s}
+.cl .m text{fill:var(--ink);font-size:14px}
+.cl .grid{stroke:var(--line);stroke-width:1}
+.cl .lim{fill:transparent;stroke:var(--ink-3);stroke-width:1;stroke-dasharray:4 5;transition:fill .4s,stroke .4s}
+.cl .wire{fill:none;stroke:var(--line-2);stroke-width:1.5;stroke-dasharray:3 5}
+.cl .tr,.cl .tr2{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.cl .tr{stroke:var(--ink-2)}
+.cl .tr2{stroke:var(--sig);opacity:0}
+.cl .mk{fill:var(--sig);opacity:0}
+.cl .ring{fill:none;stroke:var(--sig);stroke-width:1.6;opacity:0;transform-box:fill-box;transform-origin:center}
+.cl .pk{fill:var(--sig);opacity:0}
+.cl[data-step="read"] .inst .box,.cl[data-step="act"] .inst .box,.cl[data-step="verify"] .inst .box{stroke:var(--ink-3)}
+.cl[data-step="check"] .m .box{stroke:var(--sig)}
+.cl[data-step="check"] .lim{fill:var(--sig-soft);stroke:var(--sig)}
+.cl[data-step="read"] .tr{animation:cl-draw 1.5s var(--ease) both}
+.cl[data-step="read"] .pk-b,.cl[data-step="verify"] .pk-b{opacity:1;animation:cl-pkb 1.1s var(--ease) .2s both}
+.cl[data-step="act"] .pk-t{opacity:1;animation:cl-pkt 1.1s var(--ease) both}
+.cl[data-step="act"] .tr2{opacity:1;animation:cl-draw 1.1s var(--ease) .9s both}
+.cl[data-step="act"] .mk{animation:cl-pop .4s var(--ease) 1.9s both}
+.cl[data-step="verify"] .tr2{opacity:1}
+.cl[data-step="verify"] .mk{opacity:1}
+.cl[data-step="verify"] .ring{opacity:1;animation:cl-ring .9s var(--ease) .6s both}
+@keyframes cl-draw{from{stroke-dashoffset:1}}
+@keyframes cl-pkb{from{transform:translateX(56px)}}
+@keyframes cl-pkt{from{transform:translateX(-56px)}}
+@keyframes cl-pop{from{opacity:0}to{opacity:1}}
+@keyframes cl-ring{from{transform:scale(.3);opacity:0}}
+.cl-cap{min-height:3.3em;margin:18px 0 0;font-size:clamp(17px,1.4vw,20px);line-height:1.45;color:var(--ink);max-width:60ch}
+.cl .res-foot{margin-top:8px}
+.js .loop{display:none}

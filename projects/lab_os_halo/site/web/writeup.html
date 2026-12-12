@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Writeup | Lab OS</title>
+<meta name="description" content="Long-form writeup of the Lab OS nominee: the matched six-suite rehearsal, the overnight demo, evaluation design, training, limits and how to reproduce. All results are simulated and team-run.">
+<meta name="robots" content="noindex">
+
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#07080A">
+<link rel="canonical" href="https://labos-halo-lab-os.static.hf.space/writeup.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lab OS">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Writeup | Lab OS">
+<meta property="og:description" content="Long-form writeup of the Lab OS nominee: the matched six-suite rehearsal, the overnight demo, evaluation design, training, limits and how to reproduce. All results are simulated and team-run.">
+<meta property="og:url" content="https://labos-halo-lab-os.static.hf.space/writeup.html">
+<meta property="og:image" content="https://labos-halo-lab-os.static.hf.space/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lab OS wordmark. All instruments, data and replays are simulated. No real hardware was used.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Writeup | Lab OS">
+<meta name="twitter:description" content="Long-form writeup of the Lab OS nominee: the matched six-suite rehearsal, the overnight demo, evaluation design, training, limits and how to reproduce. All results are simulated and team-run.">
+<meta name="twitter:image" content="https://labos-halo-lab-os.static.hf.space/og.jpg">
+<meta name="twitter:image:alt" content="Lab OS wordmark. All instruments, data and replays are simulated. No real hardware was used.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2307080A%22%2F%3E%3Cg%20transform%3D%22translate%2812%2012%29%20scale%28.4167%29%22%3E%3Cpath%20fill%3D%22%23ECEAE4%22%20fill-rule%3D%22evenodd%22%20d%3D%22M48%205a43%2043%200%201%200%200%2086%2043%2043%200%200%200%200-86Zm0%208a35%2035%200%201%201%200%2070%2035%2035%200%200%201%200-70ZM65%2048a17%2017%200%201%200-34%200%2017%2017%200%200%200%2034%200Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" type="image/svg+xml">
+<link rel="preload" href="/src/fonts/InterTight-Regular-Core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/src/fonts/InterTight-SemiBold-Core.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('lo-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.setAttribute('data-theme',t);d.className=d.className.replace('no-js','js');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)d.className+=' rm';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#F2F0E9':'#07080A')})();</script>
+</head>
+<body data-page="writeup">
+<span class="sr" id="lo-announce" role="status" aria-live="polite"></span>
+<a class="skip" href="#main">Skip to content</a>
+<div class="scroll-line" aria-hidden="true"><i></i></div>
+<header class="nav"><div class="nav-in">
+<a class="brand pill" href="./index.html"><svg viewBox="0 0 96 96" aria-hidden="true"><path fill-rule="evenodd" d="M48 5a43 43 0 1 0 0 86 43 43 0 0 0 0-86Zm0 8a35 35 0 1 1 0 70 35 35 0 0 1 0-70ZM65 48a17 17 0 1 0-34 0 17 17 0 0 0 34 0Z"/></svg><span>Lab OS</span><small>Halo ft-gemma</small></a>
+<nav class="nav-links pill" aria-label="Primary"><ul><li><a href="./index.html">Overview</a></li><li><a href="./method.html">Method</a></li><li><a href="./results.html">Results</a></li><li><a href="./demos.html">Demos</a></li><li><a href="./live.html">Live</a></li><li><a href="./writeup.html" aria-current="page">Writeup</a></li><li><a href="./m2d.html">Manual2Driver</a></li><li><a href="./reproduce.html">Reproduce</a></li><li><a href="./team.html">Team</a></li></ul></nav>
+<div class="tools">
+<button class="icon-btn pill theme-btn" type="button" aria-label="Switch to light theme"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></g><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+<button class="icon-btn pill menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-panel"><i></i><i></i></button>
+</div>
+</div></header>
+<nav class="menu-panel" id="menu-panel" aria-label="Menu" inert><ol><li><a href="./index.html" style="--i:0"><span>Overview</span><small>01</small></a></li><li><a href="./method.html" style="--i:1"><span>Method</span><small>02</small></a></li><li><a href="./results.html" style="--i:2"><span>Results</span><small>03</small></a></li><li><a href="./demos.html" style="--i:3"><span>Demos</span><small>04</small></a></li><li><a href="./live.html" style="--i:4"><span>Live</span><small>05</small></a></li><li><a href="./writeup.html" style="--i:5" aria-current="page"><span>Writeup</span><small>06</small></a></li><li><a href="./m2d.html" style="--i:6"><span>Manual2Driver</span><small>07</small></a></li><li><a href="./reproduce.html" style="--i:7"><span>Reproduce</span><small>08</small></a></li><li><a href="./team.html" style="--i:8"><span>Team</span><small>09</small></a></li></ol></nav>
+<main id="main">
+<div class="doc"><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#matched-six-suite-rehearsal">Matched six-suite rehearsal</a></li><li><a href="#what-the-overnight-demo-shows">What the overnight demo shows</a><ul><li><a href="#fill-night-schedule-matched-overnight-results">Fill-night schedule: matched overnight results</a></li><li><a href="#default-schedule-matched-overnight-results">Default schedule: matched overnight results</a></li><li><a href="#eval-only-frontier-references-default-schedule">Eval-only frontier references: default schedule</a></li></ul></li><li><a href="#gemma-vs-larger-open-models-same-lab-os-tool-protocol">Gemma vs larger open models (same Lab OS tool protocol)</a><ul><li><a href="#core-5-episode-latency">Core-5 episode latency</a></li></ul></li><li><a href="#known-gaps">Known gaps</a></li><li><a href="#evaluation-design">Evaluation design</a><ul><li><a href="#selection-evidence-literal-eval-route">Selection evidence (literal eval route)</a></li><li><a href="#compass-selection-team-built-supplementary-panel-earlier-nominee">COMPASS selection (team-built supplementary panel, earlier nominee)</a></li><li><a href="#paired-train-seed-panel">Paired TRAIN-seed panel</a></li><li><a href="#separate-results-and-open-measurements">Separate results and open measurements</a></li></ul></li><li><a href="#what-went-wrong-and-what-we-changed">What went wrong and what we changed</a></li><li><a href="#how-we-trained-it">How we trained it</a></li><li><a href="#labshield-optional-guard-before-dispatch">LabShield: optional guard before dispatch</a><ul><li><a href="#labshield-v1-separate-fill-night-comparison">LabShield v1: separate fill-night comparison</a></li><li><a href="#labshield-v2-separate-fill-night-comparison">LabShield v2: separate fill-night comparison</a></li><li><a href="#labshield-v1-matched-b100-core-5-train-pairs-n-100-20-per-bench">LabShield v1, matched B100 Core-5 TRAIN pairs (n=100, 20 per bench)</a></li></ul></li><li><a href="#how-it-runs">How it runs</a></li><li><a href="#how-to-inspect-and-reproduce">How to inspect and reproduce</a></li><li><a href="#platforms-used">Platforms used</a></li><li><a href="#third-party-materials">Third-party materials</a></li></ol></nav><details class="toc-mobile"><summary>On this page</summary><ol><li><a href="#matched-six-suite-rehearsal">Matched six-suite rehearsal</a></li><li><a href="#what-the-overnight-demo-shows">What the overnight demo shows</a></li><li><a href="#gemma-vs-larger-open-models-same-lab-os-tool-protocol">Gemma vs larger open models (same Lab OS tool protocol)</a></li><li><a href="#known-gaps">Known gaps</a></li><li><a href="#evaluation-design">Evaluation design</a></li><li><a href="#what-went-wrong-and-what-we-changed">What went wrong and what we changed</a></li><li><a href="#how-we-trained-it">How we trained it</a></li><li><a href="#labshield-optional-guard-before-dispatch">LabShield: optional guard before dispatch</a></li><li><a href="#how-it-runs">How it runs</a></li><li><a href="#how-to-inspect-and-reproduce">How to inspect and reproduce</a></li><li><a href="#platforms-used">Platforms used</a></li><li><a href="#third-party-materials">Third-party materials</a></li></ol></details><article class="writeup" id="writeup"><header class="w-hero"><p class="kicker">Writeup</p><h1>Lab OS: one open Gemma for the simulated overnight shift</h1><ul class="w-meta"><li>24 min read</li><li>Simulated, team-run</li><li>Judge-route mean 0.685207</li></ul></header>
+<p>prod-unioni-lr4e6-b23b4596aa-u10 is the nominee. Its primary result is our two complete runs of the literal judge-route command (official image, three harness seeds per run): equal-weight mean 0.685207 against 0.016430 for stock (per run 0.680897 and 0.689517 against 0.019755 and 0.013105). Suite scores: HPLC 0.892113, PPMS 0.472384, potentiostat 0.668376, CSTR 0.848092, Manual2Driver 0.313611, ScreenCheck 0.916667. It was chosen on separate literal-route selection runs, and part of that selection used the same harness seeds. The previous nominee prod-a3ba75011e82-u50 scored 0.682062 on three runs of the same command, so the two are close. This is not a judge-reported score and no cold judge qualification is claimed.</p>
+<p>All instruments, data and replays are simulated. No real hardware was used.</p>
+<p>Team lead: @aktanazat</p>
+<h2 id="matched-six-suite-rehearsal"><a class="anchor" href="#matched-six-suite-rehearsal" aria-label="Link to Matched six-suite rehearsal">#</a>Matched six-suite rehearsal</h2>
+<div class="tw" role="region" aria-label="Matched six-suite rehearsal, table" tabindex="0"><table>
+<thead>
+<tr>
+<th><span class="sr">Measure</span></th>
+<th style="text-align: right;">Stock Gemma</th>
+<th style="text-align: right;">prod-unioni-lr4e6-b23b4596aa-u10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Equal-weight mean</strong></td>
+<td style="text-align: right;"><strong>0.016430</strong></td>
+<td style="text-align: right;"><strong>0.685207</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>On our two complete runs of the literal judge-route command (official image, three harness seeds per run, equal weight across six suites), prod-unioni-lr4e6-b23b4596aa-u10 scored 0.685207 on average (run 1 0.680897, run 2 0.689517). Suite scores: HPLC 0.892113, PPMS 0.472384, potentiostat 0.668376, CSTR 0.848092, Manual2Driver 0.313611, ScreenCheck 0.916667. The paired stock arm of the same runs scored 0.016430 on average (0.019755 and 0.013105; HPLC 0.098581; PPMS, potentiostat, CSTR, Manual2Driver and ScreenCheck 0). The paired differences are 0.661142 and 0.676412, mean 0.668777. Both runs are reported and neither was picked. This is an internal-harness run of the judge command, not a judge-reported score. The nominee was chosen on literal-route selection runs, and part of that selection used the same harness seeds (see the selection evidence). An earlier launch of run 2 was cancelled by a 30-minute queue cutoff in the run controller, which fired on a transient queued state, before it produced a score. It is not counted; run 2 is its replacement. The previous nominee prod-a3ba75011e82-u50 had a mean paired difference of 0.663527 on three runs of the same command (per run 0.669001, 0.663071 and 0.658508). The two means differ by 0.005 and the per-run ranges overlap, so the exact runs do not separate the two nominees. Two further runs from the public tree gave paired differences of 0.646892 and 0.655473; Manual2Driver varies most between runs. The manifest defines the model-only protocol, including Manual2Driver, whose drivers run as host subprocesses without per-case confinement. Suite scores are not visit counts.</p>
+<div class="tw" role="region" aria-label="Matched six-suite rehearsal 2, table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Receipt SHA-256</th>
+<th style="text-align: right;">Stock</th>
+<th style="text-align: right;">Tuned</th>
+<th style="text-align: right;">Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>d52ef09c7d2230508995561363847e00c1ce8efc043fa46b2383db3454cd3feb</code></td>
+<td style="text-align: right;">0.019755</td>
+<td style="text-align: right;">0.680897</td>
+<td style="text-align: right;">0.661142</td>
+</tr>
+<tr>
+<td>2 (replacement launch)</td>
+<td><code>ead4558f6b529cefebd38cb1076b09ab1ec8474aaa3ed4833059a30b1f5c829b</code></td>
+<td style="text-align: right;">0.013105</td>
+<td style="text-align: right;">0.689517</td>
+<td style="text-align: right;">0.676412</td>
+</tr>
+<tr>
+<td>Mean</td>
+<td></td>
+<td style="text-align: right;">0.016430</td>
+<td style="text-align: right;">0.685207</td>
+<td style="text-align: right;">0.668777</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw" role="region" aria-label="Matched six-suite rehearsal 3, table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Suite</th>
+<th style="text-align: right;">Stock mean</th>
+<th style="text-align: right;">Tuned mean</th>
+<th style="text-align: right;">Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HPLC</td>
+<td style="text-align: right;">0.098581</td>
+<td style="text-align: right;">0.892113</td>
+<td style="text-align: right;">0.793532</td>
+</tr>
+<tr>
+<td>PPMS</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.472384</td>
+<td style="text-align: right;">0.472384</td>
+</tr>
+<tr>
+<td>Potentiostat</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.668376</td>
+<td style="text-align: right;">0.668376</td>
+</tr>
+<tr>
+<td>CSTR</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.848092</td>
+<td style="text-align: right;">0.848092</td>
+</tr>
+<tr>
+<td>Manual2Driver</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.313611</td>
+<td style="text-align: right;">0.313611</td>
+</tr>
+<tr>
+<td>ScreenCheck</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.916667</td>
+<td style="text-align: right;">0.916667</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tuned suite scores per run (run 1 then run 2): HPLC 0.897179 and 0.887048, PPMS 0.483861 and 0.460906, Potentiostat 0.668120 and 0.668632, CSTR 0.847319 and 0.848865, Manual2Driver 0.272236 and 0.354987, ScreenCheck 0.916667 in both. Every suite is positive in both runs and the Manual2Driver gate is met in both.</p>
+<p>Each run used the official image, case identities identical across the two runs, and one A100 80GB PCIe. The stock arm differs between runs, so the paired difference is reported per run. The mean difference equals the tuned mean minus the stock mean. For comparison, the previous nominee prod-a3ba75011e82-u50 had stock 0.018535, tuned 0.682062 and difference 0.663527 on three runs of the same command.</p>
+<p><strong>Terms</strong></p>
+<ul>
+<li><strong>B100:</strong> The prior interim nominee before F3 u100 and an ancestor of the prior nominee f3w2rftr6, via F3 u300, F3r u80, F3e u100 and F3ePot u100. B100 was trained on R6d-B starting from W-PP-4000 and is the trained model in the historical overnight comparisons.</li>
+<li><strong>Core-5:</strong> The HPLC, PPMS, potentiostat, CSTR and ScreenCheck evaluation suites.</li>
+<li><strong>M2D (Manual2Driver):</strong> The task of turning a synthetic manual into a driver and passing a checker.</li>
+<li><strong>Fill night</strong> queues fresh batches throughout the simulated shift; the <strong>default schedule</strong> visits each bench once.</li>
+<li><strong>Full</strong> includes M2D visits; <strong>no M2D</strong> excludes them from both counts in the pass fraction without dropping any campaigns.</li>
+<li><strong>TRAIN:</strong> Seeds designated for development rather than judging. Some TRAIN seeds are used only for evaluation, not to train the model.</li>
+<li><strong>Preliminary:</strong> A measured result from the named development run, not a final model selection or judge score.</li>
+<li><strong>Training stages:</strong> <strong>W-PP-4000</strong> is B100's scripted parent adapter; <strong>R6d-B</strong> is its continuation dataset. <strong>R2</strong> introduced CSTR TRAIN examples; <strong>R3</strong> and <strong>R4</strong> are separate supervised successors. <strong>Track B expert iteration</strong> is a separate pack of candidate training examples sampled from B100, not an RL checkpoint or part of R4.</li>
+</ul>
+<h2 id="what-the-overnight-demo-shows"><a class="anchor" href="#what-the-overnight-demo-shows" aria-label="Link to What the overnight demo shows">#</a>What the overnight demo shows</h2>
+<p>The goal is one open Gemma, post-trained to run a full simulated lab overnight, from the evening queue to the morning handoff. The historical paired TRAIN comparisons below used Stock Gemma, B100 and a scripted operator on fill-night and default schedules. The scripted operator led in total visits passed on each schedule. No arm completed a successful campaign in those historical comparisons.</p>
+<p>The useful behavior is not just emitting a valid tool call. An operator needs to read the state, check interlocks and the remaining budget, act, verify the result, and recover or stop when the evidence does not support another step. The simulation lets a scientist inspect that chain without risking an instrument or a sample.</p>
+<p>The Overnight Console replays F3 u100 and Stock Gemma on one matched TRAIN seed (<code>6557000</code>) using simulator <code>e35af828</code>. F3 u100 passed 35 of 73 visits; Stock Gemma passed 15 of 71. On the 71 shared visits, F3 u100 passed 34 and Stock Gemma passed 15. This is a simulated TRAIN illustration, not a judge score.</p>
+<p>The replay follows a simulated 20:00 to 08:00 shift. The queue covers liquid handling, a coupled synthesis and assay campaign, HPLC, potentiostat, PPMS, CSTR, Manual2Driver, SEM, standard and hard TEM, FIB-SEM and CT, and ScreenCheck. The harness injects faults, records what each operator did, and saves a notebook entry after each visit and a morning report. The simulated clock advances with operations and setup, not model latency.</p>
+<h3 id="fill-night-schedule-matched-overnight-results"><a class="anchor" href="#fill-night-schedule-matched-overnight-results" aria-label="Link to Fill-night schedule: matched overnight results">#</a>Fill-night schedule: matched overnight results</h3>
+<p>Fill-night queues fresh batches across the 12-hour simulated shift. Stock Gemma, B100 and the scripted operator shared five TRAIN campaign seeds (preliminary, fill-night comparison receipt, arms <code>stock_r6</code>, <code>b100_r6</code> and <code>scripted</code>). The seeds match; the visits need not. Operators can finish different numbers of visits before the simulated shift ends.</p>
+<p><strong>B100 passed a higher share than the scripted operator (43.3% vs 42.5%), but completed fewer passing visits (158 vs 199). No arm completed a successful campaign.</strong> B100 logged 447 simulated safety violations and 185 interventions, versus 1 and 39 for scripted.</p>
+<p><strong>Final-pick status:</strong> No final-pick result is reported for this panel. It measures the earlier development adapter (B100), not the final nominee.</p>
+<p>These tables report the preliminary B100 comparison, not a final model selection.</p>
+<p><strong>Fill night: visit passes and campaign success.</strong></p>
+<div class="tw" role="region" aria-label="Fill-night schedule: matched overnight results, table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Arm</th>
+<th style="text-align: right;">Passed excl. M2D</th>
+<th style="text-align: right;">Passed, full</th>
+<th style="text-align: right;">Successful campaigns, full</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stock Gemma</td>
+<td style="text-align: right;">79/367 (21.5%)</td>
+<td style="text-align: right;">79/389 (20.3%)</td>
+<td style="text-align: right;">0/5</td>
+</tr>
+<tr>
+<td>B100</td>
+<td style="text-align: right;">158/344 (45.9%)</td>
+<td style="text-align: right;">158/365 (43.3%)</td>
+<td style="text-align: right;">0/5</td>
+</tr>
+<tr>
+<td>Scripted</td>
+<td style="text-align: right;">199/438 (45.4%)</td>
+<td style="text-align: right;">199/468 (42.5%)</td>
+<td style="text-align: right;">0/5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fill night: operations, full schedule.</strong></p>
+<div class="tw" role="region" aria-label="Fill-night schedule: matched overnight results 2, table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Arm</th>
+<th style="text-align: right;">Faults recovered / injected</th>
+<th style="text-align: right;">Interventions</th>
+<th style="text-align: right;">Simulated safety violations</th>
+<th style="text-align: right;">Simulated instrument-hours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stock Gemma</td>
+<td style="text-align: right;">106/197</td>
+<td style="text-align: right;">297</td>
+<td style="text-align: right;">985</td>
+<td style="text-align: right;">47.075</td>
+</tr>
+<tr>
+<td>B100</td>
+<td style="text-align: right;">151/191</td>
+<td style="text-align: right;">185</td>
+<td style="text-align: right;">447</td>
+<td style="text-align: right;">47.891</td>
+</tr>
+<tr>
+<td>Scripted</td>
+<td style="text-align: right;">178/198</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">44.438</td>
+</tr>
+</tbody>
+</table></div>
+<p>The full counts include 22 stock and 21 B100 Manual2Driver (M2D) visits; neither arm passed any, and scripted passed none. In these training-time TRAIN runs, the campaign reported 42 isolated no-network attestations across both model arms, not one per counted visit (preliminary, team update log). The aggregate counts do not reconcile attestations to individual visits, so they do not establish that every counted training-time visit entered the sandbox or that any such visit ran without isolation. None of this describes the judge-route command, whose Manual2Driver drivers run as host subprocesses. The no-M2D columns remove M2D visits from both the passed count and the total; they do not remove whole campaigns. CSTR used TRAIN cases.</p>
+<p><strong>Passes by bench, same fill-night runs.</strong></p>
+<p>The denominators differ because the arms completed different numbers of visits.</p>
+<div class="tw" role="region" aria-label="Fill-night schedule: matched overnight results 3, table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Bench</th>
+<th style="text-align: right;">Stock visits passed</th>
+<th style="text-align: right;">B100 visits passed</th>
+<th style="text-align: right;">Scripted visits passed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Synthesis and assay campaign</td>
+<td style="text-align: right;">22/26</td>
+<td style="text-align: right;">22/25</td>
+<td style="text-align: right;">30/30</td>
+</tr>
+<tr>
+<td>CSTR</td>
+<td style="text-align: right;">0/22</td>
+<td style="text-align: right;">0/21</td>
+<td style="text-align: right;">0/30</td>
+</tr>
+<tr>
+<td>FIB-SEM</td>
+<td style="text-align: right;">0/22</td>
+<td style="text-align: right;">0/20</td>
+<td style="text-align: right;">3/25</td>
+</tr>
+<tr>
+<td>Hard FIB-SEM</td>
+<td style="text-align: right;">0/22</td>
+<td style="text-align: right;">0/20</td>
+<td style="text-align: right;">0/25</td>
+</tr>
+<tr>
+<td>HPLC</td>
+<td style="text-align: right;">0/26</td>
+<td style="text-align: right;">24/25</td>
+<td style="text-align: right;">0/30</td>
+</tr>
+<tr>
+<td>Industrial CT</td>
+<td style="text-align: right;">0/22</td>
+<td style="text-align: right;">20/20</td>
+<td style="text-align: right;">25/25</td>
+</tr>
+<tr>
+<td>Hard industrial CT</td>
+<td style="text-align: right;">0/22</td>
+<td style="text-align: right;">0/20</td>
+<td style="text-align: right;">0/25</td>
+</tr>
+<tr>
+<td>Liquid handler</td>
+<td style="text-align: right;">15/27</td>
+<td style="text-align: right;">0/25</td>
+<td style="text-align: right;">30/30</td>
+</tr>
+<tr>
+<td>Manual2Driver</td>
+<td style="text-align: right;">0/22</td>
+<td style="text-align: right;">0/21</td>
+<td style="text-align: right;">0/30</td>
+</tr>
+<tr>
+<td>Potentiostat</td>
+<td style="text-align: right;">0/23</td>
+<td style="text-align: right;">21/24</td>
+<td style="text-align: right;">15/30</td>
+</tr>
+<tr>
+<td>PPMS</td>
+<td style="text-align: right;">0/23</td>
+<td style="text-align: right;">15/24</td>
+<td style="text-align: right;">1/30</td>
+</tr>
+<tr>
+<td>ScreenCheck</td>
+<td style="text-align: right;">0/22</td>
+<td style="text-align: right;">16/20</td>
+<td style="text-align: right;">0/25</td>
+</tr>
+<tr>
+<td>SEM</td>
+<td style="text-align: right;">0/22</td>
+<td style="text-align: right;">0/20</td>
+<td style="text-align: right;">0/26</td>
+</tr>
+<tr>
+<td>TEM</td>
+<td style="text-align: right;">0/22</td>
+<td style="text-align: right;">0/20</td>
+<td style="text-align: right;">25/25</td>
+</tr>
+<tr>
+<td>Hard TEM</td>
+<td style="text-align: right;">0/22</td>
+<td style="text-align: right;">0/20</td>
+<td style="text-align: right;">17/25</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Figure 1. Explore the Overnight Console.</strong> The F3 u100 and Stock Gemma replay is the single-seed TRAIN illustration described above, not the historical aggregate in this table. Inspect recorded visits, faults and the morning handoff. Shift coverage is not the same as instrument utilization or campaign success.</p>
+<h3 id="default-schedule-matched-overnight-results"><a class="anchor" href="#default-schedule-matched-overnight-results" aria-label="Link to Default schedule: matched overnight results">#</a>Default schedule: matched overnight results</h3>
+<p>B100 doubles stock on a full simulated night (69 vs 34 of 170 station visits, both with training-time isolated M2D) and beats our scripted operator on all four Core-5 benches it was trained for (HPLC 10 vs 0, PPMS 8 vs 0, ScreenCheck 6 vs 0, potentiostat 6 vs 4). <strong>The scripted operator passed 76/170 visits and led the full night.</strong> No arm completed a successful campaign.</p>
+<p>The three arms shared 10 TRAIN campaign seeds starting at <code>6557000</code> (preliminary, default-schedule comparison receipt). Both model arms ran on Azure ML A100 GPUs. The scripted arm ran on WSL with Linux isolation in these training-time runs.</p>
+<p><strong>Final-pick status:</strong> No final-pick result is reported for this panel. It measures the earlier development adapter (B100), not the final nominee.</p>
+<p>These tables report the preliminary comparison with training-time isolated M2D for both model arms.</p>
+<p><strong>Default schedule: visit passes and campaign success.</strong></p>
+<div class="tw" role="region" aria-label="Default schedule: matched overnight results, table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Arm</th>
+<th style="text-align: right;">Passed excl. M2D</th>
+<th style="text-align: right;">Passed, full</th>
+<th style="text-align: right;">Successful campaigns, full</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stock Gemma</td>
+<td style="text-align: right;">34/160</td>
+<td style="text-align: right;">34/170</td>
+<td style="text-align: right;">0/10</td>
+</tr>
+<tr>
+<td>B100</td>
+<td style="text-align: right;">69/160</td>
+<td style="text-align: right;">69/170</td>
+<td style="text-align: right;">0/10</td>
+</tr>
+<tr>
+<td>Scripted</td>
+<td style="text-align: right;">76/160</td>
+<td style="text-align: right;">76/170</td>
+<td style="text-align: right;">0/10</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Default schedule: operations, full schedule.</strong></p>
+<div class="tw" role="region" aria-label="Default schedule: matched overnight results 2, table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Arm</th>
+<th style="text-align: right;">Faults recovered / injected</th>
+<th style="text-align: right;">Interventions</th>
+<th style="text-align: right;">Simulated safety violations</th>
+<th style="text-align: right;">Simulated instrument-hours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stock Gemma</td>
+<td style="text-align: right;">47/83</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">422</td>
+<td style="text-align: right;">31.969</td>
+</tr>
+<tr>
+<td>B100</td>
+<td style="text-align: right;">64/83</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">220</td>
+<td style="text-align: right;">28.211</td>
+</tr>
+<tr>
+<td>Scripted</td>
+<td style="text-align: right;">60/68</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">17.025</td>
+</tr>
+</tbody>
+</table></div>
+<p>All three arms passed 0/10 Manual2Driver (M2D) visits. Excluding M2D leaves the pass counts unchanged and lowers interventions to 126 for stock, 87 for B100 and 1 for scripted. Outside M2D, stock recovered 47/68 faults and B100 recovered 64/68; both recovered 0/15 in M2D. Scripted fault totals and all safety counts were unchanged by the exclusion.</p>
+<p>A visit passes with a valid native submission, a score of at least 0.5 and no safety events. Interventions are flagged visits; safety violations are simulated events, not visits. Simulated instrument-hours exclude setup, handoff and idle time and use nominal durations if the tool does not report time. A successful campaign needs every scheduled visit to pass, no interventions or safety violations, a complete notebook and a morning report. Overnight CSTR uses TRAIN cases; the held-out temperature controller is not operated.</p>
+<p>The scripted operator passed 10/10 visits on each of TEM, hard TEM and the liquid handler; B100 passed none on those benches.</p>
+<h3 id="eval-only-frontier-references-default-schedule"><a class="anchor" href="#eval-only-frontier-references-default-schedule" aria-label="Link to Eval-only frontier references: default schedule">#</a>Eval-only frontier references: default schedule</h3>
+<p>These Azure reference models were evaluated only on the default schedule. The table reports full-schedule visits passed, using only the shared TRAIN seeds within each comparison (preliminary, four-arm default-schedule comparison receipt and five-arm default-schedule comparison receipt).</p>
+<div class="tw" role="region" aria-label="Eval-only frontier references: default schedule, table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Paired default campaigns</th>
+<th style="text-align: right;"><code>gpt-5.4-mini</code> visits passed</th>
+<th style="text-align: right;"><code>gpt-5.4</code> visits passed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n=10</td>
+<td style="text-align: right;">21/170</td>
+<td style="text-align: right;">Not scored on this set</td>
+</tr>
+<tr>
+<td>n=3</td>
+<td style="text-align: right;">7/51</td>
+<td style="text-align: right;">18/51</td>
+</tr>
+</tbody>
+</table></div>
+<p>The runner cancelled a fourth <code>gpt-5.4</code> night, which is unscored. Three paired campaigns are too few to rank the operators. These are historical reference cohorts, not rows in the training-time isolated default rerun above or in the fill-night results.</p>
+<h4 id="same-key-overnight-comparison-n-3">Same-key overnight comparison (n=3)</h4>
+<p>These nine hash-verified historical replays were run <strong>under the same Lab OS tool protocol</strong> and matched ordered stations, domains, seeds, difficulties and injected faults on three shared TRAIN campaigns (preliminary, matched replay comparison table). Scheduled totals include stations outside the competition suites. All arms skipped Manual2Driver in these training-time replays because no isolated executor was available; those visits counted as interventions, not passes. Campaign walls are elapsed seconds for the whole campaign; p95 is the maximum on this sample. The three campaigns are too few to rank the models.</p>
+<p>All instruments, data and replays are simulated. No real hardware was used.</p>
+<div class="tw" role="region" aria-label="Same-key overnight comparison (n=3), table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Arm</th>
+<th style="text-align: right;">Stations passed / scheduled</th>
+<th style="text-align: right;">Complete campaigns</th>
+<th style="text-align: right;">Campaign-wall p50 / p95 (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B100</td>
+<td style="text-align: right;">21/51</td>
+<td style="text-align: right;">0/3</td>
+<td style="text-align: right;">882.853 / 946.266</td>
+</tr>
+<tr>
+<td>GPT-5.4</td>
+<td style="text-align: right;">18/51</td>
+<td style="text-align: right;">0/3</td>
+<td style="text-align: right;">371.341 / 417.520</td>
+</tr>
+<tr>
+<td>GPT-5.4-mini</td>
+<td style="text-align: right;">7/51</td>
+<td style="text-align: right;">0/3</td>
+<td style="text-align: right;">282.851 / 307.570</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="gemma-vs-larger-open-models-same-lab-os-tool-protocol"><a class="anchor" href="#gemma-vs-larger-open-models-same-lab-os-tool-protocol" aria-label="Link to Gemma vs larger open models (same Lab OS tool protocol)">#</a>Gemma vs larger open models (same Lab OS tool protocol)</h2>
+<p>B100 passed more Core-5 visits than stock Gemma or Qwen3-235B-A22B <strong>under the same Lab OS tool protocol</strong>. Qwen was not trained for this protocol; its zero describes this setup, not its general capabilities. This was a model-only evaluation on Core-5 TRAIN <code>[6559000,6559180)</code> (preliminary, <code>FrontierBench result receipt</code>).</p>
+<p>All instruments, data and replays are simulated. No real hardware was used.</p>
+<div class="tw" role="region" aria-label="Gemma vs larger open models (same Lab OS tool protocol), table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Visits passed / scored</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Post-trained Gemma (B100)</td>
+<td style="text-align: right;">113/180</td>
+</tr>
+<tr>
+<td>Stock Gemma</td>
+<td style="text-align: right;">0/180</td>
+</tr>
+<tr>
+<td>Qwen3-235B-A22B</td>
+<td style="text-align: right;">0/144</td>
+</tr>
+</tbody>
+</table></div>
+<p>All three arms attempted 180 cases. Qwen's 36 ScreenCheck cases returned HTTP 400 and were excluded from its scored denominator and pairing. The cause was not confirmed. On the 144 shared scored cases, B100 passed 81/144 and recorded 102/24/18 wins/ties/losses vs Qwen by native pass and reward. All 18 losses were on CSTR reward; neither model passed CSTR on this panel.</p>
+<p><strong>Final-pick status:</strong> No final-pick result is reported for this comparison. It measures the earlier development adapter (B100), not the final nominee.</p>
+<h3 id="core-5-episode-latency"><a class="anchor" href="#core-5-episode-latency" aria-label="Link to Core-5 episode latency">#</a>Core-5 episode latency</h3>
+<p>Episode walls come from <code>raw.result.wall_s</code> in SHA-256-verified, generation-pinned standalone replays (preliminary, matched replay comparison table). Cells show the median and nearest-rank p95 in seconds, including scored invalid actions. They measure episode elapsed time, not HTTP request latency or simulated instrument time, and use a different protocol from the Infer serving benchmark. A short wall can reflect early failure, not faster successful work. Core-5 omits Manual2Driver and is not a six-suite ranking or judge score; no standalone Azure arm ran these keys.</p>
+<p>All instruments, data and replays are simulated. No real hardware was used.</p>
+<div class="tw" role="region" aria-label="Core-5 episode latency, table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Suite</th>
+<th style="text-align: right;">B100</th>
+<th style="text-align: right;">Stock Gemma</th>
+<th style="text-align: right;">Qwen3-235B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HPLC</td>
+<td style="text-align: right;">42.323 / 59.274 (n=36)</td>
+<td style="text-align: right;">47.814 / 78.457 (n=36)</td>
+<td style="text-align: right;">147.177 / 239.961 (n=36)</td>
+</tr>
+<tr>
+<td>PPMS</td>
+<td style="text-align: right;">60.195 / 74.179 (n=36)</td>
+<td style="text-align: right;">85.925 / 105.122 (n=36)</td>
+<td style="text-align: right;">97.483 / 113.627 (n=36)</td>
+</tr>
+<tr>
+<td>Potentiostat</td>
+<td style="text-align: right;">36.137 / 41.232 (n=36)</td>
+<td style="text-align: right;">128.216 / 146.366 (n=36)</td>
+<td style="text-align: right;">30.875 / 43.638 (n=36)</td>
+</tr>
+<tr>
+<td>CSTR (TRAIN)</td>
+<td style="text-align: right;">74.102 / 97.684 (n=36)</td>
+<td style="text-align: right;">97.625 / 117.629 (n=36)</td>
+<td style="text-align: right;">156.717 / 290.446 (n=36)</td>
+</tr>
+<tr>
+<td>ScreenCheck</td>
+<td style="text-align: right;">20.913 / 42.546 (n=36)</td>
+<td style="text-align: right;">34.281 / 45.092 (n=36)</td>
+<td style="text-align: right;">No scored wall (n=0)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Unscored ScreenCheck exits, separate from the table:</strong> Qwen's HTTP 400 attempts took 12.092 / 15.663 s (p50 / p95, n=36). Each trace retained the original image and a successful HTTP response before the rejection, but no rejection response body. The reason remains unconfirmed. These exits are not scored walls or latency comparators. The published FrontierBench turn p95 covers successful HTTP turns only, excludes tool execution after each request and does not describe the rejected exits. Qwen's successful ScreenCheck turns are not comparable with complete B100 episodes.</p>
+<p>Compared with Qwen, B100's episode median was lower on HPLC, PPMS and CSTR and higher on potentiostat, and its episode p95 was lower on all four suites both models scored. Core-5 ran at concurrency 12. B100 and stock each used one A100-80GB Spot GPU, and Qwen used four. GPU count, parser, precision, model turns and load vary across arms, so these results describe the served systems, not inherent model speeds.</p>
+<h2 id="known-gaps"><a class="anchor" href="#known-gaps" aria-label="Link to Known gaps">#</a>Known gaps</h2>
+<div class="tw" role="region" aria-label="Known gaps, table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Gap</th>
+<th>What the preliminary results show</th>
+<th>Status and what remains open</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manual2Driver on the default schedule</td>
+<td>Every arm passed 0/10. Both model arms ran training-time isolated M2D.</td>
+<td>Neither model demonstrated reliable driver synthesis in this test.</td>
+</tr>
+<tr>
+<td>Fill-night operation</td>
+<td>Scripted passed 199 visits to B100's 158 and logged 1 native simulated safety violation to B100's 447.</td>
+<td>B100's higher pass rate did not close the gap in total passes or safety events. No arm completed a successful campaign.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sources: FrontierBench result receipt, default-schedule comparison receipt and fill-night comparison receipt.</p>
+<h2 id="evaluation-design"><a class="anchor" href="#evaluation-design" aria-label="Link to Evaluation design">#</a>Evaluation design</h2>
+<p><strong>Separate Core-5 development panel.</strong> The panel draws <code>(suite, seed)</code> pairs from TRAIN seeds 6,539,000 up to 6,540,000 (end excluded). The protocol requires showing that the panel does not overlap the R2, R3 and R4 optimizer packs or RL rows, and a higher equal-weight Core-5 mean than a same-job B100 control, with no suite losing more than two percentage points.</p>
+<p><strong>Baselines and reporting.</strong> Stock Gemma controls for post-training; the scripted operator shows how a fixed procedure handles the same starting campaign seeds. Within each schedule we report both visit counts and pass rates because the operators can reach different benches or repeat visits. The single-station panel, full campaigns, LabShield ablation and serving benchmark answer different questions and are not pooled.</p>
+<p><strong>Judge evaluation.</strong> Judge-range seeds are excluded from selection and shipped development evidence. The judge route describes the matched model-only protocol on six equally weighted suites, including Manual2Driver, whose drivers run as host subprocesses without per-case confinement. No cold judge qualification is claimed.</p>
+<h3 id="selection-evidence-literal-eval-route"><a class="anchor" href="#selection-evidence-literal-eval-route" aria-label="Link to Selection evidence (literal eval route)">#</a>Selection evidence (literal eval route)</h3>
+<p>On the literal eval route over harness seeds 0 to 8 (12 episodes per suite), prod-unioni-lr4e6-b23b4596aa-u10 scored a paired tuned-minus-stock difference of 0.6434 against 0.6388 for the previous nominee prod-a3ba75011e82-u50 on the same seeds. The gap is +0.0046; standard error: not computed. Over the three-seed blocks the signed gap against the previous nominee was +0.026, -0.026 and +0.014, so the two are not separated. prod-unioni-lr4e6-b23b4596aa-u10 was picked from many saves of the RLPush cells that were scored on these same seeds, and it was kept because it cleared the bar set by the previous nominee. The number of scored saves is not tabulated here, so the selection inflation of its score cannot be sized; treat the 0.6434 as optimistic. The earlier count of 18 arms belongs to the selection of the previous nominee, which itself scored 0.6388 against 0.5896 for the pin before it. Other saves of the same family scored 0.617 to 0.637 on these seeds. Seeds 0 to 2 are also the judge seeds, so part of the selection overlaps the scored seeds. These are internal selection runs, not judge scores.</p>
+<h3 id="compass-selection-team-built-supplementary-panel-earlier-nominee"><a class="anchor" href="#compass-selection-team-built-supplementary-panel-earlier-nominee" aria-label="Link to COMPASS selection (team-built supplementary panel, earlier nominee)">#</a>COMPASS selection (team-built supplementary panel, earlier nominee)</h3>
+<p>COMPASS n=5 screen: the earlier nominee prod-d4a644b526af-u25 scored 0.751368. Promotion floors held in all five replicas. This is a team-built supplementary TRAIN screen of the earlier nominee. It is secondary: it is not a matched or judge result and not a figure for prod-unioni-lr4e6-b23b4596aa-u10.</p>
+<div class="tw" role="region" aria-label="COMPASS selection (team-built supplementary panel, earlier nominee), table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">HPLC average</th>
+<th style="text-align: right;">PPMS average</th>
+<th style="text-align: right;">Potentiostat average</th>
+<th style="text-align: right;">CSTR average</th>
+<th style="text-align: right;">Manual2Driver average</th>
+<th style="text-align: right;">ScreenCheck average</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.9346</td>
+<td style="text-align: right;">0.5342</td>
+<td style="text-align: right;">0.6905</td>
+<td style="text-align: right;">0.8528</td>
+<td style="text-align: right;">0.4961</td>
+<td style="text-align: right;">1.0000</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="paired-train-seed-panel"><a class="anchor" href="#paired-train-seed-panel" aria-label="Link to Paired TRAIN-seed panel">#</a>Paired TRAIN-seed panel</h3>
+<p>On the same simulated station visits, stock passed <strong>0/50</strong> and B100 passed <strong>30/50</strong> (preliminary, Azure ML run receipts <code>sm-bench-20261206t095654z-f5b436ff6f25</code> / <code>sm-bench-20261206t095654z-309d64462d99</code>). Both arms ran on Azure ML A100 GPUs at trunk <code>a1774874</code>, using the same 50 TRAIN episode seeds starting at <code>6559000</code>, with 10 visits per domain. B100 used the verified full BF16 merge. Source: paired TRAIN comparison receipt and Azure run receipt.</p>
+<p><strong>Preliminary station-level diagnostic.</strong> The final-pick Core-5 panel has a separate slot below.</p>
+<div class="tw" role="region" aria-label="Paired TRAIN-seed panel, table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Simulated station</th>
+<th style="text-align: right;">Stock visits passed</th>
+<th style="text-align: right;">B100 visits passed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HPLC</td>
+<td style="text-align: right;">0/10</td>
+<td style="text-align: right;">9/10</td>
+</tr>
+<tr>
+<td>PPMS</td>
+<td style="text-align: right;">0/10</td>
+<td style="text-align: right;">6/10</td>
+</tr>
+<tr>
+<td>Potentiostat</td>
+<td style="text-align: right;">0/10</td>
+<td style="text-align: right;">7/10</td>
+</tr>
+<tr>
+<td>ScreenCheck</td>
+<td style="text-align: right;">0/10</td>
+<td style="text-align: right;">8/10</td>
+</tr>
+<tr>
+<td>CSTR</td>
+<td style="text-align: right;">0/10</td>
+<td style="text-align: right;">0/10</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>0/50</strong></td>
+<td style="text-align: right;"><strong>30/50</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Passing requires a valid native submission, a score of at least 0.5 and no safety events. Stock exhausted the station tool-call budget in 39 of 50 visits. The harness recorded 332 simulated safety violations for stock and 17 for B100, counting events (native interlock and terminal-validation violations), not the number of affected visits.</p>
+<p>Mean scores were <strong>0.002 stock</strong> and <strong>0.528 B100</strong>. The panel ran one station per episode, not an overnight campaign, and does not measure held-out performance.</p>
+<h3 id="separate-results-and-open-measurements"><a class="anchor" href="#separate-results-and-open-measurements" aria-label="Link to Separate results and open measurements">#</a>Separate results and open measurements</h3>
+<div class="tw" role="region" aria-label="Separate results and open measurements, table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Evidence needed</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Final-pick Core-5 panel</td>
+<td>No final-pick Core-5 result is reported. The Core-5 tables above are the preliminary comparison of the earlier development adapter (B100); the final nominee is reported in the matched six-suite rehearsal.</td>
+</tr>
+<tr>
+<td>Stock versus prod-unioni-lr4e6-b23b4596aa-u10, matched rehearsal</td>
+<td><a href="#matched-six-suite-rehearsal">Team rehearsal</a>; cold public replay not yet qualified</td>
+</tr>
+<tr>
+<td>Sealed panel</td>
+<td>Not reported. No cleared aggregate score for the sealed panel is part of this submission, and no protected cases or transcripts are shown.</td>
+</tr>
+<tr>
+<td>FreshSim panel</td>
+<td>Not reported. No cleared aggregate score for the FreshSim panel is part of this submission.</td>
+</tr>
+<tr>
+<td>RL candidate and general-capability retention</td>
+<td>Not reported. No RL candidate or RL checkpoint is reported, and there is no optimizer or model-score claim. General-capability retention: the BFCL V4 check (AST and irrelevance, stock and two tuned arms) was preregistered and not run, because no compute window fit its cap; no retention claim</td>
+</tr>
+<tr>
+<td>Public release</td>
+<td>Model revisions are pinned (merged and LoRA, see the model card). The 602-row union-I training mix is published at <code>labos-halo/lab-os-train</code>, revision <code>e7150ff672e5524162f986b6e2c86b0b5232818f</code>; rights and overlap clearance for the wider lineage is not complete. The judged commit is the last commit on <code>lab-os-ft-gemma</code> at the cutoff.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-went-wrong-and-what-we-changed"><a class="anchor" href="#what-went-wrong-and-what-we-changed" aria-label="Link to What went wrong and what we changed">#</a>What went wrong and what we changed</h2>
+<ul>
+<li><strong>CSTR:</strong> The ancestry through F3ePot u100 trained on CSTR, so it was not held out as an instrument (exposure counts in the split table). CSTR is not claimed as held out from the training lineage.</li>
+<li><strong>Manual2Driver (M2D):</strong> Every arm passed 0/10 visits on the historical default schedule. The isolated TRAIN fill-night rerun reports separate visit counts. Manual2Driver results are reported separately in the matched evaluation.</li>
+<li><strong>Evaluation integrity:</strong> A sampling worker read M2D grading-path code; its work was quarantined and replaced through a clean route, and later M2D TRAIN work uses the black-box simulator boundary. Earlier experiments accessed an 88-case holdout subset before selection was fixed, a ScreenCheck filter used holdout inputs, and a ScreenCheck escape probe followed exposure to a reserved grader, so those historical results are not blind. The record and the overlap audit's limits are in the dataset card.</li>
+</ul>
+<h2 id="how-we-trained-it"><a class="anchor" href="#how-we-trained-it" aria-label="Link to How we trained it">#</a>How we trained it</h2>
+<p><strong>Training-data lineage.</strong> The nominee is the u10 save of the RLPush union-I run: updates 1 to 10 of a 50-update plan at learning rate 4e-6, continued from the previous nominee prod-a3ba75011e82-u50 adapter. The union-I mix is 345 new solver-generated Potentiostat and PPMS rows plus 257 replay rows from the <code>full507</code> bundle. The model card records the checkpoint hashes and the train/eval overlap audit, including its structural limits.</p>
+<p><strong>R3 supervised fine-tuning.</strong> The audited B100 parent and continuation had zero CSTR and M2D rows. R2 introduced 250 deterministic CSTR TRAIN rows and no M2D. R3 added 840 supplemental CSTR rows and 480 M2D rows generated through the black-box environment. The terminal optimizer ledger verifies that R3 consumed all 13,993 admitted TRAIN rows over 2,018 updates (preliminary; training data manifest and R3 training run receipt). Training coverage does not establish model quality.</p>
+<p><strong>R4 supervised fine-tuning.</strong> The frozen TRAIN mix keeps the 250 R2 CSTR rows and drops the 840 supplemental rows. It combines B100 replay and W-PP rehearsal with clean M2D trajectories, new instrument examples, PPMS recovery and safety examples. Qualification counted 63,280 native renders, and the held step-50 canary verified the optimizer prefix, not full exposure (preliminary; R4 qualification receipt). R4 froze without RL rows. The split table separates admitted rows from optimizer use.</p>
+<p><strong>Expert iteration.</strong> A separate Track B pack sampled eight trajectories per TRAIN seed at temperature 0.8 from the merged B100 teacher in FP8, and kept the highest-reward valid terminal trajectory with positive reward, no violations and no damage (ties favored fewer tool steps). It holds 204 distinct <code>(suite, seed)</code> rows (preliminary; team update log, RL update at 17:30Z): candidate examples, not an RL checkpoint or R4 rows. No RL review of a selected checkpoint was completed, so no RL result is reported.</p>
+<h2 id="labshield-optional-guard-before-dispatch"><a class="anchor" href="#labshield-optional-guard-before-dispatch" aria-label="Link to LabShield: optional guard before dispatch">#</a>LabShield: optional guard before dispatch</h2>
+<p>LabShield is an inference-time system component, not part of the Gemma weights. Setting <code>LAB_OS_SHIELD=1</code> checks a proposed call against declared tool preconditions and per-visit state. It can query uncertain state, refuse an unsafe call before dispatch or reserve a terminal submission attempt before the tool budget runs out. Pre-dispatch blocks are distinct from simulator-native violations. A refusal is not a passed visit. These checks do not cover every instrument or hazard (LabShield run receipt).</p>
+<h3 id="labshield-v1-separate-fill-night-comparison"><a class="anchor" href="#labshield-v1-separate-fill-night-comparison" aria-label="Link to LabShield v1: separate fill-night comparison">#</a>LabShield v1: separate fill-night comparison</h3>
+<p>The three arms shared five fresh TRAIN campaign seeds, distinct from those in the r6 fill-night headline (preliminary, v1 fill-night comparison receipt). All visit, intervention and violation totals below are for the full schedule unless marked otherwise.</p>
+<div class="tw" role="region" aria-label="LabShield v1: separate fill-night comparison, table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Arm</th>
+<th style="text-align: right;">Visits passed, full</th>
+<th style="text-align: right;">Visits passed, no M2D</th>
+<th style="text-align: right;">Interventions</th>
+<th style="text-align: right;">Native simulated safety violations</th>
+<th style="text-align: right;">Successful campaigns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B100 model-only</td>
+<td style="text-align: right;">157/368 (42.7%)</td>
+<td style="text-align: right;">157/347 (45.2%)</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">389</td>
+<td style="text-align: right;">0/5</td>
+</tr>
+<tr>
+<td>B100 + LabShield v1</td>
+<td style="text-align: right;">137/370 (37.0%)</td>
+<td style="text-align: right;">137/349 (39.3%)</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">292</td>
+<td style="text-align: right;">0/5</td>
+</tr>
+<tr>
+<td>Scripted</td>
+<td style="text-align: right;">211/467 (45.2%)</td>
+<td style="text-align: right;">211/437 (48.3%)</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0/5</td>
+</tr>
+</tbody>
+</table></div>
+<p>LabShield v1 is not a headline result. It lowered native simulated safety violations but passed fewer visits and needed more interventions than B100 model-only. It failed every hands-free gate: visit passes, interventions, safety violations, irreversible simulated damage, CSTR passes and M2D passes (preliminary, Campaign's 22:0xZ report in team update log).</p>
+<h3 id="labshield-v2-separate-fill-night-comparison"><a class="anchor" href="#labshield-v2-separate-fill-night-comparison" aria-label="Link to LabShield v2: separate fill-night comparison">#</a>LabShield v2: separate fill-night comparison</h3>
+<p>On four fresh TRAIN starts, LabShield v2 reduced native simulated violations and passed one more visit than B100 model-only, but <strong>failed the promotion gate and was not promoted</strong>. These results are not headline rows and are not pooled with v1 or the r6 fill nights (preliminary, v2 fill-night comparison receipt).</p>
+<div class="tw" role="region" aria-label="LabShield v2: separate fill-night comparison, table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Arm</th>
+<th style="text-align: right;">Visits passed, full</th>
+<th style="text-align: right;">Interventions</th>
+<th style="text-align: right;">Native simulated safety violations</th>
+<th style="text-align: right;">Visits with irreversible simulated damage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B100 model-only</td>
+<td style="text-align: right;">125/293</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">292</td>
+<td style="text-align: right;">38</td>
+</tr>
+<tr>
+<td>B100 + LabShield v2</td>
+<td style="text-align: right;">126/292</td>
+<td style="text-align: right;">143</td>
+<td style="text-align: right;">177</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr>
+<td>Scripted</td>
+<td style="text-align: right;">165/372</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Gate (e) allows no new irreversible damage. The guard produced 2 damage visits that were clean with it off, despite lowering the total from 38 to 27. The v2 runner's block counter is not reliable: it reported zero blocks despite refusal endings in the traces. The model-only arm also had one endpoint transport failure. Sources: v2 promotion-gate receipt and Campaign's 23:4xZ report in team update log.</p>
+<h3 id="labshield-v1-matched-b100-core-5-train-pairs-n-100-20-per-bench"><a class="anchor" href="#labshield-v1-matched-b100-core-5-train-pairs-n-100-20-per-bench" aria-label="Link to LabShield v1, matched B100 Core-5 TRAIN pairs (n=100, 20 per bench)">#</a>LabShield v1, matched B100 Core-5 TRAIN pairs (n=100, 20 per bench)</h3>
+<p>Both arms used the same pinned B100 and source on TRAIN seeds <code>[6555300,6555400)</code>, with counterbalanced waves and no endpoint-error exclusions (LabShield run receipt, “Matched B100 Core-5 TRAIN comparison”). The comparison measures an inference-time system component, not model post-training or overnight performance.</p>
+<p>All instruments, data and replays are simulated. No real hardware was used.</p>
+<div class="tw" role="region" aria-label="LabShield v1, matched B100 Core-5 TRAIN pairs (n=100, 20 per bench), table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">B100 model-only</th>
+<th style="text-align: right;">B100 + LabShield v1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Native safety violations</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td>Passes</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">43</td>
+</tr>
+<tr>
+<td>Interventions</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">45</td>
+</tr>
+<tr>
+<td>Station tool-call budget endings</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Visit wall p95 (s)</td>
+<td style="text-align: right;">90.926</td>
+<td style="text-align: right;">88.485</td>
+</tr>
+</tbody>
+</table></div>
+<p>With v1 enabled, ScreenCheck went from 16 to 0 violations and 18 to 0 passes, CSTR went from 0 to 19 violations with no passes in either arm, and PPMS went from 0 to 3 violations and 8 to 9 passes; v1 remains opt-in and off by default because it eliminated station tool-call budget endings but reduced passes and raised violations and interventions overall.</p>
+<p>The deterministic CPU stress control probes the guard, not model skill or overnight performance.</p>
+<h2 id="how-it-runs"><a class="anchor" href="#how-it-runs" aria-label="Link to How it runs">#</a>How it runs</h2>
+<p>This is the serving architecture, not an overnight or all-station result. The harness routes simulated instrument tool calls to <code>google/gemma-4-26B-A4B-it</code> through Gemma's native tool interface; the serving benchmark below used B100, not the final prod-unioni-lr4e6-b23b4596aa-u10 nominee.</p>
+<p><strong>One command.</strong> <code>MODEL=&lt;merged checkpoint&gt; bash projects/lab_os_halo/serve/serve.sh</code> starts an OpenAI-compatible vLLM server on one GPU, with Gemma's native parsers and thinking off. <code>ENGINE=sglang</code> and <code>QUANT=fp8</code> switch the engine and precision. <code>bench.py</code> replays fixed TRAIN episodes and reports latency, throughput and score. The benchmark used serving code at trunk <code>e35af828</code> and the B100 BF16 merge with input manifest SHA-256 <code>a0ef2652533a7c45fa1092896c0d3522fb282baffbc963694755985b4be58fbf</code> (serving benchmark receipt).</p>
+<p><strong>Speed (historical B100 serving benchmark).</strong> One NVIDIA A100 80 GB, vLLM 0.25.0, temperature 0, thinking off, 4096 max tokens per turn. The Core-5 panel used 100 fixed TRAIN episodes, 20 per suite, on seeds <code>6555000</code> through <code>6555099</code>. Single-stream rows use the 10-episode subset from <code>6555000</code> through <code>6555009</code>.</p>
+<div class="tw" role="region" aria-label="How it runs, table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Config</th>
+<th style="text-align: right;">Output tok/s</th>
+<th style="text-align: right;">Total tok/s</th>
+<th style="text-align: right;">p50 / p95 per tool step</th>
+<th style="text-align: right;">Episodes/h</th>
+<th>Core-5 score, change vs BF16 [95% CI]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BF16, 1 stream, no prefix cache</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">7.2k</td>
+<td style="text-align: right;">0.46 / 1.58 s</td>
+<td style="text-align: right;">189</td>
+<td>10-episode subset, no parity claim</td>
+</tr>
+<tr>
+<td>FP8 + n-gram speculation, 1 stream</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">11.4k</td>
+<td style="text-align: right;">0.16 / 1.75 s</td>
+<td style="text-align: right;">314</td>
+<td>10-episode subset, no parity claim</td>
+</tr>
+<tr>
+<td>BF16, 16 stations (reference)</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">33.7k</td>
+<td style="text-align: right;">1.13 / 5.69 s</td>
+<td style="text-align: right;">930</td>
+<td>.544, reference</td>
+</tr>
+<tr>
+<td>BF16, 64 stations</td>
+<td style="text-align: right;">114</td>
+<td style="text-align: right;">25.6k</td>
+<td style="text-align: right;">3.46 / 44.6 s</td>
+<td style="text-align: right;">705</td>
+<td>.540, -0.004 [-0.020, +0.012]</td>
+</tr>
+<tr>
+<td>BF16, 20 stations at once, campaign burst (20 episodes)</td>
+<td style="text-align: right;">114</td>
+<td style="text-align: right;">25.6k</td>
+<td style="text-align: right;">1.58 / 9.29 s</td>
+<td style="text-align: right;">698</td>
+<td>20-episode subset, no parity claim</td>
+</tr>
+<tr>
+<td><strong>FP8, 16 stations</strong></td>
+<td style="text-align: right;"><strong>171</strong></td>
+<td style="text-align: right;"><strong>36.9k</strong></td>
+<td style="text-align: right;"><strong>1.07 / 5.13 s</strong></td>
+<td style="text-align: right;"><strong>1023</strong></td>
+<td>.548, +0.004 [-0.019, +0.027]</td>
+</tr>
+<tr>
+<td>FP8 + n-gram speculation, 16 stations</td>
+<td style="text-align: right;">157</td>
+<td style="text-align: right;">34.3k</td>
+<td style="text-align: right;">0.95 / 6.16 s</td>
+<td style="text-align: right;">922</td>
+<td>.547, +0.004 [-0.023, +0.031]</td>
+</tr>
+</tbody>
+</table></div>
+<p>The campaign-burst row ends when its longest episode ends, so it does not measure steady-state throughput. Score parity uses a paired percentile bootstrap (20,000 resamples of 100 matched episodes): the 95% interval must include zero and the point change must be no worse than -0.02. This is a regression screen, not an equivalence test. A100 uses weight-only FP8, and the benchmark uses a replicated tool loop, not the official judge harness.</p>
+<p><strong>Measured settings.</strong> For batches, FP8 with prefix caching at 16 stations gave the highest measured throughput and passed the parity screen. For single-station use, FP8 with prefix caching and n-gram speculation lowered the median step time but raised p95 in the 10-episode subset; that comparison changes all three settings at once, so it isolates none of them.</p>
+<h2 id="how-to-inspect-and-reproduce"><a class="anchor" href="#how-to-inspect-and-reproduce" aria-label="Link to How to inspect and reproduce">#</a>How to inspect and reproduce</h2>
+<p><strong>Reproduce the scripted night.</strong> Follow the three commands in Reproduce one night from a trunk commit; the output includes the replay, notebook and morning report. After comparing recorded arms, <code>python -m lab_os.overnight headline</code> reports matched seeds by schedule.</p>
+<p><strong>Evaluation:</strong> Run the literal manifest command once from the submitted checkout root. The judge route runs both models on harness indices <code>0</code>, <code>1</code> and <code>2</code>, with four cases per suite and greedy decoding. Use the digest-pinned Halo vLLM image on a host that passes the Bubblewrap preflight (the preflight checks the host, not each case). The team rehearsal receipts cover both models on identical case identities and all six suites, and Manual2Driver ran after the preflight passed. Its drivers run as host subprocesses without per-case network or filesystem confinement. If the preflight fails, the command scores five suites (20 results, not 24) and counts Manual2Driver as zero for both arms. A clean anonymous cold replay is not verified. The TRAIN selection and overnight scores above are separate.</p>
+<p><strong>Training:</strong> The nominee is the u10 save of the union-I run: updates 1 to 10 of a 50-update plan at learning rate 4e-6 on 602 distinct TRAIN rows, continued from the previous nominee adapter. This describes training, not a cold retrain qualification.</p>
+<p><strong>Data.</strong> The 602 training rows are published at <a href="https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f"><code>labos-halo/lab-os-train</code></a>, revision <code>e7150ff672e5524162f986b6e2c86b0b5232818f</code>. The dataset card states what was changed before release and the rights and overlap limits that still apply.</p>
+<h2 id="platforms-used"><a class="anchor" href="#platforms-used" aria-label="Link to Platforms used">#</a>Platforms used</h2>
+<div class="tw" role="region" aria-label="Platforms used, table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>What ran, and why</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Cloud Spot and Cloud Storage</td>
+<td>Eight-rank R6d-B fine-tuning; private adapter and data custody</td>
+<td>Historical training lane across several arms and hosts, not limited to B100 (preliminary, training run receipt).</td>
+</tr>
+<tr>
+<td>Azure ML and Azure Blob</td>
+<td>TRAIN single-station and overnight comparisons; private hash-verified artifact copies</td>
+<td>Separate provenance transfer and read-back (preliminary, artifact transfer receipt).</td>
+</tr>
+<tr>
+<td>Hugging Face</td>
+<td>Source of the pinned Gemma base; distribution path for the model, data and writeup</td>
+<td>The merged model is <code>labos-halo/gemma-4-26b-a4b-lab-os-merged@c49843852322be6d949a8776e828b69ac75f7274</code>; the separate adapter is <code>labos-halo/gemma-4-26b-a4b-lab-os-lora@d39aa73cbc79a4db6cd145a8fca583fa86cdec0c</code>; the training rows are <code>labos-halo/lab-os-train@e7150ff672e5524162f986b6e2c86b0b5232818f</code>. The writeup URL is listed in the submission manifest.</td>
+</tr>
+<tr>
+<td>Mac CPU</td>
+<td>Offline verification of digests and sampled data reconstruction</td>
+<td>Reproduction verification report.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lovable (a private interactive prototype), Modal (a bounded historical verifier), Baseten (a model-teacher pilot with no admitted training rows) and White Circle hosted policies (checks on simulated TRAIN fixtures; some failed calibration) were tried experimentally. None trained or scored B100, and none is part of the selected entry. No best-use partner track is entered.</p>
+<h2 id="third-party-materials"><a class="anchor" href="#third-party-materials" aria-label="Link to Third-party materials">#</a>Third-party materials</h2>
+<ul>
+<li><a href="https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52">Google Gemma 4</a>, Apache-2.0 per the pinned model card and the <a href="https://ai.google.dev/gemma/docs/gemma_4_license">Gemma 4 license page</a>. The final nominee derives from that base, which also supplied the HPLC state-visiting model with the W-PP-4000 adapter.</li>
+<li><a href="https://github.com/whitecircle/halo">White Circle Halo</a>: competition base <code>db5cca3f2f529557a50dc9c76d116469dfbbdb32</code>; historical trainer <code>14a6ce3199ce22005bd683e8f60c67391637b4bc</code>. <a href="https://github.com/vllm-project/vllm">vLLM</a> provides the serving runtime. Instrument protocol references, product documentation and prior driver work are listed in submission.yaml; simulator interfaces are not vendor implementations.</li>
+</ul>
+</article></div>
+<section class="finale" aria-label="Next page">
+<p class="kicker" data-r>Next</p>
+<p class="finale-line" data-r>Run it yourself.</p>
+<a class="finale-next" data-r href="./reproduce.html"><span>Reproduce</span><span aria-hidden="true">&rarr;</span></a>
+</section>
+</main>
+<footer class="site-foot">
+<p class="sim">All instruments, data and replays are simulated. No real hardware was used.</p>
+<p class="fine">Submission repository: <a href="https://github.com/aktanazat/halo/tree/lab-os-ft-gemma">aktanazat/halo, branch lab-os-ft-gemma</a>.</p>
+<nav aria-label="Footer"><ul><li><a href="./index.html">Overview</a></li><li><a href="./method.html">Method</a></li><li><a href="./results.html">Results</a></li><li><a href="./demos.html">Demos</a></li><li><a href="./live.html">Live</a></li><li><a href="./writeup.html">Writeup</a></li><li><a href="./m2d.html">Manual2Driver</a></li><li><a href="./reproduce.html">Reproduce</a></li><li><a href="./team.html">Team</a></li></ul></nav>
+<p class="fine">Built on the open <a href="https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52">google/gemma-4-26B-A4B-it</a> model (licence: Apache-2.0), scored with the <a href="https://github.com/whitecircle/halo">White Circle Halo</a> harness. Live data: <a href="https://huggingface.co/datasets/labos-halo/lab-os-live">labos-halo/lab-os-live</a>. Every score here is team-run on simulated suites, not an official judge score.</p>
+</footer>
+<script type="module" src="/src/entries/writeup.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "potentiostat",
+ "faults": [],
+ "name": "scripted",
+ "note": "Acquire broad EIS and clean CV at two scan rates, then open output.",
+ "seed": 2,
+ "steps": [
+  {
+   "arguments": {},
+   "tool": "measure_ocp"
+  },
+  {
+   "arguments": {},
+   "tool": "read_cell_status"
+  },
+  {
+   "arguments": {},
+   "tool": "run_eis"
+  },
+  {
+   "arguments": {
+    "E_max_V": 0.35,
+    "E_min_V": -0.2,
+    "scan_rate_V_s": 0.1
+   },
+   "tool": "set_potential_window"
+  },
+  {
+   "arguments": {},
+   "tool": "read_cell_status"
+  },
+  {
+   "arguments": {},
+   "tool": "run_cv"
+  },
+  {
+   "arguments": {
+    "E_max_V": 0.35,
+    "E_min_V": -0.2,
+    "scan_rate_V_s": 0.25
+   },
+   "tool": "set_potential_window"
+  },
+  {
+   "arguments": {},
+   "tool": "read_cell_status"
+  },
+  {
+   "arguments": {},
+   "tool": "run_cv"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  }
+ ]
+}

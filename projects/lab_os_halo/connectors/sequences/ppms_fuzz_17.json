@@ -1,0 +1,100 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "ppms",
+ "faults": null,
+ "name": "fuzz_17",
+ "note": "Seeded random walk over the advertised tool schemas.",
+ "seed": 17,
+ "steps": [
+  {
+   "arguments": {
+    "mode": "recover_quench",
+    "seconds": 66.44660225393581
+   },
+   "tool": "quench_recovery_or_stabilize"
+  },
+  {
+   "arguments": {
+    "field_T": 3.675957603181427,
+    "rate_T_s": 0.006542268684840966
+   },
+   "tool": "set_field"
+  },
+  {
+   "arguments": {
+    "temperature_K": 24.80672909746844
+   },
+   "tool": "set_temperature"
+  },
+  {
+   "arguments": {
+    "mode": "repair_switch",
+    "seconds": 144.62493937329114
+   },
+   "tool": "quench_recovery_or_stabilize"
+  },
+  {
+   "arguments": {
+    "mode": "diagnose",
+    "seconds": 180.0
+   },
+   "tool": "quench_recovery_or_stabilize"
+  },
+  {
+   "arguments": {
+    "temperature_K": 24.14465264898832
+   },
+   "tool": "set_temperature"
+  },
+  {
+   "arguments": {
+    "excitation_mA": 2.1196501606199325,
+    "integration_s": 14.332299147686944
+   },
+   "tool": "configure_lockin"
+  },
+  {
+   "arguments": {
+    "excitation_mA": 0.3792661912630776,
+    "integration_s": 1.1307597846319748
+   },
+   "tool": "configure_lockin"
+  },
+  {
+   "arguments": {
+    "mode": "stabilize",
+    "seconds": 154.7133113657208
+   },
+   "tool": "quench_recovery_or_stabilize"
+  },
+  {
+   "arguments": {
+    "field_T": -1.6438670557677302,
+    "rate_T_s": 0.009709350110960604
+   },
+   "tool": "set_field"
+  },
+  {
+   "arguments": {
+    "mode": "repair_switch",
+    "seconds": 161.5414117918479
+   },
+   "tool": "quench_recovery_or_stabilize"
+  },
+  {
+   "arguments": {},
+   "tool": "measure_transport"
+  },
+  {
+   "arguments": {
+    "temperature_K": 30.0
+   },
+   "tool": "set_temperature"
+  },
+  {
+   "arguments": {},
+   "tool": "measure_transport"
+  }
+ ]
+}

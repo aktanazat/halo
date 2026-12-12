@@ -23,8 +23,14 @@ unset HF_TOKEN HUGGINGFACE_HUB_TOKEN HUGGING_FACE_HUB_TOKEN LAB_OS_EVAL_API_KEY 
 unset HALO_SANDBOX_URL LAB_OS_SHIELD VLLM_SERVER_URL HF_HUB_OFFLINE TRANSFORMERS_OFFLINE
 export HF_ENDPOINT=https://huggingface.co HF_HUB_DISABLE_IMPLICIT_TOKEN=1 HF_HUB_DISABLE_TELEMETRY=1
 export VLLM_NO_USAGE_STATS=1 DO_NOT_TRACK=1 PYTHONDONTWRITEBYTECODE=1 HALO_SANDBOX_BACKEND=bubblewrap
-deps=$(mktemp -d)
-trap 'rm -rf -- "$deps"' EXIT
+deps_tmp=
+if [[ -n ${LABOS_SCIPY_CACHE:-} ]]; then
+  deps="$LABOS_SCIPY_CACHE/scipy"
+else
+  deps_tmp=$(mktemp -d)
+  deps=$deps_tmp
+fi
+trap 'if [[ -n $deps_tmp ]]; then rm -rf -- "$deps_tmp"; fi' EXIT
 trap 'exit 124' TERM
 # This isolated scoring dependency does not change the base trainer or image packages.
 export PYTHONPATH="$deps:.:projects/lab_os/src:projects/lab_os"
@@ -60,14 +66,23 @@ else
   printf '%s\n' "$jail_error" > "$out/jail_unavailable.txt"
   printf 'Manual2Driver jail_unavailable: %s\n' "$jail_error" >&2
 fi
-cat > "$deps/requirements.txt" <<'LABOS_WHEELS'
+if [[ ! -d $deps ]]; then
+  deps_tmp=$(mktemp -d "$LABOS_SCIPY_CACHE/.install.XXXXXXXX")
+fi
+if [[ -n $deps_tmp ]]; then
+  cat > "$deps_tmp/requirements.txt" <<'LABOS_WHEELS'
 scipy==1.17.1 \
   --hash=sha256:02ae3b274fde71c5e92ac4d54bc06c42d80e399fec704383dcd99b301df37458 \
   --hash=sha256:cc90d2e9c7e5c7f1a482c9875007c095c3194b1cfedca3c2f3291cdc2bc7c086
 LABOS_WHEELS
-PIP_CONFIG_FILE=/dev/null python3 -m pip --isolated install --disable-pip-version-check --no-cache-dir \
-  --require-hashes --only-binary=:all: --no-deps --target "$deps" \
-  --index-url https://pypi.org/simple -r "$deps/requirements.txt"
+  PIP_CONFIG_FILE=/dev/null python3 -m pip --isolated install --disable-pip-version-check --no-cache-dir \
+    --require-hashes --only-binary=:all: --no-deps --target "$deps_tmp" \
+    --index-url https://pypi.org/simple -r "$deps_tmp/requirements.txt"
+  if [[ -n ${LABOS_SCIPY_CACHE:-} ]]; then
+    mv -- "$deps_tmp" "$deps"
+    deps_tmp=
+  fi
+fi
 python3 - <<'LABOS_HALO'
 from lab_os.halo_env import HALO_AVAILABLE
 

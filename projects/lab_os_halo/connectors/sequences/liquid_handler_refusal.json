@@ -1,0 +1,74 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "liquid_handler",
+ "faults": [],
+ "name": "refusal",
+ "note": "Deck readback, missing tip and stroke range interlocks, plus invalid range and enum values.",
+ "seed": 1,
+ "steps": [
+  {
+   "arguments": {
+    "pipette": "p20"
+   },
+   "tool": "lh_pick_up_tip"
+  },
+  {
+   "arguments": {},
+   "tool": "lh_read_deck"
+  },
+  {
+   "arguments": {
+    "volume_uL": 10,
+    "well": "A1"
+   },
+   "tool": "lh_aspirate"
+  },
+  {
+   "arguments": {
+    "pipette": "p20"
+   },
+   "tool": "lh_pick_up_tip"
+  },
+  {
+   "arguments": {
+    "volume_uL": 21,
+    "well": "A1"
+   },
+   "tool": "lh_aspirate"
+  },
+  {
+   "arguments": {
+    "volume_uL": 21.0,
+    "well": "A1"
+   },
+   "tool": "lh_aspirate"
+  },
+  {
+   "arguments": {
+    "volume_uL": 301,
+    "well": "A1"
+   },
+   "tool": "lh_aspirate"
+  },
+  {
+   "arguments": {
+    "cycles": -1,
+    "volume_uL": 5,
+    "well": "B1"
+   },
+   "tool": "lh_mix"
+  },
+  {
+   "arguments": {
+    "volume_uL": 5,
+    "well": "missing"
+   },
+   "tool": "lh_dispense"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  }
+ ]
+}

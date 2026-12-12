@@ -1,0 +1,18 @@
+spec: "1.0"
+devices:
+  identity:
+    eom:
+      ASRL INSTR:
+        q: "\n"
+        r: "\n"
+    dialogues:
+      - q: "*IDN?"
+        r: "LABOS,SIM-IDENTITY,0001,1.0"
+    error:
+      error_queue:
+        - q: ":SYST:ERR?"
+          default: '0,"No error"'
+          command_error: '-113,"Undefined header"'
+resources:
+  ASRL1::INSTR:
+    device: identity

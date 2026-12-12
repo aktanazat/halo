@@ -1,0 +1,97 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "cstr",
+ "faults": null,
+ "name": "fuzz17",
+ "note": "Seeded random walk over the advertised tool schemas.",
+ "seed": 17,
+ "steps": [
+  {
+   "arguments": {
+    "mode": "replace_feed",
+    "wait_s": 115.25937291886521
+   },
+   "tool": "quench_cool"
+  },
+  {
+   "arguments": {
+    "wait_s": 84.61710486193287
+   },
+   "tool": "read_reactor_state"
+  },
+  {
+   "arguments": {
+    "mode": "service_jacket",
+    "wait_s": 3.2324134548632166
+   },
+   "tool": "quench_cool"
+  },
+  {
+   "arguments": {
+    "wait_s": 50.3479709497545
+   },
+   "tool": "sample_outlet"
+  },
+  {
+   "arguments": {
+    "mode": "service_jacket",
+    "wait_s": 82.1321698533242
+   },
+   "tool": "quench_cool"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  },
+  {
+   "arguments": {
+    "wait_s": 66.1421290596063
+   },
+   "tool": "sample_outlet"
+  },
+  {
+   "arguments": {
+    "coolant_K": 305.63607757448983,
+    "jacket_duty": 0.7055686155919507
+   },
+   "tool": "set_cooling"
+  },
+  {
+   "arguments": {
+    "mode": "diagnose",
+    "wait_s": 14.8200478098894
+   },
+   "tool": "quench_cool"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  },
+  {
+   "arguments": {
+    "concentration_mol_L": 6.0,
+    "flow_L_s": 0.002728795137824754,
+    "temperature_K": 369.70609462257784
+   },
+   "tool": "set_feed"
+  },
+  {
+   "arguments": {
+    "coolant_K": 289.3035918360072,
+    "jacket_duty": 0.33638215078290035
+   },
+   "tool": "set_cooling"
+  },
+  {
+   "arguments": {
+    "wait_s": 6.2002792032474785
+   },
+   "tool": "sample_outlet"
+  }
+ ]
+}

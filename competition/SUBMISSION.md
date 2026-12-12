@@ -2,6 +2,12 @@
 
 All instruments, data and replays are simulated. No real hardware was used.
 
+**Result:** Paired difference 0.669; tuned 0.685 versus stock 0.016 across six simulated suites.  
+**Runs:** Two team runs; two later public-tree reruns are reported separately.  
+**Reproduce:** `python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3`  
+**Caveat:** Selection reused harness seeds; Manual2Driver cases lack per-case filesystem and network isolation.  
+**Evidence:** [Results](results/RESULTS.yaml) and [judge route](JUDGE_ROUTE.md).
+
 ## Track
 
 - Track: `ft-gemma`
@@ -11,7 +17,7 @@ All instruments, data and replays are simulated. No real hardware was used.
 
 ## What changed and why
 
-Lab OS tests whether one post-trained Gemma 4 26B-A4B can read simulated instrument state, check limits, act and verify the result. prod-unioni-lr4e6-b23b4596aa-u10 is the u10 save of a LoRA run on Gemma 4 26B-A4B-it, merged for serving: updates 1 to 10 of a 50-update plan, on 602 rows (345 new solver rows and 257 replay rows), continued from a version-pinned parent. The merged model is `labos-halo/gemma-4-26b-a4b-lab-os-merged@c49843852322be6d949a8776e828b69ac75f7274`; the separate adapter is `labos-halo/gemma-4-26b-a4b-lab-os-lora@d39aa73cbc79a4db6cd145a8fca583fa86cdec0c`. Artifact pins are in the [model card](MODEL_CARD.md), the [dataset card](DATASET_CARD.md) and the [manifest](submission.yaml). The showcase site is https://labos-halo-lab-os.static.hf.space/.
+Lab OS tests whether one post-trained Gemma 4 26B-A4B can read simulated instrument state, check limits, act and verify the result. prod-unioni-lr4e6-b23b4596aa-u10 is the u10 save of a LoRA run on Gemma 4 26B-A4B-it, merged for serving: updates 1 to 10 of a 50-update plan, on 602 rows (345 new solver rows and 257 replay rows), continued from a version-pinned parent. The merged model is `labos-halo/gemma-4-26b-a4b-lab-os-merged@c49843852322be6d949a8776e828b69ac75f7274`; the separate adapter is `labos-halo/gemma-4-26b-a4b-lab-os-lora@d39aa73cbc79a4db6cd145a8fca583fa86cdec0c`. Artifact pins are in the [model card](MODEL_CARD.md), the [dataset card](DATASET_CARD.md) and the [manifest](submission.yaml). The site is https://labos-halo-lab-os.static.hf.space/.
 
 ## Result
 

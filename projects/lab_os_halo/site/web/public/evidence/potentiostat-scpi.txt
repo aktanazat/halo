@@ -1,0 +1,34 @@
+All instruments, data and replays are simulated. No real hardware was used.
+>> *IDN?
+<< LABOS,SIM-POTENTIOSTAT,0001,1.0
+>> :INIT:OCP
+>> :FETC:RES?
+<< IEEE block (214 bytes)
+>> :INIT:CELL
+>> :FETC:RES?
+<< IEEE block (393 bytes)
+>> :SOUR:FREQ:STAR 0.5
+>> :SOUR:FREQ:STOP 100000.0
+>> :SOUR:VOLT:AMPL 5.0
+>> :INIT:EIS
+>> :FETC:RES?
+<< IEEE block (1810 bytes)
+>> :SOUR:VOLT:STAR -0.2
+>> :SOUR:VOLT:STOP 0.35
+>> :SOUR:VOLT:SLEW 0.1
+>> :SOUR:VOLT:WIND:APPL
+>> :FETC:RES?
+<< IEEE block (196 bytes)
+>> :INIT:CELL
+>> :FETC:RES?
+<< IEEE block (393 bytes)
+>> :INIT:CV
+>> :FETC:RES?
+<< IEEE block (11024 bytes)
+>> :FETC:ARR? "potential_V"
+<< IEEE block (1448 bytes)
+>> :FETC:ARR? "current_A"
+<< IEEE block (1448 bytes)
+CV samples: 181
+Sweep: -0.200 to 0.350 V
+Peak absolute current: 66.26 uA

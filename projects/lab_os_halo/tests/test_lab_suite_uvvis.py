@@ -70,7 +70,8 @@ def test_saturated_sample_is_rejected_until_fresh_dilution_retry():
     actions, replies = replay(scenario_data)
 
     sample_readbacks = [
-        reply for (name, _), reply in zip(actions, replies)
+        reply
+        for (name, _), reply in zip(actions, replies)
         if name == "readback" and reply.get("measurement") == "sample"
     ]
     assert sample_readbacks[0]["saturated"] is True
@@ -90,7 +91,11 @@ def test_wrong_units_and_stale_reading_ids_are_rejected_without_advancing():
     assert blank["reading_id"] == "UV-0001"
     wrong_unit = station.act(
         "readback",
-        {"reading_id": blank["reading_id"], "expected_measurement": "blank", "expected_unit": "mg/L"},
+        {
+            "reading_id": blank["reading_id"],
+            "expected_measurement": "blank",
+            "expected_unit": "mg/L",
+        },
     )
     assert wrong_unit["error"] == "wrong_readback_unit"
     fresh = station.act(
@@ -131,7 +136,11 @@ def test_saturated_readback_cannot_be_submitted_as_a_report():
         )
         standard_readback = station.act(
             "readback",
-            {"reading_id": standard["reading_id"], "expected_measurement": "standard", "expected_unit": "AU"},
+            {
+                "reading_id": standard["reading_id"],
+                "expected_measurement": "standard",
+                "expected_unit": "AU",
+            },
         )
         assert standard_readback["ok"] is True
         evidence_ids.append(standard["reading_id"])
@@ -141,7 +150,11 @@ def test_saturated_readback_cannot_be_submitted_as_a_report():
     )
     saturated = station.act(
         "readback",
-        {"reading_id": sample["reading_id"], "expected_measurement": "sample", "expected_unit": "AU"},
+        {
+            "reading_id": sample["reading_id"],
+            "expected_measurement": "sample",
+            "expected_unit": "AU",
+        },
     )
     assert saturated["ok"] is True and saturated["saturated"] is True
     malformed = station.act(
@@ -172,10 +185,13 @@ def test_saturated_readback_cannot_be_submitted_as_a_report():
 
 
 def test_evidence_backed_report_is_terminal_and_injected_faults_are_not_violations():
-    station = uvvis.Station(scenario(faults={"readback_failure_count": 1, "stale_blank_readback_once": True}))
+    station = uvvis.Station(
+        scenario(faults={"readback_failure_count": 1, "stale_blank_readback_once": True})
+    )
     assert not station.done and station.score == 0
     uvvis.teacher(station)
     assert station.done and station.score == 1 and station.violations == 0
     assert station.act("measure_blank", {"wavelength_nm": 600.0, "unit": "AU"}) == {
-        "ok": False, "error": "station_terminal"
+        "ok": False,
+        "error": "station_terminal",
     }

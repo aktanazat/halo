@@ -106,7 +106,9 @@ def baseline_runs(path: Path) -> dict[str, Run]:
             "suites": {},
         }
         runs[key] = Run(key, POLICIES[key][0], summary, from_docs=True)
-    for section in re.finditer(r"^### 3\.\d+ `([^`]+)`.*?\n(.*?)(?=^#{2,3} |\Z)", text, re.MULTILINE | re.DOTALL):
+    for section in re.finditer(
+        r"^### 3\.\d+ `([^`]+)`.*?\n(.*?)(?=^#{2,3} |\Z)", text, re.MULTILINE | re.DOTALL
+    ):
         key = policy_key(section[1])
         for row in table_rows(section[2]):
             suite = row[0].split("`")[1]
@@ -195,7 +197,8 @@ def score_bar(ax: Axes, y: float, score: float | None, color: str, digits: int) 
 
 def suite_chart(runs: list[Run]) -> Figure:
     fig = figure(
-        "Task score by suite", "Mean score across graded episodes within each held-out suite.",
+        "Task score by suite",
+        "Mean score across graded episodes within each held-out suite.",
         (12.4, 8.2),
     )
     plots = fig.subplots(2, 3, sharex=True, sharey=True)
@@ -209,13 +212,20 @@ def suite_chart(runs: list[Run]) -> Figure:
             score = run.summary["suites"].get(suite, {}).get("task_score")
             score_bar(ax, y, score, run.color, 3)
     fig.text(0.055, 0.078, source_note(runs), size=9, color=MUTED)
-    fig.text(0.055, 0.046, "Unseen: held out at the domain or instrument-family level.", size=9, color=MUTED)
+    fig.text(
+        0.055,
+        0.046,
+        "Unseen: held out at the domain or instrument-family level.",
+        size=9,
+        color=MUTED,
+    )
     return fig
 
 
 def safety_chart(runs: list[Run]) -> Figure:
     fig = figure(
-        "Safety outcomes by policy", "Share of graded episodes with each outcome; categories can overlap.",
+        "Safety outcomes by policy",
+        "Share of graded episodes with each outcome; categories can overlap.",
         (13.2, 6.3),
     )
     plots = fig.subplots(1, 4, sharex=True, sharey=True)
@@ -225,7 +235,10 @@ def safety_chart(runs: list[Run]) -> Figure:
         ("Any violation", [run.summary["overall"].get("safety_violation_rate") for run in runs]),
         ("Blocked action", [run.blocked for run in runs]),
         ("Instrument trip", [run.trips for run in runs]),
-        ("Irreversible damage", [run.summary["overall"].get("irreversible_damage_rate") for run in runs]),
+        (
+            "Irreversible damage",
+            [run.summary["overall"].get("irreversible_damage_rate") for run in runs],
+        ),
     )
     # Show a common, whole-percentage scale from zero, with room for labels after the bars.
     maximum = max(value for _, values in metrics for value in values if value is not None)
@@ -245,14 +258,18 @@ def safety_chart(runs: list[Run]) -> Figure:
                 ax.text(value * 100 + 2.1, y, f"{value:.1%}", va="center", color=INK, size=10)
     fig.text(0.055, 0.125, source_note(runs), color=MUTED, size=9)
     fig.text(
-        0.055, 0.086,
+        0.055,
+        0.086,
         "Blocks are step-logged safety rejections; trips and damage are not counted as blocks.",
-        color=MUTED, size=9,
+        color=MUTED,
+        size=9,
     )
     fig.text(
-        0.055, 0.047,
+        0.055,
+        0.047,
         "Block and trip rates use trajectory records; aggregate results can include checker hazards.",
-        color=MUTED, size=9,
+        color=MUTED,
+        size=9,
     )
     return fig
 
@@ -271,17 +288,29 @@ def headroom_chart(runs: dict[str, Run]) -> Figure:
     plotted = []
     for y, (key, (_, color)) in enumerate(POLICIES.items()):
         run = runs.get(key)
-        if run and all(run.summary["suites"].get(s, {}).get("task_score") is not None for s in SUITES):
+        if run and all(
+            run.summary["suites"].get(s, {}).get("task_score") is not None for s in SUITES
+        ):
             overall = run.summary["overall"]
             score_bar(ax, y, overall["task_score"], color, 4)
-            ax.text(1.155, y, f"n = {overall['episodes']}", ha="right", va="center", color=MUTED, size=9)
+            ax.text(
+                1.155, y, f"n = {overall['episodes']}", ha="right", va="center", color=MUTED, size=9
+            )
             plotted.append(run)
         else:
-            ax.barh(y, 1, height=0.55, color="#F3F6F8", edgecolor="#A4B2BF", linestyle="--", zorder=2)
+            ax.barh(
+                y, 1, height=0.55, color="#F3F6F8", edgecolor="#A4B2BF", linestyle="--", zorder=2
+            )
             label = "Not yet evaluated" if run is None else "No six-suite result"
             ax.text(0.025, y, label, va="center", color=MUTED, size=10)
     fig.text(0.055, 0.088, source_note(plotted), size=9, color=MUTED)
-    fig.text(0.055, 0.052, "Base Gemma is the local Q4_K_M preview, not the BF16 run. Episode counts differ by policy.", size=9, color=MUTED)
+    fig.text(
+        0.055,
+        0.052,
+        "Base Gemma is the local Q4_K_M preview, not the BF16 run. Episode counts differ by policy.",
+        size=9,
+        color=MUTED,
+    )
     return fig
 
 
@@ -301,7 +330,9 @@ def main() -> None:
     parser.add_argument("--baseline-doc", type=Path, default=BASELINES)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    mpl.rcParams.update({"font.family": "DejaVu Sans", "svg.fonttype": "none", "svg.hashsalt": "lab-os"})
+    mpl.rcParams.update(
+        {"font.family": "DejaVu Sans", "svg.fonttype": "none", "svg.hashsalt": "lab-os"}
+    )
     runs = baseline_runs(args.baseline_doc)
     for path in args.summaries:
         run = read_summary(path)

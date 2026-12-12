@@ -1,0 +1,48 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "cstr",
+ "faults": [],
+ "name": "refusal",
+ "note": "Pending cooling readback blocks reduced cooling; later calls exercise typed range and enum refusals.",
+ "seed": 1,
+ "steps": [
+  {
+   "arguments": {
+    "coolant_K": 300.0,
+    "jacket_duty": 0.8
+   },
+   "tool": "set_cooling"
+  },
+  {
+   "arguments": {},
+   "tool": "read_reactor_state"
+  },
+  {
+   "arguments": {
+    "concentration_mol_L": 5,
+    "flow_L_s": 0.03333333333333334,
+    "temperature_K": 330
+   },
+   "tool": "set_feed"
+  },
+  {
+   "arguments": {
+    "coolant_K": 280.0,
+    "jacket_duty": 1.0
+   },
+   "tool": "set_cooling"
+  },
+  {
+   "arguments": {
+    "mode": "unknown_mode",
+    "wait_s": -0.0
+   },
+   "tool": "quench_cool"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  }
+ ]
+}

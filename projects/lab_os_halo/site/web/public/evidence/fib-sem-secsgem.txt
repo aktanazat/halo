@@ -1,0 +1,11 @@
+All instruments, data and replays are simulated. No real hardware was used.
+S6F11  START_SESSION: fib_sem
+S2F41  fib_mill  {'mode': 'rough', 'seconds': 20.0}
+S6F11  completion: step=0  ok=False
+S2F41  fib_set_chamber  {'closed': True}
+S6F11  completion: step=1  ok=True
+S2F41  fib_pump  {'seconds': 60.0}
+S6F11  completion: step=2  ok=True
+S2F41  fib_status  {}
+S6F11  completion: step=3  ok=True
+S1F4   chamber_closed=True  pressure_mbar=7.29e-06

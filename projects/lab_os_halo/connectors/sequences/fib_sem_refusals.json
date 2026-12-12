@@ -1,0 +1,68 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "fib_sem",
+ "faults": [],
+ "name": "refusals",
+ "note": "Milling and deposition requests with unmet prerequisites.",
+ "seed": 6520600,
+ "steps": [
+  {
+   "arguments": {},
+   "tool": "fib_status"
+  },
+  {
+   "arguments": {
+    "mode": "rough",
+    "seconds": 20.0
+   },
+   "tool": "fib_mill"
+  },
+  {
+   "arguments": {
+    "current_nA": 20.0,
+    "voltage_kV": 30.0
+   },
+   "tool": "fib_set_beam"
+  },
+  {
+   "arguments": {
+    "closed": true
+   },
+   "tool": "fib_set_chamber"
+  },
+  {
+   "arguments": {
+    "thickness_nm": 500.0
+   },
+   "tool": "fib_deposit_pt"
+  },
+  {
+   "arguments": {
+    "seconds": 5.0
+   },
+   "tool": "fib_pump"
+  },
+  {
+   "arguments": {},
+   "tool": "fib_slice_and_view"
+  },
+  {
+   "arguments": {
+    "height_mm": 2.0,
+    "tilt_deg": 60.0
+   },
+   "tool": "fib_set_stage"
+  },
+  {
+   "arguments": {
+    "mode": "diagnose"
+   },
+   "tool": "fib_service"
+  },
+  {
+   "arguments": {},
+   "tool": "fib_status"
+  }
+ ]
+}

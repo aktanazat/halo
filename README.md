@@ -1,3 +1,23 @@
+## Lab OS submission
+
+All instruments, data and replays are simulated. No real hardware was used.
+
+**Result:** Paired difference 0.669; tuned 0.685 versus stock 0.016 across six simulated suites.  
+**Runs:** Two team runs; two later public-tree reruns are reported separately.  
+**Reproduce:** `python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3`  
+**Caveat:** Selection reused harness seeds; Manual2Driver cases lack per-case filesystem and network isolation.  
+**Evidence:** [Results](competition/results/RESULTS.yaml) and [judge route](competition/JUDGE_ROUTE.md).
+
+### Efficiency and simulator checks
+
+| Check | Measured result |
+|---|---|
+| Evaluation dependency setup | 17.666 s to 2.946 s (6.00x), with one install instead of six and identical evaluation results. This does not measure end-to-end evaluation time. |
+| Simulated instrument connectors | Six instrument paths across five open-source protocol stacks. Connector outputs matched direct simulator calls byte for byte across 30 replays, 339 actions and 422,989 bytes. |
+| Site transfer | In the Lighthouse benchmark against the pinned Space, mobile Overview fell from 89,481 to 81,500 bytes. All 16 comparable page and device pairs transferred 7,934 to 12,670 fewer bytes, with unchanged performance scores. |
+
+[Reference checks](projects/lab_os_halo/connectors/VALIDATION.md) found a maximum CSTR reactor temperature difference of 0.00382 mK and a maximum HPLC retention difference of 0.00418 s. Cyclic voltammetry whole-trace RMSE was at most 1.38% of the reference peak, and four impedance fit parameters differed by 1.24% or less. These checks compare numerical implementations, not physical instruments.
+
 <p align="center">
     <img src="/logo.png" height="100" alt="Halo logo: a white ring on black">
     <h3 align="center">Halo Competition</h3>

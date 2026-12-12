@@ -1,8 +1,10 @@
 # Lab OS edge sidecar
 
-**Simulated demo.** Lab OS sends real TCP bytes to the existing vendor-inspired Lab OS temperature controller and balance simulators. No physical instrument, Raspberry Pi or hosted model was validated by the recording. PySerial is the path to local serial hardware, and PyVISA-py is the path to ASCII TCPIP VISA hardware. Swapping the endpoint and a reviewed instrument profile does not change the controller or the gate. It does not make the simulated command sets hardware-compatible.
+**Simulated demo.** Lab OS sends TCP bytes to the vendor-inspired temperature controller and balance simulators. All instruments, data and replays are simulated. No real hardware was used. The recording does not validate a physical instrument, Raspberry Pi or hosted model. PySerial provides a path to local serial hardware, and PyVISA-py provides a path to ASCII TCPIP VISA hardware. Swapping the endpoint and a reviewed instrument profile does not change the controller or the gate, and does not make the simulated command sets hardware-compatible.
 
-## Run from the repository root
+For a separate loopback-only demo of simulated instruments with SiLA 2, SCPI/VISA, OPC UA, Modbus TCP and SECS/GEM, see the [Lab OS protocol connectors](../../lab_os_halo/connectors/README.md). Those endpoints are not used by this sidecar.
+
+## Run from `projects/lab_os`
 
 ```sh
 python3 -m venv .venv-edge
@@ -33,7 +35,7 @@ Any endpoint that supports OpenAI Chat Completions function tools and single pro
 ## Safety gate and device profiles
 
 - An operator specifies the serial port or TCPIP `INSTR`/`SOCKET` resource, exact identity response, and a local TOML profile. The sidecar checks identity before any tool actions. Profiles are trusted configuration, not model output. The shipped simulated profiles are not permitted on live CLI runs.
-- Models have no passthrough, shell, reset, address selection or arbitrary SCPI tool. By default, real runs expose only read tools. A supervised run with `--approve-set CHANNEL VALUE` authorizes at most one exact proposal for two minutes, and only on a writable channel with an audited policy. With no model, the scripted policy initial reads all channels, then proposes that approved value. Do not put arming or model keys in the systemd unit.
+- Models have no passthrough, shell, reset, address selection or arbitrary SCPI tool. By default, real runs expose only read tools. A supervised run with `--approve-set CHANNEL VALUE` authorizes at most one exact proposal for two minutes, and only on a writable channel with an audited policy. With no model, the scripted policy reads all channels, then proposes that approved value. Do not put arming or model keys in the systemd unit.
 - The gate uses Lab OS `ToolSpec`, `ActionResult` and `SafetyViolation`. A proposed write must pass absolute bounds, fresh prerequisite reads, a fresh in-bounds baseline, a maximum delta, a rate limit, and the session budget. No write is sent when the value is already within tolerance. Each actual write is sent once and verified by two subsequent instrument queries. Malformed/missing data, missing acknowledgement or unconfirmed read-back stops the session: the hardware state may be unknown. No automatic retry, reset, rollback or restart. Use the local instrument controls and the lab's stop procedure.
 - Write `query` and `identity_query` as exact read-only ASCII commands. `reply` is a full-line regex with a named `value` group; apply `scale` and `offset` to normalize wire units. Define a write only if the device owner verifies `[channels.NAME.set]`: one `{value}` substitution in `command`, approved `low`/`high`, `max_delta`, `tolerance`, `settle_s`, and any `requires` ranges on other channels. An optional `ack` regex consumes one write response for devices that reply; absent `ack`, the write must return no bytes. Specify the exact line `terminator` and, if verified for the instrument, a `sync_query`/`sync_reply` barrier to prevent stale reads. Check that the instrument accepts plain ASCII numeric formats, never sends unsolicited lines, and has a safe read timeout. The current serial driver supports one or two stop bits, configured parity and no flow control. Do not use it for devices that require hardware flow control, binary packets or external safety interlock logic.
 - This is not a certified interlock, deterministic real-time controller, watchdog or emergency stop. A verified register can be stale or different from the physical quantity unless the hardware-specific read path is independently checked. Another controller can race the gate. Use a dedicated connection, exclusive physical supervision and independent hardware limits.
@@ -49,7 +51,7 @@ Use Raspberry Pi OS 64-bit (`uname -m` should report `aarch64`), Python 3.12+, a
 Place this checkout in `/opt/lab-os`, owned by the administrator and readable by the service account. Create the unprivileged account and install dependencies and the **read-only** service:
 
 ```sh
-sudo useradd --system --no-create-home --shell /usr/sbin/nologin labos-edge
+sudo useradd --system --no-create-home --shell /usr/sbin/nologin lab-os-edge
 sudo python3 -m venv /opt/lab-os/.venv
 sudo /opt/lab-os/.venv/bin/python -m pip install -r /opt/lab-os/edge/requirements.txt
 sudo install -d -m 0755 /etc/lab-os-edge

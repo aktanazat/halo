@@ -37,11 +37,18 @@ def test_cards_and_space_readme_carry_halo_metadata_and_license():
 
 def test_stage_hf_assets_prepares_space_and_datasets_with_zero_network_calls(tmp_path):
     baselines = tmp_path / "baselines"
-    _seed_synthetic_run(baselines / "muse_spark_1_3_contributor", "muse-spark-1.3-contributor", 0.5, with_damage=True)
+    _seed_synthetic_run(
+        baselines / "muse_spark_1_3_contributor",
+        "muse-spark-1.3-contributor",
+        0.5,
+        with_damage=True,
+    )
 
     data_dir = tmp_path / "data"
     data_dir.mkdir()
-    (data_dir / "lab_os_env_train.jsonl").write_text('{"domain":"hplc"}\n{"domain":"ppms"}\n', encoding="utf-8")
+    (data_dir / "lab_os_env_train.jsonl").write_text(
+        '{"domain":"hplc"}\n{"domain":"ppms"}\n', encoding="utf-8"
+    )
     sc_dir = data_dir / "screencheck"
     sc_dir.mkdir()
     for name in ("sft_train", "sft_eval", "smpo_train", "smpo_eval"):
@@ -105,19 +112,28 @@ def test_publish_staged_execute_requires_token_and_uses_injected_api(tmp_path, m
     monkeypatch.setenv("HF_TOKEN", "hf_test_token")
     res = publish_hf_assets.publish_staged(plan, execute=True, public=False, api_factory=FakeApi)
     assert len(res) == 1
-    assert calls[0][0] == "create" and calls[0][2]["space_sdk"] == "static" and calls[0][2]["private"] is True
+    assert (
+        calls[0][0] == "create"
+        and calls[0][2]["space_sdk"] == "static"
+        and calls[0][2]["private"] is True
+    )
     assert calls[1][0] == "upload" and calls[1][2]["repo_id"] == "aktanazat/lab-os-twin-replay"
 
 
 def test_publish_hf_assets_cli_dry_run_exits_zero(tmp_path, capsys):
     baselines = tmp_path / "baselines"
     _seed_synthetic_run(baselines / "heuristic", "heuristic", 0.9, with_damage=False)
-    rc = publish_hf_assets.main([
-        "--target", "space",
-        "--stage-dir", str(tmp_path / "stage"),
-        "--baselines-dir", str(baselines),
-        "--dry-run",
-    ])
+    rc = publish_hf_assets.main(
+        [
+            "--target",
+            "space",
+            "--stage-dir",
+            str(tmp_path / "stage"),
+            "--baselines-dir",
+            str(baselines),
+            "--dry-run",
+        ]
+    )
     assert rc == 0
     payload = json.loads(capsys.readouterr().out)
     assert payload["uploaded"] == []

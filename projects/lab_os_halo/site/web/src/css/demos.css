@@ -1,0 +1,30 @@
+/* Lab OS demos page: 3D bench. All instruments, data and replays are simulated. No real hardware was used. */
+.scene{margin:0}
+.scene-view{position:relative;border:1px solid var(--line);border-radius:20px;background:var(--bg-2);overflow:hidden;min-height:220px;padding:0}
+.scene-view>.demo-fallback{padding:28px}
+.scene-view canvas{display:block;width:100%;touch-action:pan-y;cursor:grab;outline-offset:-4px}
+.scene-view canvas.grab{cursor:grabbing}
+.scene-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 16px 4px}
+.scene-chip,.scene-play{appearance:none;height:36px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;background:transparent;font:600 12px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.scene-chip:hover,.scene-play:hover{border-color:var(--ink-3);color:var(--ink)}
+.scene-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.scene-play{margin-left:auto}
+.scene-cap{padding:6px 18px 18px;min-height:3.4em;font-size:clamp(16px,1.3vw,19px);line-height:1.45;color:var(--ink);max-width:62ch}
+.scene .res-foot{margin-top:10px}
+.demo-jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.demo-jump a{padding:8px 13px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2);font-size:14px;text-decoration:none}
+.demo-jump a:hover{background:var(--bg-2);color:var(--ink)}
+.demo-group{margin:clamp(64px,9vw,128px) 0 0;padding:28px 0 14px;border-top:1px solid var(--line-2);scroll-margin-top:100px}
+.demo-group h2{margin:.25em 0;font-size:clamp(2rem,5vw,4rem);line-height:1.04;letter-spacing:-.04em}
+.demo-group>p:last-child{max-width:60ch;color:var(--ink-2)}
+.demo-section .ls-card,.demo-section .sim-ctl,.demo-section .sim-plots>figure{border-radius:16px}
+/* Keep the readback and warnings from moving the replay log during playback. */
+@media (max-width:700px){[data-demo="potentiostat"] .lo-step{min-height:12rem}}
+.evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:12px}
+.evidence-card{margin:0;min-width:0;padding:clamp(14px,2.15vw,24px);border:1px solid var(--line-2);border-radius:16px;background:var(--bg-2)}
+.evidence-card h3{margin:0 0 10px;font-size:1rem;font-weight:600;line-height:1.35;color:var(--ink)}
+.evidence-card p,.evidence-card figcaption{margin:10px 0 0;color:var(--ink-2);font-size:.875rem}
+.evidence-card p{line-height:1.6}
+.evidence-card summary{cursor:pointer;color:var(--ink);min-height:24px}
+.evidence-card pre{margin:8px 0 0;padding:12px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg);white-space:pre-wrap;overflow-wrap:anywhere;font:400 .8125rem/1.45 var(--mono)}
+.evidence-card img{display:block;width:100%;height:auto;border-radius:8px;object-fit:contain;background:#fff}

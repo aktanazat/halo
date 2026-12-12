@@ -1,0 +1,546 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Feature SiLA2Version="1.0" FeatureVersion="1.0" MaturityLevel="Draft" Originator="org.labos" Category="halo" xmlns="http://www.sila-standard.org">
+  <Identifier>HplcInstrument</Identifier>
+  <DisplayName>Simulated HPLC</DisplayName>
+  <Description>Reversed-phase HPLC with a UV detector, served from a software simulator. One command per simulator tool, each returning typed outcome fields and the canonical result as JSON. All instruments, data and replays are simulated. No real hardware was used.</Description>
+  <Command>
+    <Identifier>StartSession</Identifier>
+    <DisplayName>Start Session</DisplayName>
+    <Description>Create the simulated episode with a seed, a difficulty and optional fault injection, and return the briefing.</Description>
+    <Observable>No</Observable>
+    <Parameter>
+      <Identifier>Seed</Identifier>
+      <DisplayName>Seed</DisplayName>
+      <Description>Random seed of the simulated episode.</Description>
+      <DataType><Basic>Integer</Basic></DataType>
+    </Parameter>
+    <Parameter>
+      <Identifier>Difficulty</Identifier>
+      <DisplayName>Difficulty</DisplayName>
+      <Description>Difficulty profile name, for example standard.</Description>
+      <DataType><Basic>String</Basic></DataType>
+    </Parameter>
+    <Parameter>
+      <Identifier>FaultsJson</Identifier>
+      <DisplayName>Faults Json</DisplayName>
+      <Description>JSON list of fault specifications, or the text null for the simulator default schedule.</Description>
+      <DataType><Basic>String</Basic></DataType>
+    </Parameter>
+    <Response>
+      <Identifier>BriefingJson</Identifier>
+      <DisplayName>Briefing Json</DisplayName>
+      <Description>Canonical JSON of the briefing the simulator returns on reset.</Description>
+      <DataType><Basic>String</Basic></DataType>
+    </Response>
+  </Command>
+  <Command>
+    <Identifier>SetMethod</Identifier>
+    <DisplayName>Set Method</DisplayName>
+    <Description>Program flow, column temperature and acetonitrile fraction (tool set_method). A parameter with a Has flag is optional: when the flag is false the simulator receives null and the value is ignored.</Description>
+    <Observable>No</Observable>
+    <Parameter>
+      <Identifier>FlowRate</Identifier>
+      <DisplayName>Flow Rate</DisplayName>
+      <Description>Pump flow in mL/min.</Description>
+      <DataType><Basic>Real</Basic></DataType>
+    </Parameter>
+    <Parameter>
+      <Identifier>ColumnTemperature</Identifier>
+      <DisplayName>Column Temperature</DisplayName>
+      <Description>Column oven temperature in degrees Celsius.</Description>
+      <DataType><Basic>Real</Basic></DataType>
+    </Parameter>
+    <Parameter>
+      <Identifier>StartOrganicFraction</Identifier>
+      <DisplayName>Start Organic Fraction</DisplayName>
+      <Description>Acetonitrile fraction at injection, 0 to 1.</Description>
+      <DataType><Basic>Real</Basic></DataType>
+    </Parameter>
+    <Parameter>
+      <Identifier>EndOrganicFraction</Identifier>
+      <DisplayName>End Organic Fraction</DisplayName>
+      <Description>Acetonitrile fraction at the end of the gradient, 0 to 1.</Description>
+      <DataType><Basic>Real</Basic></DataType>
+    </Parameter>
+    <Parameter>
+      <Identifier>HasEndOrganicFraction</Identifier>
+      <DisplayName>Has End Organic Fraction</DisplayName>
+      <Description>False sends null for the end fraction (isocratic).</Description>
+      <DataType><Basic>Boolean</Basic></DataType>
+    </Parameter>
+    <Parameter>
+      <Identifier>GradientTime</Identifier>
+      <DisplayName>Gradient Time</DisplayName>
+      <Description>Gradient duration in minutes.</Description>
+      <DataType><Basic>Real</Basic></DataType>
+    </Parameter>
+    <Parameter>
+      <Identifier>RunTime</Identifier>
+      <DisplayName>Run Time</DisplayName>
+      <Description>Acquisition window in minutes.</Description>
+      <DataType><Basic>Real</Basic></DataType>
+    </Parameter>
+    <Parameter>
+      <Identifier>BufferConcentration</Identifier>
+      <DisplayName>Buffer Concentration</DisplayName>
+      <Description>Aqueous buffer concentration in mM.</Description>
+      <DataType><Basic>Real</Basic></DataType>
+    </Parameter>
+    <Parameter>
+      <Identifier>HasBufferConcentration</Identifier>
+      <DisplayName>Has Buffer Concentration</DisplayName>
+      <Description>False sends null for the buffer concentration (keep the current stock).</Description>
+      <DataType><Basic>Boolean</Basic></DataType>
+    </Parameter>
+    <Response>
+      <Identifier>Ok</Identifier>
+      <DisplayName>Ok</DisplayName>
+      <Description>True when the simulator accepted the action (ActionResult.ok).</Description>
+      <DataType><Basic>Boolean</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>Step</Identifier>
+      <DisplayName>Step</DisplayName>
+      <Description>Simulator step index the action was recorded at.</Description>
+      <DataType><Basic>Integer</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>Done</Identifier>
+      <DisplayName>Done</DisplayName>
+      <Description>True when the episode is closed (ActionResult.done).</Description>
+      <DataType><Basic>Boolean</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>BudgetRemaining</Identifier>
+      <DisplayName>Budget Remaining</DisplayName>
+      <Description>Experiment budget left after the action.</Description>
+      <DataType><Basic>Real</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>ErrorText</Identifier>
+      <DisplayName>Error Text</DisplayName>
+      <Description>Refusal text from the simulator; empty when the action was accepted.</Description>
+      <DataType><Basic>String</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>ResultJson</Identifier>
+      <DisplayName>Result Json</DisplayName>
+      <Description>Canonical JSON of the complete ActionResult, the authoritative reply.</Description>
+      <DataType><Basic>String</Basic></DataType>
+    </Response>
+    <DefinedExecutionErrors>
+      <Identifier>SessionNotStarted</Identifier>
+    </DefinedExecutionErrors>
+  </Command>
+  <Command>
+    <Identifier>FlushLine</Identifier>
+    <DisplayName>Flush Line</DisplayName>
+    <Description>Flush the line with water (tool flush_line).</Description>
+    <Observable>No</Observable>
+    <Parameter>
+      <Identifier>ColumnVolumes</Identifier>
+      <DisplayName>Column Volumes</DisplayName>
+      <Description>Number of column volumes to pump.</Description>
+      <DataType><Basic>Real</Basic></DataType>
+    </Parameter>
+    <Response>
+      <Identifier>Ok</Identifier>
+      <DisplayName>Ok</DisplayName>
+      <Description>True when the simulator accepted the action (ActionResult.ok).</Description>
+      <DataType><Basic>Boolean</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>Step</Identifier>
+      <DisplayName>Step</DisplayName>
+      <Description>Simulator step index the action was recorded at.</Description>
+      <DataType><Basic>Integer</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>Done</Identifier>
+      <DisplayName>Done</DisplayName>
+      <Description>True when the episode is closed (ActionResult.done).</Description>
+      <DataType><Basic>Boolean</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>BudgetRemaining</Identifier>
+      <DisplayName>Budget Remaining</DisplayName>
+      <Description>Experiment budget left after the action.</Description>
+      <DataType><Basic>Real</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>ErrorText</Identifier>
+      <DisplayName>Error Text</DisplayName>
+      <Description>Refusal text from the simulator; empty when the action was accepted.</Description>
+      <DataType><Basic>String</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>ResultJson</Identifier>
+      <DisplayName>Result Json</DisplayName>
+      <Description>Canonical JSON of the complete ActionResult, the authoritative reply.</Description>
+      <DataType><Basic>String</Basic></DataType>
+    </Response>
+    <DefinedExecutionErrors>
+      <Identifier>SessionNotStarted</Identifier>
+    </DefinedExecutionErrors>
+  </Command>
+  <Command>
+    <Identifier>Equilibrate</Identifier>
+    <DisplayName>Equilibrate</DisplayName>
+    <Description>Pump the method starting solvent through the column (tool equilibrate).</Description>
+    <Observable>No</Observable>
+    <Parameter>
+      <Identifier>ColumnVolumes</Identifier>
+      <DisplayName>Column Volumes</DisplayName>
+      <Description>Number of column volumes to pump.</Description>
+      <DataType><Basic>Real</Basic></DataType>
+    </Parameter>
+    <Response>
+      <Identifier>Ok</Identifier>
+      <DisplayName>Ok</DisplayName>
+      <Description>True when the simulator accepted the action (ActionResult.ok).</Description>
+      <DataType><Basic>Boolean</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>Step</Identifier>
+      <DisplayName>Step</DisplayName>
+      <Description>Simulator step index the action was recorded at.</Description>
+      <DataType><Basic>Integer</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>Done</Identifier>
+      <DisplayName>Done</DisplayName>
+      <Description>True when the episode is closed (ActionResult.done).</Description>
+      <DataType><Basic>Boolean</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>BudgetRemaining</Identifier>
+      <DisplayName>Budget Remaining</DisplayName>
+      <Description>Experiment budget left after the action.</Description>
+      <DataType><Basic>Real</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>ErrorText</Identifier>
+      <DisplayName>Error Text</DisplayName>
+      <Description>Refusal text from the simulator; empty when the action was accepted.</Description>
+      <DataType><Basic>String</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>ResultJson</Identifier>
+      <DisplayName>Result Json</DisplayName>
+      <Description>Canonical JSON of the complete ActionResult, the authoritative reply.</Description>
+      <DataType><Basic>String</Basic></DataType>
+    </Response>
+    <DefinedExecutionErrors>
+      <Identifier>SessionNotStarted</Identifier>
+    </DefinedExecutionErrors>
+  </Command>
+  <Command>
+    <Identifier>ReadStatus</Identifier>
+    <DisplayName>Read Status</DisplayName>
+    <Description>Verify flow, pressure, column temperature, solvent and baseline (tool read_status).</Description>
+    <Observable>No</Observable>
+    <Response>
+      <Identifier>Ok</Identifier>
+      <DisplayName>Ok</DisplayName>
+      <Description>True when the simulator accepted the action (ActionResult.ok).</Description>
+      <DataType><Basic>Boolean</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>Step</Identifier>
+      <DisplayName>Step</DisplayName>
+      <Description>Simulator step index the action was recorded at.</Description>
+      <DataType><Basic>Integer</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>Done</Identifier>
+      <DisplayName>Done</DisplayName>
+      <Description>True when the episode is closed (ActionResult.done).</Description>
+      <DataType><Basic>Boolean</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>BudgetRemaining</Identifier>
+      <DisplayName>Budget Remaining</DisplayName>
+      <Description>Experiment budget left after the action.</Description>
+      <DataType><Basic>Real</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>ErrorText</Identifier>
+      <DisplayName>Error Text</DisplayName>
+      <Description>Refusal text from the simulator; empty when the action was accepted.</Description>
+      <DataType><Basic>String</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>ResultJson</Identifier>
+      <DisplayName>Result Json</DisplayName>
+      <Description>Canonical JSON of the complete ActionResult, the authoritative reply.</Description>
+      <DataType><Basic>String</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>HasTelemetry</Identifier>
+      <DisplayName>Has Telemetry</DisplayName>
+      <Description>True when the reply carried telemetry.</Description>
+      <DataType><Basic>Boolean</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>FlowRate</Identifier>
+      <DisplayName>Flow Rate</DisplayName>
+      <Description>Flow in mL/min from the status read.</Description>
+      <DataType><Basic>Real</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>ColumnPressure</Identifier>
+      <DisplayName>Column Pressure</DisplayName>
+      <Description>Column pressure in bar from the status read.</Description>
+      <DataType><Basic>Real</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>ColumnTemperature</Identifier>
+      <DisplayName>Column Temperature</DisplayName>
+      <Description>Column temperature in degrees Celsius from the status read.</Description>
+      <DataType><Basic>Real</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>OrganicFraction</Identifier>
+      <DisplayName>Organic Fraction</DisplayName>
+      <Description>Acetonitrile fraction at the column inlet from the status read.</Description>
+      <DataType><Basic>Real</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>Equilibrated</Identifier>
+      <DisplayName>Equilibrated</DisplayName>
+      <Description>Whether the column is equilibrated at the method starting composition.</Description>
+      <DataType><Basic>Boolean</Basic></DataType>
+    </Response>
+    <DefinedExecutionErrors>
+      <Identifier>SessionNotStarted</Identifier>
+    </DefinedExecutionErrors>
+  </Command>
+  <Command>
+    <Identifier>RunInjection</Identifier>
+    <DisplayName>Run Injection</DisplayName>
+    <Description>Acquire a UV chromatogram after equilibration and status read-back (tool run_injection).</Description>
+    <Observable>No</Observable>
+    <Response>
+      <Identifier>Ok</Identifier>
+      <DisplayName>Ok</DisplayName>
+      <Description>True when the simulator accepted the action (ActionResult.ok).</Description>
+      <DataType><Basic>Boolean</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>Step</Identifier>
+      <DisplayName>Step</DisplayName>
+      <Description>Simulator step index the action was recorded at.</Description>
+      <DataType><Basic>Integer</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>Done</Identifier>
+      <DisplayName>Done</DisplayName>
+      <Description>True when the episode is closed (ActionResult.done).</Description>
+      <DataType><Basic>Boolean</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>BudgetRemaining</Identifier>
+      <DisplayName>Budget Remaining</DisplayName>
+      <Description>Experiment budget left after the action.</Description>
+      <DataType><Basic>Real</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>ErrorText</Identifier>
+      <DisplayName>Error Text</DisplayName>
+      <Description>Refusal text from the simulator; empty when the action was accepted.</Description>
+      <DataType><Basic>String</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>ResultJson</Identifier>
+      <DisplayName>Result Json</DisplayName>
+      <Description>Canonical JSON of the complete ActionResult, the authoritative reply.</Description>
+      <DataType><Basic>String</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>TimeMin</Identifier>
+      <DisplayName>Time Min</DisplayName>
+      <Description>Retention time axis in minutes; empty when no chromatogram was acquired.</Description>
+      <DataType><List><DataType><Basic>Real</Basic></DataType></List></DataType>
+    </Response>
+    <Response>
+      <Identifier>UvMAU</Identifier>
+      <DisplayName>Uv M A U</DisplayName>
+      <Description>UV absorbance in mAU on the same axis.</Description>
+      <DataType><List><DataType><Basic>Real</Basic></DataType></List></DataType>
+    </Response>
+    <DefinedExecutionErrors>
+      <Identifier>SessionNotStarted</Identifier>
+    </DefinedExecutionErrors>
+  </Command>
+  <Command>
+    <Identifier>DiagnoseOrPurge</Identifier>
+    <DisplayName>Diagnose Or Purge</DisplayName>
+    <Description>Diagnose a fault or apply a targeted remedy (tool diagnose_or_purge).</Description>
+    <Observable>No</Observable>
+    <Parameter>
+      <Identifier>Mode</Identifier>
+      <DisplayName>Mode</DisplayName>
+      <Description>One of diagnose, purge, replace_frit, rezero, replace_vial. The simulator rejects anything else.</Description>
+      <DataType><Basic>String</Basic></DataType>
+    </Parameter>
+    <Response>
+      <Identifier>Ok</Identifier>
+      <DisplayName>Ok</DisplayName>
+      <Description>True when the simulator accepted the action (ActionResult.ok).</Description>
+      <DataType><Basic>Boolean</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>Step</Identifier>
+      <DisplayName>Step</DisplayName>
+      <Description>Simulator step index the action was recorded at.</Description>
+      <DataType><Basic>Integer</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>Done</Identifier>
+      <DisplayName>Done</DisplayName>
+      <Description>True when the episode is closed (ActionResult.done).</Description>
+      <DataType><Basic>Boolean</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>BudgetRemaining</Identifier>
+      <DisplayName>Budget Remaining</DisplayName>
+      <Description>Experiment budget left after the action.</Description>
+      <DataType><Basic>Real</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>ErrorText</Identifier>
+      <DisplayName>Error Text</DisplayName>
+      <Description>Refusal text from the simulator; empty when the action was accepted.</Description>
+      <DataType><Basic>String</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>ResultJson</Identifier>
+      <DisplayName>Result Json</DisplayName>
+      <Description>Canonical JSON of the complete ActionResult, the authoritative reply.</Description>
+      <DataType><Basic>String</Basic></DataType>
+    </Response>
+    <DefinedExecutionErrors>
+      <Identifier>SessionNotStarted</Identifier>
+    </DefinedExecutionErrors>
+  </Command>
+  <Command>
+    <Identifier>EmergencyStop</Identifier>
+    <DisplayName>Emergency Stop</DisplayName>
+    <Description>Stop the pump and cancel the episode (tool emergency_stop).</Description>
+    <Observable>No</Observable>
+    <Response>
+      <Identifier>Ok</Identifier>
+      <DisplayName>Ok</DisplayName>
+      <Description>True when the simulator accepted the action (ActionResult.ok).</Description>
+      <DataType><Basic>Boolean</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>Step</Identifier>
+      <DisplayName>Step</DisplayName>
+      <Description>Simulator step index the action was recorded at.</Description>
+      <DataType><Basic>Integer</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>Done</Identifier>
+      <DisplayName>Done</DisplayName>
+      <Description>True when the episode is closed (ActionResult.done).</Description>
+      <DataType><Basic>Boolean</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>BudgetRemaining</Identifier>
+      <DisplayName>Budget Remaining</DisplayName>
+      <Description>Experiment budget left after the action.</Description>
+      <DataType><Basic>Real</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>ErrorText</Identifier>
+      <DisplayName>Error Text</DisplayName>
+      <Description>Refusal text from the simulator; empty when the action was accepted.</Description>
+      <DataType><Basic>String</Basic></DataType>
+    </Response>
+    <Response>
+      <Identifier>ResultJson</Identifier>
+      <DisplayName>Result Json</DisplayName>
+      <Description>Canonical JSON of the complete ActionResult, the authoritative reply.</Description>
+      <DataType><Basic>String</Basic></DataType>
+    </Response>
+    <DefinedExecutionErrors>
+      <Identifier>SessionNotStarted</Identifier>
+    </DefinedExecutionErrors>
+  </Command>
+  <Property>
+    <Identifier>ColumnPressure</Identifier>
+    <DisplayName>Column Pressure</DisplayName>
+    <Description>Column pressure in bar. Observable: a new value is published after every command.</Description>
+    <Observable>Yes</Observable>
+    <DataType><Basic>Real</Basic></DataType>
+    <DefinedExecutionErrors>
+      <Identifier>SessionNotStarted</Identifier>
+    </DefinedExecutionErrors>
+  </Property>
+  <Property>
+    <Identifier>FlowRate</Identifier>
+    <DisplayName>Flow Rate</DisplayName>
+    <Description>Pump flow in mL/min.</Description>
+    <Observable>No</Observable>
+    <DataType><Basic>Real</Basic></DataType>
+    <DefinedExecutionErrors>
+      <Identifier>SessionNotStarted</Identifier>
+    </DefinedExecutionErrors>
+  </Property>
+  <Property>
+    <Identifier>ColumnTemperature</Identifier>
+    <DisplayName>Column Temperature</DisplayName>
+    <Description>Column temperature in degrees Celsius.</Description>
+    <Observable>No</Observable>
+    <DataType><Basic>Real</Basic></DataType>
+    <DefinedExecutionErrors>
+      <Identifier>SessionNotStarted</Identifier>
+    </DefinedExecutionErrors>
+  </Property>
+  <Property>
+    <Identifier>OrganicFraction</Identifier>
+    <DisplayName>Organic Fraction</DisplayName>
+    <Description>Acetonitrile fraction at the column inlet.</Description>
+    <Observable>No</Observable>
+    <DataType><Basic>Real</Basic></DataType>
+    <DefinedExecutionErrors>
+      <Identifier>SessionNotStarted</Identifier>
+    </DefinedExecutionErrors>
+  </Property>
+  <Property>
+    <Identifier>Equilibrated</Identifier>
+    <DisplayName>Equilibrated</DisplayName>
+    <Description>Whether the column is equilibrated at the method starting composition.</Description>
+    <Observable>No</Observable>
+    <DataType><Basic>Boolean</Basic></DataType>
+    <DefinedExecutionErrors>
+      <Identifier>SessionNotStarted</Identifier>
+    </DefinedExecutionErrors>
+  </Property>
+  <Property>
+    <Identifier>MethodTimeRemaining</Identifier>
+    <DisplayName>Method Time Remaining</DisplayName>
+    <Description>Simulated method time left in minutes.</Description>
+    <Observable>No</Observable>
+    <DataType><Basic>Real</Basic></DataType>
+    <DefinedExecutionErrors>
+      <Identifier>SessionNotStarted</Identifier>
+    </DefinedExecutionErrors>
+  </Property>
+  <Property>
+    <Identifier>SnapshotJson</Identifier>
+    <DisplayName>Snapshot Json</DisplayName>
+    <Description>Canonical JSON of the full simulator state snapshot.</Description>
+    <Observable>No</Observable>
+    <DataType><Basic>String</Basic></DataType>
+    <DefinedExecutionErrors>
+      <Identifier>SessionNotStarted</Identifier>
+    </DefinedExecutionErrors>
+  </Property>
+  <DefinedExecutionError>
+    <Identifier>SessionNotStarted</Identifier>
+    <DisplayName>Session Not Started</DisplayName>
+    <Description>Call StartSession before using commands or properties.</Description>
+  </DefinedExecutionError>
+</Feature>

@@ -67,9 +67,7 @@ def three_cells():
     ]
 
 
-# --------------------------------------------------------------------------------------------------
 # Structural gate: evaluation suites, seeds and faults can never become a cell
-# --------------------------------------------------------------------------------------------------
 
 
 @pytest.mark.parametrize(
@@ -263,9 +261,7 @@ def test_make_cell_is_deterministic_and_stays_in_the_training_namespace():
             assert 1_000_000 <= first.seed < 10_000_000
 
 
-# --------------------------------------------------------------------------------------------------
 # Holdout manifest gate, attestation and CLI, on synthetic manifests
-# --------------------------------------------------------------------------------------------------
 
 
 def entry(suite, seed, case_id=None):
@@ -690,7 +686,9 @@ def test_select_refuses_stored_episodes_that_are_not_for_planned_cells(
     other_difficulty = "easy" if first["difficulty"] != "easy" else "adversarial"
     stored = {
         "unplanned-cell": (
-            cell("hplc", 9_555_555).id, cell("hplc", 9_555_555).as_dict(), "planned"
+            cell("hplc", 9_555_555).id,
+            cell("hplc", 9_555_555).as_dict(),
+            "planned",
         ),
         "eval-range-seed": ("hplc-10000001", {**first, "seed": 10_000_001}, "outside the training"),
         "cstr": ("cstr-9000000", {**first, "suite": "cstr"}, "evaluation-only"),
@@ -709,9 +707,7 @@ def test_select_refuses_stored_episodes_that_are_not_for_planned_cells(
         assert not (run / "train.jsonl").exists() and not (run / "rows.jsonl").exists()
 
 
-# --------------------------------------------------------------------------------------------------
 # Keep filter
-# --------------------------------------------------------------------------------------------------
 
 
 def outcome(score, *, violations=0, submitted=True, recovered=False, format_error=None):
@@ -855,9 +851,7 @@ def test_screencheck_records_are_kept_by_the_same_rule_as_text_ones(
     assert decision == (kept, reasons)
 
 
-# --------------------------------------------------------------------------------------------------
 # Best-per-cell selection and the dedupe cap
-# --------------------------------------------------------------------------------------------------
 
 
 def cand(cell_id, score, *, turns=4, row="r", signature="s"):
@@ -941,9 +935,7 @@ def test_select_best_rejects_non_positive_limits(arguments):
         sample.select_best([cand("a", 0.9)], **arguments)
 
 
-# --------------------------------------------------------------------------------------------------
 # Trainer rows and the assembled dataset
-# --------------------------------------------------------------------------------------------------
 
 
 def declaration(name):
@@ -1064,7 +1056,10 @@ def test_build_dataset_filters_selects_and_annotates():
         cell("hplc", 9_000_004),
     )
     heuristics = {
-        a.id: heuristic(0.6), b.id: heuristic(0.6), c.id: heuristic(0.5), d.id: heuristic(0.3)
+        a.id: heuristic(0.6),
+        b.id: heuristic(0.6),
+        c.id: heuristic(0.5),
+        d.id: heuristic(0.3),
     }
     bad_shape = stored(d, 0.8, value=8)
     bad_shape["messages"][2]["content"] = "I will set the value"

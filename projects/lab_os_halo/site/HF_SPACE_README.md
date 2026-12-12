@@ -16,6 +16,8 @@ All instruments, data and replays are simulated. No real hardware was used.
 
 White Circle Halo Competition, `ft-gemma` track. Team lead: @aktanazat
 
+The [submission site](https://labos-halo-lab-os.static.hf.space/) is built from the Vite project in [`web/`](web/). From that directory, run `npm ci` and `npm run build`. The legacy benchmark page remains at [`index.html`](index.html).
+
 ## Nominee and evaluation status
 
 prod-unioni-lr4e6-b23b4596aa-u10 is the ft-gemma nominee, the u10 save of an RLPush union-I run (updates 1 to 10 of a 50-update plan at learning rate 4e-6) continued from the previous nominee prod-a3ba75011e82-u50, which stays on record as its predecessor (`google/gemma-4-26B-A4B-it` at `4d7ae4984b7db7de8f8457170b3f1a419ee76d52`). It uses simulated instrument tools to read state, check limits, act and verify readbacks. The adapter archive has SHA-256 `56e8ad151405e3ddf56fe5b98a8cbb523ecd25e0b8ec25c0eb15075904e221a9`.

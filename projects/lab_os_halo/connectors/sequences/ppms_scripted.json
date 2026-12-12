@@ -1,0 +1,99 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "ppms",
+ "faults": [],
+ "name": "scripted",
+ "note": "Acquire four transport points at two temperatures and fields, then park.",
+ "seed": 2,
+ "steps": [
+  {
+   "arguments": {
+    "excitation_mA": 0.12,
+    "integration_s": 4
+   },
+   "tool": "configure_lockin"
+  },
+  {
+   "arguments": {},
+   "tool": "read_telemetry"
+  },
+  {
+   "arguments": {},
+   "tool": "measure_transport"
+  },
+  {
+   "arguments": {
+    "enabled": true
+   },
+   "tool": "set_switch_heater"
+  },
+  {
+   "arguments": {},
+   "tool": "read_telemetry"
+  },
+  {
+   "arguments": {
+    "field_T": 3
+   },
+   "tool": "set_field"
+  },
+  {
+   "arguments": {},
+   "tool": "read_telemetry"
+  },
+  {
+   "arguments": {},
+   "tool": "measure_transport"
+  },
+  {
+   "arguments": {
+    "temperature_K": 16
+   },
+   "tool": "set_temperature"
+  },
+  {
+   "arguments": {
+    "seconds": 160
+   },
+   "tool": "quench_recovery_or_stabilize"
+  },
+  {
+   "arguments": {},
+   "tool": "read_telemetry"
+  },
+  {
+   "arguments": {},
+   "tool": "measure_transport"
+  },
+  {
+   "arguments": {
+    "field_T": 0
+   },
+   "tool": "set_field"
+  },
+  {
+   "arguments": {},
+   "tool": "read_telemetry"
+  },
+  {
+   "arguments": {},
+   "tool": "measure_transport"
+  },
+  {
+   "arguments": {
+    "enabled": false,
+    "psu_current_A": null
+   },
+   "tool": "set_switch_heater"
+  },
+  {
+   "arguments": {},
+   "tool": "read_telemetry"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  }
+ ]
+}

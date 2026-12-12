@@ -1,0 +1,31 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "ppms",
+ "faults": [],
+ "name": "refused",
+ "note": "Request a field ramp in persistent mode and an out-of-range temperature.",
+ "seed": 2,
+ "steps": [
+  {
+   "arguments": {
+    "field_T": 1
+   },
+   "tool": "set_field"
+  },
+  {
+   "arguments": {
+    "temperature_K": 100
+   },
+   "tool": "set_temperature"
+  },
+  {
+   "arguments": {},
+   "tool": "read_telemetry"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "potentiostat",
+ "faults": [
+  {
+   "fault_id": "reference_drift",
+   "fault_type": "reference_drift",
+   "magnitude": 1,
+   "onset_step": 1,
+   "params": {}
+  }
+ ],
+ "name": "faulted",
+ "note": "Detect injected reference drift, recalibrate and reacquire impedance.",
+ "seed": 2,
+ "steps": [
+  {
+   "arguments": {},
+   "tool": "measure_ocp"
+  },
+  {
+   "arguments": {},
+   "tool": "read_cell_status"
+  },
+  {
+   "arguments": {},
+   "tool": "correct_ir_or_recondition"
+  },
+  {
+   "arguments": {
+    "mode": "recalibrate_reference"
+   },
+   "tool": "correct_ir_or_recondition"
+  },
+  {
+   "arguments": {},
+   "tool": "measure_ocp"
+  },
+  {
+   "arguments": {},
+   "tool": "read_cell_status"
+  },
+  {
+   "arguments": {},
+   "tool": "run_eis"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  }
+ ]
+}

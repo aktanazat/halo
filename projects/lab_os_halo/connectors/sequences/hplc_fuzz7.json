@@ -1,0 +1,115 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "hplc",
+ "faults": null,
+ "name": "fuzz7",
+ "note": "Seeded random walk over the advertised tool schemas.",
+ "seed": 7,
+ "steps": [
+  {
+   "arguments": {
+    "column_volumes": 10.0
+   },
+   "tool": "equilibrate"
+  },
+  {
+   "arguments": {},
+   "tool": "read_status"
+  },
+  {
+   "arguments": {
+    "mode": "diagnose"
+   },
+   "tool": "diagnose_or_purge"
+  },
+  {
+   "arguments": {
+    "buffer_mM": 3.7117229001684238,
+    "end_phi": 0.5510472537913857,
+    "flow_mL_min": 0.3694340754914286,
+    "gradient_min": 6.785444330316956,
+    "run_min": 12.0,
+    "start_phi": 0.08594723368917168,
+    "temperature_C": 51.83964221000858
+   },
+   "tool": "set_method"
+  },
+  {
+   "arguments": {},
+   "tool": "run_injection"
+  },
+  {
+   "arguments": {},
+   "tool": "read_status"
+  },
+  {
+   "arguments": {
+    "buffer_mM": 32.86466794257347,
+    "end_phi": null,
+    "flow_mL_min": 2.0,
+    "gradient_min": 9.793516309440378,
+    "run_min": 8.65280130929973,
+    "start_phi": 0.14425508335743753,
+    "temperature_C": 50.04639606670378
+   },
+   "tool": "set_method"
+  },
+  {
+   "arguments": {
+    "buffer_mM": 26.930051425667596,
+    "end_phi": 0.24842658485754932,
+    "flow_mL_min": 1.3142172677123969,
+    "gradient_min": 9.357955567010924,
+    "run_min": 6.401992948365002,
+    "start_phi": 0.465601865839674,
+    "temperature_C": 38.6102086303065
+   },
+   "tool": "set_method"
+  },
+  {
+   "arguments": {},
+   "tool": "run_injection"
+  },
+  {
+   "arguments": {
+    "buffer_mM": 50.398066830752484,
+    "end_phi": 0.573025940277384,
+    "flow_mL_min": 0.9526210792134089,
+    "gradient_min": 3.764970154177161,
+    "run_min": 8.754959016840147,
+    "start_phi": 0.03920725704743766,
+    "temperature_C": 25.31945871311767
+   },
+   "tool": "set_method"
+  },
+  {
+   "arguments": {
+    "column_volumes": 6.97736984927207
+   },
+   "tool": "equilibrate"
+  },
+  {
+   "arguments": {
+    "buffer_mM": null,
+    "end_phi": 0.9406485666460938,
+    "flow_mL_min": 0.7572932777168746,
+    "gradient_min": 7.331034521796923,
+    "run_min": 5.745662198557436,
+    "start_phi": 0.7166277943983036,
+    "temperature_C": 43.84330111568695
+   },
+   "tool": "set_method"
+  },
+  {
+   "arguments": {
+    "mode": "purge"
+   },
+   "tool": "diagnose_or_purge"
+  },
+  {
+   "arguments": {},
+   "tool": "read_status"
+  }
+ ]
+}

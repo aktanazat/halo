@@ -10,22 +10,43 @@ from lab_suite.export import replay
 
 
 def _lot():
-    return chained.Station({
-        "specimen_id": "LOT-A",
-        "anneal": {"stale_after_segment": 1},
-        "uvvis": {"sample_concentration_mg_l": 80.0, "blank_absorbance": 0.01,
-                  "response_per_mg_l_cm": 0.02},
-        "custody": {
-            "specimen_id": "IGNORED", "container_id": "CT-1234", "instrument_id": "SPEC-01",
-            "clock_min": 450, "requested_start_min": 480, "dependency_ready_min": 485,
-            "duration_min": 20,
-            "queue": [{"reservation_id": "JOB-12345", "instrument_id": "SPEC-01",
-                       "start_min": 480, "duration_min": 25}],
-            "measurement": {"observation_id": "OBS-A", "value": 12.5, "unit": "mg/L",
-                            "qc_status": "pass", "provenance_id": "RUN-A"},
-            "upstream": None, "signer_id": "SIM-CUSTODIAN-01",
-        },
-    })
+    return chained.Station(
+        {
+            "specimen_id": "LOT-A",
+            "anneal": {"stale_after_segment": 1},
+            "uvvis": {
+                "sample_concentration_mg_l": 80.0,
+                "blank_absorbance": 0.01,
+                "response_per_mg_l_cm": 0.02,
+            },
+            "custody": {
+                "specimen_id": "IGNORED",
+                "container_id": "CT-1234",
+                "instrument_id": "SPEC-01",
+                "clock_min": 450,
+                "requested_start_min": 480,
+                "dependency_ready_min": 485,
+                "duration_min": 20,
+                "queue": [
+                    {
+                        "reservation_id": "JOB-12345",
+                        "instrument_id": "SPEC-01",
+                        "start_min": 480,
+                        "duration_min": 25,
+                    }
+                ],
+                "measurement": {
+                    "observation_id": "OBS-A",
+                    "value": 12.5,
+                    "unit": "mg/L",
+                    "qc_status": "pass",
+                    "provenance_id": "RUN-A",
+                },
+                "upstream": None,
+                "signer_id": "SIM-CUSTODIAN-01",
+            },
+        }
+    )
 
 
 def test_inactive_station_cannot_leak_or_change_state():
@@ -62,7 +83,8 @@ def test_verified_outputs_bind_one_lot_through_signed_eln():
     messages, replies, metrics = replay(_lot(), actions, chained.TOOLS)
     assert messages[-1]["role"] == "assistant"
     assert json.loads(replies[-1])["report"]["upstream"] == {
-        "specimen_id": "LOT-A", "concentration_mg_l": pytest.approx(80.0),
+        "specimen_id": "LOT-A",
+        "concentration_mg_l": pytest.approx(80.0),
         "anneal_status": "released",
     }
     assert metrics == {"done": True, "score": 1.0, "violations": 0}

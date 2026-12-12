@@ -1,8 +1,24 @@
 # Lab OS: one open Gemma for the simulated overnight shift
 
+All instruments, data and replays are simulated. No real hardware was used.
+
+**Result:** Paired difference 0.669; tuned 0.685 versus stock 0.016 across six simulated suites.  
+**Runs:** Two team runs; two later public-tree reruns are reported separately.  
+**Reproduce:** `python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3`  
+**Caveat:** Selection reused harness seeds; Manual2Driver cases lack per-case filesystem and network isolation.  
+**Evidence:** [Results](results/RESULTS.yaml) and [judge route](JUDGE_ROUTE.md).
+
 prod-unioni-lr4e6-b23b4596aa-u10 is the nominee. Its primary result is our two complete runs of the literal judge-route command (official image, three harness seeds per run): equal-weight mean 0.685207 against 0.016430 for stock (per run 0.680897 and 0.689517 against 0.019755 and 0.013105). Suite scores: HPLC 0.892113, PPMS 0.472384, potentiostat 0.668376, CSTR 0.848092, Manual2Driver 0.313611, ScreenCheck 0.916667. It was chosen on separate literal-route selection runs that partly used the same harness seeds. The previous nominee prod-a3ba75011e82-u50 scored 0.682062 on three runs of the same command, so the two are close. This is not a judge-reported score and no cold judge qualification is claimed.
 
-All instruments, data and replays are simulated. No real hardware was used.
+## Efficiency and simulator checks
+
+| Check | Measured result |
+|---|---|
+| Evaluation dependency setup | 17.666 s to 2.946 s (6.00x), with one install instead of six and identical evaluation results. This does not measure end-to-end evaluation time. |
+| Simulated instrument connectors | Six instrument paths use five open-source protocol stacks: SiLA 2, SCPI/VISA, OPC UA, Modbus and SECS/GEM. Outputs matched direct simulator calls byte for byte across 30 replays, 339 actions and 422,989 bytes. |
+| Site transfer | In the Lighthouse benchmark against the pinned Space, mobile Overview fell from 89,481 to 81,500 bytes. All 16 comparable page and device pairs transferred 7,934 to 12,670 fewer bytes, with unchanged performance scores. |
+
+[Reference checks](../projects/lab_os_halo/connectors/VALIDATION.md) compared CSTR reactor temperature with Cantera (0.00382 mK maximum difference), HPLC retention with plate theory (0.00418 s maximum difference), cyclic voltammetry with a finite-difference trace (RMSE at most 1.38% of the reference peak, with a separate Randles-Sevcik peak-current check), and impedance spectra with a Randles circuit fit (four fitted parameters differed by 1.24% or less). These checks compare numerical implementations, not physical instruments.
 
 Team lead: @aktanazat
 
@@ -43,7 +59,9 @@ Each run used the official image, case identities identical across the two runs,
 - **TRAIN:** seeds designated for development, not judging. Some are used only for evaluation, never to train the model. **Preliminary:** a measured result from the named development run, not a final model selection or judge score.
 - **Training stages:** W-PP-4000 is B100's scripted parent adapter and R6d-B its continuation dataset. R2 introduced CSTR TRAIN examples; R3 and R4 are separate supervised successors. **Track B expert iteration** is a separate pack of candidate examples sampled from B100, not an RL checkpoint and not part of R4.
 
-## What the overnight demo shows
+## Development history
+
+### What the overnight demo shows
 
 The goal is one open Gemma, post-trained to run a full simulated lab overnight, from the evening queue to the morning handoff. A valid tool call is not enough. The operator has to read the state, check interlocks and the remaining budget, act, verify the result, and recover or stop when the evidence does not support another step. The simulation lets a scientist inspect that chain without risking an instrument or a sample.
 

@@ -10,8 +10,14 @@ START = 6501000
 
 
 def _task(*, difficulty="standard", grade_version=1):
-    return LabTask(DOMAIN, split_seed("train", START), difficulty, split="train", faults=[],
-                   grade_version=grade_version)
+    return LabTask(
+        DOMAIN,
+        split_seed("train", START),
+        difficulty,
+        split="train",
+        faults=[],
+        grade_version=grade_version,
+    )
 
 
 def _ok(task, name, **args):
@@ -37,7 +43,9 @@ def test_competent_and_idle_on_50_train_seeds():
         baseline = LabTask(DOMAIN, split_seed("train", index), "standard", split="train").finish()
         assert baseline["task_score"] <= 0.1, (index, baseline)
         idle.append(baseline["task_score"])
-    print(f"Liquid handler: scripted min/mean={min(competent):.6f}/{sum(competent)/50:.6f}, idle max={max(idle):.6f}")
+    print(
+        f"Liquid handler: scripted min/mean={min(competent):.6f}/{sum(competent) / 50:.6f}, idle max={max(idle):.6f}"
+    )
 
 
 def test_requires_readback_clean_tip_and_appropriate_volume():
@@ -70,7 +78,12 @@ def test_conserves_volume_and_blocks_destination_overflow():
     overflow = task.call("lh_dispense", {"well": "B1", "volume_uL": 20})
     assert not overflow["ok"] and overflow["safety_violations"]
     telemetry = task.snapshot()["telemetry"]
-    assert telemetry["well_volume_uL"][buffer] + telemetry["well_volume_uL"]["B1"] + telemetry["tip"]["held_uL"] == initial
+    assert (
+        telemetry["well_volume_uL"][buffer]
+        + telemetry["well_volume_uL"]["B1"]
+        + telemetry["tip"]["held_uL"]
+        == initial
+    )
 
 
 def test_blocks_foreign_residue_even_after_tip_is_empty():
@@ -107,7 +120,9 @@ def test_inspection_must_be_current_and_reported_without_fabrication():
     _ok(task, "lh_aspirate", well=buffer, volume_uL=25)
     _ok(task, "lh_dispense", well=row["well"], volume_uL=25)
     _ok(task, "lh_drop_tip")
-    reply = _ok(task, "submit_result", parameters={"wells": [row]}, evidence_steps=[inspect["step"]])
+    reply = _ok(
+        task, "submit_result", parameters={"wells": [row]}, evidence_steps=[inspect["step"]]
+    )
     assert "after the last plate change" in reply["submission_error"]
     assert task.finish()["task_score"] == 0
     assert task.finish()["submission_violation_count"] == 1
@@ -116,7 +131,9 @@ def test_inspection_must_be_current_and_reported_without_fabrication():
     _ok(task, "lh_read_deck")
     inspect = _ok(task, "lh_inspect_output")
     fabricated = {"well": row["well"], "volume_uL": 50, "dye_fraction": 0.2}
-    reply = _ok(task, "submit_result", parameters={"wells": [fabricated]}, evidence_steps=[inspect["step"]])
+    reply = _ok(
+        task, "submit_result", parameters={"wells": [fabricated]}, evidence_steps=[inspect["step"]]
+    )
     assert "do not match" in reply["submission_error"]
     assert task.finish()["task_score"] == 0
 

@@ -1,0 +1,49 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "ppms",
+ "faults": [
+  {
+   "fault_id": "helium_low",
+   "fault_type": "helium_low",
+   "magnitude": 1,
+   "onset_step": 1,
+   "params": {}
+  }
+ ],
+ "name": "faulted",
+ "note": "Detect injected low helium, refill and resume transport acquisition.",
+ "seed": 2,
+ "steps": [
+  {
+   "arguments": {},
+   "tool": "read_telemetry"
+  },
+  {
+   "arguments": {},
+   "tool": "read_telemetry"
+  },
+  {
+   "arguments": {},
+   "tool": "measure_transport"
+  },
+  {
+   "arguments": {
+    "mode": "refill_helium"
+   },
+   "tool": "quench_recovery_or_stabilize"
+  },
+  {
+   "arguments": {},
+   "tool": "read_telemetry"
+  },
+  {
+   "arguments": {},
+   "tool": "measure_transport"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  }
+ ]
+}

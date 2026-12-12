@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Method | Lab OS</title>
+<meta name="description" content="How the Lab OS adapter was built: simulated data, audit, training, judge-route selection runs and two judge-route command runs.">
+<meta name="robots" content="noindex">
+
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#07080A">
+<link rel="canonical" href="https://labos-halo-lab-os.static.hf.space/method.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lab OS">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Method | Lab OS">
+<meta property="og:description" content="How the Lab OS adapter was built: simulated data, audit, training, judge-route selection runs and two judge-route command runs.">
+<meta property="og:url" content="https://labos-halo-lab-os.static.hf.space/method.html">
+<meta property="og:image" content="https://labos-halo-lab-os.static.hf.space/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lab OS wordmark. All instruments, data and replays are simulated. No real hardware was used.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Method | Lab OS">
+<meta name="twitter:description" content="How the Lab OS adapter was built: simulated data, audit, training, judge-route selection runs and two judge-route command runs.">
+<meta name="twitter:image" content="https://labos-halo-lab-os.static.hf.space/og.jpg">
+<meta name="twitter:image:alt" content="Lab OS wordmark. All instruments, data and replays are simulated. No real hardware was used.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2307080A%22%2F%3E%3Cg%20transform%3D%22translate%2812%2012%29%20scale%28.4167%29%22%3E%3Cpath%20fill%3D%22%23ECEAE4%22%20fill-rule%3D%22evenodd%22%20d%3D%22M48%205a43%2043%200%201%200%200%2086%2043%2043%200%200%200%200-86Zm0%208a35%2035%200%201%201%200%2070%2035%2035%200%200%201%200-70ZM65%2048a17%2017%200%201%200-34%200%2017%2017%200%200%200%2034%200Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" type="image/svg+xml">
+<link rel="preload" href="/src/fonts/InterTight-Regular-Core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/src/fonts/InterTight-SemiBold-Core.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('lo-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.setAttribute('data-theme',t);d.className=d.className.replace('no-js','js');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)d.className+=' rm';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#F2F0E9':'#07080A')})();</script>
+</head>
+<body data-page="method">
+<span class="sr" id="lo-announce" role="status" aria-live="polite"></span>
+<a class="skip" href="#main">Skip to content</a>
+<div class="scroll-line" aria-hidden="true"><i></i></div>
+<header class="nav"><div class="nav-in">
+<a class="brand pill" href="./index.html"><svg viewBox="0 0 96 96" aria-hidden="true"><path fill-rule="evenodd" d="M48 5a43 43 0 1 0 0 86 43 43 0 0 0 0-86Zm0 8a35 35 0 1 1 0 70 35 35 0 0 1 0-70ZM65 48a17 17 0 1 0-34 0 17 17 0 0 0 34 0Z"/></svg><span>Lab OS</span><small>Halo ft-gemma</small></a>
+<nav class="nav-links pill" aria-label="Primary"><ul><li><a href="./index.html">Overview</a></li><li><a href="./method.html" aria-current="page">Method</a></li><li><a href="./results.html">Results</a></li><li><a href="./demos.html">Demos</a></li><li><a href="./live.html">Live</a></li><li><a href="./writeup.html">Writeup</a></li><li><a href="./m2d.html">Manual2Driver</a></li><li><a href="./reproduce.html">Reproduce</a></li><li><a href="./team.html">Team</a></li></ul></nav>
+<div class="tools">
+<button class="icon-btn pill theme-btn" type="button" aria-label="Switch to light theme"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></g><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+<button class="icon-btn pill menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-panel"><i></i><i></i></button>
+</div>
+</div></header>
+<nav class="menu-panel" id="menu-panel" aria-label="Menu" inert><ol><li><a href="./index.html" style="--i:0"><span>Overview</span><small>01</small></a></li><li><a href="./method.html" style="--i:1" aria-current="page"><span>Method</span><small>02</small></a></li><li><a href="./results.html" style="--i:2"><span>Results</span><small>03</small></a></li><li><a href="./demos.html" style="--i:3"><span>Demos</span><small>04</small></a></li><li><a href="./live.html" style="--i:4"><span>Live</span><small>05</small></a></li><li><a href="./writeup.html" style="--i:5"><span>Writeup</span><small>06</small></a></li><li><a href="./m2d.html" style="--i:6"><span>Manual2Driver</span><small>07</small></a></li><li><a href="./reproduce.html" style="--i:7"><span>Reproduce</span><small>08</small></a></li><li><a href="./team.html" style="--i:8"><span>Team</span><small>09</small></a></li></ol></nav>
+<main id="main">
+<header class="hero">
+  <div class="hero-copy">
+    <p class="kicker" data-r>Method</p>
+    <h1 class="page-h" data-r>From simulated data to evaluation.</h1>
+    <p class="page-lede" data-r>Training, internal screening and the judge route are distinct steps with distinct limits. This page keeps them apart.</p>
+  </div>
+</header>
+<section class="res" id="flow"><div class="res-copy"><p class="res-index">01 / 03</p><h2>The pipeline</h2><p class="res-line">Simulated data, training, selection runs and the judge-route command.</p></div><div class="res-stage"><dl class="spec">
+<div><dt>Nominee</dt><dd>u10 save of an RLPush union-I run<small>Updates 1 to 10 of a 50-update plan at learning rate 4e-6, continued from the previous nominee adapter.</small></dd></div>
+<div><dt>Training mix</dt><dd>602 distinct rows in 700 slots<small>345 new Potentiostat and PPMS rows from deterministic-solver chunks and 257 replay rows from the earlier 507-row repair bundle. The rows, simulated instrument traces, are public as <a class="text-link" href="https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f">labos-halo/lab-os-train</a>.</small></dd></div>
+<div><dt>Selection</dt><dd>Judge route, harness seeds 0 to 8<small>12 episodes per suite per seed set. Selection only.</small></dd></div>
+<div><dt>Headline</dt><dd>0.685207<small>Mean of two team-run judge-route command runs over three seeds each. Not an official judge score.</small></dd></div>
+</dl><div class="res-prose"><p>Saves of the training runs were ranked on the judge route over distinct harness seeds 0 to 8, with 12 episodes per suite per seed set. The nominee scored a paired tuned-minus-stock difference of 0.6434 on those selection runs against 0.6388 for the previous nominee, a gap of +0.0046. No standard error was computed. The gap was +0.026, -0.026 and +0.014 over the three seed blocks, so it is small and not stable across blocks. The nominee was picked from many saves scored on the same seeds, so its selection score is optimistic by an amount we cannot size. Seeds 0 to 2 are also the judge seeds, so part of the selection overlaps the scored seeds.</p></div><figure class="res-desk gaps" data-r><figcaption class="res-bar"><span>Selection gap by seed block</span><span>nominee minus previous nominee, paired difference</span></figcaption><ol>
+<li class="gap-row" style="--g:.026;--i:0"><span class="gap-nm">Block 1</span><span class="gap-tr" aria-hidden="true"><i></i></span><b>+0.026</b></li>
+<li class="gap-row neg" style="--g:.026;--i:1"><span class="gap-nm">Block 2</span><span class="gap-tr" aria-hidden="true"><i></i></span><b>-0.026</b></li>
+<li class="gap-row" style="--g:.014;--i:2"><span class="gap-nm">Block 3</span><span class="gap-tr" aria-hidden="true"><i></i></span><b>+0.014</b></li>
+<li class="gap-row gap-all" style="--g:.0046;--i:3"><span class="gap-nm">All seeds</span><span class="gap-tr" aria-hidden="true"><i></i></span><b>+0.0046</b></li>
+</ol><p class="res-foot">Selection runs only, harness seeds 0 to 8 in three blocks, axis from -0.03 to +0.03. 0.6434 for the nominee against 0.6388 for the previous nominee. No standard error was computed; a gap that flips sign between blocks is not a stable ranking.</p></figure><div class="res-prose"><p>The judge-route command is not an official judge score. The internal harness screen is a separate, secondary measurement used for earlier nominees. How the nominee compares with its parent on the scored runs is on the <a class="text-link" href="./results.html#fresh">results page</a>.</p></div></div></section>
+<section class="res" id="audit"><div class="res-copy"><p class="res-index">02 / 03</p><h2>Train and evaluation overlap</h2><p class="res-line">Disclosed, not rebuilt. What the audit checked, and what it did not.</p></div><div class="res-stage"><dl class="spec">
+<div><dt>Audited</dt><dd>602 training rows, 648 evaluation items<small>The union-I mix against regenerated evaluation items for harness seeds 0 to 8.</small></dd></div>
+<div><dt>Masked 13-gram hits</dt><dd>0</dd></div>
+<div><dt>Seed matches</dt><dd>0</dd></div>
+<div><dt>Hidden-parameter matches</dt><dd>0</dd></div>
+<div><dt>Not covered</dt><dd>257 replay rows, rendering proof<small>Neither was replayed or executed. Authorship of the 345 new rows rests on the producer's claim.</small></dd></div>
+</dl><div class="res-prose"><p>The 602 training rows of the union-I mix were audited against 648 regenerated evaluation items for harness seeds 0 to 8: 0 masked 13-gram hits, 0 seed matches and 0 hidden-parameter matches. The 345 new rows were replayed on the pinned simulator and matched. The check is structural. It did not replay the 257 replay rows, it did not execute the rendering proof, and the authorship of the new rows rests on the producer's claim that a deterministic solver wrote them. Potentiostat seeds in one band are also used by unselected earlier-drop rows under different item ids.</p><p>Separately, a lineage audit covers the shared training trunk behind the parent: a masked 13-gram scan against the 72 evaluation items, forbidden seed bands, seed-tuple matches and exact text matches. In the audited stages, 0 training rows equal an item-specific evaluation prompt. For HPLC, CSTR, PPMS, potentiostat and Manual2Driver the evaluation prompt is a seed-independent template, so equal text there is the shared template and is counted separately. The masked scan left residual hits that share 34 distinct 13-grams with ScreenCheck evaluation items; we classify them as generator template phrases by a statistical test, not a seed proof.</p><p>Seedless replay and teacher rows in the inherited lineage cannot be tuple-checked and remain unresolved. The lineage audit covers the shared trunk only; the full lineage is not covered. An earlier row-level audit of 1,101 rows left four unresolved rows, two potentiostat and two HPLC; a match is not demonstrated and overlap is assumed for decisions.</p><p>Replay-based separations assume recorded trajectories reflect the same deterministic simulator version and initial conditions; this was not independently established for all synthetic rows.</p></div></div></section>
+<section class="res" id="kinds"><div class="res-copy"><p class="res-index">03 / 03</p><h2>Keep the routes apart</h2><p class="res-line">Two ways to score a model. Only one of them is the headline.</p></div><div class="res-stage"><div class="duo"><div><h3>Judge-route command</h3><p>The submitted command on three seeds, run by the team. The headline figure and the selection runs use this route; it is not an official judge score.</p></div><div><h3>Internal harness screen</h3><p>A team-built screen on simulated cases used for earlier candidate selection. The judge route includes a held-out Manual2Driver family. Secondary evidence only; the current nominee has no internal n=5 run.</p></div></div></div></section>
+<section class="finale" aria-label="Next page">
+<p class="kicker" data-r>Next</p>
+<p class="finale-line" data-r>Now the numbers.</p>
+<a class="finale-next" data-r href="./results.html"><span>Results</span><span aria-hidden="true">&rarr;</span></a>
+</section>
+</main>
+<footer class="site-foot">
+<p class="sim">All instruments, data and replays are simulated. No real hardware was used.</p>
+<p class="fine">Submission repository: <a href="https://github.com/aktanazat/halo/tree/lab-os-ft-gemma">aktanazat/halo, branch lab-os-ft-gemma</a>.</p>
+<nav aria-label="Footer"><ul><li><a href="./index.html">Overview</a></li><li><a href="./method.html">Method</a></li><li><a href="./results.html">Results</a></li><li><a href="./demos.html">Demos</a></li><li><a href="./live.html">Live</a></li><li><a href="./writeup.html">Writeup</a></li><li><a href="./m2d.html">Manual2Driver</a></li><li><a href="./reproduce.html">Reproduce</a></li><li><a href="./team.html">Team</a></li></ul></nav>
+<p class="fine">Built on the open <a href="https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52">google/gemma-4-26B-A4B-it</a> model (licence: Apache-2.0), scored with the <a href="https://github.com/whitecircle/halo">White Circle Halo</a> harness. Live data: <a href="https://huggingface.co/datasets/labos-halo/lab-os-live">labos-halo/lab-os-live</a>. Every score here is team-run on simulated suites, not an official judge score.</p>
+</footer>
+<script type="module" src="/src/entries/method.js"></script>
+</body>
+</html>

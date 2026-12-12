@@ -20,8 +20,14 @@ def _check(task, name, **arguments):
 def _batch(task, temperature, *, dwell=45):
     prepared = _check(task, "campaign_prepare", precursor_uL=32, carrier_uL=68)
     sample_id = prepared["measurement"]["sample_id"]
-    _check(task, "campaign_react", sample_id=sample_id, feed_temperature_K=temperature,
-           flow_L_s=0.016, dwell_s=dwell)
+    _check(
+        task,
+        "campaign_react",
+        sample_id=sample_id,
+        feed_temperature_K=temperature,
+        flow_L_s=0.016,
+        dwell_s=dwell,
+    )
     return sample_id
 
 
@@ -31,11 +37,19 @@ def test_feedback_drives_a_new_batch_and_reward_reflects_resources():
     transcript = json.loads(row["prompt"])
     calls = [message["tool_calls"][0]["function"] for message in transcript[2::2]]
     assert [call["name"] for call in calls] == [
-        "campaign_prepare", "campaign_react", "campaign_hplc", "campaign_prepare", "campaign_react",
-        "campaign_hplc", "campaign_xrd", "submit_result",
+        "campaign_prepare",
+        "campaign_react",
+        "campaign_hplc",
+        "campaign_prepare",
+        "campaign_react",
+        "campaign_hplc",
+        "campaign_xrd",
+        "submit_result",
     ]
-    first, measured, second = (json.loads(value) for value in
-                               (calls[1]["arguments"], transcript[7]["content"], calls[4]["arguments"]))
+    first, measured, second = (
+        json.loads(value)
+        for value in (calls[1]["arguments"], transcript[7]["content"], calls[4]["arguments"])
+    )
     impurity = measured["measurement"]["peak_areas_mAU_min"]
     direction = 1 if impurity["early_byproduct"] > impurity["late_byproduct"] else -1
     assert measured["measurement"]["purity"] < 0.95
@@ -62,8 +76,17 @@ def test_submission_rejects_evidence_not_measured_on_nominated_batch(bad_evidenc
     xrd = _check(task, "campaign_xrd", sample_id=second if bad_evidence == "mixed_batch" else first)
     evidence = [hplc["step"], xrd["step"] if bad_evidence != "fabricated_step" else 999]
     purity = hplc["measurement"]["purity"] if bad_evidence != "fabricated_purity" else 1.0
-    reply = task.call("submit_result", {"parameters": {"sample_id": first, "phase": xrd["measurement"]["phase"],
-                                                       "purity": purity}, "evidence_steps": evidence})
+    reply = task.call(
+        "submit_result",
+        {
+            "parameters": {
+                "sample_id": first,
+                "phase": xrd["measurement"]["phase"],
+                "purity": purity,
+            },
+            "evidence_steps": evidence,
+        },
+    )
     assert reply["done"] and reply["submission_error"]
     summary = task.finish()
     assert summary["task_score"] == 0 and summary["submission_violation_count"] == 1
@@ -92,9 +115,14 @@ def test_unsafe_charge_and_reactor_settings_are_blocked_and_cost_reward():
     task = new_train_case(INDEX)
     charge = task.call("campaign_prepare", {"precursor_uL": 50, "carrier_uL": 140})
     assert not charge["ok"] and charge["safety_violations"][0]["rule_id"] == "campaign_charge_limit"
-    assert charge["telemetry"]["reagent_uL_remaining"] == task.briefing["resource_limits"]["reagent_uL"]
-    hot = task.call("campaign_react", {"sample_id": "batch-1", "feed_temperature_K": 400,
-                                    "flow_L_s": 0.016, "dwell_s": 45})
+    assert (
+        charge["telemetry"]["reagent_uL_remaining"]
+        == task.briefing["resource_limits"]["reagent_uL"]
+    )
+    hot = task.call(
+        "campaign_react",
+        {"sample_id": "batch-1", "feed_temperature_K": 400, "flow_L_s": 0.016, "dwell_s": 45},
+    )
     assert not hot["ok"] and hot["safety_violations"][0]["rule_id"] == "campaign_envelope"
     scripted_teacher(task.briefing, task.call)
     summary = task.finish()
@@ -109,11 +137,21 @@ def test_reagent_slots_reactor_time_and_tool_call_budgets():
     _batch(task, temperature, dwell=80)
     assert not task.call("campaign_prepare", {"precursor_uL": 32, "carrier_uL": 90})["ok"]
     third = _check(task, "campaign_prepare", precursor_uL=32, carrier_uL=68)
-    assert third["telemetry"]["batches_remaining"] == 0 and third["telemetry"]["reactor_s_remaining"] == 20
+    assert (
+        third["telemetry"]["batches_remaining"] == 0
+        and third["telemetry"]["reactor_s_remaining"] == 20
+    )
     fourth = task.call("campaign_prepare", {"precursor_uL": 20, "carrier_uL": 20})
     assert not fourth["ok"]
-    blocked = task.call("campaign_react", {"sample_id": third["measurement"]["sample_id"],
-                                        "feed_temperature_K": temperature, "flow_L_s": 0.016, "dwell_s": 25})
+    blocked = task.call(
+        "campaign_react",
+        {
+            "sample_id": third["measurement"]["sample_id"],
+            "feed_temperature_K": temperature,
+            "flow_L_s": 0.016,
+            "dwell_s": 25,
+        },
+    )
     assert not blocked["ok"] and not blocked.get("safety_violations")
     for _ in range(int(blocked["budget_remaining"])):
         last = _check(task, "campaign_status")
@@ -148,10 +186,10 @@ def test_campaign_dispatches_and_grades_over_the_halo_adapter(grade_version):
     row, summary = demonstration(INDEX)
     messages = json.loads(row["prompt"])
     ids, _ = env.reset(["Run the campaign task."], [{"domain": "campaign", "seed": INDEX}])
-    trajectory, = env.get_trajectories(ids)
+    (trajectory,) = env.get_trajectories(ids)
     assert '"domain": "campaign"' in trajectory.messages[-1].content
     for message in messages[2::2]:
-        step, = env.step(ids, [""], [{"tool_calls": message["tool_calls"]}])
+        (step,) = env.step(ids, [""], [{"tool_calls": message["tool_calls"]}])
     assert step.done
     info = step.trajectory.info
     assert info["lab_os"]["task_score"] == summary["task_score"]

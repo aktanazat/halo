@@ -1,0 +1,57 @@
+{
+ "label": "Interactive browser port of the Lab OS potentiostat simulator. Simulated, not measured.",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "source": {
+  "path": "projects/lab_os/src/lab_os/envs/potentiostat.py",
+  "git_blob_sha": "2ebc9c2ee4f9ca3958e03c2aa89c8489f95b0abf"
+ },
+ "sliders": [
+  {
+   "key": "rate",
+   "label": "Scan rate",
+   "unit": "V/s",
+   "min": 0.01,
+   "max": 1.0,
+   "init": 0.1
+  },
+  {
+   "key": "k0",
+   "label": "Rate constant k0",
+   "unit": "m/s",
+   "min": 1e-06,
+   "max": 0.01,
+   "init": 0.0003
+  },
+  {
+   "key": "D",
+   "label": "Diffusion coefficient D",
+   "unit": "m2/s",
+   "min": 1e-10,
+   "max": 2e-09,
+   "init": 8e-10
+  },
+  {
+   "key": "Rs",
+   "label": "Uncompensated resistance Rs",
+   "unit": "ohm",
+   "min": 1.0,
+   "max": 2000.0,
+   "init": 50.0
+  }
+ ],
+ "fixed": {
+  "alpha": 0.5,
+  "Cdl": 1e-05,
+  "E0": 0.05,
+  "comp": 0.0,
+  "low": -0.3,
+  "high": 0.45
+ },
+ "parity": {
+  "points": 72,
+  "tolerance": 0.001,
+  "stride": 5,
+  "metric": "difference in each trace point divided by the largest absolute current of the Python trace; peak currents compared the same way",
+  "reference": "sim_potentiostat_reference.json"
+ }
+}

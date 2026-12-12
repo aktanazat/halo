@@ -259,7 +259,10 @@ def test_teacher_uses_documented_default_specimen_id_when_omitted():
     station = Station(scenario)
     actions = teacher(station)
     assert station.done
-    assert "All instruments, data and replays are simulated. No real hardware was used." in station.brief
+    assert (
+        "All instruments, data and replays are simulated. No real hardware was used."
+        in station.brief
+    )
     replay = Station(scenario)
     replies = [replay.act(name, args) for name, args in actions]
     assert replies[-1]["status"] == "released"

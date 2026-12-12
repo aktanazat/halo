@@ -28,6 +28,67 @@ def test_markdown_and_html_links_require_public_target(tmp_path, capsys):
         assert not capsys.readouterr().err
 
 
+def test_vite_links_resolve_from_the_web_root_and_public_alias(tmp_path, capsys):
+    sources = {
+        "site/web/demos.html": '<script src="/src/entry.js"></script>'
+        '<img src="./evidence/plot.svg"><img src="/evidence/plot.svg">',
+        "site/web/src/entry.js": "",
+        "site/web/public/evidence/plot.svg": "<svg/>",
+        "site/legacy.html": '<img src="/evidence/plot.svg">',
+    }
+    for name, text in sources.items():
+        file = tmp_path / name
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(text, encoding="utf-8")
+    demo, entry, plot, legacy = sources
+    assert not check(tmp_path, sources, [demo, entry, plot])
+    assert check(tmp_path, sources, [demo, entry, legacy])
+    errors = capsys.readouterr().err
+    assert f"{demo} -> ./evidence/plot.svg" in errors
+    assert f"{demo} -> /evidence/plot.svg" in errors
+    assert f"{legacy} -> /evidence/plot.svg" in errors
+    assert check(tmp_path, sources, list(sources))
+    assert f"{legacy} -> /evidence/plot.svg" in capsys.readouterr().err
+    (tmp_path / entry).unlink()
+    assert check(tmp_path, sources, [demo, plot])
+    assert f"{demo} -> /src/entry.js" in capsys.readouterr().err
+
+
+def test_readme_directory_links_require_an_exported_directory(tmp_path, capsys):
+    (tmp_path / "public").mkdir()
+    (tmp_path / "public/page.txt").write_text("public", encoding="utf-8")
+    (tmp_path / "private").mkdir()
+    (tmp_path / "private/page.txt").write_text("not selected", encoding="utf-8")
+    readme = tmp_path / "HF_SPACE_README.md"
+    readme.write_text("[open](public/)", encoding="utf-8")
+    paths = [readme.name, "public/page.txt", "private/page.txt"]
+    assert not check(tmp_path, paths, paths[:2])
+    readme.write_text("[missing](missing/) [private](private/)", encoding="utf-8")
+    assert check(tmp_path, paths, paths[:2])
+    errors = capsys.readouterr().err
+    assert f"{readme.name} -> missing/" in errors
+    assert f"{readme.name} -> private/" in errors
+    guide = tmp_path / "guide.md"
+    guide.write_text("[open](public/)", encoding="utf-8")
+    assert check(tmp_path, [guide.name, paths[1]], [guide.name, paths[1]])
+    assert f"{guide.name} -> public/" in capsys.readouterr().err
+
+
+def test_legacy_asset_links_still_require_exact_selected_files(tmp_path, capsys):
+    page = tmp_path / "site/index.html"
+    asset = tmp_path / "site/assets/site.js"
+    asset.parent.mkdir(parents=True)
+    page.write_text('<script src="assets/site.js"></script>', encoding="utf-8")
+    asset.write_text("", encoding="utf-8")
+    paths = ["site/index.html", "site/assets/site.js"]
+    assert not check(tmp_path, paths, paths)
+    assert check(tmp_path, paths, paths[:1])
+    assert "site/index.html -> assets/site.js" in capsys.readouterr().err
+    asset.unlink()
+    assert check(tmp_path, paths, paths)
+    assert "cannot inspect site/assets/site.js" in capsys.readouterr().err
+
+
 def test_allowlist_globs_do_not_cross_directories(tmp_path, capsys):
     direct = tmp_path / "a/direct.py"
     nested = tmp_path / "a/b/c.py"

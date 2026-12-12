@@ -22,14 +22,21 @@ async def _traced_full(self, request, result_generator, request_id, *args, **kwa
         if final is not None:
             names = [tool.function.name for tool in request.tools or ()]
             with open(_TRACE, "a", encoding="utf-8") as out:
-                out.writelines(json.dumps({
-                        "request_id": request_id,
-                        "choice": output.index,
-                        "declared_tools": names,
-                        "finish_reason": output.finish_reason,
-                        "text": output.text,
-                        "token_ids": list(output.token_ids),
-                    }, separators=(",", ":")) + "\n" for output in final.outputs)
+                out.writelines(
+                    json.dumps(
+                        {
+                            "request_id": request_id,
+                            "choice": output.index,
+                            "declared_tools": names,
+                            "finish_reason": output.finish_reason,
+                            "text": output.text,
+                            "token_ids": list(output.token_ids),
+                        },
+                        separators=(",", ":"),
+                    )
+                    + "\n"
+                    for output in final.outputs
+                )
 
     return await _full(self, request, traced_results(), request_id, *args, **kwargs)
 

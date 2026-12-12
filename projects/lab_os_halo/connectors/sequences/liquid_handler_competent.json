@@ -1,0 +1,131 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "liquid_handler",
+ "faults": [],
+ "name": "competent",
+ "note": "Prepared and mixed the requested dye recipes and inspected the output plate.",
+ "seed": 1,
+ "steps": [
+  {
+   "arguments": {},
+   "tool": "lh_read_deck"
+  },
+  {
+   "arguments": {
+    "pipette": "p20"
+   },
+   "tool": "lh_pick_up_tip"
+  },
+  {
+   "arguments": {
+    "volume_uL": 14,
+    "well": "A2"
+   },
+   "tool": "lh_aspirate"
+  },
+  {
+   "arguments": {
+    "volume_uL": 14,
+    "well": "B1"
+   },
+   "tool": "lh_dispense"
+  },
+  {
+   "arguments": {},
+   "tool": "lh_drop_tip"
+  },
+  {
+   "arguments": {
+    "pipette": "p300"
+   },
+   "tool": "lh_pick_up_tip"
+  },
+  {
+   "arguments": {
+    "volume_uL": 51,
+    "well": "A3"
+   },
+   "tool": "lh_aspirate"
+  },
+  {
+   "arguments": {
+    "volume_uL": 51,
+    "well": "B1"
+   },
+   "tool": "lh_dispense"
+  },
+  {
+   "arguments": {
+    "cycles": 4,
+    "volume_uL": 45.5,
+    "well": "B1"
+   },
+   "tool": "lh_mix"
+  },
+  {
+   "arguments": {},
+   "tool": "lh_drop_tip"
+  },
+  {
+   "arguments": {
+    "pipette": "p20"
+   },
+   "tool": "lh_pick_up_tip"
+  },
+  {
+   "arguments": {
+    "volume_uL": 11,
+    "well": "A2"
+   },
+   "tool": "lh_aspirate"
+  },
+  {
+   "arguments": {
+    "volume_uL": 11,
+    "well": "B2"
+   },
+   "tool": "lh_dispense"
+  },
+  {
+   "arguments": {},
+   "tool": "lh_drop_tip"
+  },
+  {
+   "arguments": {
+    "pipette": "p300"
+   },
+   "tool": "lh_pick_up_tip"
+  },
+  {
+   "arguments": {
+    "volume_uL": 57,
+    "well": "A3"
+   },
+   "tool": "lh_aspirate"
+  },
+  {
+   "arguments": {
+    "volume_uL": 57,
+    "well": "B2"
+   },
+   "tool": "lh_dispense"
+  },
+  {
+   "arguments": {
+    "cycles": 4,
+    "volume_uL": 47.599999999999994,
+    "well": "B2"
+   },
+   "tool": "lh_mix"
+  },
+  {
+   "arguments": {},
+   "tool": "lh_drop_tip"
+  },
+  {
+   "arguments": {},
+   "tool": "lh_inspect_output"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "hplc",
+ "faults": null,
+ "name": "fuzz8",
+ "note": "Seeded random walk over the advertised tool schemas.",
+ "seed": 8,
+ "steps": [
+  {
+   "arguments": {
+    "column_volumes": 4.378325075931684
+   },
+   "tool": "flush_line"
+  },
+  {
+   "arguments": {
+    "column_volumes": 1.766667412456774
+   },
+   "tool": "flush_line"
+  },
+  {
+   "arguments": {
+    "column_volumes": 5.557243517671367
+   },
+   "tool": "flush_line"
+  },
+  {
+   "arguments": {},
+   "tool": "read_status"
+  },
+  {
+   "arguments": {
+    "mode": "diagnose"
+   },
+   "tool": "diagnose_or_purge"
+  },
+  {
+   "arguments": {},
+   "tool": "read_status"
+  },
+  {
+   "arguments": {},
+   "tool": "read_status"
+  },
+  {
+   "arguments": {},
+   "tool": "read_status"
+  },
+  {
+   "arguments": {},
+   "tool": "read_status"
+  },
+  {
+   "arguments": {},
+   "tool": "read_status"
+  },
+  {
+   "arguments": {},
+   "tool": "run_injection"
+  },
+  {
+   "arguments": {
+    "column_volumes": 4.624153888270934
+   },
+   "tool": "flush_line"
+  },
+  {
+   "arguments": {},
+   "tool": "read_status"
+  },
+  {
+   "arguments": {
+    "column_volumes": 7.310456301278674
+   },
+   "tool": "flush_line"
+  }
+ ]
+}

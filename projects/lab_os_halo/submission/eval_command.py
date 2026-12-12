@@ -14,6 +14,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -141,7 +142,7 @@ def _plan(arm, seed, pin, out, tp):
                     "LABOS_EVAL_OUT": str(out / f"seed{seed}" / arm), "VLLM_TP": str(tp)}}
 
 
-def _run_arm(plan):
+def _run_arm(plan, deps_cache=None):
     env = plan["env"]
     path, arm, seed = Path(env["LABOS_EVAL_OUT"]), plan["arm"], plan["harness_seed"]
     log = path.with_suffix(".log")
@@ -149,7 +150,11 @@ def _run_arm(plan):
     start = time.monotonic_ns()
     try:
         with log.open("xb") as output:
-            child = subprocess.run(plan["argv"], cwd=ROOT, env=os.environ | env,
+            child_env = os.environ | env
+            child_env.pop("LABOS_SCIPY_CACHE", None)
+            if deps_cache is not None:
+                child_env["LABOS_SCIPY_CACHE"] = str(deps_cache)
+            child = subprocess.run(plan["argv"], cwd=ROOT, env=child_env,
                                    stdout=output, stderr=subprocess.STDOUT, check=False)
         report["process_exit_code"] = child.returncode
     except OSError:
@@ -304,10 +309,11 @@ def main():
         pins = dict(zip(ARMS, (STOCK, args.trained)))
         pairs = []
         out.mkdir(mode=0o700, parents=default_out)
-        for seed in seeds:
-            (out / f"seed{seed}").mkdir(mode=0o700)
-            arms = {arm: _run_arm(_plan(arm, seed, pins[arm], out, args.tp)) for arm in ARMS}
-            pairs.append(_pair_report(seed, arms))
+        with tempfile.TemporaryDirectory(prefix="eval-deps-") as deps_cache:
+            for seed in seeds:
+                (out / f"seed{seed}").mkdir(mode=0o700)
+                arms = {arm: _run_arm(_plan(arm, seed, pins[arm], out, args.tp), deps_cache) for arm in ARMS}
+                pairs.append(_pair_report(seed, arms))
         aggregate = _aggregate(pairs)
     if args.fixture:
         out.mkdir(mode=0o700, parents=default_out)

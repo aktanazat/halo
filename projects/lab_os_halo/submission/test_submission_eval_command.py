@@ -85,3 +85,42 @@ def test_invalid_judge_inputs(checkout, monkeypatch, capsys, conflict, pinned_tr
         eval_command.main()
     assert error.value.code == 2
     assert message in capsys.readouterr().err
+
+
+def test_judge_reuses_private_cache_for_sequential_arms(checkout, monkeypatch, pinned_trained):
+    monkeypatch.setattr(sys, "argv", ["eval_command.py", "--seeds", "3", "--trained", pinned_trained])
+    launches = []
+
+    def run_arm(plan, deps_cache):
+        cache = Path(deps_cache)
+        assert cache.is_dir()
+        launches.append((plan["harness_seed"], plan["arm"], cache))
+        return {}
+
+    monkeypatch.setattr(eval_command, "_run_arm", run_arm)
+    monkeypatch.setattr(eval_command, "_pair_report", lambda seed, arms: {})
+    monkeypatch.setattr(eval_command, "_aggregate", lambda pairs: {"status": "matched"})
+    assert eval_command.main() == 0
+    assert [(seed, arm) for seed, arm, _ in launches] == [
+        (seed, arm) for seed in range(3) for arm in ("base", "tuned")
+    ]
+    assert len({cache for _, _, cache in launches}) == 1
+    assert not launches[0][2].exists()
+
+
+def test_judge_does_not_trust_inherited_dependency_cache(tmp_path, monkeypatch):
+    monkeypatch.setenv("LABOS_SCIPY_CACHE", "/untrusted")
+    captured = []
+
+    def run(*args, **kwargs):
+        captured.append(kwargs["env"])
+        return type("Result", (), {"returncode": 1})()
+
+    monkeypatch.setattr(eval_command.subprocess, "run", run)
+    plan = eval_command._plan("base", 0, eval_command.STOCK, tmp_path, 1)
+    (tmp_path / "seed0").mkdir()
+    eval_command._run_arm(plan)
+    assert "LABOS_SCIPY_CACHE" not in captured[-1]
+    (tmp_path / "seed0" / "base.log").unlink()
+    eval_command._run_arm(plan, tmp_path / "private")
+    assert captured[-1]["LABOS_SCIPY_CACHE"] == str(tmp_path / "private")

@@ -1,0 +1,31 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "potentiostat",
+ "faults": [],
+ "name": "refused",
+ "note": "Attempt an unprepared CV and a window outside cell stability limits.",
+ "seed": 2,
+ "steps": [
+  {
+   "arguments": {},
+   "tool": "run_cv"
+  },
+  {
+   "arguments": {
+    "E_max_V": 0.3,
+    "E_min_V": -0.8,
+    "scan_rate_V_s": 0.1
+   },
+   "tool": "set_potential_window"
+  },
+  {
+   "arguments": {},
+   "tool": "read_cell_status"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  }
+ ]
+}

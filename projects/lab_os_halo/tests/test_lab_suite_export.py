@@ -11,12 +11,19 @@ from lab_suite.export import _check_preflight
 def test_exact_registration_separates_train_and_internal_bench(tmp_path):
     start, pivot, stop = 9540100, 9540268, 9540328
     receipt = tmp_path / "audit.json"
-    raw = json.dumps({
-        "schema": "labos.seedalloc.preflight.v1", "split": "train",
-        "candidate_bounds": [start, stop], "candidate_count": stop - start,
-        "eligible_count": stop - start, "native_resets": 0,
-        "excluded": {}, "collision_sources": {}, "eligible_seeds": list(range(start, stop)),
-    }).encode("ascii")
+    raw = json.dumps(
+        {
+            "schema": "labos.seedalloc.preflight.v1",
+            "split": "train",
+            "candidate_bounds": [start, stop],
+            "candidate_count": stop - start,
+            "eligible_count": stop - start,
+            "native_resets": 0,
+            "excluded": {},
+            "collision_sources": {},
+            "eligible_seeds": list(range(start, stop)),
+        }
+    ).encode("ascii")
     receipt.write_bytes(raw)
     digest = sha256(raw).hexdigest()
     pool = tmp_path / "pool.md"

@@ -36,6 +36,7 @@ title: "Lab OS: Gemma 4 26B-A4B LoRA scores 0.685207 vs 0.016430 for stock on si
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
 description: >-
   The nominee (a LoRA on gemma-4-26B-A4B-it, merged for serving) scores 0.685207 on the equal-weight mean of the six simulated suites, against 0.016430 for stock. Two full runs of the literal eval_command on the judge image gave a paired difference of 0.668777. These are internal-harness runs by the team, not judge-reported scores.
+  The nominee was selected using runs that partly reused these harness seeds, so the score is not a blind holdout estimate.
   Per suite, tuned versus stock (RESULTS.yaml, mean of the two runs): HPLC 0.892113 vs 0.098581, PPMS 0.472384 vs 0, potentiostat 0.668376 vs 0, CSTR 0.848092 vs 0, Manual2Driver 0.313611 vs 0, ScreenCheck 0.916667 vs 0.
   Two further runs from the public tree gave paired differences of 0.646892 and 0.655473; Manual2Driver varies most between runs.
   Training: 10 of 50 planned updates on the sealed union-I mix of 602 rows (345 new solver-generated rows, 257 replay rows), continued from the previous nominee. DATASET_CARD.md traces the assistant text in the training lineage to Gemma-4-26B-A4B-it samples or scripted generators.
@@ -201,7 +202,7 @@ agents:
 notes: >-
   Final nominee: prod-unioni-lr4e6-b23b4596aa-u10, the u10 save of the union-I RL continuation: updates 1 to 10 of a 50-update plan at learning rate 4e-6, continued from the previous nominee prod-a3ba75011e82-u50 adapter, which stays on record as the predecessor.
   Adapter archive SHA-256 56e8ad151405e3ddf56fe5b98a8cbb523ecd25e0b8ec25c0eb15075904e221a9, 974,643,200 bytes. The archive is private and not published; the public form of the adapter is the Hub repository below.
-  Adapter Hub repository: labos-halo/gemma-4-26b-a4b-lab-os-lora, distinct from the merged model. Showcase site: https://labos-halo-lab-os.static.hf.space/.
+  Adapter Hub repository: labos-halo/gemma-4-26b-a4b-lab-os-lora, distinct from the merged model. Site: https://labos-halo-lab-os.static.hf.space/.
   Merged model: the merged BF16 copy of the pinned base plus the u10 adapter at scale 1.0; the Hub repository lists the SHA-256 of each file in sha256-manifest.json. The earlier candidate adapter revision 4fb244e90c5d2a33b576128f5437a5fb777423d7 carried a stale sha256-manifest.json that named the previous nominee adapter; repair commit c0229de65f6cedd90af324a5c9e6ac7c46ac6cd4 changed only that file and no weight file. The merged repository is not affected.
   Primary result: our two complete runs of the literal judge-route command (mean 0.685207 against 0.016430 for the paired stock arms; runs 0.680897 and 0.689517). The previous nominee scored 0.682062 on three runs of the same command. The COMPASS n=5 figures in competition/WRITEUP.md belong to an earlier nominee and are secondary.
   The paired stock and nominee evaluation uses the submitted six-suite judge route and matching cases; it is separate from COMPASS and from the selection runs.

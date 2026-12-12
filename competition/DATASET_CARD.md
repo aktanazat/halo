@@ -14,6 +14,12 @@ tags:
 
 All instruments, data and replays are simulated. No real hardware was used.
 
+**Result:** Paired difference 0.669; tuned 0.685 versus stock 0.016 across six simulated suites.  
+**Runs:** Two team runs; two later public-tree reruns are reported separately.  
+**Reproduce:** `python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3`  
+**Caveat:** Selection reused harness seeds; Manual2Driver cases lack per-case filesystem and network isolation.  
+**Evidence:** [Results](results/RESULTS.yaml) and [judge route](JUDGE_ROUTE.md).
+
 This card documents the training data behind the final ft-gemma nominee, prepared for the White Circle Halo Competition. The 602 released rows are published at [`labos-halo/lab-os-train`](https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f), revision `e7150ff672e5524162f986b6e2c86b0b5232818f` (see [Published dataset](#published-dataset)). The card gives the sealed mixes, their hashes, the audits that cover them and the limits of those audits.
 
 Base model: `google/gemma-4-26B-A4B-it@4d7ae4984b7db7de8f8457170b3f1a419ee76d52`.
@@ -21,6 +27,8 @@ Base model: `google/gemma-4-26B-A4B-it@4d7ae4984b7db7de8f8457170b3f1a419ee76d52`
 ## Published dataset
 
 The 602 distinct rows of the union-I mix are published at [`labos-halo/lab-os-train`](https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f), revision `e7150ff672e5524162f986b6e2c86b0b5232818f`. They fill 700 scheduled slots over 50 updates.
+
+The pinned training dataset is currently private; anonymous access is scheduled for 2026-12-13 12:00 UTC, subject to the owner's release decision.
 
 | Item | SHA-256 |
 |---|---|

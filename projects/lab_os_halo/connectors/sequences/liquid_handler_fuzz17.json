@@ -1,0 +1,86 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "liquid_handler",
+ "faults": null,
+ "name": "fuzz17",
+ "note": "Seeded random walk over the advertised tool schemas.",
+ "seed": 17,
+ "steps": [
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  },
+  {
+   "arguments": {},
+   "tool": "lh_inspect_output"
+  },
+  {
+   "arguments": {
+    "volume_uL": 229.85562059560598,
+    "well": "B2"
+   },
+   "tool": "lh_dispense"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  },
+  {
+   "arguments": {
+    "volume_uL": 300.0,
+    "well": "B1"
+   },
+   "tool": "lh_dispense"
+  },
+  {
+   "arguments": {
+    "volume_uL": 125.9279707319281,
+    "well": "B1"
+   },
+   "tool": "lh_aspirate"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  },
+  {
+   "arguments": {
+    "cycles": 7,
+    "volume_uL": 283.5636549600163,
+    "well": "B3"
+   },
+   "tool": "lh_mix"
+  },
+  {
+   "arguments": {},
+   "tool": "lh_drop_tip"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  },
+  {
+   "arguments": {},
+   "tool": "lh_read_deck"
+  },
+  {
+   "arguments": {},
+   "tool": "lh_drop_tip"
+  },
+  {
+   "arguments": {
+    "volume_uL": 159.90381579705826,
+    "well": "A2"
+   },
+   "tool": "lh_aspirate"
+  },
+  {
+   "arguments": {
+    "volume_uL": 264.7485864319292,
+    "well": "A3"
+   },
+   "tool": "lh_aspirate"
+  }
+ ]
+}

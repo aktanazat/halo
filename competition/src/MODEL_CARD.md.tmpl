@@ -19,6 +19,12 @@ tags:
 
 All instruments, data and replays are simulated. No real hardware was used.
 
+**Result:** Paired difference 0.669; tuned 0.685 versus stock 0.016 across six simulated suites.  
+**Runs:** Two team runs; two later public-tree reruns are reported separately.  
+**Reproduce:** `python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3`  
+**Caveat:** Selection reused harness seeds; Manual2Driver cases lack per-case filesystem and network isolation.  
+**Evidence:** [Results](results/RESULTS.yaml) and [judge route](JUDGE_ROUTE.md).
+
 {{model.card_intro}}
 
 Post-trained with Halo (https://github.com/whitecircle/halo) for the White Circle Halo Competition, ft-gemma track. This card covers the LoRA adapter and the separate merged BF16 checkpoint. Neither artifact is a controller for physical instruments.

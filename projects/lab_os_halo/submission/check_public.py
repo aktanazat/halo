@@ -225,10 +225,38 @@ def has_serialized_literal(text):
 
 
 def companion_link(root, target):
-    """True for a link to a file this repository ships next to the allowlisted project tree."""
-    if target.startswith("../../competition/"):
-        return (root / target).is_file()
-    return target == "site" and (root / "site/index.html").is_file()
+    """Check the two companion destinations shipped outside the project inventory."""
+    if target.startswith("../../competition/") and len(root.resolve().parents) >= 2:
+        expected = root.resolve().parents[1] / target.removeprefix("../../")
+    elif target == "../lab_os/edge/README.md":
+        expected = root.resolve().parent / "lab_os/edge/README.md"
+    else:
+        return False
+    path = root / target
+    return path.is_file() and not path.is_symlink() and path.resolve() == expected
+
+
+def public_link_target(root, selected, directories, name, dest):
+    web = "site/web/"
+    if dest.startswith("/"):
+        if not name.startswith(web):
+            return False
+        target = posixpath.normpath(web + dest.lstrip("/"))
+        if not target.startswith(web):
+            return False
+    else:
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(name), dest))
+    if target in selected or companion_link(root, target):
+        return True
+    # Vite serves the contents of public/ from its web root in development and in the build.
+    if name.startswith(web) and target.startswith(web):
+        if web + "public/" + target[len(web) :] in selected:
+            return True
+    stem = posixpath.basename(name).casefold().removesuffix(".md")
+    if name.lower().endswith(".md") and (stem == "readme" or stem.endswith("_readme")):
+        directory = root / target
+        return target in directories and directory.is_dir() and not directory.is_symlink()
+    return False
 
 
 def check(
@@ -259,6 +287,7 @@ def check(
         or (p not in release_paths and any(path_matches(p, pat) for pat in patterns))
     )
     selected = set(included)
+    directories = {parent.as_posix() for name in included for parent in Path(name).parents}
     errors = []
     if patterns == ["*"] and any("/" in p for p in tracked):
         errors.append("single * does not include nested paths; supply an explicit inventory")
@@ -319,8 +348,7 @@ def check(
                     if parts.scheme or parts.netloc or not parts.path:
                         continue
                     dest = unquote(parts.path).replace("\\", "/")
-                    target = posixpath.normpath(posixpath.join(posixpath.dirname(name), dest))
-                    if dest.startswith("/") or (target not in selected and not companion_link(root, target)):
+                    if not public_link_target(root, selected, directories, name, dest):
                         errors.append(f"non-allowlisted link: {name} -> {url}")
         except (OSError, UnicodeError, ValueError, SyntaxError) as exc:
             errors.append(f"cannot inspect {name}: {exc}")

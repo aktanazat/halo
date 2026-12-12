@@ -1,0 +1,2267 @@
+{
+  "branches": {
+    "difficulty": "standard",
+    "folds": {
+      "cantera": {
+        "extinction": {
+          "coolant_K": 283.8247478398349,
+          "reactor_K": 364.70778689361174
+        },
+        "ignition": {
+          "coolant_K": 295.62275085371834,
+          "reactor_K": 333.6509502541139
+        }
+      },
+      "simulator": {
+        "extinction": {
+          "coolant_K": 283.82474785112925,
+          "reactor_K": 364.7077868526208
+        },
+        "ignition": {
+          "coolant_K": 295.6227508640509,
+          "reactor_K": 333.6509502372909
+        }
+      }
+    },
+    "metrics": {
+      "branch_dynamic_final_C_max_abs_mol_L": 9.528172399975166e-05,
+      "branch_dynamic_final_T_max_abs_K": 0.0035565237496371083,
+      "rhs_vs_cantera_C_max_abs_mol_L": 2.773146628998191e-07,
+      "rhs_vs_cantera_T_max_abs_K": 8.598412250648835e-06,
+      "scurve_T_max_abs_K": 8.900906323106028e-08,
+      "scurve_fold_coolant_max_abs_K": 1.1294332580291666e-08
+    },
+    "plant": {
+      "dh": -74032.65581117054,
+      "ea": 73511.63474698257,
+      "lag_s": 2.0,
+      "log10_k0_per_s": 9.164442029680615,
+      "q_max": 4500.0,
+      "rho_cp": 2000.0,
+      "ua_max": 70.0,
+      "volume_L": 1.0
+    },
+    "point": {
+      "concentration": 5.0,
+      "coolant_K": 290.0,
+      "duty": 0.7,
+      "feed_K": 350.0,
+      "flow": 0.016666666666666666
+    },
+    "roots": [
+      {
+        "cantera_K": 307.43078997487936,
+        "cantera_mol_L": 4.862113517824607,
+        "coolant_K": 275.0,
+        "simulator_K": 307.4307899735677,
+        "simulator_mol_L": 4.86211351791213,
+        "stable": true
+      },
+      {
+        "cantera_K": 307.61433828903427,
+        "cantera_mol_L": 4.859793883738219,
+        "coolant_K": 275.25,
+        "simulator_K": 307.6143382876973,
+        "simulator_mol_L": 4.859793883827432,
+        "stable": true
+      },
+      {
+        "cantera_K": 307.7985379541359,
+        "cantera_mol_L": 4.85743078675507,
+        "coolant_K": 275.5,
+        "simulator_K": 307.798537952773,
+        "simulator_mol_L": 4.857430786846013,
+        "stable": true
+      },
+      {
+        "cantera_K": 307.9834044166861,
+        "cantera_mol_L": 4.855023196171632,
+        "coolant_K": 275.75,
+        "simulator_K": 307.9834044152966,
+        "simulator_mol_L": 4.855023196264346,
+        "stable": true
+      },
+      {
+        "cantera_K": 308.16895363269884,
+        "cantera_mol_L": 4.852570047286005,
+        "coolant_K": 276.0,
+        "simulator_K": 308.1689536312822,
+        "simulator_mol_L": 4.852570047380535,
+        "stable": true
+      },
+      {
+        "cantera_K": 308.35520209085104,
+        "cantera_mol_L": 4.850070239853135,
+        "coolant_K": 276.25,
+        "simulator_K": 308.35520208940653,
+        "simulator_mol_L": 4.850070239949525,
+        "stable": true
+      },
+      {
+        "cantera_K": 308.54216683699707,
+        "cantera_mol_L": 4.847522636449004,
+        "coolant_K": 276.5,
+        "simulator_K": 308.542166835524,
+        "simulator_mol_L": 4.847522636547304,
+        "stable": true
+      },
+      {
+        "cantera_K": 308.72986550014673,
+        "cantera_mol_L": 4.844926060737205,
+        "coolant_K": 276.75,
+        "simulator_K": 308.7298654986443,
+        "simulator_mol_L": 4.84492606083746,
+        "stable": true
+      },
+      {
+        "cantera_K": 308.91831632001407,
+        "cantera_mol_L": 4.842279295630678,
+        "coolant_K": 277.0,
+        "simulator_K": 308.9183163184816,
+        "simulator_mol_L": 4.842279295732936,
+        "stable": true
+      },
+      {
+        "cantera_K": 309.1075381762545,
+        "cantera_mol_L": 4.839581081340795,
+        "coolant_K": 277.25,
+        "simulator_K": 309.1075381746911,
+        "simulator_mol_L": 4.839581081445114,
+        "stable": true
+      },
+      {
+        "cantera_K": 309.2975506195179,
+        "cantera_mol_L": 4.836830113305273,
+        "coolant_K": 277.5,
+        "simulator_K": 309.2975506179229,
+        "simulator_mol_L": 4.8368301134117,
+        "stable": true
+      },
+      {
+        "cantera_K": 309.48837390446374,
+        "cantera_mol_L": 4.834025039985495,
+        "coolant_K": 277.75,
+        "simulator_K": 309.4883739028363,
+        "simulator_mol_L": 4.834025040094092,
+        "stable": true
+      },
+      {
+        "cantera_K": 309.6800290248453,
+        "cantera_mol_L": 4.831164460523787,
+        "coolant_K": 278.0,
+        "simulator_K": 309.68002902318455,
+        "simulator_mol_L": 4.8311644606346045,
+        "stable": true
+      },
+      {
+        "cantera_K": 309.872537750963,
+        "cantera_mol_L": 4.828246922247541,
+        "coolant_K": 278.25,
+        "simulator_K": 309.87253774926796,
+        "simulator_mol_L": 4.828246922360644,
+        "stable": true
+      },
+      {
+        "cantera_K": 310.0659226694467,
+        "cantera_mol_L": 4.82527091801136,
+        "coolant_K": 278.5,
+        "simulator_K": 310.06592266771656,
+        "simulator_mol_L": 4.825270918126807,
+        "stable": true
+      },
+      {
+        "cantera_K": 310.2602072257888,
+        "cantera_mol_L": 4.822234883360607,
+        "coolant_K": 278.75,
+        "simulator_K": 310.26020722402257,
+        "simulator_mol_L": 4.822234883478466,
+        "stable": true
+      },
+      {
+        "cantera_K": 310.45541576971254,
+        "cantera_mol_L": 4.819137193503741,
+        "coolant_K": 279.0,
+        "simulator_K": 310.45541576790913,
+        "simulator_mol_L": 4.819137193624077,
+        "stable": true
+      },
+      {
+        "cantera_K": 310.6515736036615,
+        "cantera_mol_L": 4.81597616007675,
+        "coolant_K": 279.25,
+        "simulator_K": 310.65157360181996,
+        "simulator_mol_L": 4.815976160199634,
+        "stable": true
+      },
+      {
+        "cantera_K": 310.8487070346684,
+        "cantera_mol_L": 4.812750027682107,
+        "coolant_K": 279.5,
+        "simulator_K": 310.84870703278756,
+        "simulator_mol_L": 4.812750027807608,
+        "stable": true
+      },
+      {
+        "cantera_K": 311.0468434298934,
+        "cantera_mol_L": 4.809456970182812,
+        "coolant_K": 279.75,
+        "simulator_K": 311.0468434279722,
+        "simulator_mol_L": 4.809456970311009,
+        "stable": true
+      },
+      {
+        "cantera_K": 311.2460112761471,
+        "cantera_mol_L": 4.806095086730227,
+        "coolant_K": 280.0,
+        "simulator_K": 311.24601127418435,
+        "simulator_mol_L": 4.806095086861198,
+        "stable": true
+      },
+      {
+        "cantera_K": 311.4462402438077,
+        "cantera_mol_L": 4.802662397501,
+        "coolant_K": 280.25,
+        "simulator_K": 311.4462402418022,
+        "simulator_mol_L": 4.8026623976348235,
+        "stable": true
+      },
+      {
+        "cantera_K": 311.6475612553593,
+        "cantera_mol_L": 4.799156839119753,
+        "coolant_K": 280.5,
+        "simulator_K": 311.6475612533097,
+        "simulator_mol_L": 4.799156839256519,
+        "stable": true
+      },
+      {
+        "cantera_K": 311.8500065592653,
+        "cantera_mol_L": 4.795576259733653,
+        "coolant_K": 280.75,
+        "simulator_K": 311.8500065571703,
+        "simulator_mol_L": 4.7955762598734495,
+        "stable": true
+      },
+      {
+        "cantera_K": 312.05360980938246,
+        "cantera_mol_L": 4.7919184137113575,
+        "coolant_K": 281.0,
+        "simulator_K": 312.05360980724066,
+        "simulator_mol_L": 4.791918413854278,
+        "stable": true
+      },
+      {
+        "cantera_K": 312.2584061506204,
+        "cantera_mol_L": 4.788180955927581,
+        "coolant_K": 281.25,
+        "simulator_K": 312.25840614843025,
+        "simulator_mol_L": 4.78818095607372,
+        "stable": true
+      },
+      {
+        "cantera_K": 312.4644323113907,
+        "cantera_mol_L": 4.784361435594193,
+        "coolant_K": 281.5,
+        "simulator_K": 312.4644323091508,
+        "simulator_mol_L": 4.784361435743653,
+        "stable": true
+      },
+      {
+        "cantera_K": 312.6717267035234,
+        "cantera_mol_L": 4.780457289593097,
+        "coolant_K": 281.75,
+        "simulator_K": 312.6717267012322,
+        "simulator_mol_L": 4.780457289745986,
+        "stable": true
+      },
+      {
+        "cantera_K": 312.8803295303977,
+        "cantera_mol_L": 4.776465835260935,
+        "coolant_K": 282.0,
+        "simulator_K": 312.88032952805344,
+        "simulator_mol_L": 4.776465835417364,
+        "stable": true
+      },
+      {
+        "cantera_K": 313.0902829041265,
+        "cantera_mol_L": 4.772384262569674,
+        "coolant_K": 282.25,
+        "simulator_K": 313.09028290172745,
+        "simulator_mol_L": 4.772384262729758,
+        "stable": true
+      },
+      {
+        "cantera_K": 313.30163097273623,
+        "cantera_mol_L": 4.76820962564026,
+        "coolant_K": 282.5,
+        "simulator_K": 313.3016309702805,
+        "simulator_mol_L": 4.768209625804125,
+        "stable": true
+      },
+      {
+        "cantera_K": 313.5144200583996,
+        "cantera_mol_L": 4.763938833518692,
+        "coolant_K": 282.75,
+        "simulator_K": 313.51442005588535,
+        "simulator_mol_L": 4.7639388336864625,
+        "stable": true
+      },
+      {
+        "cantera_K": 313.72869880791717,
+        "cantera_mol_L": 4.759568640134817,
+        "coolant_K": 283.0,
+        "simulator_K": 313.72869880534233,
+        "simulator_mol_L": 4.759568640306631,
+        "stable": true
+      },
+      {
+        "cantera_K": 313.94451835679496,
+        "cantera_mol_L": 4.755095633353852,
+        "coolant_K": 283.25,
+        "simulator_K": 313.9445183541574,
+        "simulator_mol_L": 4.755095633529848,
+        "stable": true
+      },
+      {
+        "cantera_K": 314.16193250844776,
+        "cantera_mol_L": 4.750516223018639,
+        "coolant_K": 283.5,
+        "simulator_K": 314.16193250574526,
+        "simulator_mol_L": 4.7505162231989715,
+        "stable": true
+      },
+      {
+        "cantera_K": 314.38099793026214,
+        "cantera_mol_L": 4.745826627866892,
+        "coolant_K": 283.75,
+        "simulator_K": 314.3809979274923,
+        "simulator_mol_L": 4.745826628051717,
+        "stable": true
+      },
+      {
+        "cantera_K": 314.6017743684944,
+        "cantera_mol_L": 4.741022861191622,
+        "coolant_K": 284.0,
+        "simulator_K": 314.6017743656547,
+        "simulator_mol_L": 4.741022861381106,
+        "stable": true
+      },
+      {
+        "cantera_K": 362.25126460418693,
+        "cantera_mol_L": 1.5615005384384237,
+        "coolant_K": 284.0,
+        "simulator_K": 362.25126469008586,
+        "simulator_mol_L": 1.5615005327066178,
+        "stable": false
+      },
+      {
+        "cantera_K": 367.1426346567784,
+        "cantera_mol_L": 1.235112570925366,
+        "coolant_K": 284.0,
+        "simulator_K": 367.1426345846874,
+        "simulator_mol_L": 1.2351125757357992,
+        "stable": false
+      },
+      {
+        "cantera_K": 314.8243248842569,
+        "cantera_mol_L": 4.736100715094416,
+        "coolant_K": 284.25,
+        "simulator_K": 314.82432488134475,
+        "simulator_mol_L": 4.736100715288739,
+        "stable": true
+      },
+      {
+        "cantera_K": 360.8627000054257,
+        "cantera_mol_L": 1.6640837705900715,
+        "coolant_K": 284.25,
+        "simulator_K": 360.86270006336446,
+        "simulator_mol_L": 1.6640837667239714,
+        "stable": false
+      },
+      {
+        "cantera_K": 368.498740480536,
+        "cantera_mol_L": 1.1545513279979833,
+        "coolant_K": 284.25,
+        "simulator_K": 368.4987404364788,
+        "simulator_mol_L": 1.1545513309378064,
+        "stable": false
+      },
+      {
+        "cantera_K": 315.04871611317145,
+        "cantera_mol_L": 4.731055743159457,
+        "coolant_K": 284.5,
+        "simulator_K": 315.04871611018405,
+        "simulator_mol_L": 4.731055743358799,
+        "stable": true
+      },
+      {
+        "cantera_K": 359.8417790156264,
+        "cantera_mol_L": 1.7421351335498148,
+        "coolant_K": 284.5,
+        "simulator_K": 359.84177906330984,
+        "simulator_mol_L": 1.7421351303680281,
+        "stable": false
+      },
+      {
+        "cantera_K": 369.48533206504544,
+        "cantera_mol_L": 1.0986467763899375,
+        "coolant_K": 284.5,
+        "simulator_K": 369.48533203131905,
+        "simulator_mol_L": 1.0986467786404082,
+        "stable": false
+      },
+      {
+        "cantera_K": 315.2750185516498,
+        "cantera_mol_L": 4.725883241350799,
+        "coolant_K": 284.75,
+        "simulator_K": 315.27501854858417,
+        "simulator_mol_L": 4.725883241555362,
+        "stable": true
+      },
+      {
+        "cantera_K": 358.9885426569275,
+        "cantera_mol_L": 1.8089973520904439,
+        "coolant_K": 284.75,
+        "simulator_K": 358.9885426989247,
+        "simulator_mol_L": 1.8089973492880866,
+        "stable": false
+      },
+      {
+        "cantera_K": 370.30229766948054,
+        "cantera_mol_L": 1.054060910196794,
+        "coolant_K": 284.75,
+        "simulator_K": 370.30229764151903,
+        "simulator_mol_L": 1.0540609120625866,
+        "stable": false
+      },
+      {
+        "cantera_K": 315.5033068732066,
+        "cantera_mol_L": 4.720578226905654,
+        "coolant_K": 285.0,
+        "simulator_K": 315.50330687005965,
+        "simulator_mol_L": 4.720578227115646,
+        "stable": true
+      },
+      {
+        "cantera_K": 358.23630498025193,
+        "cantera_mol_L": 1.8691202002310057,
+        "coolant_K": 285.0,
+        "simulator_K": 358.23630501853535,
+        "simulator_mol_L": 1.8691201976764547,
+        "stable": false
+      },
+      {
+        "cantera_K": 371.0162483483916,
+        "cantera_mol_L": 1.0163489529095708,
+        "coolant_K": 285.0,
+        "simulator_K": 371.0162483242257,
+        "simulator_mol_L": 1.016348954522095,
+        "stable": false
+      },
+      {
+        "cantera_K": 315.7336602787387,
+        "cantera_mol_L": 4.715135414961204,
+        "coolant_K": 285.25,
+        "simulator_K": 315.733660275507,
+        "simulator_mol_L": 4.715135415176843,
+        "stable": true
+      },
+      {
+        "cantera_K": 357.55297677451006,
+        "cantera_mol_L": 1.9246449047188474,
+        "coolant_K": 285.25,
+        "simulator_K": 357.55297681014144,
+        "simulator_mol_L": 1.9246449023412642,
+        "stable": false
+      },
+      {
+        "cantera_K": 371.6591938919129,
+        "cantera_mol_L": 0.9833749773275742,
+        "coolant_K": 285.25,
+        "simulator_K": 371.65919387048416,
+        "simulator_mol_L": 0.9833749787574539,
+        "stable": false
+      },
+      {
+        "cantera_K": 315.9661628853245,
+        "cantera_mol_L": 4.709549192611048,
+        "coolant_K": 285.5,
+        "simulator_K": 315.9661628820046,
+        "simulator_mol_L": 4.709549192832577,
+        "stable": true
+      },
+      {
+        "cantera_K": 356.92017114540914,
+        "cantera_mol_L": 1.9767983735556716,
+        "coolant_K": 285.5,
+        "simulator_K": 356.9201711790377,
+        "simulator_mol_L": 1.9767983713117272,
+        "stable": false
+      },
+      {
+        "cantera_K": 372.24943685834876,
+        "cantera_mol_L": 0.9539177029625602,
+        "coolant_K": 285.5,
+        "simulator_K": 372.2494368390117,
+        "simulator_mol_L": 0.9539177042528716,
+        "stable": false
+      },
+      {
+        "cantera_K": 316.20090415883925,
+        "cantera_mol_L": 4.703813590037963,
+        "coolant_K": 285.75,
+        "simulator_K": 316.20090415542734,
+        "simulator_mol_L": 4.7038135902656295,
+        "stable": true
+      },
+      {
+        "cantera_K": 356.3261758786471,
+        "cantera_mol_L": 2.0263621313001816,
+        "coolant_K": 285.75,
+        "simulator_K": 356.32617591070374,
+        "simulator_mol_L": 2.026362129161139,
+        "stable": false
+      },
+      {
+        "cantera_K": 372.7985997783354,
+        "cantera_mol_L": 0.9272015896060395,
+        "coolant_K": 285.75,
+        "simulator_K": 372.7985997606625,
+        "simulator_mol_L": 0.927201590785304,
+        "stable": false
+      },
+      {
+        "cantera_K": 316.4379793965597,
+        "cantera_mol_L": 4.697922248310989,
+        "coolant_K": 286.0,
+        "simulator_K": 316.4379793930518,
+        "simulator_mol_L": 4.69792224854506,
+        "stable": true
+      },
+      {
+        "cantera_K": 355.7629724248446,
+        "cantera_mol_L": 2.0738712341852006,
+        "coolant_K": 286.0,
+        "simulator_K": 355.76297245563416,
+        "simulator_mol_L": 2.0738712321306956,
+        "stable": false
+      },
+      {
+        "cantera_K": 373.3146056872967,
+        "cantera_mol_L": 0.9026979544143382,
+        "coolant_K": 286.0,
+        "simulator_K": 373.3146056709877,
+        "simulator_mol_L": 0.9026979555025931,
+        "stable": false
+      },
+      {
+        "cantera_K": 316.6774902669878,
+        "cantera_mol_L": 4.691868383364447,
+        "coolant_K": 286.25,
+        "simulator_K": 316.67749026337964,
+        "simulator_mol_L": 4.691868383605207,
+        "stable": true
+      },
+      {
+        "cantera_K": 355.22477300031426,
+        "cantera_mol_L": 2.1197118854490964,
+        "coolant_K": 286.25,
+        "simulator_K": 355.22477303006133,
+        "simulator_mol_L": 2.1197118834641535,
+        "stable": false
+      },
+      {
+        "cantera_K": 373.8031404848513,
+        "cantera_mol_L": 0.8800273925990296,
+        "coolant_K": 286.25,
+        "simulator_K": 373.80314046968573,
+        "simulator_mol_L": 0.8800273936109868,
+        "stable": false
+      },
+      {
+        "cantera_K": 316.9195454153888,
+        "cantera_mol_L": 4.685644745591996,
+        "coolant_K": 286.5,
+        "simulator_K": 316.9195454116758,
+        "simulator_mol_L": 4.685644745839757,
+        "stable": true
+      },
+      {
+        "cantera_K": 354.70722587264316,
+        "cantera_mol_L": 2.164174464491115,
+        "coolant_K": 286.5,
+        "simulator_K": 354.70722590151956,
+        "simulator_mol_L": 2.164174462564275,
+        "stable": false
+      },
+      {
+        "cantera_K": 374.2684470437065,
+        "cantera_mol_L": 0.8589067886761971,
+        "coolant_K": 286.5,
+        "simulator_K": 374.268447029517,
+        "simulator_mol_L": 0.8589067896230226,
+        "stable": false
+      },
+      {
+        "cantera_K": 317.1642611450703,
+        "cantera_mol_L": 4.6792435743867475,
+        "coolant_K": 286.75,
+        "simulator_K": 317.16426114124755,
+        "simulator_mol_L": 4.679243574641834,
+        "stable": true
+      },
+      {
+        "cantera_K": 354.2069497380587,
+        "cantera_mol_L": 2.2074845966174785,
+        "coolant_K": 286.75,
+        "simulator_K": 354.2069497661997,
+        "simulator_mol_L": 2.207484594739711,
+        "stable": false
+      },
+      {
+        "cantera_K": 374.7137901510165,
+        "cantera_mol_L": 0.8391182921801633,
+        "coolant_K": 286.75,
+        "simulator_K": 374.71379013767256,
+        "simulator_mol_L": 0.839118293070569,
+        "stable": false
+      },
+      {
+        "cantera_K": 317.4117621862838,
+        "cantera_mol_L": 4.672656546834496,
+        "coolant_K": 287.0,
+        "simulator_K": 317.41176218234597,
+        "simulator_mol_L": 4.67265654709726,
+        "stable": true
+      },
+      {
+        "cantera_K": 353.7212443950366,
+        "cantera_mol_L": 2.249822459013285,
+        "coolant_K": 287.0,
+        "simulator_K": 353.7212444225523,
+        "simulator_mol_L": 2.2498224571772347,
+        "stable": false
+      },
+      {
+        "cantera_K": 375.1417450658808,
+        "cantera_mol_L": 0.8204900629978173,
+        "coolant_K": 287.0,
+        "simulator_K": 375.1417450532782,
+        "simulator_mol_L": 0.820490063838758,
+        "stable": false
+      },
+      {
+        "cantera_K": 317.66218256689785,
+        "cantera_mol_L": 4.665874719616059,
+        "coolant_K": 287.25,
+        "simulator_K": 317.66218256283923,
+        "simulator_mol_L": 4.665874719886879,
+        "stable": true
+      },
+      {
+        "cantera_K": 353.2479022462327,
+        "cantera_mol_L": 2.291335358711996,
+        "coolant_K": 287.25,
+        "simulator_K": 353.2479022732131,
+        "simulator_mol_L": 2.291335356911667,
+        "stable": false
+      },
+      {
+        "cantera_K": 375.5543851467191,
+        "cantera_mol_L": 0.8028837514983617,
+        "coolant_K": 287.25,
+        "simulator_K": 375.55438513477293,
+        "simulator_mol_L": 0.8028837522954977,
+        "stable": false
+      },
+      {
+        "cantera_K": 317.91566660176727,
+        "cantera_mol_L": 4.6588884629893315,
+        "coolant_K": 287.5,
+        "simulator_K": 317.91566659758183,
+        "simulator_mol_L": 4.658888463268617,
+        "stable": true
+      },
+      {
+        "cantera_K": 352.7850805671986,
+        "cantera_mol_L": 2.332146255758668,
+        "coolant_K": 287.5,
+        "simulator_K": 352.7850805937199,
+        "simulator_mol_L": 2.3321462539889755,
+        "stable": false
+      },
+      {
+        "cantera_K": 375.9534085932888,
+        "cantera_mol_L": 0.786186041379643,
+        "coolant_K": 287.5,
+        "simulator_K": 375.9534085819294,
+        "simulator_mol_L": 0.7861860421376297,
+        "stable": false
+      },
+      {
+        "cantera_K": 318.17237002115,
+        "cantera_mol_L": 4.651687385493066,
+        "coolant_K": 287.75,
+        "simulator_K": 318.17237001683105,
+        "simulator_mol_L": 4.65168738578126,
+        "stable": true
+      },
+      {
+        "cantera_K": 352.3312119955408,
+        "cantera_mol_L": 2.372359736031253,
+        "coolant_K": 287.75,
+        "simulator_K": 352.3312120216684,
+        "simulator_mol_L": 2.3723597342878264,
+        "stable": false
+      },
+      {
+        "cantera_K": 376.3402268289283,
+        "cantera_mol_L": 0.770302752158476,
+        "coolant_K": 287.75,
+        "simulator_K": 376.340226818097,
+        "simulator_mol_L": 0.7703027528812217,
+        "stable": false
+      },
+      {
+        "cantera_K": 318.4324612627747,
+        "cantera_mol_L": 4.644260247730662,
+        "coolant_K": 288.0,
+        "simulator_K": 318.4324612583151,
+        "simulator_mol_L": 4.644260248028242,
+        "stable": true
+      },
+      {
+        "cantera_K": 351.8849399212571,
+        "cantera_mol_L": 2.412066322466016,
+        "coolant_K": 288.0,
+        "simulator_K": 351.8849399470473,
+        "simulator_mol_L": 2.412066320745113,
+        "stable": false
+      },
+      {
+        "cantera_K": 376.71602781834144,
+        "cantera_mol_L": 0.7551546141454322,
+        "coolant_K": 288.0,
+        "simulator_K": 376.7160278079885,
+        "simulator_mol_L": 0.7551546148362561,
+        "stable": false
+      },
+      {
+        "cantera_K": 318.6961229574709,
+        "cantera_mol_L": 4.636594863238086,
+        "coolant_K": 288.25,
+        "simulator_K": 318.69612295286277,
+        "simulator_mol_L": 4.636594863545574,
+        "stable": true
+      },
+      {
+        "cantera_K": 351.44507057626606,
+        "cantera_mol_L": 2.451345671996215,
+        "coolant_K": 288.25,
+        "simulator_K": 351.44507060176943,
+        "simulator_mol_L": 2.4513456702944443,
+        "stable": false
+      },
+      {
+        "cantera_K": 377.0818224923461,
+        "cantera_mol_L": 0.7406741706460387,
+        "coolant_K": 288.25,
+        "simulator_K": 377.08182248242923,
+        "simulator_mol_L": 0.7406741713077637,
+        "stable": false
+      },
+      {
+        "cantera_K": 318.9635536449495,
+        "cantera_mol_L": 4.628677983994426,
+        "coolant_K": 288.5,
+        "simulator_K": 318.9635536401845,
+        "simulator_mol_L": 4.6286779843123815,
+        "stable": true
+      },
+      {
+        "cantera_K": 351.01053658788567,
+        "cantera_mol_L": 2.490269007530051,
+        "coolant_K": 288.5,
+        "simulator_K": 351.01053661314717,
+        "simulator_mol_L": 2.4902690058444206,
+        "stable": false
+      },
+      {
+        "cantera_K": 377.4384794786455,
+        "cantera_mol_L": 0.7268034604700132,
+        "coolant_K": 288.5,
+        "simulator_K": 377.43847946912797,
+        "simulator_mol_L": 0.7268034611050885,
+        "stable": false
+      },
+      {
+        "cantera_K": 319.23496976477753,
+        "cantera_mol_L": 4.620495167569528,
+        "coolant_K": 288.75,
+        "simulator_K": 319.2349697598463,
+        "simulator_mol_L": 4.620495167898578,
+        "stable": true
+      },
+      {
+        "cantera_K": 350.580368542851,
+        "cantera_mol_L": 2.528901015407308,
+        "coolant_K": 288.75,
+        "simulator_K": 350.5803685679119,
+        "simulator_mol_L": 2.528901013735061,
+        "stable": false
+      },
+      {
+        "cantera_K": 377.78675154683305,
+        "cantera_mol_L": 0.7134922533270409,
+        "coolant_K": 288.75,
+        "simulator_K": 377.7867515376832,
+        "simulator_mol_L": 0.7134922539375868,
+        "stable": false
+      },
+      {
+        "cantera_K": 319.5106079783787,
+        "cantera_mol_L": 4.612030622183123,
+        "coolant_K": 289.0,
+        "simulator_K": 319.51060797327114,
+        "simulator_mol_L": 4.612030622523938,
+        "stable": true
+      },
+      {
+        "cantera_K": 350.1536722126175,
+        "cantera_mol_L": 2.567301365093593,
+        "coolant_K": 289.0,
+        "simulator_K": 350.15367223751576,
+        "simulator_mol_L": 2.567301363432199,
+        "stable": false
+      },
+      {
+        "cantera_K": 378.1272960610981,
+        "cantera_mol_L": 0.700696685072881,
+        "coolant_K": 289.0,
+        "simulator_K": 378.1272960522878,
+        "simulator_mol_L": 0.7006966856607671,
+        "stable": false
+      },
+      {
+        "cantera_K": 319.7907278917811,
+        "cantera_mol_L": 4.603267025023207,
+        "coolant_K": 289.25,
+        "simulator_K": 319.790727886486,
+        "simulator_mol_L": 4.603267025376535,
+        "stable": true
+      },
+      {
+        "cantera_K": 349.7296097909893,
+        "cantera_mol_L": 2.6055259611429524,
+        "coolant_K": 289.25,
+        "simulator_K": 349.72960981576074,
+        "simulator_mol_L": 2.605525959490023,
+        "stable": false
+      },
+      {
+        "cantera_K": 378.46069101984955,
+        "cantera_mol_L": 0.6883781874282904,
+        "coolant_K": 289.25,
+        "simulator_K": 378.46069101135413,
+        "simulator_mol_L": 0.6883781879951633,
+        "stable": false
+      },
+      {
+        "cantera_K": 320.07561526685646,
+        "cantera_mol_L": 4.594185307968677,
+        "coolant_K": 289.5,
+        "simulator_K": 320.07561526136163,
+        "simulator_mol_L": 4.594185308335332,
+        "stable": true
+      },
+      {
+        "cantera_K": 349.3073839463882,
+        "cantera_mol_L": 2.6436280073470493,
+        "coolant_K": 289.5,
+        "simulator_K": 349.3073839710673,
+        "simulator_mol_L": 2.6436280057002826,
+        "stable": false
+      },
+      {
+        "cantera_K": 378.78744779221455,
+        "cantera_mol_L": 0.6765026381068405,
+        "coolant_K": 289.5,
+        "simulator_K": 378.78744778401233,
+        "simulator_mol_L": 0.6765026386541543,
+        "stable": false
+      },
+      {
+        "cantera_K": 320.36558583242186,
+        "cantera_mol_L": 4.584764403284771,
+        "coolant_K": 289.75,
+        "simulator_K": 320.3655858267136,
+        "simulator_mol_L": 4.5847644036656705,
+        "stable": true
+      },
+      {
+        "cantera_K": 348.88622378288034,
+        "cantera_mol_L": 2.6816589435181144,
+        "coolant_K": 289.75,
+        "simulator_K": 348.88622380749985,
+        "simulator_mol_L": 2.681658941875324,
+        "stable": false
+      },
+      {
+        "cantera_K": 379.10802134591313,
+        "cantera_mol_L": 0.6650396783362795,
+        "coolant_K": 289.75,
+        "simulator_K": 379.1080213379844,
+        "simulator_mol_L": 0.6650396788653442,
+        "stable": true
+      },
+      {
+        "cantera_K": 320.6609898378494,
+        "cantera_mol_L": 4.574980939772961,
+        "coolant_K": 290.0,
+        "simulator_K": 320.6609898319126,
+        "simulator_mol_L": 4.574980940169108,
+        "stable": true
+      },
+      {
+        "cantera_K": 348.46537198913,
+        "cantera_mol_L": 2.719669303004664,
+        "coolant_K": 290.0,
+        "simulator_K": 348.4653720137227,
+        "simulator_mol_L": 2.7196693013636626,
+        "stable": false
+      },
+      {
+        "cantera_K": 379.4228185446991,
+        "cantera_mol_L": 0.6539621591926474,
+        "coolant_K": 290.0,
+        "simulator_K": 379.4228185370264,
+        "simulator_mol_L": 0.6539621597046262,
+        "stable": true
+      },
+      {
+        "cantera_K": 320.9622175336893,
+        "cantera_mol_L": 4.56480887706363,
+        "coolant_K": 290.25,
+        "simulator_K": 320.96221752750705,
+        "simulator_mol_L": 4.564808877476159,
+        "stable": true
+      },
+      {
+        "cantera_K": 348.04407256369916,
+        "cantera_mol_L": 2.7577095317492817,
+        "coolant_K": 290.25,
+        "simulator_K": 348.0440725882981,
+        "simulator_mol_L": 2.7577095301078565,
+        "stable": false
+      },
+      {
+        "cantera_K": 379.7322049424371,
+        "cantera_mol_L": 0.6432456882497514,
+        "coolant_K": 290.25,
+        "simulator_K": 379.7322049350047,
+        "simulator_mol_L": 0.6432456887456972,
+        "stable": true
+      },
+      {
+        "cantera_K": 321.2697058205267,
+        "cantera_mol_L": 4.554219061955867,
+        "coolant_K": 290.5,
+        "simulator_K": 321.26970581407994,
+        "simulator_mol_L": 4.554219062386043,
+        "stable": true
+      },
+      {
+        "cantera_K": 347.62155855571456,
+        "cantera_mol_L": 2.7958308063209025,
+        "coolant_K": 290.5,
+        "simulator_K": 347.62155858035277,
+        "simulator_mol_L": 2.795830804676856,
+        "stable": false
+      },
+      {
+        "cantera_K": 380.03651039358937,
+        "cantera_mol_L": 0.6328682552065299,
+        "coolant_K": 290.5,
+        "simulator_K": 380.0365103863829,
+        "simulator_mol_L": 0.6328682556874006,
+        "stable": true
+      },
+      {
+        "cantera_K": 321.5839463850667,
+        "cantera_mol_L": 4.543178685518302,
+        "coolant_K": 290.75,
+        "simulator_K": 321.5839463783341,
+        "simulator_mol_L": 4.543178685967556,
+        "stable": true
+      },
+      {
+        "cantera_K": 347.19703925948033,
+        "cantera_mol_L": 2.8340858883838886,
+        "coolant_K": 290.75,
+        "simulator_K": 347.19703928419216,
+        "simulator_mol_L": 2.8340858867349303,
+        "stable": false
+      },
+      {
+        "cantera_K": 380.3360337225156,
+        "cantera_mol_L": 0.6228099203171955,
+        "coolant_K": 290.75,
+        "simulator_K": 380.3360337155221,
+        "simulator_mol_L": 0.6228099207838508,
+        "stable": true
+      },
+      {
+        "cantera_K": 321.9054957507182,
+        "cantera_mol_L": 4.531650612440746,
+        "coolant_K": 291.0,
+        "simulator_K": 321.9054957436753,
+        "simulator_mol_L": 4.531650612910701,
+        "stable": true
+      },
+      {
+        "cantera_K": 346.76968624991645,
+        "cantera_mol_L": 2.8725300565156484,
+        "coolant_K": 291.0,
+        "simulator_K": 346.76968627473786,
+        "simulator_mol_L": 2.8725300548593853,
+        "stable": false
+      },
+      {
+        "cantera_K": 380.63104663745816,
+        "cantera_mol_L": 0.6130525532215374,
+        "coolant_K": 291.0,
+        "simulator_K": 380.6310466306659,
+        "simulator_mol_L": 0.6130525536747681,
+        "stable": true
+      },
+      {
+        "cantera_K": 322.23498782287544,
+        "cantera_mol_L": 4.519592543921162,
+        "coolant_K": 291.25,
+        "simulator_K": 322.23498781549443,
+        "simulator_mol_L": 4.519592544413677,
+        "stable": true
+      },
+      {
+        "cantera_K": 346.3386175345986,
+        "cantera_mol_L": 2.911222163698411,
+        "coolant_K": 291.25,
+        "simulator_K": 346.33861755956855,
+        "simulator_mol_L": 2.9112221620322356,
+        "stable": false
+      },
+      {
+        "cantera_K": 380.9217970332179,
+        "cantera_mol_L": 0.60357961256624,
+        "coolant_K": 291.25,
+        "simulator_K": 380.9217970266162,
+        "simulator_mol_L": 0.6035796130067562,
+        "stable": true
+      },
+      {
+        "cantera_K": 322.5731497289292,
+        "cantera_mol_L": 4.506955960704531,
+        "coolant_K": 291.5,
+        "simulator_K": 322.57314972117814,
+        "simulator_mol_L": 4.506955961221741,
+        "stable": true
+      },
+      {
+        "cantera_K": 345.90287890972485,
+        "cantera_mol_L": 2.95022588138539,
+        "coolant_K": 291.5,
+        "simulator_K": 345.90287893488505,
+        "simulator_mol_L": 2.95022587970652,
+        "stable": false
+      },
+      {
+        "cantera_K": 381.2085117951885,
+        "cantera_mol_L": 0.5943759588992358,
+        "coolant_K": 291.5,
+        "simulator_K": 381.2085117887672,
+        "simulator_mol_L": 0.5943759593277098,
+        "stable": true
+      },
+      {
+        "cantera_K": 322.9208220747992,
+        "cantera_mol_L": 4.493684771418795,
+        "coolant_K": 291.75,
+        "simulator_K": 322.92082206664077,
+        "simulator_mol_L": 4.493684771963187,
+        "stable": true
+      },
+      {
+        "cantera_K": 345.4614213092589,
+        "cantera_mol_L": 2.9896112109315656,
+        "coolant_K": 291.75,
+        "simulator_K": 345.4614213346558,
+        "simulator_mol_L": 2.9896112092369007,
+        "stable": false
+      },
+      {
+        "cantera_K": 381.4913991936774,
+        "cantera_mol_L": 0.585427694903075,
+        "coolant_K": 291.75,
+        "simulator_K": 381.4913991874276,
+        "simulator_mol_L": 0.5854276953201106,
+        "stable": true
+      },
+      {
+        "cantera_K": 323.2789852208149,
+        "cantera_mol_L": 4.479713559255919,
+        "coolant_K": 292.0,
+        "simulator_K": 323.2789852122054,
+        "simulator_mol_L": 4.479713559830407,
+        "stable": true
+      },
+      {
+        "cantera_K": 345.0130724736517,
+        "cantera_mol_L": 3.0294563740636873,
+        "coolant_K": 292.0,
+        "simulator_K": 345.0130724993374,
+        "simulator_mol_L": 3.0294563723497485,
+        "stable": false
+      },
+      {
+        "cantera_K": 381.77065093930446,
+        "cantera_mol_L": 0.5767220282437309,
+        "coolant_K": 292.0,
+        "simulator_K": 381.7706509332177,
+        "simulator_mol_L": 0.5767220286498846,
+        "stable": true
+      },
+      {
+        "cantera_K": 323.64879391553904,
+        "cantera_mol_L": 4.464965270950292,
+        "coolant_K": 292.25,
+        "simulator_K": 323.648793906427,
+        "simulator_mol_L": 4.464965271558315,
+        "stable": true
+      },
+      {
+        "cantera_K": 344.55650054277646,
+        "cantera_mol_L": 3.0698502422257445,
+        "coolant_K": 292.25,
+        "simulator_K": 344.55650056881024,
+        "simulator_mol_L": 3.069850240488583,
+        "stable": false
+      },
+      {
+        "cantera_K": 382.04644395625763,
+        "cantera_mol_L": 0.5682471532460172,
+        "coolant_K": 292.25,
+        "simulator_K": 382.0464439503262,
+        "simulator_mol_L": 0.568247153641807,
+        "stable": true
+      },
+      {
+        "cantera_K": 324.03162378121186,
+        "cantera_mol_L": 4.449348114929634,
+        "coolant_K": 292.5,
+        "simulator_K": 324.03162377153524,
+        "simulator_mol_L": 4.449348115575333,
+        "stable": true
+      },
+      {
+        "cantera_K": 344.0901660334782,
+        "cantera_mol_L": 3.11089554098801,
+        "coolant_K": 292.5,
+        "simulator_K": 344.0901660599294,
+        "simulator_mol_L": 3.1108955392229953,
+        "stable": false
+      },
+      {
+        "cantera_K": 382.3189419192836,
+        "cantera_mol_L": 0.559992148334308,
+        "coolant_K": 292.5,
+        "simulator_K": 382.3189419135002,
+        "simulator_mol_L": 0.5599921487202145,
+        "stable": true
+      },
+      {
+        "cantera_K": 324.4291350124007,
+        "cantera_mol_L": 4.432751310875972,
+        "coolant_K": 292.75,
+        "simulator_K": 324.42913500208414,
+        "simulator_mol_L": 4.432751311564369,
+        "stable": true
+      },
+      {
+        "cantera_K": 343.6122568029012,
+        "cantera_mol_L": 3.1527131897692073,
+        "coolant_K": 292.75,
+        "simulator_K": 343.6122568298518,
+        "simulator_mol_L": 3.152713187970868,
+        "stable": false
+      },
+      {
+        "cantera_K": 382.5882965917363,
+        "cantera_mol_L": 0.55194688674818,
+        "coolant_K": 292.75,
+        "simulator_K": 382.5882965860945,
+        "simulator_mol_L": 0.5519468871246453,
+        "stable": true
+      },
+      {
+        "cantera_K": 324.84336177305147,
+        "cantera_mol_L": 4.415039124500203,
+        "coolant_K": 293.0,
+        "simulator_K": 324.84336176200196,
+        "simulator_mol_L": 4.415039125237508,
+        "stable": true
+      },
+      {
+        "cantera_K": 343.12059748175744,
+        "cantera_mol_L": 3.195448345110929,
+        "coolant_K": 293.0,
+        "simulator_K": 343.1205975093066,
+        "simulator_mol_L": 3.1954483432726417,
+        "stable": false
+      },
+      {
+        "cantera_K": 382.8546489952339,
+        "cantera_mol_L": 0.544101958494363,
+        "coolant_K": 293.0,
+        "simulator_K": 382.85464898972737,
+        "simulator_mol_L": 0.5441019588618013,
+        "stable": true
+      },
+      {
+        "cantera_K": 325.27684120923624,
+        "cantera_mol_L": 4.396042258869218,
+        "coolant_K": 293.25,
+        "simulator_K": 325.27684119733664,
+        "simulator_mol_L": 4.396042259663247,
+        "stable": true
+      },
+      {
+        "cantera_K": 342.61251943518425,
+        "cantera_mol_L": 3.2392790778398544,
+        "coolant_K": 293.25,
+        "simulator_K": 342.61251946345476,
+        "simulator_mol_L": 3.239279075953438,
+        "stable": false
+      },
+      {
+        "cantera_K": 383.11813043608686,
+        "cantera_mol_L": 0.5364486018559272,
+        "coolant_K": 293.25,
+        "simulator_K": 383.1181304307098,
+        "simulator_mol_L": 0.5364486022147242,
+        "stable": true
+      },
+      {
+        "cantera_K": 325.7328058811603,
+        "cantera_mol_L": 4.375545013934835,
+        "coolant_K": 293.5,
+        "simulator_K": 325.7328058682594,
+        "simulator_mol_L": 4.3755450147956765,
+        "stable": true
+      },
+      {
+        "cantera_K": 342.084667426668,
+        "cantera_mol_L": 3.2844292738641023,
+        "coolant_K": 293.5,
+        "simulator_K": 342.08466745581643,
+        "simulator_mol_L": 3.2844292719191097,
+        "stable": false
+      },
+      {
+        "cantera_K": 383.3788634093364,
+        "cantera_mol_L": 0.5289786430682379,
+        "coolant_K": 293.5,
+        "simulator_K": 383.3788634040834,
+        "simulator_mol_L": 0.5289786434187572,
+        "stable": true
+      },
+      {
+        "cantera_K": 326.21548241439837,
+        "cantera_mol_L": 4.3532653583406615,
+        "coolant_K": 293.75,
+        "simulator_K": 326.21548240029597,
+        "simulator_mol_L": 4.3532653592816795,
+        "stable": true
+      },
+      {
+        "cantera_K": 341.53270016783557,
+        "cantera_mol_L": 3.33118861568024,
+        "coolant_K": 293.75,
+        "simulator_K": 341.5327001980675,
+        "simulator_mol_L": 3.3311886136629494,
+        "stable": false
+      },
+      {
+        "cantera_K": 383.6369623977543,
+        "cantera_mol_L": 0.5216844430038517,
+        "coolant_K": 293.75,
+        "simulator_K": 383.6369623926204,
+        "simulator_mol_L": 0.5216844433464264,
+        "stable": true
+      },
+      {
+        "cantera_K": 326.73057814293753,
+        "cantera_mol_L": 4.328822457040459,
+        "coolant_K": 294.0,
+        "simulator_K": 326.7305781273576,
+        "simulator_mol_L": 4.328822458080066,
+        "stable": true
+      },
+      {
+        "cantera_K": 340.950802966918,
+        "cantera_mol_L": 3.379945102030527,
+        "coolant_K": 294.0,
+        "simulator_K": 340.9508029985138,
+        "simulator_mol_L": 3.3799450999222262,
+        "stable": false
+      },
+      {
+        "cantera_K": 383.89253458032385,
+        "cantera_mol_L": 0.5145588498974933,
+        "coolant_K": 294.0,
+        "simulator_K": 383.8925345753042,
+        "simulator_mol_L": 0.5145588502324432,
+        "stable": true
+      },
+      {
+        "cantera_K": 327.28612423554495,
+        "cantera_mol_L": 4.301680411743489,
+        "coolant_K": 294.25,
+        "simulator_K": 327.2861242180909,
+        "simulator_mol_L": 4.3016804129081505,
+        "stable": true
+      },
+      {
+        "cantera_K": 340.3308439722224,
+        "cantera_mol_L": 3.431241349506611,
+        "coolant_K": 294.25,
+        "simulator_K": 340.33084400558334,
+        "simulator_mol_L": 3.4312413472805314,
+        "stable": false
+      },
+      {
+        "cantera_K": 384.1456804624074,
+        "cantera_mol_L": 0.5075951572966542,
+        "coolant_K": 294.25,
+        "simulator_K": 384.1456804574976,
+        "simulator_mol_L": 0.5075951576242721,
+        "stable": true
+      },
+      {
+        "cantera_K": 327.8940578269565,
+        "cantera_mol_L": 4.271042689555375,
+        "coolant_K": 294.5,
+        "simulator_K": 327.89405780701935,
+        "simulator_mol_L": 4.271042690885729,
+        "stable": true
+      },
+      {
+        "cantera_K": 339.6607914787895,
+        "cantera_mol_L": 3.485880201418991,
+        "coolant_K": 294.5,
+        "simulator_K": 339.66079151452897,
+        "simulator_mol_L": 3.4858801990341934,
+        "stable": false
+      },
+      {
+        "cantera_K": 384.3964944379133,
+        "cantera_mol_L": 0.5007870665497165,
+        "coolant_K": 294.5,
+        "simulator_K": 384.3964944331092,
+        "simulator_mol_L": 0.5007870668702843,
+        "stable": true
+      },
+      {
+        "cantera_K": 328.5735321325923,
+        "cantera_mol_L": 4.235631247927151,
+        "coolant_K": 294.75,
+        "simulator_K": 328.57353210915056,
+        "simulator_mol_L": 4.235631249491354,
+        "stable": true
+      },
+      {
+        "cantera_K": 338.92140331076047,
+        "cantera_mol_L": 3.545145636408274,
+        "coolant_K": 294.75,
+        "simulator_K": 338.92140334990364,
+        "simulator_mol_L": 3.545145633796356,
+        "stable": false
+      },
+      {
+        "cantera_K": 384.6450652922047,
+        "cantera_mol_L": 0.4941286532482018,
+        "coolant_K": 294.75,
+        "simulator_K": 384.6450652875023,
+        "simulator_mol_L": 0.49412865356198227,
+        "stable": true
+      },
+      {
+        "cantera_K": 329.3590343850469,
+        "cantera_mol_L": 4.193144846586485,
+        "coolant_K": 295.0,
+        "simulator_K": 329.3590343561294,
+        "simulator_mol_L": 4.193144848516073,
+        "stable": true
+      },
+      {
+        "cantera_K": 338.0781084337815,
+        "cantera_mol_L": 3.6113444866127797,
+        "coolant_K": 295.0,
+        "simulator_K": 338.0781084783036,
+        "simulator_mol_L": 3.611344483641938,
+        "stable": false
+      },
+      {
+        "cantera_K": 384.8914766531983,
+        "cantera_mol_L": 0.48761433712615865,
+        "coolant_K": 295.0,
+        "simulator_K": 384.891476648594,
+        "simulator_mol_L": 0.4876143374333937,
+        "stable": true
+      },
+      {
+        "cantera_K": 330.3262394847928,
+        "cantera_mol_L": 4.138533902963762,
+        "coolant_K": 295.25,
+        "simulator_K": 330.3262394454955,
+        "simulator_mol_L": 4.138533905585963,
+        "stable": true
+      },
+      {
+        "cantera_K": 337.0551528986462,
+        "cantera_mol_L": 3.6895316093108015,
+        "coolant_K": 295.25,
+        "simulator_K": 337.05515295345435,
+        "simulator_mol_L": 3.689531605653601,
+        "stable": false
+      },
+      {
+        "cantera_K": 385.1358073970204,
+        "cantera_mol_L": 0.48123885499182745,
+        "coolant_K": 295.25,
+        "simulator_K": 385.1358073925106,
+        "simulator_mol_L": 0.4812388552927544,
+        "stable": true
+      },
+      {
+        "cantera_K": 331.73781119307483,
+        "cantera_mol_L": 4.054271570746144,
+        "coolant_K": 295.5,
+        "simulator_K": 331.73781111948546,
+        "simulator_mol_L": 4.054271575656563,
+        "stable": true
+      },
+      {
+        "cantera_K": 335.5897982827559,
+        "cantera_mol_L": 3.797238832766839,
+        "coolant_K": 295.5,
+        "simulator_K": 335.58979837176497,
+        "simulator_mol_L": 3.7972388268275057,
+        "stable": false
+      },
+      {
+        "cantera_K": 385.3781320136826,
+        "cantera_mol_L": 0.4749972363270891,
+        "coolant_K": 295.5,
+        "simulator_K": 385.378132009264,
+        "simulator_mol_L": 0.4749972366219317,
+        "stable": true
+      },
+      {
+        "cantera_K": 385.61852093748183,
+        "cantera_mol_L": 0.468884781240749,
+        "coolant_K": 295.75,
+        "simulator_K": 385.61852093315133,
+        "simulator_mol_L": 0.46888478152971336,
+        "stable": true
+      },
+      {
+        "cantera_K": 385.85704084618993,
+        "cantera_mol_L": 0.46289704050443703,
+        "coolant_K": 296.0,
+        "simulator_K": 385.8570408419445,
+        "simulator_mol_L": 0.4628970407877213,
+        "stable": true
+      },
+      {
+        "cantera_K": 386.0937549325545,
+        "cantera_mol_L": 0.457029797436071,
+        "coolant_K": 296.25,
+        "simulator_K": 386.0937549283914,
+        "simulator_mol_L": 0.4570297977138648,
+        "stable": true
+      },
+      {
+        "cantera_K": 386.32872315117487,
+        "cantera_mol_L": 0.451279051426489,
+        "coolant_K": 296.5,
+        "simulator_K": 386.32872314709135,
+        "simulator_mol_L": 0.4512790516989716,
+        "stable": true
+      },
+      {
+        "cantera_K": 386.5620024434239,
+        "cantera_mol_L": 0.4456410029310393,
+        "coolant_K": 296.75,
+        "simulator_K": 386.5620024394175,
+        "simulator_mol_L": 0.4456410031983773,
+        "stable": true
+      },
+      {
+        "cantera_K": 386.7936469427506,
+        "cantera_mol_L": 0.4401120397702717,
+        "coolant_K": 297.0,
+        "simulator_K": 386.7936469388189,
+        "simulator_mol_L": 0.4401120400326257,
+        "stable": true
+      },
+      {
+        "cantera_K": 387.02370816241137,
+        "cantera_mol_L": 0.43468872460313257,
+        "coolant_K": 297.25,
+        "simulator_K": 387.02370815855204,
+        "simulator_mol_L": 0.4346887248606554,
+        "stable": true
+      },
+      {
+        "cantera_K": 387.25223516743387,
+        "cantera_mol_L": 0.42936778345242066,
+        "coolant_K": 297.5,
+        "simulator_K": 387.25223516364474,
+        "simulator_mol_L": 0.429367783705261,
+        "stable": true
+      },
+      {
+        "cantera_K": 387.4792747323783,
+        "cantera_mol_L": 0.42414609517717516,
+        "coolant_K": 297.75,
+        "simulator_K": 387.47927472865723,
+        "simulator_mol_L": 0.42414609542547327,
+        "stable": true
+      },
+      {
+        "cantera_K": 387.7048714863584,
+        "cantera_mol_L": 0.41902068179703683,
+        "coolant_K": 298.0,
+        "simulator_K": 387.7048714827034,
+        "simulator_mol_L": 0.41902068204092474,
+        "stable": true
+      },
+      {
+        "cantera_K": 387.9290680464638,
+        "cantera_mol_L": 0.4139886995881247,
+        "coolant_K": 298.25,
+        "simulator_K": 387.9290680428729,
+        "simulator_mol_L": 0.41398869982773107,
+        "stable": true
+      },
+      {
+        "cantera_K": 388.15190514078256,
+        "cantera_mol_L": 0.40904743087465556,
+        "coolant_K": 298.5,
+        "simulator_K": 388.15190513725406,
+        "simulator_mol_L": 0.40904743111010133,
+        "stable": true
+      },
+      {
+        "cantera_K": 388.37342172194633,
+        "cantera_mol_L": 0.40419427645229183,
+        "coolant_K": 298.75,
+        "simulator_K": 388.3734217184785,
+        "simulator_mol_L": 0.40419427668369323,
+        "stable": true
+      },
+      {
+        "cantera_K": 388.593655072088,
+        "cantera_mol_L": 0.39942674858459143,
+        "coolant_K": 299.0,
+        "simulator_K": 388.5936550686791,
+        "simulator_mol_L": 0.3994267488120606,
+        "stable": true
+      },
+      {
+        "cantera_K": 388.81264089998916,
+        "cantera_mol_L": 0.3947424645205904,
+        "coolant_K": 299.25,
+        "simulator_K": 388.8126408966376,
+        "simulator_mol_L": 0.3947424647442322,
+        "stable": true
+      },
+      {
+        "cantera_K": 389.0304134311161,
+        "cantera_mol_L": 0.3901391404869895,
+        "coolant_K": 299.5,
+        "simulator_K": 389.0304134278203,
+        "simulator_mol_L": 0.39013914070690886,
+        "stable": true
+      },
+      {
+        "cantera_K": 389.2470054911661,
+        "cantera_mol_L": 0.38561458611328925,
+        "coolant_K": 299.75,
+        "simulator_K": 389.2470054879246,
+        "simulator_mol_L": 0.3856145863295869,
+        "stable": true
+      },
+      {
+        "cantera_K": 389.4624485836884,
+        "cantera_mol_L": 0.3811666992523876,
+        "coolant_K": 300.0,
+        "simulator_K": 389.46244858049977,
+        "simulator_mol_L": 0.3811666994651567,
+        "stable": true
+      },
+      {
+        "cantera_K": 389.676772962282,
+        "cantera_mol_L": 0.37679346116299556,
+        "coolant_K": 300.25,
+        "simulator_K": 389.6767729591449,
+        "simulator_mol_L": 0.3767934613723232,
+        "stable": true
+      },
+      {
+        "cantera_K": 389.89000769782666,
+        "cantera_mol_L": 0.3724929320234907,
+        "coolant_K": 300.5,
+        "simulator_K": 389.89000769473984,
+        "simulator_mol_L": 0.3724929322294667,
+        "stable": true
+      },
+      {
+        "cantera_K": 390.102180741157,
+        "cantera_mol_L": 0.3682632467498685,
+        "coolant_K": 300.75,
+        "simulator_K": 390.10218073811905,
+        "simulator_mol_L": 0.36826324695257934,
+        "stable": true
+      },
+      {
+        "cantera_K": 390.3133189815498,
+        "cantera_mol_L": 0.36410261109299874,
+        "coolant_K": 301.0,
+        "simulator_K": 390.3133189785597,
+        "simulator_mol_L": 0.3641026112925211,
+        "stable": true
+      },
+      {
+        "cantera_K": 390.52344830136303,
+        "cantera_mol_L": 0.36000929799276055,
+        "coolant_K": 301.25,
+        "simulator_K": 390.5234482984195,
+        "simulator_mol_L": 0.36000929818917426,
+        "stable": true
+      },
+      {
+        "cantera_K": 390.73259362712724,
+        "cantera_mol_L": 0.3559816441688097,
+        "coolant_K": 301.5,
+        "simulator_K": 390.7325936242292,
+        "simulator_mol_L": 0.355981644362189,
+        "stable": true
+      },
+      {
+        "cantera_K": 390.94077897736963,
+        "cantera_mol_L": 0.35201804692942656,
+        "coolant_K": 301.75,
+        "simulator_K": 390.9407789745159,
+        "simulator_mol_L": 0.35201804711984647,
+        "stable": true
+      },
+      {
+        "cantera_K": 391.1480275074196,
+        "cantera_mol_L": 0.34811696118176094,
+        "coolant_K": 302.0,
+        "simulator_K": 391.1480275046092,
+        "simulator_mol_L": 0.3481169613692897,
+        "stable": true
+      },
+      {
+        "cantera_K": 391.35436155142594,
+        "cantera_mol_L": 0.34427689662813216,
+        "coolant_K": 302.25,
+        "simulator_K": 391.3543615486579,
+        "simulator_mol_L": 0.3442768968128365,
+        "stable": true
+      },
+      {
+        "cantera_K": 391.55980266179415,
+        "cantera_mol_L": 0.3404964151344953,
+        "coolant_K": 302.5,
+        "simulator_K": 391.5598026590675,
+        "simulator_mol_L": 0.34049641531643937,
+        "stable": true
+      },
+      {
+        "cantera_K": 391.7643716462284,
+        "cantera_mol_L": 0.33677412825844727,
+        "coolant_K": 302.75,
+        "simulator_K": 391.7643716435422,
+        "simulator_mol_L": 0.3367741284376947,
+        "stable": true
+      },
+      {
+        "cantera_K": 391.96808860259137,
+        "cantera_mol_L": 0.3331086949244658,
+        "coolant_K": 303.0,
+        "simulator_K": 391.9680885999446,
+        "simulator_mol_L": 0.33310869510107877,
+        "stable": true
+      },
+      {
+        "cantera_K": 392.170972951626,
+        "cantera_mol_L": 0.3294988192378115,
+        "coolant_K": 303.25,
+        "simulator_K": 392.1709729490179,
+        "simulator_mol_L": 0.3294988194118474,
+        "stable": true
+      },
+      {
+        "cantera_K": 392.37304346787664,
+        "cantera_mol_L": 0.32594324842390965,
+        "coolant_K": 303.5,
+        "simulator_K": 392.3730434653062,
+        "simulator_mol_L": 0.32594324859542784,
+        "stable": true
+      },
+      {
+        "cantera_K": 392.5743183087517,
+        "cantera_mol_L": 0.32244077088772255,
+        "coolant_K": 303.75,
+        "simulator_K": 392.57431830621823,
+        "simulator_mol_L": 0.32244077105677466,
+        "stable": true
+      },
+      {
+        "cantera_K": 392.77481504196703,
+        "cantera_mol_L": 0.31899021438282804,
+        "coolant_K": 304.0,
+        "simulator_K": 392.77481503946973,
+        "simulator_mol_L": 0.31899021454946774,
+        "stable": true
+      },
+      {
+        "cantera_K": 392.974550671443,
+        "cantera_mol_L": 0.31559044428335425,
+        "coolant_K": 304.25,
+        "simulator_K": 392.9745506689811,
+        "simulator_mol_L": 0.31559044444763273,
+        "stable": true
+      },
+      {
+        "cantera_K": 393.17354166176597,
+        "cantera_mol_L": 0.31224036195174226,
+        "coolant_K": 304.5,
+        "simulator_K": 393.1735416593387,
+        "simulator_mol_L": 0.31224036211370976,
+        "stable": true
+      },
+      {
+        "cantera_K": 393.37180396130947,
+        "cantera_mol_L": 0.30893890319591666,
+        "coolant_K": 304.75,
+        "simulator_K": 393.371803958916,
+        "simulator_mol_L": 0.3089389033556245,
+        "stable": true
+      },
+      {
+        "cantera_K": 393.5693530241041,
+        "cantera_mol_L": 0.3056850368099843,
+        "coolant_K": 305.0,
+        "simulator_K": 393.56935302174384,
+        "simulator_mol_L": 0.3056850369674753,
+        "stable": true
+      }
+    ],
+    "search_range_K": [
+      270,
+      475
+    ],
+    "seed": 0,
+    "trajectories": [
+      {
+        "C_mol_L": {
+          "max_abs": 4.04156708100345e-10,
+          "max_relative": 8.834063374973662e-11,
+          "rmse": 2.697984709790362e-10
+        },
+        "T_K": {
+          "max_abs": 1.9399976736167446e-08,
+          "max_relative": 6.108580722881607e-11,
+          "rmse": 6.8175751818842066e-09
+        },
+        "case": "cold_branch",
+        "duration_s": 900,
+        "final_C_abs_mol_L": 5.4114827285900446e-08,
+        "final_T_abs_K": 5.157356781637645e-07,
+        "initial_C_mol_L": 4.8,
+        "initial_T_K": 305.0,
+        "jacket_range_W": [
+          735.0,
+          1503.2626832864667
+        ],
+        "point": {
+          "concentration": 5.0,
+          "coolant_K": 290.0,
+          "duty": 0.7,
+          "feed_K": 350.0,
+          "flow": 0.016666666666666666
+        },
+        "samples": 141,
+        "sensor_K": {
+          "max_abs": 7.448335281878826e-07,
+          "max_relative": 2.4099838869222456e-09,
+          "rmse": 7.035592077328502e-08
+        }
+      },
+      {
+        "C_mol_L": {
+          "max_abs": 2.773146628998191e-07,
+          "max_relative": 4.507669063922466e-07,
+          "rmse": 6.90129273067273e-08
+        },
+        "T_K": {
+          "max_abs": 8.598412250648835e-06,
+          "max_relative": 2.2722643183504304e-08,
+          "rmse": 2.121095163735008e-06
+        },
+        "case": "hot_branch",
+        "duration_s": 4200,
+        "final_C_abs_mol_L": 9.528172399975166e-05,
+        "final_T_abs_K": 0.0035565237496371083,
+        "initial_C_mol_L": 0.5,
+        "initial_T_K": 382.0,
+        "jacket_range_W": [
+          4054.440439154144,
+          4500.0
+        ],
+        "point": {
+          "concentration": 5.0,
+          "coolant_K": 290.0,
+          "duty": 0.7,
+          "feed_K": 350.0,
+          "flow": 0.016666666666666666
+        },
+        "samples": 141,
+        "sensor_K": {
+          "max_abs": 8.720587118205003e-06,
+          "max_relative": 2.294737330706314e-08,
+          "rmse": 2.1248372702728016e-06
+        }
+      },
+      {
+        "C_mol_L": {
+          "max_abs": 2.5401768188881846e-10,
+          "max_relative": 2.169379293529301e-09,
+          "rmse": 1.236565767955623e-10
+        },
+        "T_K": {
+          "max_abs": 1.085887788576656e-07,
+          "max_relative": 2.961029124646273e-10,
+          "rmse": 1.3924922798279755e-08
+        },
+        "case": "jacket_limits",
+        "duration_s": 900,
+        "initial_C_mol_L": 0.08,
+        "initial_T_K": 388.0,
+        "jacket_range_W": [
+          0.0,
+          4500.0
+        ],
+        "point": {
+          "concentration": 1.0,
+          "coolant_K": 310.0,
+          "duty": 1.0,
+          "feed_K": 290.0,
+          "flow": 0.016666666666666666
+        },
+        "samples": 141,
+        "sensor_K": {
+          "max_abs": 4.327515796376247e-06,
+          "max_relative": 1.4012052930070092e-08,
+          "rmse": 3.659936980891503e-07
+        }
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case": "cold_start",
+      "cold_start_sensor_integration_K": {
+        "public_vs_tight": {
+          "max_abs": 0.00068884629411059,
+          "max_relative": 2.2620595291258843e-06,
+          "rmse": 0.0003418464280350008
+        },
+        "tight_vs_cantera": {
+          "max_abs": 1.1757992979255505e-07,
+          "max_relative": 3.858355917816643e-10,
+          "rmse": 2.415599906009227e-08
+        }
+      },
+      "difficulty": "easy",
+      "equilibrium": {
+        "cantera_C_mol_L": 4.881893331455935,
+        "cantera_T_K": 304.15051510818523,
+        "point": {
+          "concentration": 5.0,
+          "coolant_K": 280.0,
+          "duty": 1.0,
+          "feed_K": 350.0,
+          "flow": 0.016666666666666666
+        },
+        "simulator_C_mol_L": 4.881893331525433,
+        "simulator_T_K": 304.15051510726147,
+        "simulator_terminal_C_mol_L": 4.881893284049549,
+        "simulator_terminal_T_K": 304.1505150780455
+      },
+      "last_sample_s": 840.0,
+      "metrics": {
+        "cold_start_tight_T_sensor_max_abs_K": 1.1757992979255505e-07,
+        "settled_C_abs_mol_L": 4.740638637201755e-08,
+        "settled_T_abs_K": 3.013974492205307e-08,
+        "steady_T_abs_K": 9.23762399906991e-10,
+        "steady_conversion_abs": 1.389945936125514e-11,
+        "timeseries_C_max_abs_mol_L": 2.7844366812246335e-09,
+        "timeseries_Q_max_abs_W": 2.6799319357451168e-05,
+        "timeseries_T_sensor_max_abs_K": 0.0006887586720267791,
+        "timeseries_T_sensor_rmse_K": 0.0003418433485850705,
+        "timeseries_T_true_max_abs_K": 3.8284741776806186e-07
+      },
+      "plant": {
+        "dh": -82410.19572165118,
+        "ea": 70993.38931231534,
+        "lag_s": 2.0,
+        "log10_k0_per_s": 8.79766195251481,
+        "q_max": 4500.0,
+        "rho_cp": 2000.0,
+        "ua_max": 70.0,
+        "volume_L": 1.0
+      },
+      "samples": 37,
+      "seed": 3,
+      "setpoint_changes": [],
+      "time_series_errors": {
+        "C": {
+          "max_abs": 2.7844366812246335e-09,
+          "max_relative": 5.763737165479211e-10,
+          "rmse": 9.341209584698164e-10
+        },
+        "Q_W": {
+          "max_abs": 2.6799319357451168e-05,
+          "max_relative": 1.576899086269673e-08,
+          "rmse": 9.24259670546789e-06
+        },
+        "T_sensor": {
+          "max_abs": 0.0006887586720267791,
+          "max_relative": 2.2617717930619128e-06,
+          "rmse": 0.0003418433485850705
+        },
+        "T_true": {
+          "max_abs": 3.8284741776806186e-07,
+          "max_relative": 1.258213839571942e-09,
+          "rmse": 1.3203709590034243e-07
+        }
+      }
+    },
+    {
+      "case": "feed_and_cooling_step",
+      "difficulty": "easy",
+      "equilibrium": {
+        "cantera_C_mol_L": 2.902651450628089,
+        "cantera_T_K": 310.2277038516295,
+        "point": {
+          "concentration": 3.0,
+          "coolant_K": 285.0,
+          "duty": 0.85,
+          "feed_K": 340.0,
+          "flow": 0.022222222222222223
+        },
+        "simulator_C_mol_L": 2.9026514506859695,
+        "simulator_T_K": 310.2277038506123,
+        "simulator_terminal_C_mol_L": 2.902651560271094,
+        "simulator_terminal_T_K": 310.2277040135806
+      },
+      "last_sample_s": 840.0,
+      "metrics": {
+        "settled_C_abs_mol_L": 1.0964300489746392e-07,
+        "settled_T_abs_K": 1.6195110674743773e-07,
+        "steady_T_abs_K": 1.0172129805141594e-09,
+        "steady_conversion_abs": 1.929345572193597e-11,
+        "timeseries_C_max_abs_mol_L": 2.6561915777989498e-08,
+        "timeseries_Q_max_abs_W": 0.00022723355914422427,
+        "timeseries_T_sensor_max_abs_K": 0.0011958423445435074,
+        "timeseries_T_sensor_rmse_K": 0.0004868343269786981,
+        "timeseries_T_true_max_abs_K": 3.819051414666319e-06
+      },
+      "plant": {
+        "dh": -82205.48552196154,
+        "ea": 73011.7320533946,
+        "lag_s": 2.0,
+        "log10_k0_per_s": 9.165444291654643,
+        "q_max": 4500.0,
+        "rho_cp": 2000.0,
+        "ua_max": 70.0,
+        "volume_L": 1.0
+      },
+      "samples": 45,
+      "seed": 7,
+      "setpoint_changes": [
+        [
+          120.0,
+          "feed",
+          [
+            0.022222222222222223,
+            3.0,
+            340.0
+          ]
+        ],
+        [
+          120.0,
+          "cool",
+          [
+            285.0,
+            0.85
+          ]
+        ]
+      ],
+      "time_series_errors": {
+        "C": {
+          "max_abs": 2.6561915777989498e-08,
+          "max_relative": 8.248190262729556e-09,
+          "rmse": 1.0240378415795456e-08
+        },
+        "Q_W": {
+          "max_abs": 0.00022723355914422427,
+          "max_relative": 1.5785586474485546e-07,
+          "rmse": 6.532142197570398e-05
+        },
+        "T_sensor": {
+          "max_abs": 0.0011958423445435074,
+          "max_relative": 3.852459960193149e-06,
+          "rmse": 0.0004868343269786981
+        },
+        "T_true": {
+          "max_abs": 3.819051414666319e-06,
+          "max_relative": 1.2351663635293822e-08,
+          "rmse": 1.0959194297308423e-06
+        }
+      }
+    },
+    {
+      "case": "low_load",
+      "difficulty": "easy",
+      "equilibrium": {
+        "cantera_C_mol_L": 1.9320188154235711,
+        "cantera_T_K": 304.36118430650146,
+        "point": {
+          "concentration": 2.0,
+          "coolant_K": 290.0,
+          "duty": 0.75,
+          "feed_K": 330.0,
+          "flow": 0.013333333333333334
+        },
+        "simulator_C_mol_L": 1.932018815460788,
+        "simulator_T_K": 304.3611843060156,
+        "simulator_terminal_C_mol_L": 1.9320436658834892,
+        "simulator_terminal_T_K": 304.3612044367847
+      },
+      "last_sample_s": 840.0,
+      "metrics": {
+        "settled_C_abs_mol_L": 2.485045991806878e-05,
+        "settled_T_abs_K": 2.0130283246544423e-05,
+        "steady_T_abs_K": 4.858407010033261e-10,
+        "steady_conversion_abs": 1.860844811574225e-11,
+        "timeseries_C_max_abs_mol_L": 3.6887066734436758e-09,
+        "timeseries_Q_max_abs_W": 1.4777346223127097e-05,
+        "timeseries_T_sensor_max_abs_K": 0.0009850885544437915,
+        "timeseries_T_sensor_rmse_K": 0.00042059292096307237,
+        "timeseries_T_true_max_abs_K": 2.8147326247562887e-07
+      },
+      "plant": {
+        "dh": -77514.5630763181,
+        "ea": 71611.39401428025,
+        "lag_s": 2.0,
+        "log10_k0_per_s": 8.961064425531141,
+        "q_max": 4500.0,
+        "rho_cp": 2000.0,
+        "ua_max": 70.0,
+        "volume_L": 1.0
+      },
+      "samples": 37,
+      "seed": 12,
+      "setpoint_changes": [
+        [
+          0.0,
+          "feed",
+          [
+            0.013333333333333334,
+            2.0,
+            330.0
+          ]
+        ],
+        [
+          0.0,
+          "cool",
+          [
+            290.0,
+            0.75
+          ]
+        ]
+      ],
+      "time_series_errors": {
+        "C": {
+          "max_abs": 3.6887066734436758e-09,
+          "max_relative": 1.4860618617841413e-09,
+          "rmse": 1.6655549218161322e-09
+        },
+        "Q_W": {
+          "max_abs": 1.4777346223127097e-05,
+          "max_relative": 1.836648489323683e-08,
+          "rmse": 5.235019165523246e-06
+        },
+        "T_sensor": {
+          "max_abs": 0.0009850885544437915,
+          "max_relative": 3.2317160921323564e-06,
+          "rmse": 0.00042059292096307237
+        },
+        "T_true": {
+          "max_abs": 2.8147326247562887e-07,
+          "max_relative": 9.218796925358036e-10,
+          "rmse": 9.97146509534069e-08
+        }
+      }
+    },
+    {
+      "case": "warning_and_quench",
+      "difficulty": "standard",
+      "last_sample_s": 208.6652397628028,
+      "metrics": {
+        "alarm_time_abs_s": 2.5380239776495728e-06,
+        "timeseries_C_max_abs_mol_L": 2.339689331165573e-09,
+        "timeseries_Q_max_abs_W": 9.313900477536663e-06,
+        "timeseries_T_sensor_max_abs_K": 0.0005210927273537891,
+        "timeseries_T_sensor_rmse_K": 0.00011697247003686749,
+        "timeseries_T_true_max_abs_K": 1.3305572110766661e-07
+      },
+      "plant": {
+        "dh": -74032.65581117054,
+        "ea": 73511.63474698257,
+        "lag_s": 2.0,
+        "log10_k0_per_s": 9.164442029680615,
+        "q_max": 4500.0,
+        "rho_cp": 2000.0,
+        "ua_max": 70.0,
+        "volume_L": 1.0
+      },
+      "samples": 43,
+      "seed": 0,
+      "setpoint_changes": [
+        [
+          0.0,
+          "cool",
+          [
+            280.0,
+            0.4
+          ]
+        ],
+        [
+          108.66523976280278,
+          "quench",
+          []
+        ]
+      ],
+      "time_series_errors": {
+        "C": {
+          "max_abs": 2.339689331165573e-09,
+          "max_relative": 5.330420377565334e-10,
+          "rmse": 9.272717369550079e-10
+        },
+        "Q_W": {
+          "max_abs": 9.313900477536663e-06,
+          "max_relative": 1.6772929580548724e-08,
+          "rmse": 3.994212362293639e-06
+        },
+        "T_sensor": {
+          "max_abs": 0.0005210927273537891,
+          "max_relative": 1.694675381559024e-06,
+          "rmse": 0.00011697247003686749
+        },
+        "T_true": {
+          "max_abs": 1.3305572110766661e-07,
+          "max_relative": 4.652203580810772e-10,
+          "rmse": 5.789933816840591e-08
+        }
+      },
+      "warning": {
+        "absolute_error_s": 2.5380239776495728e-06,
+        "bracket_s": 0.02,
+        "cantera_s": 108.6652372247788,
+        "cleared_after_quench": true,
+        "reason": "temperature_rise_rate",
+        "simulator_s": 108.66523976280278
+      }
+    }
+  ],
+  "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+  "metrics": {
+    "alarm_time_abs_s": 2.5380239776495728e-06,
+    "branch_dynamic_final_C_max_abs_mol_L": 9.528172399975166e-05,
+    "branch_dynamic_final_T_max_abs_K": 0.0035565237496371083,
+    "cold_start_tight_T_sensor_max_abs_K": 1.1757992979255505e-07,
+    "rhs_vs_cantera_C_max_abs_mol_L": 2.773146628998191e-07,
+    "rhs_vs_cantera_T_max_abs_K": 8.598412250648835e-06,
+    "scurve_T_max_abs_K": 8.900906323106028e-08,
+    "scurve_fold_coolant_max_abs_K": 1.1294332580291666e-08,
+    "settled_C_abs_mol_L": 2.485045991806878e-05,
+    "settled_T_abs_K": 2.0130283246544423e-05,
+    "steady_T_abs_K": 1.0172129805141594e-09,
+    "steady_conversion_abs": 1.929345572193597e-11,
+    "timeseries_C_max_abs_mol_L": 2.6561915777989498e-08,
+    "timeseries_Q_max_abs_W": 0.00022723355914422427,
+    "timeseries_T_sensor_max_abs_K": 0.0011958423445435074,
+    "timeseries_T_sensor_rmse_K": 0.0004868343269786981,
+    "timeseries_T_true_max_abs_K": 3.819051414666319e-06
+  },
+  "pass_flags": {
+    "alarm_time_abs_s": true,
+    "branch_dynamic_final_C_max_abs_mol_L": true,
+    "branch_dynamic_final_T_max_abs_K": true,
+    "cold_start_tight_T_sensor_max_abs_K": true,
+    "rhs_vs_cantera_C_max_abs_mol_L": true,
+    "rhs_vs_cantera_T_max_abs_K": true,
+    "scurve_T_max_abs_K": true,
+    "scurve_fold_coolant_max_abs_K": true,
+    "settled_C_abs_mol_L": true,
+    "settled_T_abs_K": true,
+    "steady_T_abs_K": true,
+    "steady_conversion_abs": true,
+    "timeseries_C_max_abs_mol_L": true,
+    "timeseries_Q_max_abs_W": true,
+    "timeseries_T_sensor_max_abs_K": true,
+    "timeseries_T_sensor_rmse_K": true,
+    "timeseries_T_true_max_abs_K": true
+  },
+  "passed": true,
+  "tolerances": {
+    "alarm_time_abs_s": 0.02,
+    "branch_dynamic_final_C_max_abs_mol_L": 0.001,
+    "branch_dynamic_final_T_max_abs_K": 0.01,
+    "cold_start_tight_T_sensor_max_abs_K": 1e-05,
+    "rhs_vs_cantera_C_max_abs_mol_L": 2e-05,
+    "rhs_vs_cantera_T_max_abs_K": 0.0002,
+    "scurve_T_max_abs_K": 0.0001,
+    "scurve_fold_coolant_max_abs_K": 0.0001,
+    "settled_C_abs_mol_L": 0.0002,
+    "settled_T_abs_K": 0.002,
+    "steady_T_abs_K": 0.0001,
+    "steady_conversion_abs": 1e-05,
+    "timeseries_C_max_abs_mol_L": 2e-05,
+    "timeseries_Q_max_abs_W": 0.02,
+    "timeseries_T_sensor_max_abs_K": 0.002,
+    "timeseries_T_sensor_rmse_K": 0.001,
+    "timeseries_T_true_max_abs_K": 0.0002
+  },
+  "versions": {
+    "cantera": "3.2.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  }
+}

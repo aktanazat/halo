@@ -1,0 +1,9 @@
+All instruments, data and replays are simulated. No real hardware was used.
+loopback SiLA 2 endpoint, feature org.labos/halo/HplcInstrument/v1
+[ 0.32s] StartSession seed=7 faults=none
+[ 0.32s] set_method    ok=True step=0    1.3 ms 
+[ 0.33s] equilibrate   ok=True step=1    1.2 ms 
+[ 0.33s] read_status   ok=True step=2    0.9 ms pressure=219.9 bar equilibrated=True
+[ 0.33s] run_injection ok=True step=3   45.4 ms points=1001 peak=62.7 mAU at 3.25 min
+budget remaining 5.0, done=False
+simulated data only, no hardware

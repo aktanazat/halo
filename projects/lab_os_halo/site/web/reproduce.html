@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reproduce | Lab OS</title>
+<meta name="description" content="The exact scoring command, pinned judge image, adapter checksum and limits for rerunning the simulated Lab OS evaluation.">
+<meta name="robots" content="noindex">
+
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#07080A">
+<link rel="canonical" href="https://labos-halo-lab-os.static.hf.space/reproduce.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lab OS">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Reproduce | Lab OS">
+<meta property="og:description" content="The exact scoring command, pinned judge image, adapter checksum and limits for rerunning the simulated Lab OS evaluation.">
+<meta property="og:url" content="https://labos-halo-lab-os.static.hf.space/reproduce.html">
+<meta property="og:image" content="https://labos-halo-lab-os.static.hf.space/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lab OS wordmark. All instruments, data and replays are simulated. No real hardware was used.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reproduce | Lab OS">
+<meta name="twitter:description" content="The exact scoring command, pinned judge image, adapter checksum and limits for rerunning the simulated Lab OS evaluation.">
+<meta name="twitter:image" content="https://labos-halo-lab-os.static.hf.space/og.jpg">
+<meta name="twitter:image:alt" content="Lab OS wordmark. All instruments, data and replays are simulated. No real hardware was used.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2307080A%22%2F%3E%3Cg%20transform%3D%22translate%2812%2012%29%20scale%28.4167%29%22%3E%3Cpath%20fill%3D%22%23ECEAE4%22%20fill-rule%3D%22evenodd%22%20d%3D%22M48%205a43%2043%200%201%200%200%2086%2043%2043%200%200%200%200-86Zm0%208a35%2035%200%201%201%200%2070%2035%2035%200%200%201%200-70ZM65%2048a17%2017%200%201%200-34%200%2017%2017%200%200%200%2034%200Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" type="image/svg+xml">
+<link rel="preload" href="/src/fonts/InterTight-Regular-Core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/src/fonts/InterTight-SemiBold-Core.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('lo-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}d.setAttribute('data-theme',t);d.className=d.className.replace('no-js','js');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)d.className+=' rm';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#F2F0E9':'#07080A')})();</script>
+</head>
+<body data-page="reproduce">
+<span class="sr" id="lo-announce" role="status" aria-live="polite"></span>
+<a class="skip" href="#main">Skip to content</a>
+<div class="scroll-line" aria-hidden="true"><i></i></div>
+<header class="nav"><div class="nav-in">
+<a class="brand pill" href="./index.html"><svg viewBox="0 0 96 96" aria-hidden="true"><path fill-rule="evenodd" d="M48 5a43 43 0 1 0 0 86 43 43 0 0 0 0-86Zm0 8a35 35 0 1 1 0 70 35 35 0 0 1 0-70ZM65 48a17 17 0 1 0-34 0 17 17 0 0 0 34 0Z"/></svg><span>Lab OS</span><small>Halo ft-gemma</small></a>
+<nav class="nav-links pill" aria-label="Primary"><ul><li><a href="./index.html">Overview</a></li><li><a href="./method.html">Method</a></li><li><a href="./results.html">Results</a></li><li><a href="./demos.html">Demos</a></li><li><a href="./live.html">Live</a></li><li><a href="./writeup.html">Writeup</a></li><li><a href="./m2d.html">Manual2Driver</a></li><li><a href="./reproduce.html" aria-current="page">Reproduce</a></li><li><a href="./team.html">Team</a></li></ul></nav>
+<div class="tools">
+<button class="icon-btn pill theme-btn" type="button" aria-label="Switch to light theme"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></g><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+<button class="icon-btn pill menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-panel"><i></i><i></i></button>
+</div>
+</div></header>
+<nav class="menu-panel" id="menu-panel" aria-label="Menu" inert><ol><li><a href="./index.html" style="--i:0"><span>Overview</span><small>01</small></a></li><li><a href="./method.html" style="--i:1"><span>Method</span><small>02</small></a></li><li><a href="./results.html" style="--i:2"><span>Results</span><small>03</small></a></li><li><a href="./demos.html" style="--i:3"><span>Demos</span><small>04</small></a></li><li><a href="./live.html" style="--i:4"><span>Live</span><small>05</small></a></li><li><a href="./writeup.html" style="--i:5"><span>Writeup</span><small>06</small></a></li><li><a href="./m2d.html" style="--i:6"><span>Manual2Driver</span><small>07</small></a></li><li><a href="./reproduce.html" style="--i:7" aria-current="page"><span>Reproduce</span><small>08</small></a></li><li><a href="./team.html" style="--i:8"><span>Team</span><small>09</small></a></li></ol></nav>
+<main id="main">
+<header class="hero">
+  <div class="hero-copy">
+    <p class="kicker" data-r>Reproduce</p>
+    <h1 class="page-h" data-r>Rerun the matched scoring.</h1>
+    <p class="page-lede" data-r>The submitted command runs stock Gemma and the nominee on simulated cases. One command, one image, every revision pinned below.</p>
+  </div>
+</header>
+<section class="res" id="command"><div class="res-copy"><p class="res-index">01 / 04</p><h2>The command</h2><p class="res-line">Judge route, distinct from the internal harness screen.</p></div><div class="res-stage"><figure class="res-desk"><figcaption class="res-bar"><span>eval_command, three seeds</span><button type="button" class="copy" data-copy="cmd-reproduce">Copy</button></figcaption><div class="res-body"><pre class="cmd" id="cmd-reproduce" tabindex="0">python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3 --trained labos-halo/gemma-4-26b-a4b-lab-os-merged@c49843852322be6d949a8776e828b69ac75f7274</pre></div></figure><div class="res-prose"><p>Run from the root of the submitted checkout inside the pinned judge image. The command explicitly selects the nominee's pinned merged-model revision; without <code>--trained</code>, the wrapper falls back to the environment or its manifest pin. Each run scores stock Gemma and the nominee in the same job, about 51 minutes per paired run on one A100 80GB.</p><p>What a matching rerun looks like: a nominee mean near 0.685207 (team runs 0.680897 and 0.689517) and a stock mean near 0.016430 (team runs 0.019755 and 0.013105). Two further runs from the public tree scored the nominee 0.666494 and 0.676096 against stock 0.019602 and 0.020622 (paired differences 0.646892 and 0.655473), so a rerun between about 0.67 and 0.69 is in range. Single suites move more than the mean; Manual2Driver moved 0.083 between the two team runs and varies most between runs.</p><p>The command needs a host that passes the Bubblewrap preflight, which checks the host and not each case. Manual2Driver drivers still run as host subprocesses without per-case network or filesystem confinement. If the preflight fails, the wrapper writes <code>jail_unavailable.txt</code>, scores five suites (20 results, not 24), counts Manual2Driver as zero for both arms and can still exit 0. Look for that file in the output directory before reading an aggregate.</p></div></div></section>
+<section class="res" id="pins"><div class="res-copy"><p class="res-index">02 / 04</p><h2>Inputs</h2><p class="res-line">Everything the command touches, by exact revision.</p></div><div class="res-stage"><dl class="spec spec-code">
+<div><dt>Nominee</dt><dd><code>prod-unioni-lr4e6-b23b4596aa-u10</code><small>The u10 save.</small></dd></div>
+<div><dt>Adapter revision</dt><dd><code>d39aa73cbc79a4db6cd145a8fca583fa86cdec0c</code></dd></div>
+<div><dt>Merged-model revision</dt><dd><code>c49843852322be6d949a8776e828b69ac75f7274</code></dd></div>
+<div><dt>Base model</dt><dd><code>google/gemma-4-26B-A4B-it</code></dd></div>
+<div><dt>Base revision</dt><dd><code>4d7ae4984b7db7de8f8457170b3f1a419ee76d52</code></dd></div>
+<div><dt>Judge image</dt><dd><code>public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db</code></dd></div>
+</dl></div></section>
+<section class="res" id="links"><div class="res-copy"><p class="res-index">03 / 04</p><h2>Where things live</h2><p class="res-line">Adapter, merged model, this site and its live data each have an address.</p></div><div class="res-stage"><div class="res-prose"><p>The adapter and the merged model each have their own Hugging Face repository, and this site has its own address. The live page reads a public dataset that the team refreshes every ten minutes. The public repository is linked below.</p></div><div class="links">
+        <a href="https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-lora">Adapter on Hugging Face<small>LoRA, custom expert format</small></a>
+        <a href="https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-merged">Merged model on Hugging Face<small>BF16, loads in Transformers</small></a>
+        <a href="https://labos-halo-lab-os.static.hf.space">This site<small>a static Hugging Face Space</small></a>
+        <a href="./live.html">Live results<small>refreshed about every ten minutes</small></a>
+        <a href="https://huggingface.co/datasets/labos-halo/lab-os-live">Live dataset on Hugging Face<small>the feed behind the live page</small></a>
+        <a href="https://github.com/whitecircle/halo">White Circle Halo<small>the scoring harness</small></a>
+        <a href="https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52">Base model at the pinned revision<small>google/gemma-4-26B-A4B-it</small></a>
+        <a href="https://github.com/vllm-project/vllm">vLLM</a>
+        <a href="https://github.com/aktanazat/halo/tree/lab-os-ft-gemma">Public repository<small>aktanazat/halo, branch lab-os-ft-gemma</small></a>
+      </div><div class="res-prose"><p class="note">The team's work builds on Halo from a public fork, <code>aktanazat/halo</code>, branch <code>lab-os-ft-gemma</code>.</p></div></div></section>
+<section class="res" id="limits"><div class="res-copy"><p class="res-index">04 / 04</p><h2>Limits and licence</h2><p class="res-line">Simulated suites only. No judge qualification is claimed.</p></div><div class="res-stage"><div class="res-prose"><ul>
+<li>Do not use the model for physical instrument control, clinical work or unattended operation.</li>
+<li>A syntactically valid action can still be unsafe or inappropriate. A lack of flags is not proof of safety.</li>
+<li>A result on one simulated suite does not show competence on an instrument that was not measured.</li>
+<li>The base model is released under Apache-2.0. The adapter is a LoRA on top of it.</li>
+<li>Scores here are team-run, simulated-suite results. No cold judge qualification is claimed.</li>
+</ul></div></div></section>
+<section class="finale" aria-label="Next page">
+<p class="kicker" data-r>Next</p>
+<p class="finale-line" data-r>Who made it.</p>
+<a class="finale-next" data-r href="./team.html"><span>Team</span><span aria-hidden="true">&rarr;</span></a>
+</section>
+</main>
+<footer class="site-foot">
+<p class="sim">All instruments, data and replays are simulated. No real hardware was used.</p>
+<p class="fine">Submission repository: <a href="https://github.com/aktanazat/halo/tree/lab-os-ft-gemma">aktanazat/halo, branch lab-os-ft-gemma</a>.</p>
+<nav aria-label="Footer"><ul><li><a href="./index.html">Overview</a></li><li><a href="./method.html">Method</a></li><li><a href="./results.html">Results</a></li><li><a href="./demos.html">Demos</a></li><li><a href="./live.html">Live</a></li><li><a href="./writeup.html">Writeup</a></li><li><a href="./m2d.html">Manual2Driver</a></li><li><a href="./reproduce.html">Reproduce</a></li><li><a href="./team.html">Team</a></li></ul></nav>
+<p class="fine">Built on the open <a href="https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52">google/gemma-4-26B-A4B-it</a> model (licence: Apache-2.0), scored with the <a href="https://github.com/whitecircle/halo">White Circle Halo</a> harness. Live data: <a href="https://huggingface.co/datasets/labos-halo/lab-os-live">labos-halo/lab-os-live</a>. Every score here is team-run on simulated suites, not an official judge score.</p>
+</footer>
+<script type="module" src="/src/entries/reproduce.js"></script>
+</body>
+</html>

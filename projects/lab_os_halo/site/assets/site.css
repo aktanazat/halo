@@ -1,3 +1,4 @@
+/* All instruments, data and replays are simulated. No real hardware was used. */
 @font-face {
   font-family: "Instrument Sans";
   src: url("fonts/instrument-sans-var.woff2") format("woff2-variations"), url("fonts/instrument-sans-var.woff2") format("woff2");
@@ -164,7 +165,7 @@ ol, ul { padding: 0; list-style: none; }
 .hero-copy { width: min(100% - 48px, 1400px); margin-inline: auto; padding: 128px 0 56px; }
 .hero-copy .kicker { margin-bottom: var(--s5); }
 .display .row { display: block; padding: 0.06em 0 0.1em; border-bottom: 1px solid var(--line-2); max-width: 10.4em; }
-.display .row:first-child { border-top: 1px solid var(--line-2); }
+.display .row:nth-child(1) { border-top: 1px solid var(--line-2); }
 .row-accent { color: var(--teal); }
 .rotor { display: inline-block; position: relative; white-space: nowrap; }
 .nw { white-space: nowrap; }

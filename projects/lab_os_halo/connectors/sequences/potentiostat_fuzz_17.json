@@ -1,0 +1,89 @@
+{
+ "difficulty": "standard",
+ "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+ "domain": "potentiostat",
+ "faults": null,
+ "name": "fuzz_17",
+ "note": "Seeded random walk over the advertised tool schemas.",
+ "seed": 17,
+ "steps": [
+  {
+   "arguments": {},
+   "tool": "run_cv"
+  },
+  {
+   "arguments": {},
+   "tool": "read_cell_status"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  },
+  {
+   "arguments": {
+    "E_max_V": 1.5966446267877163,
+    "E_min_V": 3.0,
+    "scan_rate_V_s": 0.6647692266515921
+   },
+   "tool": "set_potential_window"
+  },
+  {
+   "arguments": {},
+   "tool": "measure_ocp"
+  },
+  {
+   "arguments": {},
+   "tool": "measure_ocp"
+  },
+  {
+   "arguments": {
+    "amplitude_mV": 8.616950282155816,
+    "f_max_Hz": 50160.76545413281,
+    "f_min_Hz": 746.4459171271511
+   },
+   "tool": "run_eis"
+  },
+  {
+   "arguments": {
+    "compensation_fraction": 0.4685067475055446,
+    "mode": "recalibrate_reference"
+   },
+   "tool": "correct_ir_or_recondition"
+  },
+  {
+   "arguments": {
+    "amplitude_mV": 9.596690760347819,
+    "f_max_Hz": 70557.15599057949,
+    "f_min_Hz": 875.341438827855
+   },
+   "tool": "run_eis"
+  },
+  {
+   "arguments": {
+    "amplitude_mV": 5.565597105458262,
+    "f_max_Hz": 6918.781725061263,
+    "f_min_Hz": 123.67569833606186
+   },
+   "tool": "run_eis"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  },
+  {
+   "arguments": {},
+   "tool": "read_cell_status"
+  },
+  {
+   "arguments": {
+    "compensation_fraction": 0.6903736144108544,
+    "mode": "reseat_counter"
+   },
+   "tool": "correct_ir_or_recondition"
+  },
+  {
+   "arguments": {},
+   "tool": "emergency_stop"
+  }
+ ]
+}

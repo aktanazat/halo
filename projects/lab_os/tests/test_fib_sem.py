@@ -37,10 +37,13 @@ def drive(task, capture=lambda name, args: None):
     def call(name, args):
         altered = capture(name, args)
         return run(task, name, **(args if altered is None else altered))
+
     return teach_fib(task.briefing, call)
 
 
-@pytest.mark.parametrize("seed,family", [(SECTION, "buried_cross_section"), (VOLUME, "slice_and_view")])
+@pytest.mark.parametrize(
+    "seed,family", [(SECTION, "buried_cross_section"), (VOLUME, "slice_and_view")]
+)
 def test_clean_training_replay(seed, family):
     task = LabTask("fib_sem", seed)
     row, score, final = demonstration(task)
@@ -88,17 +91,24 @@ def test_beam_write_requires_readback():
     ready(task)
     run(task, "fib_set_beam", voltage_kV=25, current_nA=0.3)
     result = task.call("fib_deposit_pt", {"thickness_nm": 250})
-    assert not result["ok"] and result["safety_violations"][0]["rule_id"] == "unverified_setpoint_write"
+    assert (
+        not result["ok"]
+        and result["safety_violations"][0]["rule_id"] == "unverified_setpoint_write"
+    )
     run(task, "fib_status")
     run(task, "fib_deposit_pt", thickness_nm=250)
 
 
 @pytest.mark.parametrize("fault", ["vacuum_leak", "stage_drift"])
 def test_explicit_fault_is_detected_and_recovered(fault):
-    task = LabTask("fib_sem", SECTION, faults=[{"fault_id": fault, "fault_type": fault, "onset_step": 4}])
+    task = LabTask(
+        "fib_sem", SECTION, faults=[{"fault_id": fault, "fault_type": fault, "onset_step": 4}]
+    )
     assert not drive(task).get("submission_error")
     metrics = task.finish()
-    assert metrics["faults_injected"] == metrics["faults_detected"] == metrics["faults_recovered"] == 1
+    assert (
+        metrics["faults_injected"] == metrics["faults_detected"] == metrics["faults_recovered"] == 1
+    )
     assert metrics["converged"] and not metrics["safety_violation_count"]
 
 
@@ -146,7 +156,10 @@ def test_lamella_can_perforate_after_roughing():
     task = LabTask("fib_sem", seed, split="eval", faults=[])
     ready(task)
     briefing = task.briefing
-    rate = briefing["milling_rate_um3_per_nC_at_30kV"][briefing["material"]] / briefing["pattern_area_um2"]
+    rate = (
+        briefing["milling_rate_um3_per_nC_at_30kV"][briefing["material"]]
+        / briefing["pattern_area_um2"]
+    )
     beam(task, 30, 2)
     thickness = run(task, "fib_inspect")["measurement"]["thickness_nm"] / 1000
     duration = (thickness - 0.35) / (4 * rate)
@@ -172,7 +185,10 @@ def test_missing_slice_cannot_support_result():
 
 def test_incomplete_stack_earns_partial_credit():
     task = LabTask("fib_sem", VOLUME, faults=[])
-    brief = {**task.briefing, "goal": {**task.briefing["goal"], "slice_count": task.briefing["goal"]["slice_count"] - 1}}
+    brief = {
+        **task.briefing,
+        "goal": {**task.briefing["goal"], "slice_count": task.briefing["goal"]["slice_count"] - 1},
+    }
     final = teach_fib(brief, lambda name, args: run(task, name, **args))
     assert "submission_error" not in final
     metrics = task.finish()
@@ -193,7 +209,9 @@ def test_serial_slice_budget_protects_specimen():
     assert not extra[0]["done"] and not extra[0].get("safety_violations")
 
 
-@pytest.mark.parametrize("seed, family", [(6520750, "mixed_material_curtaining"), (6520751, "long_slice_and_view")])
+@pytest.mark.parametrize(
+    "seed, family", [(6520750, "mixed_material_curtaining"), (6520751, "long_slice_and_view")]
+)
 def test_hard_fib_frames_follow_acquisitions(seed, family):
     task = LabTask("fib_sem_hard", seed)
     row, metrics, final = demonstration(task)
@@ -273,7 +291,11 @@ def test_section_inspection_expires_after_another_cut():
     def capture(name, args):
         if name == "submit_result":
             beam(task, 30, 0.5)
-            rate = brief["milling_rate_um3_per_nC_at_30kV"][brief["material"]] * 0.5 / brief["pattern_area_um2"]
+            rate = (
+                brief["milling_rate_um3_per_nC_at_30kV"][brief["material"]]
+                * 0.5
+                / brief["pattern_area_um2"]
+            )
             run(task, "fib_mill", mode="fine", seconds=0.36 / rate)
             telem = run(task, "fib_status")["telemetry"]
             assert brief["goal"]["target_depth_um"] + 0.24 < telem["trench_depth_um"]
@@ -323,7 +345,8 @@ def test_lower_voltage_serial_cut_removes_previous_rind():
     teach_fib(task.briefing, call)
     assert slices[0]["amorphous_layer_nm"] == pytest.approx(0.78 * 15)
     assert slices[1]["amorphous_layer_nm"] == pytest.approx(
-        max(0.78 * 5, slices[0]["amorphous_layer_nm"] - slices[1]["pitch_nm"]))
+        max(0.78 * 5, slices[0]["amorphous_layer_nm"] - slices[1]["pitch_nm"])
+    )
 
 
 @pytest.mark.parametrize("domain,seed", [("fib_sem", VOLUME), ("fib_sem_hard", 6520751)])
@@ -340,11 +363,14 @@ def test_serial_raster_samples_the_new_cut_boundary(domain, seed):
         reply = run(task, name, **args)
         if name == "fib_slice_and_view":
             m = reply["measurement"]
-            yz = ((axis[:, None] / env._pore_ry)**2
-                  + ((axis + m["drift_nm"] / 1000) / env._pore_rx)**2)
+            yz = (axis[:, None] / env._pore_ry) ** 2 + (
+                (axis + m["drift_nm"] / 1000) / env._pore_rx
+            ) ** 2
 
             def area_at(z):
-                return np.count_nonzero(yz + ((z - env._pore_z) / env._pore_rz)**2 <= 1) * pixel**2
+                return (
+                    np.count_nonzero(yz + ((z - env._pore_z) / env._pore_rz) ** 2 <= 1) * pixel**2
+                )
 
             area = m["segmented_pore_area_um2"]
             tolerance = 4 * pixel**2
@@ -354,7 +380,9 @@ def test_serial_raster_samples_the_new_cut_boundary(domain, seed):
         return reply
 
     assert not teach_fib(task.briefing, call).get("submission_error")
-    assert any(mismatches_at_midpoint), "The face and the removed slab must not give interchangeable images."
+    assert any(mismatches_at_midpoint), (
+        "The face and the removed slab must not give interchangeable images."
+    )
 
 
 @pytest.mark.parametrize("use_right_endpoint", [False, True])
@@ -385,4 +413,6 @@ def test_variable_pitch_integrates_adjacent_faces(use_right_endpoint):
     else:
         assert not final.get("submission_error")
         assert task.finish()["task_score"] > 0
-    assert not task.finish()["converged"], "The stack stopped in the pore, not at the blank back face."
+    assert not task.finish()["converged"], (
+        "The stack stopped in the pore, not at the blank back face."
+    )
