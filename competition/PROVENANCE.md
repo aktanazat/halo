@@ -3,7 +3,7 @@
 All instruments, data and replays are simulated. No real hardware was used.
 Provenance is at the archive or source-class level only, not at the row level.
 
-The selected nominee is `prod-unioni-lr4e6-b23b4596aa-u10`, the u10 save of the RLPush union-I run: updates 1 to 10 of a 50-update plan at learning rate 4e-6, continued from the previous nominee `prod-a3ba75011e82-u50`, which stays on record as the predecessor. Its mix, seal and audit are in [DATASET_CARD.md](DATASET_CARD.md). The previous nominee is run R1v3 (`fff3f2d56c`): 50 updates of the `full507` repair bundle at learning rate 1e-5, continued from the version-pinned u100 parent adapter. The [model card](MODEL_CARD.md) records the checkpoint, exposure ledger and overlap audit. The historical B100 source census below comes from the internal provenance record with SHA-256 `befa6f6e557098d13d6d73c566e0723b72e8c0e26f14a107035f09bf29e11e77`.
+The selected nominee is `prod-unioni-lr4e6-b23b4596aa-u10`, the u10 save of Union-I completion-only LoRA supervised fine-tuning. The 50-update run used a fixed, ordered mix of deterministic simulator-solver demonstrations and replayed trajectories at learning rate 4e-6, initialized from the previous nominee `prod-a3ba75011e82-u50`, which stays on record as the predecessor. Its mix, seal and audit are in [DATASET_CARD.md](DATASET_CARD.md). The previous nominee is run R1v3 (`fff3f2d56c`), a separate completion-only LoRA supervised fine-tuning stage with 50 updates on `full507` at learning rate 1e-5 from G2 u100. The training chain includes the earlier G2 and f3w2rftr6 supervised fine-tuning stages; the m2dsoup-w25 weight blend was a separate candidate, not a training stage in this chain. The [model card](MODEL_CARD.md) records the checkpoint, exposure ledger and overlap audit. The historical B100 source census below comes from the internal provenance record with SHA-256 `befa6f6e557098d13d6d73c566e0723b72e8c0e26f14a107035f09bf29e11e77`.
 
 ## m2dsoup-w25 pins (prior nominee)
 
@@ -26,7 +26,7 @@ m2dsoup-w25 was built by the team's LoRA averaging builder (job m2dsoup-w25, see
 
 ## f3w2rftr6 u50 lineage and pins (prior nominee)
 
-The weight lineage is Gemma 4 26B-A4B (`google/gemma-4-26B-A4B-it@4d7ae4984b7db7de8f8457170b3f1a419ee76d52`), W-PP-4000, R6d-B step 100 (B100), F3 u300, F3r u80, F3e u100, F3ePot u100, then f3w2rftr6 u50. The training rows are published as labos-halo/lab-os-train, revision e7150ff672e5524162f986b6e2c86b0b5232818f; the model revisions are pinned above.
+The weight lineage is Gemma 4 26B-A4B (`google/gemma-4-26B-A4B-it@4d7ae4984b7db7de8f8457170b3f1a419ee76d52`), W-PP-4000, R6d-B step 100 (B100), F3 u300, F3r u80, F3e u100, F3ePot u100, then f3w2rftr6 u50. W-PP and R6d-B were LoRA supervised fine-tuning stages; the R6d-B config marks assistant completions for loss. F3ePot and f3w2rftr6 likewise used completion-only LoRA supervised fine-tuning. The redacted dataset at `labos-halo/lab-os-train` revision `e7150ff672e5524162f986b6e2c86b0b5232818f` describes the final Union-I mix, not the full ancestor datasets. Its status is private pending release; the model revisions are pinned above.
 
 | Artifact | Object and digest |
 |---|---|
@@ -47,7 +47,7 @@ The prior nominee f3w2rftr6 u50 continued from F3ePot u100 for 50 updates on the
 | Recipe referenced by f3w2rftr6 seal | `<private-bucket-uri-withheld>`, SHA-256 `4d3b74c0e3c21578cd92ef9029791abc1b4d9b837a9da9ba10862b591457e7a97` |
 | Inherited potentiostat-lineage row audit | `<private-bucket-uri-withheld>`, SHA-256 `b2cc9a68b39257c92b972ed3eab95c3229165111cef63b629e2d6508ddd92b4a`; hard `CLEAN`, duplicate `CLEAN`, provenance `WARN` (589 inherited replay rows) |
 
-The [writeup](WRITEUP.md#compass-selection-team-built-supplementary-panel) separates the four-run COMPASS TRAIN screen from the fresh matched rehearsal. The parent rehearsal is not evidence for f3w2rftr6 u50.
+The [writeup](WRITEUP.md#compass-selection-team-built-supplementary-panel) separates the five-replica COMPASS TRAIN screen from the fresh matched rehearsal. The parent rehearsal is not evidence for f3w2rftr6 u50.
 
 The historical table below asks whether the documented source includes outputs from Llama, gpt-oss, OpenAI, Gemini, Claude, Grok or Kimi. A NO is based on the named generator receipts, not a fresh inspection of every row. Counts across stages are not additive and do not establish optimizer exposure.
 

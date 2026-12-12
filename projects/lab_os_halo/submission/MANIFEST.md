@@ -16,12 +16,13 @@ Hashes are SHA-256 of the file bytes, relative to this directory.
 | `team.txt` | `6153c4d3838434f886c44955f835db428d006eda646eaa2c02cc9443195a1373` |
 | `links.txt` | `0bb63bf57425bf007816a2a2461d1c5ed6246cc860d3c41636a1e14e9752cbf2` |
 | `MODEL_CARD.md` | `85063811d887f676f858d36be5e8ef36488953f7081615d8873de1750a0fd872` |
-| `DATASET_CARD.md` | `f8b89333de3ab01f3b5da3861d73e3a81370e9a2dabb4240ce8628ba23dff01f` |
+| `DATASET_CARD.md` | `f13e5a782364012c1e35f05c67a21fbea65462fa533d27706421b136da586a97` |
 | `check_public.py` | `0a75265b9e8fe87a2ea7b4a0d1a5428086e8dfe8265cfc1b96c0a600b1aaf0f0` |
 | `test_check_public.py` | `bee0b7357d0b5959f75b01362016be2cf07ed56317a55b4411dbe981cb04f574` |
-| `PUBLIC_ALLOWLIST.txt` | `6778188ddb8898fbb31e147b4435335dbcea0c5b3480beafd2023f8e4e9fd711` |
+| `PUBLIC_ALLOWLIST.txt` | `553d09d59daac9f18cd09e7276dfb32f9baf07f3a0e4ad4104cc039208cc45c1` |
+| `EFFICIENCY.md` | `141abc1972cc975954969c9f06d33d4ccb7b135c299070f2b05007d11d0d61cb` |
 | `candidate/SUBMISSION.md` | `ec0acedd2268cc085c7a17a7b02cdbeea5d9673b160606df4d6d5defc9bed94e` |
-| `candidate/submission.yaml` | `ce3e8116247bb2bebb693a676bd029a5b86465afdc58d042fe08fb5cd9c56b0c` |
+| `candidate/submission.yaml` | `88bede7e3332ecd81630c077cef5a6184d917e173ba38b329c6fcfffdcbcf2cd` |
 | `test_candidate.py` | `386d02a39648549d26c556e9143c1b0abccb5b95399f7d4a5ea946f4d59076df` |
 | `check_claims.py` | `40ea84b76a42aa902bbd378a5aee9e1e6e9c0a6ed49bbe99e8b5a7e8547bdfd4` |
 | `test_check_claims.py` | `4101b8b2905fd8c9c3a86078dfb7d6a3dce001c299d79819852b4eb4fff4c349` |

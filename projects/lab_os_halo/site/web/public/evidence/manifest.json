@@ -11,7 +11,7 @@
       "file": "hplc-sila2.png",
       "caption": "HPLC calls and readback through SiLA 2.",
       "source": "connectors/sila_hplc/demo.py",
-      "sha256": "4cafb6200d3d774466ac2154f6c7efb70e212c0badcb88004de46fe83cd086a7",
+      "sha256": "bc21a4c724cbd10fefddc022b8d1c64216b02ec2ab80c807c26b59dc45e2bbc7",
       "renderer": "capture_assets.py"
     },
     {
@@ -24,7 +24,7 @@
       "file": "potentiostat-scpi.png",
       "caption": "Potentiostat commands and replies through a VISA socket.",
       "source": "connectors/scpi/demo.py",
-      "sha256": "ee65d46f7e2320d31cc1ef6fa8b8caa3990d68e5e2770ee7e207f6091625465d",
+      "sha256": "a3a2288578c0792872ceb5392e3a2dc266e4515559127abc51d229be6498106c",
       "renderer": "capture_assets.py"
     },
     {
@@ -37,7 +37,7 @@
       "file": "ppms-scpi.png",
       "caption": "PPMS transport readback through a VISA socket.",
       "source": "connectors/scpi/demo_ppms.py",
-      "sha256": "b3c7aec042ce21d95b2a09362496f082b5853a5b32d9ed9908aebbee17a99faf",
+      "sha256": "5d00e8402da5c9c6cb67229448cb837462ffed72b0da75755b4a84c7a323c2f0",
       "renderer": "capture_assets.py"
     },
     {
@@ -50,7 +50,7 @@
       "file": "cstr-opcua.png",
       "caption": "CSTR methods and typed nodes through OPC UA.",
       "source": "connectors/opcua_cstr/demo.py",
-      "sha256": "1acefe093527b49699c93df330d113458a5173d6999a3250732aa2e774fc6684",
+      "sha256": "4ea2921cc5b3e0f81f9fdfffb70718dfb139bbd036606b2a42f8d2307db516e0",
       "renderer": "capture_assets.py"
     },
     {
@@ -63,7 +63,7 @@
       "file": "liquid-handler-modbus.png",
       "caption": "Liquid-handler register traffic through Modbus TCP.",
       "source": "connectors/modbus_lh/demo.py",
-      "sha256": "72fed661e5d38ea08607f1fe7ce0b7438209a5216964b910a7b9db5a579b7ae5",
+      "sha256": "b38ecf99f68958285af4b3e4d278ef2f114ca2f5b6f10385f1a75e7f2811a573",
       "renderer": "capture_assets.py"
     },
     {
@@ -76,7 +76,7 @@
       "file": "fib-sem-secsgem.png",
       "caption": "FIB-SEM commands, completion reports and status over HSMS.",
       "source": "connectors/secs_fib/demo.py",
-      "sha256": "90d6c63b69dd3c059c9f01d7d4f546f81cac537ee09a19a5807688ebec51862f",
+      "sha256": "7eabbf56df83959a67d023265384adfe577e46386610ebe36070cf3fda972530",
       "renderer": "capture_assets.py"
     },
     {

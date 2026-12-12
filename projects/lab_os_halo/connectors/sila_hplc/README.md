@@ -11,6 +11,7 @@ simulated UV trace from `RunInjection`.
 off and opens a SiLA client that reads the live `org.labos/halo/HplcInstrument/v1`
 feature definition. The context closes both. This endpoint is for local replay,
 not remote access.
+`session.reset(seed)` uses the standard difficulty and the simulator's seeded faults.
 
 The seven simulator tools have individual commands. `SetMethod` uses Boolean
 presence flags for nullable numbers: a false flag means the corresponding

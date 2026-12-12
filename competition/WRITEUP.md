@@ -12,17 +12,19 @@ prod-unioni-lr4e6-b23b4596aa-u10 is the nominee. Its primary result is our two c
 
 ## Efficiency and simulator checks
 
+See [efficiency measurements](../projects/lab_os_halo/submission/EFFICIENCY.md) for offline dependency setup and the measured replay-site build.
+
 | Check | Measured result |
 |---|---|
-| Evaluation dependency setup | 17.666 s to 2.946 s (6.00x), with one install instead of six and identical evaluation results. This does not measure end-to-end evaluation time. |
 | Simulated instrument connectors | Six instrument paths use five open-source protocol stacks: SiLA 2, SCPI/VISA, OPC UA, Modbus and SECS/GEM. Outputs matched direct simulator calls byte for byte across 30 replays, 339 actions and 422,989 bytes. |
-| Site transfer | In the Lighthouse benchmark against the pinned Space, mobile Overview fell from 89,481 to 81,500 bytes. All 16 comparable page and device pairs transferred 7,934 to 12,670 fewer bytes, with unchanged performance scores. |
 
 [Reference checks](../projects/lab_os_halo/connectors/VALIDATION.md) compared CSTR reactor temperature with Cantera (0.00382 mK maximum difference), HPLC retention with plate theory (0.00418 s maximum difference), cyclic voltammetry with a finite-difference trace (RMSE at most 1.38% of the reference peak, with a separate Randles-Sevcik peak-current check), and impedance spectra with a Randles circuit fit (four fitted parameters differed by 1.24% or less). These checks compare numerical implementations, not physical instruments.
 
 Team lead: @aktanazat
 
 Development names such as B100 (the earlier development adapter), M2D and TRAIN are defined under [Terms](#terms).
+
+The underlying evaluation receipts are not included in this checkout. The reported scores are team results; the hashes below do not let a reader inspect the runs.
 
 ## Matched six-suite rehearsal
 
@@ -54,12 +56,14 @@ Each run used the official image, case identities identical across the two runs,
 ### Terms
 
 - **B100:** the earlier interim nominee, trained on R6d-B starting from W-PP-4000. It is the trained model in the historical overnight comparisons, came before F3 u100 and is an ancestor of the prior nominee f3w2rftr6, via F3 u300, F3r u80, F3e u100 and F3ePot u100.
-- **Core-5:** the HPLC, PPMS, potentiostat, CSTR and ScreenCheck suites. **M2D (Manual2Driver):** turn a synthetic manual into a driver that passes a sandboxed checker.
+- **Core-5:** the HPLC, PPMS, potentiostat, CSTR and ScreenCheck suites. **M2D (Manual2Driver):** turn a synthetic manual into a driver checked against simulated devices; judge-route drivers run as host subprocesses without per-case filesystem or network confinement.
 - **Fill night** queues fresh batches throughout the simulated shift; the **default schedule** visits each bench once. **Full** counts include M2D visits; **No M2D** drops them from numerator and denominator of the pass fraction without dropping any campaigns.
 - **TRAIN:** seeds designated for development, not judging. Some are used only for evaluation, never to train the model. **Preliminary:** a measured result from the named development run, not a final model selection or judge score.
 - **Training stages:** W-PP-4000 is B100's scripted parent adapter and R6d-B its continuation dataset. R2 introduced CSTR TRAIN examples; R3 and R4 are separate supervised successors. **Track B expert iteration** is a separate pack of candidate examples sampled from B100, not an RL checkpoint and not part of R4.
 
 ## Development history
+
+Historical development figures are team-reported; the underlying comparison receipts are not included in this checkout.
 
 ### What the overnight demo shows
 
@@ -123,7 +127,7 @@ The full counts include 22 stock and 21 earlier-adapter (B100) Manual2Driver (M2
 
 ### Default schedule: matched overnight results
 
-The earlier development adapter (B100) doubles stock on a full simulated night (69 vs 34 of 170 station visits, both with training-time isolated M2D) and beats our scripted operator on all four Core-5 benches it was trained for (HPLC 10 vs 0, PPMS 8 vs 0, ScreenCheck 6 vs 0, potentiostat 6 vs 4). **The scripted operator passed 76/170 visits and led the full night.** No arm completed a successful campaign.
+The earlier development adapter (B100) passed about twice as many visits as stock on a full simulated night (69 vs 34 of 170 station visits, both with training-time isolated M2D) and passed more visits than our scripted operator on all four Core-5 benches it was trained for (HPLC 10 vs 0, PPMS 8 vs 0, ScreenCheck 6 vs 0, potentiostat 6 vs 4). **The scripted operator passed 76/170 visits and led the full night.** No arm completed a successful campaign.
 
 The three arms shared 10 TRAIN campaign seeds starting at `6557000` (preliminary, default-schedule comparison receipt). Both model arms ran on Azure ML A100 GPUs. The scripted arm ran on WSL with Linux isolation.
 
@@ -214,11 +218,11 @@ Sources: FrontierBench result receipt, default-schedule comparison receipt and f
 
 **Baselines and reporting.** Stock Gemma controls for post-training; the scripted operator shows how a fixed procedure handles the same starting campaign seeds. We report visit counts and pass rates within each schedule, because operators can reach different benches or repeat visits. The single-station panel, full campaigns, LabShield ablation and serving benchmark answer different questions and are not pooled.
 
-**Judge evaluation.** Judge-range seeds are excluded from selection and shipped development evidence. The [judge route](JUDGE_ROUTE.md) describes the matched model-only protocol on six equally weighted suites, including Manual2Driver, whose drivers run as host subprocesses without per-case confinement. No cold judge qualification is claimed.
+**Judge evaluation.** The historical TRAIN panels are separate from the judge route. Literal-route nominee selection reused judge harness seeds 0 to 2. The [judge route](JUDGE_ROUTE.md) describes the matched model-only protocol on six equally weighted suites, including Manual2Driver, whose drivers run as host subprocesses without per-case confinement. No cold judge qualification is claimed.
 
 ### Selection evidence (literal eval route)
 
-On the literal eval route over harness seeds 0 to 8 (12 episodes per suite), prod-unioni-lr4e6-b23b4596aa-u10 scored a paired tuned-minus-stock difference of 0.6434 against 0.6388 for the previous nominee prod-a3ba75011e82-u50 on the same seeds. The gap is +0.0046; standard error: not computed. Over the three-seed blocks the signed gap against the previous nominee was +0.026, -0.026 and +0.014, so the two are not separated. prod-unioni-lr4e6-b23b4596aa-u10 was picked from many saves of the RLPush cells scored on these same seeds, and kept because it cleared the bar set by the previous nominee. The number of scored saves is not tabulated, so the selection inflation of its score cannot be sized; treat the 0.6434 as optimistic. The earlier count of 18 arms belongs to the selection of the previous nominee, which scored 0.6388 against 0.5896 for the pin before it. Other saves of the same family scored 0.617 to 0.637 on these seeds. Seeds 0 to 2 are also the judge seeds, so part of the selection overlaps the scored seeds. These are internal selection runs, not judge scores.
+On the literal eval route over harness seeds 0 to 8 in three blocks, prod-unioni-lr4e6-b23b4596aa-u10 scored a paired tuned-minus-stock difference of 0.6434 against 0.6388 for the previous nominee prod-a3ba75011e82-u50 on the same seeds. The gap is +0.0046; standard error: not computed. Over the three-seed blocks the signed gap against the previous nominee was +0.026, -0.026 and +0.014, so the two are not separated. prod-unioni-lr4e6-b23b4596aa-u10 was selected from many checkpoints in the Union-I training sweep that were scored on these same seeds, and it was kept because it cleared the bar set by the previous nominee. The number of scored saves is not tabulated, so the selection inflation of its score cannot be sized; treat the 0.6434 as optimistic. The earlier count of 18 arms belongs to the selection of the previous nominee, which scored 0.6388 against 0.5896 for the pin before it. Other saves of the same family scored 0.617 to 0.637 on these seeds. Seeds 0 to 2 are also the judge seeds, so part of the selection overlaps the scored seeds. These are internal selection runs, not judge scores.
 
 ### COMPASS selection (team-built supplementary panel)
 
@@ -257,24 +261,24 @@ Mean scores were **0.002 stock** and **0.528 B100**. The panel ran one station p
 | Stock versus prod-unioni-lr4e6-b23b4596aa-u10, matched rehearsal | [Team rehearsal](#matched-six-suite-rehearsal); cold public replay not yet qualified |
 | Sealed panel | Not reported. No cleared aggregate score for the sealed panel is part of this submission, and no protected cases or transcripts are shown. |
 | FreshSim panel | Not reported. No cleared aggregate score for the FreshSim panel is part of this submission. |
-| RL candidate and general-capability retention | Not reported. No RL candidate or RL checkpoint is reported, and there is no optimizer or model-score claim. General-capability retention: the BFCL V4 check (AST and irrelevance, stock and two tuned arms) was preregistered and not run, because no compute window fit its cap; no retention claim |
-| Public release | Model revisions are pinned (merged and LoRA, see the model card). The 602-row union-I training mix is published at `labos-halo/lab-os-train`, revision `e7150ff672e5524162f986b6e2c86b0b5232818f`; rights and overlap clearance for the wider lineage is not complete. The judged commit is the last commit on `lab-os-ft-gemma` at the cutoff. |
+| RL candidate and general-capability retention | No separate Track B RL model-score result is reported. The Union-I nominee was trained with completion-only LoRA supervised fine-tuning and scored in the six-suite rehearsal. The preregistered BFCL V4 retention check did not run; no retention claim is made. |
+| Public release | Model revisions are pinned (merged and LoRA, see the model card). The 602-row union-I training mix is pinned at `labos-halo/lab-os-train`, revision `e7150ff672e5524162f986b6e2c86b0b5232818f`; rights and overlap clearance for the wider lineage is not complete. The judged commit is the last commit on `lab-os-ft-gemma` at the cutoff. |
 
 ## What went wrong
 
 - **CSTR:** The ancestry through F3ePot u100 trained on CSTR, so it was not held out as an instrument (exposure counts in the [split table](DATASET_CARD.md#train-and-evaluation-split)). CSTR is not claimed as held out from the training lineage.
-- **Manual2Driver (M2D):** Every arm passed 0/10 visits on the historical default schedule. The isolated TRAIN fill-night rerun reports separate visit counts. Manual2Driver results are reported separately in the matched evaluation.
+- **Manual2Driver (M2D):** Every arm passed 0/10 visits on the historical default schedule. The training-time TRAIN fill-night rerun reports separate visit counts and 42 isolation attestations that are not matched to individual visits. Manual2Driver results are reported separately in the matched evaluation.
 - **Evaluation integrity:** A sampling worker read M2D grading-path code; its work was quarantined and replaced through a clean route, and later M2D TRAIN work uses the black-box simulator boundary. Earlier experiments accessed an 88-case holdout subset before selection was fixed, a ScreenCheck filter used holdout inputs, and a ScreenCheck escape probe followed exposure to a reserved grader, so those historical results are not blind. The record and the overlap audit's limits are in the [dataset card](DATASET_CARD.md#integrity-record-and-open-limits).
 
 ## How we trained it
 
-**Training-data lineage.** The nominee is the u10 save of the RLPush union-I run (updates 1 to 10 of a 50-update plan, learning rate 4e-6), continued from the previous nominee prod-a3ba75011e82-u50. The mix is 345 new solver-generated Potentiostat and PPMS rows plus 257 replay rows from the `full507` bundle. The [model card](MODEL_CARD.md) has the checkpoint hashes and the train/eval overlap audit with its structural limits.
+**Training-data lineage.** Union-I completion-only LoRA supervised fine-tuning used 345 new Potentiostat and PPMS demonstrations attributed to deterministic solvers and 257 fixed replay rows from the `full507` bundle. The replay includes Gemma rollouts selected offline by simulator outcomes. Those scores determined which examples were kept, not how the optimizer weighted their tokens. The [model card](MODEL_CARD.md) records the checkpoint hashes and the train/eval overlap audit, including its structural limits.
 
 **R3 supervised fine-tuning.** The audited B100 parent and continuation had zero CSTR and M2D rows. R2 introduced 250 deterministic CSTR TRAIN rows and no M2D. R3 added 840 supplemental CSTR rows and 480 M2D rows generated through the black-box environment. The terminal optimizer ledger verifies that R3 consumed all 13,993 admitted TRAIN rows over 2,018 updates (preliminary; training data manifest and R3 training run receipt). Training coverage does not establish model quality.
 
 **R4 supervised fine-tuning.** The frozen TRAIN mix keeps the 250 R2 CSTR rows and drops the 840 supplemental rows. It combines B100 replay and W-PP rehearsal with clean M2D trajectories, new instrument examples, PPMS recovery and safety examples. Qualification counted 63,280 native renders, and the held step-50 canary verified the optimizer prefix, not full exposure (preliminary; R4 qualification receipt). R4 froze without RL rows. The [split table](DATASET_CARD.md#train-and-evaluation-split) separates admitted rows from optimizer use.
 
-**Expert iteration.** A separate Track B pack sampled eight trajectories per TRAIN seed at temperature 0.8 from the merged B100 teacher in FP8, and kept the highest-reward valid terminal trajectory with positive reward, no violations and no damage (ties favored fewer tool steps). It holds 204 distinct `(suite, seed)` rows (preliminary; team update log, RL update at 17:30Z): candidate examples, not an RL checkpoint or R4 rows. No RL review of a selected checkpoint was completed, so no RL result is reported.
+**Expert iteration.** A separate Track B pack sampled eight trajectories per TRAIN seed at temperature 0.8 from the merged B100 teacher in FP8, and kept the highest-reward valid terminal trajectory with positive reward, no violations and no damage (ties favored fewer tool steps). It holds 204 distinct `(suite, seed)` rows (preliminary; team update log, RL update at 17:30Z): candidate examples, not an RL checkpoint or R4 rows. The historical Track B checkpoint review was not completed; it is separate from the later RL nominee and its reported comparisons.
 
 ## LabShield: optional guard before dispatch
 
@@ -326,7 +330,7 @@ This is the serving architecture, not an overnight or all-station result. The ha
 
 **One command.** `MODEL=<merged checkpoint> bash projects/lab_os_halo/serve/serve.sh` starts an OpenAI-compatible vLLM server on one GPU, with Gemma's native parsers and thinking off. `ENGINE=sglang` and `QUANT=fp8` switch the engine and precision. `bench.py` replays fixed TRAIN episodes and reports latency, throughput and score. The benchmark used serving code at trunk `e35af828` and the B100 BF16 merge with input manifest SHA-256 `a0ef2652533a7c45fa1092896c0d3522fb282baffbc963694755985b4be58fbf` (serving benchmark receipt).
 
-**Speed (historical B100 serving benchmark).** One NVIDIA A100 80 GB, vLLM 0.25.0, temperature 0, thinking off, 4096 max tokens per turn. The Core-5 panel used 100 fixed TRAIN episodes, 20 per suite, on seeds `6555000` through `6555099`. Single-stream rows use the 10-episode subset from `6555000` through `6555009`.
+**Speed (team-reported historical B100 serving benchmark; underlying receipts not included).** One NVIDIA A100 80 GB, vLLM 0.25.0, temperature 0, thinking off, 4096 max tokens per turn. The Core-5 panel used 100 fixed TRAIN episodes, 20 per suite, on seeds `6555000` through `6555099`. Single-stream rows use the 10-episode subset from `6555000` through `6555009`.
 
 | Config | Output tok/s | Total tok/s | p50 / p95 per tool step | Episodes/h | Core-5 score, change vs BF16 [95% CI] |
 |---|---:|---:|---:|---:|---|
@@ -346,11 +350,11 @@ The campaign-burst row ends when its longest episode ends, so it does not measur
 
 **Reproduce the scripted night.** Follow the three commands in Reproduce one night from a trunk commit; the output includes the replay, notebook and morning report. After comparing recorded arms, `python -m lab_os.overnight headline` reports matched seeds by schedule.
 
-**Evaluation.** Run the literal manifest command once from the submitted checkout root. The [judge route](JUDGE_ROUTE.md) runs both models on harness indices `0`, `1` and `2`, with four cases per suite and greedy decoding, on the digest-pinned Halo vLLM image, on a host that passes the Bubblewrap preflight (the preflight checks the host, not each case). The merged revision is pinned in the model card. The team rehearsal receipts cover both models on identical case identities, all six suites and Manual2Driver, which ran after the Bubblewrap preflight passed. Its drivers run as host subprocesses without per-case network or filesystem confinement. A clean anonymous cold replay is not verified. The TRAIN selection and overnight scores above are separate.
+**Evaluation.** Run the literal manifest command once from the submitted checkout root. The [judge route](JUDGE_ROUTE.md) runs both models on harness indices `0`, `1` and `2`, with four cases per suite and greedy decoding, on the digest-pinned Halo vLLM image, on a host that passes the Bubblewrap preflight (the preflight checks the host, not each case). The merged revision is pinned in the model card. The team reports scoring both models on identical case identities (run receipts not included here), all six suites and Manual2Driver, which ran after the Bubblewrap preflight passed. Its drivers run as host subprocesses without per-case network or filesystem confinement. A clean anonymous cold replay is not verified. The TRAIN selection and overnight scores above are separate.
 
-**Training.** The final nominee is the u10 save of the union-I RL continuation (updates 1 to 10 of a 50-update plan, learning rate 4e-6, 602 distinct rows), continued from the previous nominee adapter `prod-a3ba75011e82-u50` (run R1v3, `fff3f2d56c`: 50 updates of `full507` at learning rate 1e-5). The [manifest](submission.yaml) names the closest in-repo launcher (a different recipe, not a replay of this run), the [dataset card](DATASET_CARD.md#lineage-at-a-glance) the lineage and the [model card](MODEL_CARD.md) the overlap audit. Section 2 is a separate contract: the same command on clean Halo base and submitted checkouts, anonymous immutable inputs, no installation and disabled logging. The historical B100 receipts establish sampled regeneration and ordered reconstruction, not a cold retrain. Section 2 is the judged eval command, measured on one A100 80GB PCIe. The training replay is not verified: the same command, exact ordered inputs, actual seed and topology are not pinned and tested cold and warm on both checkouts.
+**Training:** Union-I completion-only LoRA supervised fine-tuning ran all 50 updates at learning rate 4e-6 over 602 distinct rows, starting from the R1v3 u50 adapter. We selected the u10 save. R1v3 was a separate completion-only LoRA supervised fine-tuning stage: 50 updates on the `full507` repair bundle at learning rate 1e-5 from G2 u100. The [manifest](submission.yaml) names the original Halo config and executed guest command. The [training route](JUDGE_ROUTE.md#final-training-stage) documents the portable final stage and the exact input gates. It is not a stock-to-nominee replay or a demonstration of Section 2 compatibility.
 
-**Data.** The 602 training rows are published at [`labos-halo/lab-os-train`](https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f), revision `e7150ff672e5524162f986b6e2c86b0b5232818f`. The [dataset card](DATASET_CARD.md#published-dataset) states what was changed before release and the rights and overlap limits that still apply.
+**Data.** See the [dataset card](DATASET_CARD.md#published-dataset) for the pinned 602-row training mix, access status and rights.
 
 ## Platforms used
 

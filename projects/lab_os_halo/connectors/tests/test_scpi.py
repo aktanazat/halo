@@ -11,6 +11,7 @@ from connectors.core import DirectSession, Sequence, Step, compare, load_sequenc
 from connectors.scpi import open_session
 from connectors.scpi.client import ScpiClient
 from connectors.scpi.dialects import DIALECTS, short_form
+from connectors.scpi.server import ScpiServer
 
 pyvisa = pytest.importorskip("pyvisa", reason="optional connector dependency pyvisa not installed")
 pytest.importorskip("pyvisa_py", reason="optional connector dependency pyvisa-py not installed")
@@ -172,19 +173,20 @@ def test_registers_error_queue_and_interface_reset():
 def test_loopback_listener_and_threads_close_on_exit():
     baseline = set(threading.enumerate())
     with ExitStack() as peers:
-        with open_session("ppms", timeout_ms=600) as session:
-            _, host, port, kind = session.resource.resource_name.split("::")
+        with ScpiServer("ppms") as server:
+            _, host, port, kind = server.resource_name.split("::")
             assert (host, kind) == ("127.0.0.1", "SOCKET")
+            assert server._server is not None
+            listener = server._server.socket
+            assert listener.getsockopt(socket.SOL_SOCKET, socket.SO_ACCEPTCONN)
             idle = peers.enter_context(socket.create_connection((host, int(port)), timeout=0.5))
             idle.sendall(b"*OPC?\n")
             with idle.makefile("rb") as replies:
                 assert replies.readline() == b"1\n"
         assert idle.recv(1) == b""
     assert set(threading.enumerate()) <= baseline
-    with pytest.raises(ConnectionRefusedError), socket.create_connection(
-        (host, int(port)), timeout=0.5
-    ):
-        pass
+    # Windows can delay refusing a loopback connect; check the actual socket.
+    assert listener.fileno() == -1
 
 
 def test_sessions_close_independently():

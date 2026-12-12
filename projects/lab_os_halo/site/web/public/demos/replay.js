@@ -95,7 +95,8 @@ export function mount(el, data) {
     ? `One recorded case: ${data.goal} The tuned arm is a preliminary checkpoint on a TRAIN-panel seed. It is not the shipped model and this is not an evaluation result.`
     : `One recorded run, one arm: ${data.run}. Case ${data.case.join(' / ')}. Every value below is read from the recorded episode.`;
   $('.provenance').textContent = data.provenance || '';
-  $('.source').textContent = `Source: ${data.source.path} (git blob ${data.source.git_blob_sha1})`;
+  const { case: sourceCase, path, git_blob_sha1: blob } = data.source;
+  $('.source').textContent = `Source: ${sourceCase ? `recorded case ${sourceCase}` : path} (git blob ${blob})`;
   $('.disclosure').textContent = data.disclosure;
 
 

@@ -40,6 +40,8 @@ Each enum takes one UINT16. Unrecognized enum text maps to 0 and is refused by t
 
 Stage arguments and the command using FC06 or FC16, then set coil 0 with FC05. Poll the status and sequence with FC03. While busy, argument and coil writes are rejected; live reads show the last completed state. A simulator refusal completes with status 2 and Ok=0; status 3 denotes a mailbox error. Read the two-byte-per-word result or snapshot in FC03 pages of at most 125 registers and trim each assembled payload to its advertised byte length. A trailing padding byte is not part of the payload.
 
+The Python client's `read_live()` checks the completion sequence before and after its FC04 and FC02 reads. If the sequence changes, it raises rather than returning fields from different completed states.
+
 Write each reset chunk in FC16 pages of at most 123 registers. For a multi-chunk reset, acknowledge each intermediate command 2 before reusing the window. Command 1 appends the final chunk and calls the simulator. It also handles a one-chunk reset with continuation set to 0.
 
 Run `python -m connectors.modbus_lh.demo` for a replay that prepares and inspects two dye mixes. `test_modbus_lh.py` checks byte equivalence, typed readback and an independent reader observing a busy command and its completion.

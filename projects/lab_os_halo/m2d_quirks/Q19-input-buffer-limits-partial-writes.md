@@ -24,7 +24,7 @@ Example (4G, `max_line=60`):
 
 ```
 host: CHAN 1;UNITS A;ULIM 50.0;LLIM -50.0;RATE 0 0.02;RATE 1 0.01;SWEEP UP\r     (70 bytes)
-dev:  executes the first 60 bytes: "CHAN 1;UNITS A;ULIM 50.0;LLIM -50.0;RATE 0 0.02;RATE 1 0.01;"
+dev:  executes only bytes 1 through 60: "CHAN 1;UNITS A;ULIM 50.0;LLIM -50.0;RATE 0 0.02;RATE 1 0.01;"
       then "SWEEP UP" arrives as a separate command -> runs (or errors), unexpected ordering
 ```
 

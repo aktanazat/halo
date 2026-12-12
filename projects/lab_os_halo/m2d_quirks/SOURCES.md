@@ -139,7 +139,7 @@ search: Hamilton PSD syringe pump command "Q" busy status byte backtick "`" "@"
 search: Tecan Cavro XCalibur pump status byte busy ready "/0`" "/0@"
 search: Cryomagnetics 4G magnet power supply manual remote echo command
 search: American Magnetics Model 430 remote interface ramp state "RAMPING" "HOLDING" query
-search: Oxford Instruments IPS120 command echo "R7" response first letter
+search topic: Oxford Instruments IPS120 command echo and the initial character of the R7 reply
 search: Ocean Optics USB2000 serial command "ACK" "NAK" binary mode
 search: Gilson 155 detector GSIOC buffered command immediate command
 search: Agilent 1100 HPLC pump RS-232 ATC command reply
@@ -189,7 +189,7 @@ search: Ocean Insight spectrometer "integration time" read returns previous scan
 search: Princeton Applied Research potentiostat 263A GPIB "BUSY" "OVERLOAD" status
 search: BioLogic SP-200 "busy" channel error code
 search: Alicat serial "?" streaming mode garbled responses "@@"
-search: SR830 "OUTX" "first command" RS232 query no response forum
+search topic: SR830 OUTX and no reply to the initial RS232 query
 search: NI forum "Error -113" "Undefined header" RS-232 power supply echo
 search: NI forum serial instrument "echoes" every command read returns command
 search: NI forum "VISA read" returns previous value "flush" buffer "stale"
@@ -216,7 +216,7 @@ search: Oxford Instruments IPS120-10 superconducting magnet power supply manual 
 search: SMC100 "commands" "10 ms" OR "rate" controller misses command too fast
 search: "*RST" "output" "off" power supply driver bug reset side effect overwritten settings
 search: "query" returns previous reply "out of sync" serial instrument python offset by one
-search: pyserial instrument echo "readline" returns command echo first
+search topic: pyserial readline returning the command echo before the reply
 search: github instrumentkit issue echo "newport" OR "srs" terminator
 search: "*OPC?" returns 1 immediately before output settled power supply ramp slew rate
 search: Keysight E36312A "VOLTage:SLEW" output settle time readback "MEASure"

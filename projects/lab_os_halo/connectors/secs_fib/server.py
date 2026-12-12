@@ -1,8 +1,8 @@
 """SECS/GEM equipment endpoint for the FIB-SEM simulator, built on secsgem's GEM handler.
 
-The equipment runs in its own process (secsgem's passive listener is not safe to stop in a
-process that keeps running). Each Lab OS tool is a GEM remote command (S2F41). The command is
-acknowledged "will finish later" (HCACK 4), the simulator runs, and a collection event (S6F11)
+The equipment runs in its own process and accepts one loopback peer per session.
+Each Lab OS tool is a GEM remote command (S2F41). The command is acknowledged
+"will finish later" (HCACK 4), the simulator runs, and a collection event (S6F11)
 carries the result. Live telemetry is exposed as status variables (S1F3).
 
 All instruments, data and replays are simulated. No real hardware was used.
@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import json
 import multiprocessing
-import os
 import socket
 from multiprocessing.connection import Connection
 
@@ -24,15 +23,10 @@ START_SESSION = "START_SESSION"
 CEID_DONE = 5001
 DVID_PAYLOAD = 4001
 DVID_CALLS = 4002
+COMMAND_ERROR_PREFIX = b"ERROR "
 SVID_SNAPSHOT = 2001
 SVID_TELEMETRY = 2100
 NULL_MARKER = b""
-
-
-def free_port() -> int:
-    with socket.socket() as probe:
-        probe.bind((LOOPBACK, 0))
-        return probe.getsockname()[1]
 
 
 def telemetry_layout() -> list[tuple[str, type]]:
@@ -99,16 +93,23 @@ def _equipment_class():
 
         def _register(self, name, params, callback):
             self.remote_commands[name] = gem.RemoteCommand(name, name, params, CEID_DONE)
-            setattr(self.callbacks, f"rcmd_{name}", callback)
 
-        def _finish(self, payload: bytes) -> None:
-            self._calls += 1
-            self.data_values[DVID_PAYLOAD].value = payload.decode("ascii")
-            self.data_values[DVID_CALLS].value = self._calls
+            def complete(**arguments) -> None:
+                # secsgem sends event 5001 only if the callback returns.
+                try:
+                    payload = callback(**arguments)
+                except (ValueError, TypeError, RuntimeError) as exc:
+                    payload = COMMAND_ERROR_PREFIX + canonical(str(exc))
+                else:
+                    self._calls += 1
+                self.data_values[DVID_PAYLOAD].value = payload.decode("ascii")
+                self.data_values[DVID_CALLS].value = self._calls
 
-        def _start_session(self, SEED, DIFFICULTY, FAULTS):  # noqa: N803 - SECS parameter names
+            setattr(self.callbacks, f"rcmd_{name}", complete)
+
+        def _start_session(self, SEED, DIFFICULTY, FAULTS) -> bytes:  # noqa: N803
             faults = json.loads(FAULTS)
-            self._finish(canonical(self._host.reset(int(SEED), DIFFICULTY, faults)))
+            return canonical(self._host.reset(int(SEED), DIFFICULTY, faults))
 
         def _tool_callback(self, spec):
             props = spec.parameters.get("properties", {})
@@ -121,9 +122,9 @@ def _equipment_class():
                     return float(value)
                 return value
 
-            def run(**params):
+            def run(**params) -> bytes:
                 arguments = {key: decode(key, value) for key, value in params.items()}
-                self._finish(result_bytes(self._host.call(spec.name, arguments)))
+                return result_bytes(self._host.call(spec.name, arguments))
 
             return run
 
@@ -136,12 +137,47 @@ def _equipment_class():
     return FibEquipment
 
 
-def serve(port: int, control: Connection) -> None:
-    """Process entry point: serve one GEM equipment until the parent closes the pipe."""
+def _accept_peer(control: Connection) -> tuple[int, socket.socket] | None:
+    # secsgem 0.3.0 calls shutdown() on its listening socket after accept.
+    # Winsock rejects that operation: only an accepted socket is connected.
+    with socket.socket() as listener:
+        listener.bind((LOOPBACK, 0))
+        listener.listen(1)
+        listener.settimeout(0.2)
+        port = listener.getsockname()[1]
+        control.send(port)
+        while not control.poll():
+            try:
+                peer, _ = listener.accept()
+            except TimeoutError:
+                continue
+            return port, peer
+    return None
+
+
+def _serve_peer(port: int, peer: socket.socket, control: Connection) -> None:
     import secsgem.common
     import secsgem.hsms
+    from secsgem.common.tcp_connection import TcpConnection
 
-    settings = secsgem.hsms.HsmsSettings(
+    class AcceptedConnection(TcpConnection):
+        """Run secsgem's TCP receiver on the already accepted stream."""
+
+        def enable(self) -> None:
+            peer.setblocking(False)
+            self._sock = peer
+            self._connected = True
+            self.on_connected({"source": self})
+            self._start_receiver()
+
+        def disable(self) -> None:
+            self.disconnect()
+
+    class PassiveSettings(secsgem.hsms.HsmsSettings):
+        def create_connection(self) -> TcpConnection:
+            return AcceptedConnection(self)
+
+    settings = PassiveSettings(
         address=LOOPBACK,
         port=port,
         connect_mode=secsgem.hsms.HsmsConnectMode.PASSIVE,
@@ -151,12 +187,22 @@ def serve(port: int, control: Connection) -> None:
     equipment = _equipment_class()(settings, InstrumentHost(DOMAIN))
     equipment.register_stream_function(1, 14, handle_establish_ack)
     equipment.enable()
-    control.send("ready")
     try:
         control.recv()
     except EOFError:
         pass
-    os._exit(0)
+    finally:
+        equipment.disable()
+
+
+def serve(control: Connection) -> None:
+    """Accept one connection and serve it until the parent closes the pipe."""
+    with control:
+        accepted = _accept_peer(control)
+        if accepted is not None:
+            port, peer = accepted
+            with peer:
+                _serve_peer(port, peer, control)
 
 
 class EquipmentProcess:
@@ -164,14 +210,14 @@ class EquipmentProcess:
 
     def __init__(self) -> None:
         context = multiprocessing.get_context("spawn")
-        self.port = free_port()
         self._pipe, child = context.Pipe()
-        self._process = context.Process(target=serve, args=(self.port, child), daemon=True)
+        self._process = context.Process(target=serve, args=(child,), daemon=True)
         self._process.start()
         child.close()
         try:
-            if not self._pipe.poll(20) or self._pipe.recv() != "ready":
+            if not self._pipe.poll(20):
                 raise RuntimeError("SECS/GEM equipment did not start")
+            self.port = self._pipe.recv()
         except BaseException:
             self.stop()
             raise
@@ -182,4 +228,7 @@ class EquipmentProcess:
         if self._process.is_alive():
             self._process.kill()
             self._process.join(timeout=5)
+        exitcode = self._process.exitcode
         self._process.close()
+        if exitcode != 0:
+            raise RuntimeError(f"SECS/GEM equipment exited with code {exitcode}")

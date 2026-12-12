@@ -10,9 +10,11 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from evals import run_baselines, serve_eval
@@ -98,6 +100,10 @@ def make_adapter(
 
 @pytest.fixture
 def world(tmp_path, monkeypatch):
+    # Keep real HTTP probes and the deadline, but poll the local stub at test cadence.
+    monkeypatch.setattr(serve_eval, "time", SimpleNamespace(
+        monotonic=time.monotonic, sleep=lambda seconds: time.sleep(min(seconds, 0.02))
+    ))
     halo = tmp_path / "halo"
     script = halo / serve_eval.MERGE_SCRIPT
     script.parent.mkdir(parents=True)

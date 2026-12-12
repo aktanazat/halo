@@ -154,12 +154,15 @@ class ModbusSession:
 
     def read_live(self) -> dict:
         """Read the last completed snapshot's typed input registers and discrete inputs."""
+        prior = self._receipt().sequence
         words = self._checked(self._client.read_input_registers(
             0, count=r.INPUT_WORDS, slave=r.UNIT
         )).registers
         bits = self._checked(self._client.read_discrete_inputs(
             0, count=r.DISCRETE_BITS, slave=r.UNIT
         )).bits
+        if self._receipt().sequence != prior:
+            raise RuntimeError("snapshot changed during live read")
         return {
             "step": r.decode("I", words[0:2]),
             "budget_remaining": r.decode("d", words[2:6]),

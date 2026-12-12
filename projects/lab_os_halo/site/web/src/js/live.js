@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var LO = window.LO || { RM: false, count: function (e, v, d) { e.textContent = v.toFixed(d); } };
+  var LO = window.LO || { RM: false };
   var REPO = 'labos-halo/lab-os-live';
   var HF = 'https://huggingface.co';
   var POLL = 60;
@@ -105,25 +105,22 @@
     if (c) { c.id = 'lv-cap-' + (++capN); box.setAttribute('aria-labelledby', c.id); }
     return box;
   }
-  /* Big number with a count-up. Re-uses the number element so a change animates from the old value. */
+  /* Re-use the number element and write the exact value immediately. */
   function setNum(id, text, small, val, dec, plus) {
     var e = $(id);
     if (!e) return;
     var n = e.querySelector('.cv');
     var sm = e.querySelector('small');
     if (!n) {
-      n = el('span', { class: 'cv', text: '0' });
+      n = el('span', { class: 'cv' });
       sm = el('small');
       e.replaceChildren(n, sm);
     }
     sm.textContent = small;
-    if (val === undefined || val === null) {
-      n.removeAttribute('data-plus');
-      n.textContent = text;
-      return;
-    }
-    if (plus) n.setAttribute('data-plus', ''); else n.removeAttribute('data-plus');
-    LO.count(n, val, dec || 0, 1300);
+    n.textContent = val == null ? text : formatNum(val, dec || 0, plus);
+  }
+  function formatNum(val, dec, plus) {
+    return (plus && val >= 0 ? '+' : '') + val.toFixed(dec);
   }
   function getJSON(url) {
     return fetch(url, { cache: 'no-store' }).then(function (r) {
@@ -256,11 +253,7 @@
     if (!s) { s = el('span', { class: 'sub' }); dd.appendChild(s); }
     n.classList.remove('lv-load');
     s.textContent = sub;
-    if (val === null) { n.removeAttribute('data-plus'); n.removeAttribute('data-count'); n.textContent = text; return; }
-    if (plus) n.setAttribute('data-plus', ''); else n.removeAttribute('data-plus');
-    n.setAttribute('data-count', String(val));
-    n.setAttribute('data-dec', String(dec));
-    LO.count(n, val, dec, 1500);
+    n.textContent = val === null ? text : formatNum(val, dec, plus);
   }
 
   function renderStats(d) {
@@ -656,7 +649,7 @@
     $('traj-step').textContent = 'step ' + S.step + ' of ' + mx;
     setNum('n-traj', (v.adapter.calls || []).length + ' / ' + (v.stock.calls || []).length, 'Tool calls for this visit, n=1 simulated replay each');
     fill('traj-pair', armPanel('Earlier adapter', v.adapter, S.step, true), armPanel('Stock model', v.stock, S.step, false));
-    Array.prototype.forEach.call($('traj-tabs').children, function (b, i) { b.setAttribute('aria-selected', i === S.vi ? 'true' : 'false'); });
+    Array.prototype.forEach.call($('traj-tabs').children, function (b, i) { b.setAttribute('aria-pressed', i === S.vi ? 'true' : 'false'); });
   }
 
   function stopPlay() {
@@ -673,7 +666,7 @@
     fill('p-traj', t.note + ' Shift totals. Earlier adapter: ' + t.arms.adapter.report.replace(/^Displayed TRAIN outcomes: /, '') +
       ' Stock model: ' + t.arms.stock.report.replace(/^Displayed TRAIN outcomes: /, ''));
     fill('traj-tabs', t.visits.map(function (v, i) {
-      return el('button', { type: 'button', role: 'tab', 'aria-selected': i === S.vi ? 'true' : 'false', text: v.label });
+      return el('button', { type: 'button', 'aria-pressed': i === S.vi ? 'true' : 'false', text: v.label });
     }));
     Array.prototype.forEach.call($('traj-tabs').children, function (b, i) {
       b.addEventListener('click', function () { stopPlay(); S.vi = i; S.step = 1; paintReplay(); });
@@ -755,6 +748,11 @@
     var st = $('live-state');
     if (initial) {
       st.textContent = 'Live. Feed built ' + when(d.generated_utc) + '.';
+      if (location.hash === '#replay') {
+        var replay = $('replay'), rect = replay.getBoundingClientRect();
+        S.trajWanted = true;
+        if (rect.top >= innerHeight || rect.bottom <= 0) replay.scrollIntoView({ behavior: 'instant' });
+      }
     } else {
       st.textContent = 'Updated without reload at ' + clock(new Date()) + (changed.length ? ': ' + changed.join(', ') + '.' : '.');
       changed.forEach(function (k) { flash($(k)); });
@@ -770,7 +768,7 @@
     paintStatus();
     getJSON(HF + '/api/datasets/' + REPO + '/revision/main').then(function (rev) {
       if (!rev || !rev.sha) throw new Error('no revision');
-      if (rev.sha === S.sha) return null;
+      if (rev.sha === S.sha) { loadTraj(rev.sha); return null; }
       return getJSON(HF + '/datasets/' + REPO + '/resolve/' + rev.sha + '/live.json').then(function (d) { apply(d, rev.sha); });
     }).catch(function () {
       return getJSON(HF + '/datasets/' + REPO + '/resolve/main/live.json?t=' + Date.now()).then(function (d) {

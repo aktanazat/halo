@@ -128,6 +128,31 @@ def test_second_connection_observes_busy_and_completion(monkeypatch):
     ]
 
 
+def test_live_read_rejects_interleaved_command_completion(monkeypatch):
+    from connectors.modbus_lh.client import ModbusSession
+
+    with open_session(DOMAIN) as writer:
+        writer.reset(1, faults=[])
+        assert writer.call("lh_read_deck", {}).ok
+        monitor = ModbusSession(writer.port, [])
+        try:
+            assert monitor.read_live()["tip"] is None
+            read_bits = monitor._client.read_discrete_inputs
+
+            def read_after_pickup(*args, **kwargs):
+                assert writer.call("lh_pick_up_tip", {"pipette": "p20"}).ok
+                return read_bits(*args, **kwargs)
+
+            with monkeypatch.context() as patch:
+                patch.setattr(monitor._client, "read_discrete_inputs", read_after_pickup)
+                with pytest.raises(RuntimeError, match="snapshot changed during live read"):
+                    monitor.read_live()
+
+            assert monitor.read_live()["tip"] == {"pipette": "p20", "held_uL": 0.0}
+        finally:
+            monitor.close()
+
+
 def test_transport_error_can_be_acknowledged():
     with open_session(DOMAIN) as session:
         with pytest.raises(RuntimeError, match="reset the instrument"):

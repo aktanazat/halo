@@ -6,8 +6,7 @@
   var raw = document.getElementById('exp-data');
   if (!box || !raw) return;
   var D = JSON.parse(raw.textContent);
-  var LO = window.LO || {};
-  var RM = !!LO.RM;
+  var RM = !!(window.LO && window.LO.RM);
   var rows = [D.all].concat(D.suites);
   var state = { view: 'mean', sel: 'all', stock: true, prev: true };
   var chart = box.querySelector('.exp-chart');
@@ -52,11 +51,10 @@
   var big = detail.querySelector('[data-big]');
   var bigsub = detail.querySelector('[data-bigsub]');
   var dl = detail.querySelector('.dl');
-  var lastBig = null;
 
   function viewLabel() { return state.view === 'mean' ? 'Mean of 2 runs' : (state.view === 'run1' ? 'Run 1' : 'Run 2'); }
 
-  function paint(animate) {
+  function paint() {
     var meanView = state.view === 'mean';
     box.setAttribute('data-view', state.view);
     box.setAttribute('data-show-stock', state.stock ? '1' : '0');
@@ -85,8 +83,7 @@
     dn.textContent = r.full;
     var gain = nom - st, signedGain = (gain >= 0 ? '+' : '') + f6(gain);
     bigsub.textContent = 'Nominee, ' + viewLabel().toLowerCase() + '. Gain over stock ' + signedGain + '.';
-    if (animate && !RM && LO.count && lastBig !== null) { big.textContent = f6(lastBig); LO.count(big, nom, 6, 700); } else big.textContent = f6(nom);
-    lastBig = nom;
+    big.textContent = f6(nom);
     var stockLbl = (r.id === 'all') ? (meanView ? 'Stock, mean of 2 paired arms' : 'Stock, paired arm of ' + viewLabel().toLowerCase()) : 'Stock, mean of 2 runs';
     var spread = Math.abs(r.run1 - r.run2);
     var d2 = '<dt>' + stockLbl + '</dt><dd>' + f6(st) + '</dd>' +
@@ -116,7 +113,7 @@
 
 
   segBtns.forEach(function (b, i) {
-    b.addEventListener('click', function () { state.view = b.getAttribute('data-view'); paint(true); });
+    b.addEventListener('click', function () { state.view = b.getAttribute('data-view'); paint(); });
     b.addEventListener('keydown', function (e) {
       var k = i;
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') k = (i + 1) % segBtns.length;
@@ -124,7 +121,7 @@
       else return;
       e.preventDefault();
       state.view = segBtns[k].getAttribute('data-view');
-      paint(true);
+      paint();
       segBtns[k].focus();
     });
   });
@@ -133,14 +130,14 @@
       if (c.disabled) return;
       var k = c.getAttribute('data-toggle');
       state[k] = !state[k];
-      paint(false);
+      paint();
     });
   });
   chart.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('.exp-row') : null;
     if (!b) return;
     state.sel = b.getAttribute('data-id');
-    paint(true);
+    paint();
   });
   chart.addEventListener('keydown', function (e) {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
@@ -152,7 +149,7 @@
     n.focus();
   });
 
-  paint(false);
+  paint();
 
   /* draw bars when the explorer scrolls into view */
   if (RM || !('IntersectionObserver' in window)) box.classList.add('live');

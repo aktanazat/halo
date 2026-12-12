@@ -91,6 +91,13 @@ def test_typed_commands_and_properties():
         assert feature.MethodTimeRemaining.get() == telemetry["time_min_remaining"]
 
 
+def test_reset_seed_only_uses_shared_defaults():
+    direct = DirectSession("hplc")
+    with open_session("hplc") as session:
+        assert session.reset(7) == direct.reset(7)
+        assert session.snapshot() == direct.snapshot()
+
+
 def test_refusals_and_protocol_errors():
     with open_session("hplc") as session:
         feature = session.feature

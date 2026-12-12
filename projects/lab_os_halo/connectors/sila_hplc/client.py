@@ -34,7 +34,9 @@ class SilaHplcSession:
         self.feature = client.HplcInstrument
         self._specs = {spec.name: spec for spec in make_instrument("hplc").get_tool_schemas()}
 
-    def reset(self, seed: int, difficulty: str, faults: list[dict] | None) -> dict:
+    def reset(
+        self, seed: int, difficulty: str = "standard", faults: list[dict] | None = None
+    ) -> dict:
         if not -_INT64 <= seed < _INT64:
             raise NotExpressible("seed does not fit a SiLA Integer")
         reply = self.feature.StartSession(

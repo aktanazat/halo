@@ -8,7 +8,7 @@ All instruments, data and replays are simulated. No real hardware was used.
 
 ## Cyclic voltammetry
 
-The public `run_cv` tool acquired triangular sweeps from 0.01 to 1.0 V/s. The Randles-Sevcik comparison used the faradaic anodic peak after subtracting the double-layer current. Its reversible prediction is `0.4463 n F A C sqrt(n F v D / (RT))`. The diffusion check used eight fast-kinetics cells at a fixed scan rate; area, concentration, temperature and electron count are fixed and were not varied.
+The public `run_cv` tool returned simulated triangular sweeps from 0.01 to 1.0 V/s. The Randles-Sevcik comparison used the faradaic anodic peak after subtracting the double-layer current. Its reversible prediction is `0.4463 n F A C sqrt(n F v D / (RT))`. The diffusion check used eight fast-kinetics cells at a fixed scan rate; area, concentration, temperature and electron count are fixed and were not varied.
 
 | Check | Observed | Tolerance |
 | --- | ---: | ---: |

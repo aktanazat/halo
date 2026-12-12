@@ -45,7 +45,7 @@ def result_from_bytes(data: bytes) -> ActionResult:
 
 
 class InstrumentHost:
-    """Server-side holder of one simulator instance. Every protocol server owns exactly one.
+    """Own the active simulator and serialize operations on it.
 
     The simulator is unchanged. The host serializes access; the protocol adapter encodes replies.
     """
@@ -63,7 +63,9 @@ class InstrumentHost:
     def reset(self, seed: int, difficulty: str = "standard", faults: list[dict] | None = None) -> dict:
         with self._lock:
             specs = None if faults is None else [FaultSpec.model_validate(item) for item in faults]
-            briefing = self._instrument.reset(seed, difficulty, specs)
+            instrument = make_instrument(self.domain) if self._ready else self._instrument
+            briefing = instrument.reset(seed, difficulty, specs)
+            self._instrument = instrument
             self._ready = True
             return briefing
 

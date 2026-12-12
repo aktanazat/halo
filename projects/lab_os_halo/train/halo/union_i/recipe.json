@@ -1,0 +1,119 @@
+{
+  "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "historical_command": "python -B rl_guest.py launch.json ${{outputs.native}}",
+  "historical_command_asset_sha256": "7999e029c998ea4247a903f7c437eaffe19a550e0d3a2c9136bf006b938b57a7",
+  "halo_config": "kit/r1.yaml",
+  "selected_update": 10,
+  "expected": {
+    "arm": {
+      "gpu": 0,
+      "learning_rate": "4e-6",
+      "projection_sha256": "d94ac1e009ff95500d310ed53c1e66899de9e48fc373752b517f0b950ec89db6",
+      "tag": "unioni-lr4e6"
+    },
+    "data_seed": 6530001,
+    "gradient_accumulation": 14,
+    "optimizer": "fresh",
+    "parent_sha256": "f237161cedf6c58b4aa3703479ce7306c0af0f343d3c054914f04c2aa97fc572",
+    "plan_sha256": "d94ac1e009ff95500d310ed53c1e66899de9e48fc373752b517f0b950ec89db6",
+    "rank": 1,
+    "save_updates": [
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "scheduler": "constant",
+    "seed": 6530000,
+    "source_projection_sha256": "306cd66b629f86dfe358b3be73f2d87e380d88c4e41347c134e5026000938e05",
+    "steps": 50,
+    "warmup_steps": 0
+  },
+  "mix": {
+    "rows": 602,
+    "steps": 50,
+    "gradient_accumulation": 14,
+    "repeat_factor": 1,
+    "suite_counts": {
+      "cstr": 50,
+      "hplc": 50,
+      "manual2driver": 107,
+      "potentiostat": 207,
+      "ppms": 138,
+      "screen": 50
+    }
+  },
+  "pins": {
+    "plan": {
+      "sha256": "306cd66b629f86dfe358b3be73f2d87e380d88c4e41347c134e5026000938e05",
+      "bytes": 52910
+    },
+    "mix": {
+      "sha256": "8ed8f332f54d7abdc5bd9cc82a873b9277726f0611e4b276bf8b20839e6d5619",
+      "bytes": "12_990_825"
+    },
+    "parent": {
+      "sha256": "f237161cedf6c58b4aa3703479ce7306c0af0f343d3c054914f04c2aa97fc572",
+      "bytes": 974663680
+    },
+    "sdk": {
+      "sha256": "599994818438d6a84590a616b9e50661ef9de52b54273972ac63b4ed8f094fb4",
+      "bytes": 24672550
+    },
+    "base_manifest": {
+      "sha256": "e3899ded637f9207fe1c4625777ecd2efac2d179cbca2c94859a2eb4c30bce20",
+      "bytes": 1115
+    },
+    "rendering_proof": {
+      "sha256": "b77e303fcac71dc7cc3d32e8c5f54aebac32dd96475f939390a7aa50bb32fd8c",
+      "bytes": 44186
+    },
+    "kit": {
+      "sha256": "640bbcb7e04e461b47ef94dd3abfacd79472d0fa7de4d9e937c04b31518f7c5b",
+      "bytes": 940053
+    }
+  },
+  "sdk": {
+    "commit": "14a6ce3199ce22005bd683e8f60c67391637b4bc",
+    "tar_sha256": "62dd5a3e092027e71d7deeeba99d2788b1aa006384cf30a1ef80e618b7f14ab7"
+  },
+  "base": {
+    "model": "google/gemma-4-26B-A4B-it",
+    "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+    "files": {
+      "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+      "config.json": "ed0c1eb3633de771906e9ba004a44cc5635bcc06ee2062077c3d2e88a50707d3",
+      "generation_config.json": "d4226bbe3117d2d253ba4609720ba82c6c4ce4627a9a6ae05387c78983ac03de",
+      "model-00001-of-00002.safetensors": "1127684971bbca40465435a5cad69d67ad603bf5e61c6dfd5561fae4a3bcfdb3",
+      "model-00002-of-00002.safetensors": "aab47033e1e8a492ef8e581efae1cf36478d0433567e7729b3c1728bc8970db7",
+      "model.safetensors.index.json": "907826a6e46ff454272bd6db1fee629d5531a2303be22986d825a0871d7dc7a7",
+      "processor_config.json": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c",
+      "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633"
+    }
+  },
+  "parent": {
+    "model": "labos-halo/gemma-4-26b-a4b-lab-os-lora",
+    "revision": "03ea7f82321f90e8842d47a9ad45165334eebe92",
+    "files": {
+      "adapter_config.json": {
+        "bytes": 7947,
+        "sha256": "237bb4e8a440250e962289e61ece8d0480c417bbf38d109562186e6a68f2a0bc"
+      },
+      "adapter_model.safetensors": {
+        "bytes": 974615512,
+        "sha256": "189a5cf8c6dd9ae47a732511ad95330613fd47f0456199f928a8c89e860828f9"
+      }
+    }
+  },
+  "released_mix": {
+    "dataset": "labos-halo/lab-os-train@e7150ff672e5524162f986b6e2c86b0b5232818f",
+    "sha256": "f8d67b885770b09d23db42e2fcfff42f9b3bcde5199abced5c27ea2cd83233f7"
+  },
+  "historical_selected_save": {
+    "sha256": "56e8ad151405e3ddf56fe5b98a8cbb523ecd25e0b8ec25c0eb15075904e221a9",
+    "bytes": 974643200
+  }
+}

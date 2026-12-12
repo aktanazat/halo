@@ -29,6 +29,8 @@ or long form. Units separated by `;` start from the root, not the prior unit's p
 use shortest round-trip decimal text. Strings use quotes with doubled embedded quotes;
 `HEX_` followed by UTF-8 hex preserves non-ASCII and control characters on the ASCII stream.
 
+Leaving the session closes the listener and waits for the connection threads to exit.
+
 Run `python -m connectors.scpi.demo` for an ASCII trace of the simulated CV acquisition.
 The dynamic tests compare full simulator transcripts byte for byte with the direct path.
 The static `identity_sim.yaml` fixture uses `@sim` to test only the identity and error-queue

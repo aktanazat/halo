@@ -2,19 +2,19 @@
 
 All instruments, data and replays are simulated. No real hardware was used.
 
-**Result:** Paired difference 0.669; tuned 0.685 versus stock 0.016 across six simulated suites.  
+**Result:** A LoRA-tuned Gemma 4 scores 0.685 versus 0.016 for stock on matched cases (paired difference 0.669). The score weights six simulated lab suites equally.  
 **Runs:** Two team runs; two later public-tree reruns are reported separately.  
 **Reproduce:** `python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3`  
 **Caveat:** Selection reused harness seeds; Manual2Driver cases lack per-case filesystem and network isolation.  
-**Evidence:** [Results](competition/results/RESULTS.yaml) and [judge route](competition/JUDGE_ROUTE.md).
+**Evidence:** [Project overview](projects/lab_os_halo/README.md), [results](competition/results/RESULTS.yaml) and [judge route](competition/JUDGE_ROUTE.md).
 
 ### Efficiency and simulator checks
 
+See [efficiency measurements](projects/lab_os_halo/submission/EFFICIENCY.md) for the offline dependency setup and the measured replay-site build.
+
 | Check | Measured result |
 |---|---|
-| Evaluation dependency setup | 17.666 s to 2.946 s (6.00x), with one install instead of six and identical evaluation results. This does not measure end-to-end evaluation time. |
 | Simulated instrument connectors | Six instrument paths across five open-source protocol stacks. Connector outputs matched direct simulator calls byte for byte across 30 replays, 339 actions and 422,989 bytes. |
-| Site transfer | In the Lighthouse benchmark against the pinned Space, mobile Overview fell from 89,481 to 81,500 bytes. All 16 comparable page and device pairs transferred 7,934 to 12,670 fewer bytes, with unchanged performance scores. |
 
 [Reference checks](projects/lab_os_halo/connectors/VALIDATION.md) found a maximum CSTR reactor temperature difference of 0.00382 mK and a maximum HPLC retention difference of 0.00418 s. Cyclic voltammetry whole-trace RMSE was at most 1.38% of the reference peak, and four impedance fit parameters differed by 1.24% or less. These checks compare numerical implementations, not physical instruments.
 
@@ -279,7 +279,7 @@ Lab OS is our `ft-gemma` entry: a LoRA post-train of `google/gemma-4-26B-A4B-it`
 
 All instruments, data and replays are simulated. No real hardware was used.
 
-The nominee is `prod-unioni-lr4e6-b23b4596aa-u10`: the u10 save of an RLPush union-I run (updates 1 to 10 of a 50-update plan, learning rate 4e-6), continued from the previous nominee `prod-a3ba75011e82-u50`, which stays on record as its predecessor. On two complete runs of the literal judge-route command (official image, three harness seeds per run, equal weight across six suites) it averaged **0.685207** against **0.016430** for the paired stock arm, a mean paired difference of 0.668777. Run 1 scored 0.680897 against 0.019755, run 2 scored 0.689517 against 0.013105; both are reported and neither was picked. Two further runs from the public tree gave paired differences of 0.646892 and 0.655473; Manual2Driver varies most between runs. These are team-run scores, not judge-reported ones.
+The nominee is `prod-unioni-lr4e6-b23b4596aa-u10`: the u10 save of Union-I completion-only LoRA supervised fine-tuning (50 updates completed, learning rate 4e-6), continued from the previous nominee `prod-a3ba75011e82-u50`, which stays on record as its predecessor. On two complete runs of the literal judge-route command (official image, three harness seeds per run, equal weight across six suites) it averaged **0.685207** against **0.016430** for the paired stock arm, a mean paired difference of 0.668777. Run 1 scored 0.680897 against 0.019755, run 2 scored 0.689517 against 0.013105; both are reported and neither was picked. Two further runs from the public tree gave paired differences of 0.646892 and 0.655473; Manual2Driver varies most between runs. These are team-run scores, not judge-reported ones.
 
 The predecessor scored 0.682062 on three runs of the same command (mean paired difference 0.663527), so the runs do not separate the two. The nominee was chosen on nine-seed selection runs that share seeds 0 to 2 with the scored runs, from many saves scored on the same seeds. Treat its selection score as optimistic.
 

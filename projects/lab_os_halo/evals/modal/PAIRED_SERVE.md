@@ -60,15 +60,15 @@ If the adapter cannot be loaded faithfully, its intended vision or connector wei
 
 `evals/modal/modal_paired_holdout.py` plans a separate comparison using two vLLM 0.25.0 servers with matching flags and a fresh base arm. The pinned manifest and three seeds remain unchanged. Native ScreenCheck function calls are applied identically to both arms; physics suites use the original tool transport. Each arm runs up to 16 concurrent episodes by default, with per-episode resume records, request usage and finish-reason coverage. The output cap remains 4096: historical trajectories did not preserve completion-token usage, so their p99.9 cannot be calculated.
 
-The following is a no-spend command-wiring and budget check, not a GPU test:
+The following checks command wiring without spending or using a GPU. Set the four rate and budget variables to authorized values before running it:
 
 ```sh
 python evals/modal/modal_paired_holdout.py --mode dry-run \
   --volume screencheck-lora-smoke --checkpoint RUN_ID/merged-bf16 \
   --server-timeout-seconds 3300 --startup-timeout-seconds 600 \
   --eval-timeout-seconds 2700 --request-timeout-seconds 120 \
-  --server-hourly-usd 5.3612 --eval-hourly-usd 2 \
-  --ancillary-budget-usd 0.5 --max-spend-usd 12
+  --server-hourly-usd "${SERVER_HOURLY_USD:?set approved server rate}" --eval-hourly-usd "${EVAL_HOURLY_USD:?set approved evaluator rate}" \
+  --ancillary-budget-usd "${ANCILLARY_BUDGET_USD:?set approved ancillary allowance}" --max-spend-usd "${MAX_SPEND_USD:?set approved ceiling}"
 ```
 
 This is conditional on actual rates, sidecar resource use, provider-enforced lifetimes and allowance adequacy; it is not a provider billing cap and does not guarantee completion. The timeouts can leave partial results.

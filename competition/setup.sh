@@ -386,13 +386,13 @@ again="bash competition/setup.sh"
 [ "$name" = halo-private ] || again="$again --name $name"
 cat <<DONE
 
-Ready. Your private copy is in $PWD, on the branch "$(git symbolic-ref --short -q HEAD || echo "(detached)")". Go there first:
+Ready. Your private copy is in $PWD, on the branch "$(git symbolic-ref --short -q HEAD || echo "(detached)")". Go there to start:
 
     cd $(printf %q "$PWD")
 
   Work on "work", or on any branch that starts from "$BRANCH".
   Push often (git push -u origin work). The app copies your pushed branches about every 30 minutes,
-  and its record shows when it first saw your work. It sends no reply.
+  and its record shows when it saw your work. It sends no reply.
   Before Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC), push your final code to your public fork (git push public work),
   with competition/submission.yaml filled in and competition/SUBMISSION.md written.
 DONE

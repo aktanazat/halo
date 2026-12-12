@@ -6,8 +6,6 @@
   "errored": 0,
   "not_started": 0,
   "stop_reason": null,
-  "cost_usd": "0.135593883",
-  "unresolved_microdollars": 0,
   "task_score": 0.1376923658789125,
   "score_ci95": [
     0.06449493164021014,

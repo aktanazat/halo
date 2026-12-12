@@ -27,6 +27,8 @@ python -m connectors.equivalence --domain hplc --json
 After installation, the tests and replays run offline on CPU. Tests that require an absent optional library report a skip. The core Lab OS package does not install these libraries.
 The CLI reports missing backends as skips; it exits with code 2 if none run or a requested `--domain` cannot run.
 
+Resetting an active session replaces the simulator only after the new reset succeeds. A rejected reset leaves the current episode and its scheduled faults intact.
+
 The equivalence command runs each recorded sequence through both paths using the same tool-schema defaults. It compares canonical JSON bytes for the briefing, each result and each public state snapshot. Its SHA-256 digests cover those ordered records, not packet captures or wall-clock timing. Equal bytes show that the connector preserved the recorded simulator behavior, including simulator refusals. They do not show agreement with physical hardware. Malformed requests that cannot be represented on the typed wire and submission scoring are outside this replay check.
 
 For separate checks against Cantera, plate theory, finite differences and `impedance.py`, see the [validation results](VALIDATION.md).

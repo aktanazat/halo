@@ -2,7 +2,7 @@
 
 All instruments, data and replays are simulated. No real hardware was used.
 
-Byte sizes and storage versions for the artifacts whose SHA-256 digests the [dataset card](DATASET_CARD.md) lists. A storage version is the timestamp the private store assigned when the object was written. Storage locations are withheld. Where the card gives no version, none is recorded here.
+Byte sizes and storage versions for the artifacts whose SHA-256 digests the [dataset card](DATASET_CARD.md) lists. A storage version is the timestamp the private store assigned when the object was written. Storage locations are withheld. Where the card gives no version, none is recorded here. These hashes identify the stored artifacts; they do not substitute for team evaluation run receipts, which are not included in the public checkout.
 
 ## Nominee: union-I u10
 

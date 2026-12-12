@@ -1,4 +1,4 @@
-/* Lab OS stage layer: nav thumb, section counter, word reveal, trace field, demo host.
+/* Lab OS stage layer: nav thumb, section counter, trace field, demo host.
    All instruments, data and replays are simulated. No real hardware was used. */
 (function () {
   'use strict';
@@ -33,25 +33,6 @@
     window.addEventListener('resize', settle);
   }
 
-  /* ---------- word-by-word heading reveal ---------- */
-  if (!RM) {
-    $$('.res h2, .finale-line, .page-h, .w-hero h1').forEach(function (h) {
-      if (h.children.length || !h.textContent.trim()) return;
-      var words = h.textContent.split(/[ \n\t]+/).filter(Boolean);
-      h.textContent = '';
-      words.forEach(function (w, i) {
-        var s = d.createElement('span'), n = d.createElement('i');
-        s.className = 'w';
-        n.textContent = w;
-        n.style.setProperty('--wi', i);
-        s.appendChild(n);
-        h.appendChild(s);
-        if (i < words.length - 1) h.appendChild(d.createTextNode(' '));
-      });
-      h.classList.add('split');
-    });
-  }
-
   /* ---------- section counter ---------- */
   var secs = $$('.res').filter(function (s) { return $('.res-index', s) && $('h2', s); });
   if (secs.length && 'IntersectionObserver' in window) {
@@ -75,20 +56,22 @@
     secs.forEach(function (s) { so.observe(s); });
   }
 
-  /* ---------- trace field behind every hero ---------- */
+  /* ---------- trace field on the overview ---------- */
   function rgb(h) {
     h = h.trim().replace('#', '');
     if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
     return [parseInt(h.slice(0, 2), 16) || 0, parseInt(h.slice(2, 4), 16) || 0, parseInt(h.slice(4, 6), 16) || 0];
   }
   function field(hero) {
-    var host = d.createElement('div'), cv = d.createElement('canvas'), ctx = cv.getContext('2d');
-    if (!ctx) return;
+    var host = d.createElement('div');
     host.className = 'field';
     host.setAttribute('aria-hidden', 'true');
-    host.appendChild(cv);
     hero.insertBefore(host, hero.childNodes[0]);
-    var big = hero.classList.contains('stage'), N = big ? 9 : 6, W = 0, H = 0, K = 0.5, ink, sig, run = false, raf = 0, last = 0, t0 = performance.now();
+    if (!hero.classList.contains('stage')) return;
+    var cv = d.createElement('canvas'), ctx = cv.getContext('2d');
+    if (!ctx) return;
+    host.appendChild(cv);
+    var N = 9, W = 0, H = 0, K = 0.5, ink, sig, run = false, raf = 0, last = 0, t0 = performance.now();
     var tr = [], i;
     for (i = 0; i < N; i++) tr.push({ b: (i + 0.5) / N, a: 0.035 + 0.05 * ((i * 7) % 5) / 4, f1: 0.004 + 0.0018 * ((i * 3) % 4), f2: 0.011 + 0.002 * ((i * 5) % 3), s1: 0.25 + 0.07 * i, s2: 0.18 + 0.05 * ((i * 2) % 5), p: i * 1.9 });
     var mid = Math.floor(N / 2);
@@ -100,7 +83,7 @@
     function draw(t) {
       ctx.clearRect(0, 0, W, H);
       ctx.lineJoin = 'round';
-      var y0 = big ? 0.22 : 0.3, span = big ? 0.6 : 0.5, cx = ((t * 34 * K) % (W + 160 * K)) - 80 * K, my = 0;
+      var y0 = 0.22, span = 0.6, cx = ((t * 34 * K) % (W + 160 * K)) - 80 * K, my = 0;
       tr.forEach(function (o, k) {
         var base = H * (y0 + span * o.b), amp = H * o.a;
         ctx.beginPath();
@@ -153,7 +136,8 @@
 
   /* ---------- demo host: lazy-load data-demo mounts ---------- */
   $$('[data-demo]').forEach(function (el) {
-    var name = el.getAttribute('data-demo'), kept = el.innerHTML, started = false;
+    var name = el.getAttribute('data-demo'), fallback = $('.demo-fallback', el), started = false;
+    fallback.textContent = 'Loading demo…';
     function load() {
       if (started) return;
       started = true;
@@ -168,7 +152,11 @@
         el.textContent = '';
         mod.mount(el, data);
         el.setAttribute('data-mounted', '');
-      }).catch(function () { el.innerHTML = kept; el.setAttribute('data-failed', ''); });
+      }).catch(function () {
+        fallback.textContent = 'The demo could not load. Refresh the page to try again. All instruments, data and replays are simulated. No real hardware was used.';
+        el.replaceChildren(fallback);
+        el.setAttribute('data-failed', '');
+      });
     }
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '320px 0px' });

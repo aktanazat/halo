@@ -64,7 +64,7 @@ notes: >-
 limitations: |-
   All instruments, data and replays are simulated. No real hardware was used.
   For B100, CSTR episodes were excluded from the audited training datasets.
-  CSTR is not claimed as held out from the training lineage. The nominee prod-unioni-lr4e6-b23b4596aa-u10 is the u10 save of an RLPush union-I run on a sealed 602-row mix (345 new Potentiostat and PPMS rows, 257 replay rows from the earlier 507-row repair bundle), continued from the previous nominee prod-a3ba75011e82-u50. These are row counts, not exposure counts. See competition/PROVENANCE.md for the pins.
+  CSTR is not claimed as held out from the training lineage. The nominee prod-unioni-lr4e6-b23b4596aa-u10 is the u10 save of Union-I completion-only LoRA supervised fine-tuning on a fixed 602-row mix (345 new Potentiostat and PPMS rows, 257 replay rows from the earlier 507-row repair bundle), continued from the previous nominee prod-a3ba75011e82-u50. These are row counts, not exposure counts. See competition/PROVENANCE.md for the pins.
   Synthetic results do not establish real-device compatibility or safe operation.
 extra:
   model: google/gemma-4-26B-A4B-it

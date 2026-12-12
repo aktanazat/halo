@@ -1,5 +1,5 @@
 /* Lab OS shell script. All instruments, data and replays are simulated. No real hardware was used. */
-/* Theme, menu, reveal, number tweens, tabs, copy and contents tracking. No libraries, no layout animation. */
+/* Theme, menu, reveal, tabs, copy and contents tracking. No libraries, no layout animation. */
 (function () {
   'use strict';
   var d = document, root = d.documentElement;
@@ -59,44 +59,9 @@
     window.addEventListener('resize', function () { if (d.body.classList.contains('menu-open') && !menuBtn.getClientRects().length) menu(false); });
   }
 
-  /* ---------- number tweens ---------- */
-  function fmt(v, dec, plus) { return (plus && v >= 0 ? '+' : '') + v.toFixed(dec); }
-  function count(el, to, dec, dur) {
-    if (!el) return;
-    var plus = el.hasAttribute('data-plus');
-    var from = parseFloat(el.textContent);
-    if (!isFinite(from)) from = 0;
-    if (RM || from === to) { el.textContent = fmt(to, dec, plus); return; }
-    var t0 = performance.now(), D = dur || 1300;
-    if (el.__raf) cancelAnimationFrame(el.__raf);
-    function step(now) {
-      var k = clamp((now - t0) / D, 0, 1);
-      var e = k === 1 ? 1 : 1 - Math.pow(2, -10 * k);
-      el.textContent = fmt(from + (to - from) * e, dec, plus);
-      if (k < 1) el.__raf = requestAnimationFrame(step); else el.__raf = 0;
-    }
-    el.__raf = requestAnimationFrame(step);
-  }
-  function settle(el) {
-    el.__counted = true;
-    el.textContent = fmt(parseFloat(el.getAttribute('data-count')), parseInt(el.getAttribute('data-dec') || '0', 10), el.hasAttribute('data-plus'));
-  }
-  function runCounters(scope) {
-    var list = $$('[data-count]', scope);
-    if (scope.hasAttribute && scope.hasAttribute('data-count')) list.push(scope);
-    list.forEach(function (el) {
-      if (el.__counted) return;
-      var to = parseFloat(el.getAttribute('data-count'));
-      if (RM || to === 0) { settle(el); return; }
-      el.__counted = true;
-      el.textContent = fmt(0, parseInt(el.getAttribute('data-dec') || '0', 10), el.hasAttribute('data-plus'));
-      count(el, to, parseInt(el.getAttribute('data-dec') || '0', 10), 1500);
-    });
-  }
-
   /* ---------- reveal ---------- */
   var io = null;
-  function reveal(el) { el.classList.add('in'); runCounters(el); }
+  function reveal(el) { el.classList.add('in'); }
   function observe(el) {
     if (!el || el.__obs) return;
     el.__obs = true;
@@ -123,7 +88,6 @@
     var all = $$('[data-r]');
     if (RM || !('IntersectionObserver' in window)) {
       all.forEach(function (el) { el.classList.add('in'); });
-      $$('[data-count]').forEach(settle);
       return;
     }
     /* The initial observer entries already contain geometry from layout. */
@@ -141,7 +105,6 @@
       initial = false;
     }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
     all.forEach(observe);
-    $$('[data-count]').forEach(function (n) { if (!n.closest('[data-r]')) observe(n); });
   }
 
   /* ---------- scroll progress ---------- */
@@ -250,5 +213,5 @@
   function boot() { startReveal(); d.dispatchEvent(new CustomEvent('lo:ready')); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot); else boot();
 
-  window.LO = { RM: RM, count: count, observe: observe, fmt: fmt, $: $, $$: $$, clamp: clamp };
+  window.LO = { RM: RM, $: $, $$: $$ };
 })();

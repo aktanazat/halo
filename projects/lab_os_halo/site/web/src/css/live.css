@@ -137,8 +137,8 @@
 .live-tabs{display:flex;flex-wrap:wrap;gap:4px 24px;margin-bottom:18px;border-bottom:1px solid var(--line-2)}
 .live-tabs button{appearance:none;position:relative;padding:11px 0;border:0;background:none;font-size:14.5px;color:var(--ink-3);cursor:pointer;transition:color .2s}
 .live-tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}
-.live-tabs button:hover,.live-tabs button[aria-selected="true"]{color:var(--ink)}
-.live-tabs button[aria-selected="true"]::after{transform:none}
+.live-tabs button:hover,.live-tabs button[aria-pressed="true"]{color:var(--ink)}
+.live-tabs button[aria-pressed="true"]::after{transform:none}
 .live-btn{appearance:none;min-height:36px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;background:transparent;font:400 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);cursor:pointer;transition:color .2s,border-color .2s,background-color .2s}
 .live-btn:hover{color:var(--ink);border-color:var(--ink-3)}
 .live-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}

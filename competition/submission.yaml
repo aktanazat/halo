@@ -39,7 +39,7 @@ description: >-
   The nominee was selected using runs that partly reused these harness seeds, so the score is not a blind holdout estimate.
   Per suite, tuned versus stock (RESULTS.yaml, mean of the two runs): HPLC 0.892113 vs 0.098581, PPMS 0.472384 vs 0, potentiostat 0.668376 vs 0, CSTR 0.848092 vs 0, Manual2Driver 0.313611 vs 0, ScreenCheck 0.916667 vs 0.
   Two further runs from the public tree gave paired differences of 0.646892 and 0.655473; Manual2Driver varies most between runs.
-  Training: 10 of 50 planned updates on the sealed union-I mix of 602 rows (345 new solver-generated rows, 257 replay rows), continued from the previous nominee. DATASET_CARD.md traces the assistant text in the training lineage to Gemma-4-26B-A4B-it samples or scripted generators.
+  Training: Union-I completed 50 updates on the sealed mix of 602 distinct rows (345 new solver-generated rows, 257 replay rows), starting from the R1v3 u50 adapter. The save at update 10 was selected. DATASET_CARD.md traces the assistant text in the training lineage to Gemma-4-26B-A4B-it samples or scripted generators.
   All instruments, data and replays are simulated. No real hardware was used.
   Development evidence only, not the judge score: an earlier development adapter (B100) passed 69/170 default-schedule visits against 34/170 for stock on ten matched TRAIN shifts (preliminary receipt).
 
@@ -82,7 +82,7 @@ result:
   baseline: 0.016430 # Mean of the stock arms of two complete literal-command runs (0.019755, 0.013105); receipts in competition/WRITEUP.md.
   value: 0.685207 # Mean of the nominee arms of the same two runs (0.680897, 0.689517); mean paired difference 0.668777.
   repeats: 2
-  seed: null # Fill as an integer or null; not a judge harness index.
+  seed: 6530000 # Trainer seed for the final continuation; the evaluator uses harness indices 0, 1 and 2.
   conditions: >-
     Compare stock and the selected merged model without LabShield on the same pinned cases. Give
     HPLC, PPMS, potentiostat, CSTR, Manual2Driver and ScreenCheck equal weight. Average four episode
@@ -126,15 +126,14 @@ optimization:
 finetune:
   # Approved merged Hub model; extra.merged_revision pins the weights.
   checkpoint: "labos-halo/gemma-4-26b-a4b-lab-os-merged"
-  # Training recipe identity; this is not the clean Halo base rerun command in Section 2.
-  recipe: "Union-I RL continuation, learning rate 4e-6, save u10: updates 1 to 10 of a 50-update plan on the sealed union-I mix (345 new solver rows and 257 replay rows), continued from the previous nominee adapter (SHA-256 f237161cedf6c58b4aa3703479ce7306c0af0f343d3c054914f04c2aa97fc572)."
-  # Training ran as a private Azure ML job; aml_guest.py and launch.json are not in this repository. The command below is the closest in-repo entry: the Halo SFT launcher with its pinned config.
-  # The command downloads the pinned dataset revision (private until release, so it needs a Hugging Face login with access before then), stages its 602 released rows as the launcher's training file, and runs the launcher. It needs the Halo image with the Halo source staged (HALO_SOURCE_ROOT) and 2 GPUs. It is a different recipe from this checkpoint's RL continuation, so it is not a replay. The judged artifact is the pinned merged revision.
-  command: "hf download labos-halo/lab-os-train --repo-type dataset --revision e7150ff672e5524162f986b6e2c86b0b5232818f --local-dir data/lab-os-train && TRAIN_SHA=$(python3 projects/lab_os_halo/train/halo/stage_train.py data/lab-os-train) && HALO_CONFIG=projects/lab_os_halo/train/halo/sft_labos.yaml HALO_CONFIG_SHA256=$(sha256sum projects/lab_os_halo/train/halo/sft_labos.yaml | cut -d' ' -f1) HALO_WORLD_SIZE=2 HALO_RUN_KIND=full sh projects/lab_os_halo/train/halo/launch.sh --train-sha256 $TRAIN_SHA"
-  # Hub dataset repository and revision. The rows are described in competition/DATASET_CARD.md.
+  # Byte-pinned Halo config used by the final continuation. The neighboring recipe.json records overrides and inputs.
+  recipe: "projects/lab_os_halo/train/halo/union_i/kit/r1.yaml"
+  # Literal historical Azure ML guest command. See JUDGE_ROUTE.md for the distinct local replay and input gates.
+  command: 'python -B rl_guest.py launch.json ${{outputs.native}}'
+  # Redacted Hub release; exact training inputs are separately pinned in recipe.json.
   dataset: "labos-halo/lab-os-train@e7150ff672e5524162f986b6e2c86b0b5232818f"
   dataset_code: "projects/lab_os_halo/train/sft/"
-  generated_with: ["local: google/gemma-4-26B-A4B-it revision 4d7ae4984b7db7de8f8457170b3f1a419ee76d52 with an earlier team LoRA", "code teacher: scripted CSTR teachers and a deterministic scripted potentiostat teacher in the parent lineage"] # See the dataset card for scope.
+  generated_with: ["local: google/gemma-4-26B-A4B-it revision 4d7ae4984b7db7de8f8457170b3f1a419ee76d52 with earlier team LoRA adapters", "code teachers: deterministic simulated Potentiostat and PPMS solvers, with earlier scripted and heuristic replay sources"] # See the dataset card for scope.
   # Use the approved public merged model ID and full revision, not the adapter archive.
   # The wrapper's --seeds value is a count from zero, not a seed list. The wrapper times out at 7,190 s.
   # The notes bind a team rehearsal; see JUDGE_ROUTE.md for separate cold qualification.
@@ -200,18 +199,18 @@ agents:
   - {name: "omp agent harness (code and orchestration)", model: "Anthropic Claude"}
   - {name: "omp agent harness (code and orchestration)", model: "OpenAI Codex"}
 notes: >-
-  Final nominee: prod-unioni-lr4e6-b23b4596aa-u10, the u10 save of the union-I RL continuation: updates 1 to 10 of a 50-update plan at learning rate 4e-6, continued from the previous nominee prod-a3ba75011e82-u50 adapter, which stays on record as the predecessor.
+  Final nominee: the save at update 10 of Union-I completion-only LoRA supervised fine-tuning on a fixed, ordered mix of deterministic simulator-solver demonstrations and replayed trajectories. The job completed 50 updates at learning rate 4e-6, initialized from the R1v3 u50 adapter.
   Adapter archive SHA-256 56e8ad151405e3ddf56fe5b98a8cbb523ecd25e0b8ec25c0eb15075904e221a9, 974,643,200 bytes. The archive is private and not published; the public form of the adapter is the Hub repository below.
   Adapter Hub repository: labos-halo/gemma-4-26b-a4b-lab-os-lora, distinct from the merged model. Site: https://labos-halo-lab-os.static.hf.space/.
   Merged model: the merged BF16 copy of the pinned base plus the u10 adapter at scale 1.0; the Hub repository lists the SHA-256 of each file in sha256-manifest.json. The earlier candidate adapter revision 4fb244e90c5d2a33b576128f5437a5fb777423d7 carried a stale sha256-manifest.json that named the previous nominee adapter; repair commit c0229de65f6cedd90af324a5c9e6ac7c46ac6cd4 changed only that file and no weight file. The merged repository is not affected.
   Primary result: our two complete runs of the literal judge-route command (mean 0.685207 against 0.016430 for the paired stock arms; runs 0.680897 and 0.689517). The previous nominee scored 0.682062 on three runs of the same command. The COMPASS n=5 figures in competition/WRITEUP.md belong to an earlier nominee and are secondary.
   The paired stock and nominee evaluation uses the submitted six-suite judge route and matching cases; it is separate from COMPASS and from the selection runs.
-  The serving benchmark used weight-only FP8 at 16 stations on one A100: 1,023 episodes/hour. See competition/JUDGE_ROUTE.md for qualification and competition/SUBMISSION.md for the fork and branch.
-  Judged commit: the last commit on the `lab-os-ft-gemma` branch of https://github.com/aktanazat/halo at the cutoff (https://github.com/aktanazat/halo/tree/lab-os-ft-gemma). The training rows are published as labos-halo/lab-os-train, revision e7150ff672e5524162f986b6e2c86b0b5232818f (see competition/DATASET_CARD.md).
+  The writeup reports a separate historical serving benchmark for B100, not for the final nominee. See competition/JUDGE_ROUTE.md for qualification and competition/SUBMISSION.md for the fork and branch.
+  Judged commit: the last commit on the `lab-os-ft-gemma` branch of https://github.com/aktanazat/halo at the cutoff (https://github.com/aktanazat/halo/tree/lab-os-ft-gemma). See competition/DATASET_CARD.md for the pinned training mix and its access status.
 limitations: >-
   CSTR is not claimed as held out from the training lineage. Four training rows have unresolved overlap with HPLC or potentiostat eval items; overlap is assumed for decisions. See the train/eval overlap audit in competition/MODEL_CARD.md.
-  The fill-night rerun counted 22 stock and 21 earlier-adapter (B100) M2D visits; neither passed any. Campaign reported 42 isolated no-network attestations across the arms, not a one-to-one attestation for every counted visit. The scripted arm also passed zero M2D visits. The earlier development adapter (B100) logged 447 simulated safety violations and 185 interventions versus 1 and 39 for scripted (preliminary, see competition/WRITEUP.md).
-  In the default schedule every arm passed 0/10 Manual2Driver visits. Stock and the earlier adapter (B100) both ran those visits in isolation. Stock logged 128 interventions and 422 native simulated safety violations; the earlier adapter logged 92 and 220 (preliminary, default-schedule comparison receipt).
+  The fill-night rerun counted 22 stock and 21 earlier-adapter (B100) M2D visits; neither passed any. The training-time campaign reported 42 isolated no-network attestations across the arms, not a one-to-one attestation for every counted visit. The scripted arm also passed zero M2D visits. The earlier development adapter (B100) logged 447 simulated safety violations and 185 interventions versus 1 and 39 for scripted (preliminary, see competition/WRITEUP.md).
+  In the default schedule every arm passed 0/10 Manual2Driver visits. Stock and the earlier adapter (B100) both ran those visits in training-time isolation. Stock logged 128 interventions and 422 native simulated safety violations; the earlier adapter logged 92 and 220 (preliminary, default-schedule comparison receipt).
   M2D grading-path exposures and historical holdout use are disclosed in competition/DATASET_CARD.md.
   LabShield v1 reduced native simulated safety violations from 389 to 292 but passed fewer visits and failed every hands-free gate on five separate TRAIN fill nights (preliminary, v1 fill-night comparison receipt and team update log). See separate model-only and model-plus-guard rows in the writeup.
   LabShield v2 is also a separate, non-headline fill-night result. It reduced native violations from 292 to 177 on four fresh TRAIN starts, but two new damage visits failed gate (e); v2 was not promoted (preliminary, v2 fill-night comparison receipt and campaign run receipt).

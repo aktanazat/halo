@@ -20,20 +20,22 @@ All instruments, data and replays are simulated. No real hardware was used.
 **Caveat:** Selection reused harness seeds; Manual2Driver cases lack per-case filesystem and network isolation.  
 **Evidence:** [Results](results/RESULTS.yaml) and [judge route](JUDGE_ROUTE.md).
 
-This card documents the training data behind the final ft-gemma nominee, prepared for the White Circle Halo Competition. The 602 released rows are published at [`labos-halo/lab-os-train`](https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f), revision `e7150ff672e5524162f986b6e2c86b0b5232818f` (see [Published dataset](#published-dataset)). The card gives the sealed mixes, their hashes, the audits that cover them and the limits of those audits.
+This card documents the training data behind the final ft-gemma nominee, prepared for the White Circle Halo Competition. The 602 distinct rows are pinned at [`labos-halo/lab-os-train`](https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f), revision `e7150ff672e5524162f986b6e2c86b0b5232818f` (see [Pinned dataset](#published-dataset)). The card gives the sealed mixes, their hashes, the audits that cover them and the limits of those audits.
 
 Base model: `google/gemma-4-26B-A4B-it@4d7ae4984b7db7de8f8457170b3f1a419ee76d52`.
 
-## Published dataset
+<a id="published-dataset"></a>
 
-The 602 distinct rows of the union-I mix are published at [`labos-halo/lab-os-train`](https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f), revision `e7150ff672e5524162f986b6e2c86b0b5232818f`. They fill 700 scheduled slots over 50 updates.
+## Pinned dataset and access
 
-The pinned training dataset is currently private; anonymous access is scheduled for 2026-12-13 12:00 UTC, subject to the owner's release decision.
+The 602 distinct rows of the union-I mix are pinned at [`labos-halo/lab-os-train`](https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f), revision `e7150ff672e5524162f986b6e2c86b0b5232818f`. They fill 700 scheduled slots over 50 updates.
+
+The pinned 602-row dataset is private pending release. Anonymous access has not been verified.
 
 | Item | SHA-256 |
 |---|---|
 | Sealed original mix | `8ed8f332f54d7abdc5bd9cc82a873b9277726f0611e4b276bf8b20839e6d5619` |
-| Released rows, concatenated in order | `f8d67b885770b09d23db42e2fcfff42f9b3bcde5199abced5c27ea2cd83233f7` |
+| Pinned rows, concatenated in order | `f8d67b885770b09d23db42e2fcfff42f9b3bcde5199abced5c27ea2cd83233f7` |
 
 In 50 CSTR rows the value of the `source` field is replaced with `<internal>`; the other 552 rows are byte-identical to the seal. The dataset's own provenance note gives the reconstruction rule and the release checks. The rights, overlap and lineage limits below still apply to these rows.
 
@@ -43,14 +45,14 @@ The nominee is one adapter, not a weight average. It descends through these save
 
 ```text
 W-PP u4000 -> R6d-B u100 (B100) -> F3 u300 -> F3r u80 -> F3e u100 -> F3ePot u100
-  -> f27e2b4f                              u100 adapter, 950-row mix
-  -> prod-a3ba75011e82-u50                 run R1v3: 50 updates on full507, learning rate 1e-5
-                                           (aml-full-u100-full507-lr1e-5-fff3f2d56c; previous nominee)
-  -> prod-unioni-lr4e6-b23b4596aa-u10      updates 1 to 10 of a 50-update plan, learning rate 4e-6,
+  -> f3w2rftr6 u50 -> G2 u100 (`f27e2b4f`), 950-row mix
+  -> prod-a3ba75011e82-u50                 R1v3 SFT: 50 updates on full507, learning rate 1e-5
+                                           (previous nominee)
+  -> prod-unioni-lr4e6-b23b4596aa-u10      Union-I SFT: save at update 10 of 50, learning rate 4e-6,
                                            union-I mix of 602 distinct rows (the nominee)
 ```
 
-`full507` is the 507-row repair bundle: the shared 400-row TRAIN mix plus 107 Manual2Driver EI rows (mix SHA-256 `2fbc9929f29e71908f42e1e517d803d5123b3f795100813795535a55848c53f6`). The m2dsoup-w25 soup and f3w2rftr6 u50 are earlier nominees, kept as history; neither is an ancestor of either adapter. The [writeup](WRITEUP.md#compass-selection-team-built-supplementary-panel) reports the four-run COMPASS TRAIN screen, which scores models, not dataset quality or matched judge results.
+`full507` is the 507-row repair bundle: the shared 400-row TRAIN mix plus 107 Manual2Driver EI rows (mix SHA-256 `2fbc9929f29e71908f42e1e517d803d5123b3f795100813795535a55848c53f6`). The m2dsoup-w25 blend was a separate candidate, not a Union-I ancestor. The earlier nominee f3w2rftr6 u50 is in the lineage via G2. The [writeup](WRITEUP.md#compass-selection-team-built-supplementary-panel) reports the five-replica COMPASS TRAIN screen, which scores models, not dataset quality or matched judge results.
 
 ## What the rows teach
 
@@ -58,7 +60,7 @@ Each example pairs a simulated instrument state and task with assistant actions 
 
 ## Nominee: union-I u10 (continuation of a3ba75011e82-u50)
 
-The nominee is the u10 save of the union-I RL continuation (learning rate 4e-6, Azure ML compute). The run was submitted 2026-12-11T13:16:25Z and the u10 save was custodied at 14:03:45Z. At that save, updates 1 to 10 of a 50-update plan had run (140 of the 700 scheduled slots); later saves of the same run are not the nominee. Its parent, and the predecessor on record, is the `prod-a3ba75011e82-u50` adapter (SHA-256 `f237161cedf6c58b4aa3703479ce7306c0af0f343d3c054914f04c2aa97fc572`, 974,663,680 bytes). Provenance here comes from the union-I seal and the RLPush receipts, not from the a3ba records.
+The nominee is the u10 save of Union-I completion-only LoRA supervised fine-tuning (learning rate 4e-6, Azure ML compute). The run was submitted 2026-12-11T13:16:25Z and the u10 save was custodied at 14:03:45Z. At that save, 140 of 700 scheduled placements had run. The job went on to complete all 50 updates; later saves are not the nominee. Its parent, and the predecessor on record, is the `prod-a3ba75011e82-u50` adapter (SHA-256 `f237161cedf6c58b4aa3703479ce7306c0af0f343d3c054914f04c2aa97fc572`, 974,663,680 bytes). Provenance here comes from the Union-I seal and training receipts, not from the a3ba records.
 
 | Artifact | SHA-256 |
 |---|---|
@@ -96,7 +98,9 @@ Byte sizes and storage versions for these artifacts are in the [custody record](
 
 The 345 new rows have seeds `7391105` to `8457098`. None is at or above 10,000,000 and none is in the held range 6,539,000 up to 6,540,000 (end excluded). Before selection, 414 v13 Potentiostat rows whose seed matched a new-row seed of the earlier packs A to H were dropped. The selected rows share no seed, item id or row hash with the ten earlier packs that were checked. No PPMS or Potentiostat replay rows are in the mix; the 257 replay rows are the `full507` rows described below.
 
-**Authorship.** The 345 new rows come from the deterministic solver in the v13 chunks, not from model rollouts. That is the producer's claim: the audit replayed every new row on the pinned simulator and every replay matched, but a replay does not prove who or what wrote the rows. The training runtime was a fork of the R6 V4 runtime with its own seal. The rendering proof `rlpush-proof-19` passed on the 602 rows, 98 extra repeats and saves 10 to 50; the audit did not execute it.
+**Authorship.** The 345 new rows come from the deterministic solver in the v13 chunks, not from model rollouts. That is the producer's claim: the audit replayed every new row on the pinned simulator and every replay matched, but a replay does not prove who or what wrote the rows. The training runtime was a fork of the R6 V4 runtime with its own seal. The rendering proof passed on the 602 rows, 98 extra repeats and saves 10 to 50; the audit did not execute it.
+
+**Replay generation and selection.** Of the 257 inherited rows, 107 Manual2Driver rows came from Gemma rollouts with team LoRA overlays. The pool kept exact simulator successes, then removed near-duplicates. Of the 50 CSTR rows, 47 came from repeated greedy Gemma rollouts, retaining one completed, violation-free submit per qualifying seed; three came from scripted balance demonstrations. The 50 HPLC and 50 ScreenCheck rows came from the earlier heuristic, scripted and recovery sources listed below. These trajectories were fixed before the Union-I job. Simulator outcomes were used to verify or select examples, not as optimizer rewards.
 
 **Row audit: CLEAN on all 602 rows.**
 
@@ -108,7 +112,7 @@ The 345 new rows have seeds `7391105` to `8457098`. None is at or above 10,000,0
 
 ## Training lineage
 
-The parent adapter a3ba75011e82-u50 continued from the u100 adapter `f27e2b4f`, which descends from F3ePot u100, F3e, F3r, F3, R6d-B (B100) and W-PP. Inherited stage counts describe packages, not unique episodes or optimizer exposures. Hub revisions for these stages are pending.
+The R1v3 u50 adapter continued from G2 u100 (`f27e2b4f`). G2 continued from f3w2rftr6 u50, which descends from F3ePot u100, F3e, F3r, F3, R6d-B (B100) and W-PP. The pinned R1v3 checkpoint covers 50 updates in the executed run. Inherited stage counts describe packages, not unique episodes or optimizer exposures. The u10 nominee continued from R1v3 u50; its own mix is in the section above. Hub revisions for unpublished ancestors are pending.
 
 | Stage | Packaged data | Archive SHA-256 |
 |---|---|---|
@@ -192,7 +196,7 @@ The Manual2Driver rows come from 10 EI parent receipts; the receipt marks their 
 | `c921b` overlay (`adapter-plain_s150.tar`) | `ab84273a1882d8f4a049177824c9f63b11b4e38a452e7d7ab2a292ba3e6dd534` |
 | `c921u` overlay (`adapter-unit_scale_s75.tar`) | `9ab71a014a83d9ae669a6d80048e1b6f21bab6aa7711dd8ecec143e3e9c3f1bb` |
 
-**The `f27e2b4f` parent** is the step-100 adapter of a 950-row-mix run (mix `2c981497`, the short hash as recorded; the full hash was not re-read for this card). Rows 0 to 506 of that mix are the same 507 rows; rows 507 to 949 are 443 Manual2Driver randomizer rows in band `7520000`. The repair bundle therefore repeats rows the parent mix already held. An earlier audit reports 720 of the 950 rows scheduled in the parent run; which rows were drawn is in the parent's own ledger and is not reproduced here (unknown). Per the parent's GO record, its own parent is F3ePot u100. Its object path names `m40-lr1e-4/u100`; this card has not read that run's configuration.
+G2 u100 (`f27e2b4f`) is the step-100 adapter of the `m40-lr1e-4` supervised fine-tuning run over a 950-row pool (mix `2c981497`). Rows 0 to 506 of that mix are the same 507 rows. Rows 507 to 949 are 443 Manual2Driver randomizer rows in band `7520000`. The repair bundle therefore repeats rows already in the G2 pool. Its u100 exposure ledger records 800 placements of 720 distinct rows; individual G2 draws are not reproduced here. G2 initialized from f3w2rftr6 u50, not directly from F3ePot u100.
 
 | Input or receipt | SHA-256 |
 |---|---|
@@ -237,7 +241,7 @@ The a3ba75011e82-u50 parent is a sibling of the d4a644b526af candidate on the sa
 - Stage counts overlap (F3, F3r and F3e replay rows sit inside B100, and part of B100 sits inside W-PP). Do not sum them.
 - **Not covered:** the exact B100 and W-PP u4000 schedules; the row-level hidden-tuple join for seedless replay and teacher rows; a warning on 6 normalized HPLC duplicate pairs in F3e. The 950-row parent mix, the `full507` rows and the 151-row ppmspot tail are outside it and rely on the audits named above.
 
-### f3w2rftr6 u50 (earlier nominee, not an ancestor of a3ba75011e82-u50)
+### f3w2rftr6 u50 (earlier nominee and parent of G2 u100)
 
 f3w2rftr6 u50 continued from F3ePot u100 for 50 updates on the shared 400-row TRAIN mix (`9e13c77b`). The checkpoint prefix records 124 target exposures and 276 replay exposures. The sealed plan lists 47 CSTR target rows and three CSTR replay rows and no Manual2Driver rows; these are plan counts, separate from the exposure totals. The configuration seal reports no within-mix duplicates under its exact and near-match checks. The inherited F3ePot provenance WARN still applies.
 
@@ -272,11 +276,11 @@ The [provenance note](PROVENANCE.md) traces the historical B100 source classes a
 | R2 direct-B100 mix | 250 deterministic DataForge r12 rows, every seed in `[6524350,6524600)` from the authorized `[6524350,6524990)` block | 0; no M2D pack or seed block | 8,882 R6d-B replay rows plus 950 TRAIN additions, 9,832 total; pinned input, not measured optimizer exposure |
 | R4 frozen SFT mix | Original 250 R2 rows retained; 840 supplemental rows excluded | 480 clean TRAIN rows in the frozen mix | CPU qualification counted 63,280 renders; held step-50 evidence verifies an optimizer prefix only. No RL rows (preliminary, R4 qualification receipt) |
 
-The separately generated R3 M2D families were magnet power supply, HPLC pump, source measurement unit and balance; `temp_controller` was held out. Historical M2D generation and replay used isolated, black-box TRAIN interfaces. These development runs are not ancestors of the nominee, and a seed admission list is not proof of optimizer exposure. Track B expert iteration is a separate pack of 204 distinct `(suite, seed)` TRAIN rows from `[6540000,6549900)`, sampled from the merged B100 teacher and not part of the frozen R4 optimizer input (preliminary, team update log, RL update at 17:30Z, and R4 qualification receipt).
+The separately generated R3 M2D families were magnet power supply, HPLC pump, source measurement unit and balance; `temp_controller` was held out. Historical M2D generation and replay used isolated, black-box training-time TRAIN interfaces. These development runs are not ancestors of the nominee, and a seed admission list is not proof of optimizer exposure. Track B expert iteration is a separate pack of 204 distinct `(suite, seed)` TRAIN rows from `[6540000,6549900)`, sampled from the merged B100 teacher and not part of the frozen R4 optimizer input (preliminary, team update log, RL update at 17:30Z, and R4 qualification receipt).
 
-**Evaluation panels that use TRAIN seeds.** These are evaluation evidence, not training inputs and not held-out performance. The [judge route](JUDGE_ROUTE.md) is separate: judge-range seeds are not used for selection or shipped development evidence.
+**Evaluation panels that use TRAIN seeds.** These are evaluation evidence, not training inputs and not held-out performance. The [judge route](JUDGE_ROUTE.md) is separate from those TRAIN panels. Literal-route nominee selection reused judge harness seeds 0 to 2.
 
-- Overnight demo, [fill-night](WRITEUP.md#fill-night-schedule-matched-overnight-results) (five TRAIN campaign seeds, 22 stock and 21 earlier-adapter (B100) M2D visits; the campaign reported 42 no-network isolation attestations across the model arms, without binding every counted visit to one) and [default schedule](WRITEUP.md#default-schedule-matched-overnight-results) (ten TRAIN campaign seeds from `6557000`, stock and B100 both running M2D in isolation). Both use TRAIN CSTR cases (preliminary, comparison receipts and team update log).
+- Overnight demo, [fill-night](WRITEUP.md#fill-night-schedule-matched-overnight-results) (five TRAIN campaign seeds, 22 stock and 21 earlier-adapter (B100) M2D visits; the training-time campaign reported 42 no-network isolation attestations across the model arms, without binding every counted visit to one) and [default schedule](WRITEUP.md#default-schedule-matched-overnight-results) (ten TRAIN campaign seeds from `6557000`, stock and B100 both running M2D in training-time isolation). Both use TRAIN CSTR cases (preliminary, comparison receipts and team update log).
 - LabShield [v1](WRITEUP.md#labshield-v1-separate-fill-night-comparison) and [v2](WRITEUP.md#labshield-v2-separate-fill-night-comparison) each ran on a separate TRAIN campaign cohort. Guarded rows are not model-only evaluations.
 - [Single-station panel](WRITEUP.md#paired-train-seed-panel): 50 shared TRAIN episode seeds from `6559000`. The Core-5 development panel uses separate TRAIN seeds, distinct from the 36-case COMPASS selection panel; the [open-model Core-5 evaluation](WRITEUP.md#gemma-vs-larger-open-models-same-lab-os-tool-protocol) used TRAIN `[6559000,6559180)` and overlaps the earlier 50-case diagnostic's seed range, so it is not an independent replication.
 - [Serving benchmark](WRITEUP.md#how-it-runs): a separate 100-episode Core-5 TRAIN panel, seeds `6555000` through `6555099`, with a 10-episode subset for the single-stream rows (final serving benchmark, serving benchmark report).
@@ -296,4 +300,4 @@ Historical B100 receipts support digest checks and sampled regeneration of 220 s
 
 `license: other` does not grant redistribution, and the base model's Apache-2.0 license does not establish a license for the dataset. Any additional collaborator-provided material requires its own rights review.
 
-The published dataset card links the [Gemma Terms](https://ai.google.dev/gemma/terms) for the Manual2Driver rows, whose predecessor source identifies Gemma 4 overlay output, and does not assign those terms to the independent solver traces. Redistribution clearance for the wider lineage is not complete: the selected inputs behind W-PP, R6d-B, F3, F3r, F3e, F3ePot, the u100 parent `f27e2b4f` and the `full507` repair bundle, the simulated screen assets and the teacher outputs. The published rows are only the 602-row union-I mix, not a materialized dataset of that lineage.
+The pinned dataset card links the [Gemma Terms](https://ai.google.dev/gemma/terms) for the Manual2Driver rows, whose predecessor source identifies Gemma 4 overlay output, and does not assign those terms to the independent solver traces. Redistribution clearance for the wider lineage is not complete: the selected inputs behind W-PP, R6d-B, F3, F3r, F3e, F3ePot, the u100 parent `f27e2b4f` and the `full507` repair bundle, the simulated screen assets and the teacher outputs. The pinned rows are only the 602-row union-I mix, not a materialized dataset of that lineage.

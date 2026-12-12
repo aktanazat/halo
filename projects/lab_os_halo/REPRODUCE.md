@@ -2,7 +2,17 @@
 
 All instruments, data and replays are simulated. No real hardware was used. CSTR is not held out: later checkpoints train on separately generated TRAIN-only CSTR cases, and CSTR-specific checklist feedback may have reached other training ([dataset card](../../competition/DATASET_CARD.md)).
 
-Model scores come from the [judge route](../../competition/JUDGE_ROUTE.md). The [writeup](../../competition/WRITEUP.md) has the matched results and the score-reporting contract. This page covers the public CPU checks and the historical corpus commands, and neither is a judge instruction.
+Model scores come from the [judge route](../../competition/JUDGE_ROUTE.md). The [writeup](../../competition/WRITEUP.md) has the matched results and the score-reporting contract. This page previews the judge command without running it, then covers separate public CPU checks and historical corpus commands.
+
+## Preview the judge command without a GPU
+
+From the repository root, print the launch plan without starting a model or writing a run receipt:
+
+```sh
+python3 -B projects/lab_os_halo/submission/eval_command.py --dry-run --seeds 3
+```
+
+Expect `processes_started: 0` and six planned launches (stock and tuned for each seed). This does not check the host preflight, exercise Manual2Driver or produce a score.
 
 ## Public CPU checks
 
@@ -18,9 +28,9 @@ uv pip install --python .v/bin/python -r requirements-public-tests.txt
 sh scripts/check_public_tests.sh
 ```
 
-On Windows (Git Bash), use `.v/Scripts/python` and `. .v/Scripts/activate` where the script says `.v/bin`.
+On Windows (Git Bash), use `.v/Scripts/python.exe` in the `uv pip install --python` command and `. .v/Scripts/activate` to activate the environment. With older `uv`, put `--no-config` immediately after `uv` in both commands.
 
-`scripts/check.sh` is the internal full gate and is not in the public set. It uses two pytest workers by default (`LABOS_PYTEST_WORKERS=0` runs serially, or set a count that fits the runner) and runs the slow integration tests unless given `--fast`.
+`scripts/check.sh` is the full team gate. It is present in this checkout, but it is not the public CPU entry point. It uses two pytest workers by default (`LABOS_PYTEST_WORKERS=0` runs serially, or set a count that fits the runner) and runs the slow integration tests unless given `--fast`.
 
 For the broader project regressions and competition checks, install `projects/lab_os_halo/requirements-check.txt` and run this from the team checkout root:
 
@@ -30,11 +40,11 @@ python -m pytest -c projects/lab_os_halo/pytest.ini --ignore=projects/lab_os_hal
 
 The suite finds the sibling simulator source if no installed or pinned simulator is on the path. Pytest reports skip reasons for absent private holdout inputs, optional integrations and POSIX-only cases; with their inputs present, those tests still run. This command does not run the judge evaluator.
 
-For simulated overnight shifts, replays and paired arm comparisons, see the Campaign guide. Report model-only results separately from model plus LabShield.
+For simulated overnight shifts, replays and paired arm comparisons, see the [writeup](../../competition/WRITEUP.md). Report model-only results separately from model plus LabShield.
 
 ## Historical corpus regeneration (final_holdout.json)
 
-These are historical commands and provenance, not a runnable public recipe. The generators, generation README and simulator are not in the public set, and publishing generators needs freeze and rights approval. The frozen manifest is [`research/holdout/final_holdout.json`](research/holdout/final_holdout.json), SHA-256 `0c5af3d863ff4402cc0bd63ea793345bdee822b2241f4d1a32fab1910bdc5d6d`. The historical holdout README is not in the public set. The commands used an isolated environment and a writable `WORK` directory:
+These are historical commands and provenance, not a runnable public recipe. The generator source and simulator are present in this checkout. The frozen manifest is [`research/holdout/final_holdout.json`](research/holdout/final_holdout.json), SHA-256 `0c5af3d863ff4402cc0bd63ea793345bdee822b2241f4d1a32fab1910bdc5d6d`. The historical holdout notes are not included. The commands used an isolated environment and a writable `WORK` directory:
 
 ```sh
 set -eu
@@ -79,6 +89,6 @@ Total generation and audit time was 50 s, excluding setup and artifact transfer.
 
 ## Training and evaluation
 
-- **Training.** `competition/submission.yaml` records the executed trainer command (`finetune.command`) and the pinned nominee `prod-unioni-lr4e6-b23b4596aa-u10`, the u10 save of an RLPush union-I run continued from `prod-a3ba75011e82-u50`. The base Halo recipe and launcher are [`train/halo/sft_labos.yaml`](train/halo/sft_labos.yaml) and [`train/halo/launch.sh`](train/halo/launch.sh). They need the Halo image, GPU access and the documented credentials, so a fresh public checkout cannot run them alone.
+- **Training.** The [manifest](../../competition/submission.yaml) records the historical guest command and Halo config for the Union-I job. The nominee is its update-10 save, initialized from the R1v3 u50 adapter. The [portable final-stage route](train/halo/README.md#single-node-command) targets one A100 80 GB and requires the approved original mix and ordered plan, which are not shipped. The pinned redacted dataset cannot replace them. The launcher dry-run checks source pins and prints the command; it does not train or verify a replay.
 - **Evaluation.** Use the [judge route](../../competition/JUDGE_ROUTE.md) (`finetune.eval_command`). The sealed holdout used for earlier paired runs is not in the public set; its protocol is in [`research/holdout/SEALED.md`](research/holdout/SEALED.md). Do not use it for filtering, selection, probes, training or tuning.
 - **Earlier scorer.** The [Halo scorer](evals/halo/VENDORING.md) covered 88 of the 92 sealed cases. It excluded Manual2Driver because that suite needs a code-execution sandbox, not because of its outcomes.

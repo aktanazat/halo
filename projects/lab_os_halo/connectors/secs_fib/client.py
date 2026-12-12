@@ -72,7 +72,11 @@ class SecsSession:
             raise RuntimeError(f"remote command {name} refused with HCACK {ack}")
         if not self._done.wait(TIMEOUT_S):
             raise TimeoutError(f"no completion event for {name}")
-        return self._event[server.DVID_PAYLOAD].encode("ascii")
+        payload = self._event[server.DVID_PAYLOAD].encode("ascii")
+        if payload.startswith(server.COMMAND_ERROR_PREFIX):
+            detail = json.loads(payload[len(server.COMMAND_ERROR_PREFIX):])
+            raise RuntimeError(f"remote command {name} failed: {detail}")
+        return payload
 
     def _encode(self, value: Any):
         v = self._v

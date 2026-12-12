@@ -3,18 +3,11 @@
 from __future__ import annotations
 
 import argparse
-from dataclasses import asdict
 from importlib import import_module
+from typing import TYPE_CHECKING
 
-from connectors.core import (
-    DISCLOSURE,
-    Comparison,
-    DirectSession,
-    canonical,
-    compare,
-    load_sequences,
-    play,
-)
+if TYPE_CHECKING:
+    from connectors.core import Comparison
 
 OPTIONAL_MODULES = {
     "sila_hplc": ("sila2", "grpc"),
@@ -34,6 +27,8 @@ CONNECTORS = {
 
 
 def run(domains: list[str]) -> tuple[list[Comparison], dict[str, str]]:
+    from connectors.core import DirectSession, compare, load_sequences, play
+
     sequences = load_sequences()
     results = []
     skipped = {}
@@ -65,8 +60,12 @@ def main() -> int:
     parser.add_argument("--domain", choices=CONNECTORS, action="append", help="test this instrument")
     parser.add_argument("--json", action="store_true", help="write machine-readable results")
     args = parser.parse_args()
+    from connectors.core import DISCLOSURE, canonical
+
     results, skipped = run(args.domain or list(CONNECTORS))
     if args.json:
+        from dataclasses import asdict
+
         payload = {
             "disclosure": DISCLOSURE,
             "comparisons": [asdict(row) for row in results],

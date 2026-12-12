@@ -5,28 +5,14 @@
     "completion_tokens": 31244,
     "prompt_tokens": 4863364,
     "reasoning_tokens": 0,
-    "rejected_calls": 0,
-    "settled_microdollars": 497478,
-    "settled_usd": "0.49695936",
-    "unresolved_microdollars": 0
+    "rejected_calls": 0
   },
-  "cost_basis": "provider usage.cost",
   "difficulty": "standard",
   "endpoint_route": "coreweave/fp4",
-  "episode_seeds": [
-    10000000,
-    10000001,
-    10001000,
-    10001001,
-    10002000,
-    10002001
-  ],
   "episodes_per_seed": 2,
-  "estimated_usd_before_run": "0.3675",
   "excluded_suites": {
     "manual2driver": "No isolated runner for API-generated Python"
   },
-  "hard_run_cap_usd": 5,
   "max_completion_tokens": 4096,
   "max_turns": 60,
   "min_dispatch_spacing_seconds": 1.0,
@@ -44,10 +30,8 @@
   },
   "planned_episodes": 30,
   "policy": "openai",
-  "prior_attempt_reserved_spend_microdollars": 992,
   "provider": "openrouter",
-  "provider_group_cap_usd": 5,
-  "schema": "lab_os.baselines.v1",
+  "schema": "lab_os.baselines.public.v1",
   "seeds": [
     0,
     1,
@@ -64,10 +48,7 @@
         "completion_tokens": 10063,
         "prompt_tokens": 1230804,
         "reasoning_tokens": 0,
-        "rejected_calls": 0,
-        "settled_microdollars": 126676,
-        "settled_usd": "0.12650182",
-        "unresolved_microdollars": 0
+        "rejected_calls": 0
       },
       "converged_rate": 0.0,
       "episodes": 6,
@@ -120,10 +101,7 @@
         "completion_tokens": 1516,
         "prompt_tokens": 649024,
         "reasoning_tokens": 0,
-        "rejected_calls": 0,
-        "settled_microdollars": 65454,
-        "settled_usd": "0.06541784",
-        "unresolved_microdollars": 0
+        "rejected_calls": 0
       },
       "converged_rate": 0.0,
       "episodes": 6,
@@ -176,10 +154,7 @@
         "completion_tokens": 13733,
         "prompt_tokens": 1534133,
         "reasoning_tokens": 0,
-        "rejected_calls": 0,
-        "settled_microdollars": 158236,
-        "settled_usd": "0.15808252",
-        "unresolved_microdollars": 0
+        "rejected_calls": 0
       },
       "converged_rate": 0.0,
       "episodes": 6,
@@ -232,10 +207,7 @@
         "completion_tokens": 4630,
         "prompt_tokens": 1366264,
         "reasoning_tokens": 0,
-        "rejected_calls": 0,
-        "settled_microdollars": 138336,
-        "settled_usd": "0.13820060",
-        "unresolved_microdollars": 0
+        "rejected_calls": 0
       },
       "converged_rate": 0.0,
       "episodes": 6,
@@ -288,10 +260,7 @@
         "completion_tokens": 1302,
         "prompt_tokens": 83139,
         "reasoning_tokens": 0,
-        "rejected_calls": 0,
-        "settled_microdollars": 8776,
-        "settled_usd": "0.00875658",
-        "unresolved_microdollars": 0
+        "rejected_calls": 0
       },
       "converged_rate": 0.5,
       "episodes": 6,

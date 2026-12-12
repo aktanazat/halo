@@ -1,0 +1,50 @@
+{
+  "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+  "deployed_asset_sha256": "7999e029c998ea4247a903f7c437eaffe19a550e0d3a2c9136bf006b938b57a7",
+  "files": {
+    "exposures.py": {
+      "deployed": "4bcf1d15ad84dfedc383bfe4b78f4b3dda9b1ac3fff529a92d8b479577500404",
+      "portable": "eb2d455a7e80209273dfb2efbb71d7558eeebefdd223fdc66652e3c24713703d"
+    },
+    "f3_train_base.py": {
+      "deployed": "1a542a2077b05cd1fe41f17090dcf82bdfb33a1d9feec8fd1ee9a7c55af2f3cf",
+      "portable": "ec00b008f63ad16bdfa965009ac694e2c44394a42e289790217cac1321507fd1"
+    },
+    "grid_plan.py": {
+      "deployed": "e5165445530d5b3b4c8e8eecd9b144d57c4370ff4116b48d4a59606ef874d922",
+      "portable": "84186e2705df7eff05e8317e5be1249e8f3510294cec3009f299c39bb77d195b"
+    },
+    "grid_train.py": {
+      "deployed": "c96b1cc4487be9bcb43a341ab3eb8f00360be748f1241a62d30d9ea0718217fe",
+      "portable": "6f1e7efa4203ab1048e3c90f6b3dc575852baf65e18df8509d3fd7cb068809b3"
+    },
+    "kit/r1.yaml": {
+      "deployed": "5089f1c285ff4076dada1888e5f6e6c65d3cabdc2338b05143862ec8f0030859",
+      "portable": "5089f1c285ff4076dada1888e5f6e6c65d3cabdc2338b05143862ec8f0030859"
+    },
+    "kit/restore.py": {
+      "deployed": "c1f22e933913a6f7945e867eafc5218b2b144fea1bb1e199a45ad6e583c42515",
+      "portable": "c1f22e933913a6f7945e867eafc5218b2b144fea1bb1e199a45ad6e583c42515"
+    },
+    "recipe.json": {
+      "deployed": null,
+      "portable": "b7ead4b663950098bd42e470daf2ce322223b84a15ec93bbef52745cdff342d2"
+    },
+    "replay_union_i.py": {
+      "deployed": null,
+      "portable": "5f6ea6fb17d3e611e619e88c36c4400884cfda13254ad9d7795fd74e37586659"
+    },
+    "rl_rows.py": {
+      "deployed": "e10137ac6023d179e8499168c08381b0866b4bbfebe64260b2ad7e6fd597b66d",
+      "portable": "a1d228af1a1058e75d5d5e296fc759bb01ba0264f66960d22947a3467780cfc5"
+    },
+    "rl_trainer.py": {
+      "deployed": "6d181a0cb789849f35575c8662aceb700bd0aab1efebda92a9117615de404531",
+      "portable": "9e470390903cd77626e9f4e065199edcb3dfb9ebde0a11aef6e31fca0b2fa69d"
+    },
+    "trainer_bridge.py": {
+      "deployed": "f574c2f250a28e396262d112a1157576639ea89f281ce4acc1a52d3adcd5793e",
+      "portable": "44bda2fd7c96157d18ec0de80e891034e0a7e5e25e963e09bced6ab9fdaa3caa"
+    }
+  }
+}

@@ -41,10 +41,10 @@ From the repository root, with Python 3.12+ and the `projects/lab_os` package in
 python projects/lab_os_halo/serve/bench.py \
   --base-url http://127.0.0.1:8000/v1 --model labos \
   --panel projects/lab_os_halo/serve/panel.json \
-  --concurrency 8 --out /path/to/new-output-dir --gpu-usd-per-hour 2.00
+  --concurrency 8 --out /path/to/new-output-dir
 ```
 
-The example GPU rate is an input, not a price quote. Omit it if unknown. `--limit K` uses the leading K panel rows, with no score-based selection. The output files are created exclusively to avoid accidentally overwriting a prior run.
+`--limit K` uses the leading K panel rows, with no score-based selection. The output files are created exclusively to avoid accidentally overwriting a prior run.
 
 For a mixed-instrument campaign against one endpoint, use `--campaign K` instead of `--concurrency` and omit `--limit`. For example, `--campaign 2` takes two panel cases from each suite, in panel order, and starts all 10 episode workers concurrently. The command rejects a panel with fewer than K cases in any Core-5 suite. Set `MAX_NUM_SEQS` on the server for the batch capacity you want to measure; extra concurrent client requests may queue there.
 

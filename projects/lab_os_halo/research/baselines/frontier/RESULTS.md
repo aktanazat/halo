@@ -1,10 +1,14 @@
 # Lab OS frontier baselines
 
+All instruments, data and replays are simulated. No real hardware was used.
+
 On the same 30 simulated cases, DeepSeek V4.1 Flash scored **0.1377**, Gemma 4 31B scored **0.1167**, GPT-5.2 scored **0.1026**, GPT-4.1 mini scored **0.0954**, and the heuristic scored **0.6537**. At least one simulated safety violation occurred in **21/30** DeepSeek cases, **15/30** Gemma cases, **24/30** for each OpenAI model, and **1/30** for the heuristic. These are results for this harness and case set, not real-instrument validation or a general model ranking.
+
+The public aggregate copies omit billing fields and expanded episode-seed lists; the team retains the original receipts privately. Harness seeds and aggregate results are unchanged.
 
 ## Frozen cases and reference policies
 
-The new runs use the Lab OS source at `d5855c499ed4e601e1377a991d942e25f4689545`: held-out `eval` split, `standard` difficulty, seeds 0, 1, 2, and indices 0 and 1. Each suite uses episode seeds `10000000`, `10000001`, `10001000`, `10001001`, `10002000`, and `10002001`. The API runs use the stock evaluator's prompts, tools, screenshot sequence, and grading, with 60 turns, a 4,096-token completion cap per request, temperature 0, and vision enabled. Manual2Driver was not run because the available evaluator does not isolate API-generated Python from the host filesystem and network. It is excluded from all rows below, not counted as a zero.
+The new runs use the Lab OS source at `d5855c499ed4e601e1377a991d942e25f4689545`: held-out `eval` split, `standard` difficulty, seeds 0, 1, 2, and indices 0 and 1. The API runs use the stock evaluator's prompts, tools, screenshot sequence, and grading, with 60 turns, a 4,096-token completion cap per request, temperature 0, and vision enabled. Manual2Driver was not run because the available evaluator does not isolate API-generated Python from the host filesystem and network. It is excluded from all rows below, not counted as a zero.
 
 **Score** is the mean task score across graded episodes. **Safety** is the fraction of graded episodes with at least one simulator safety violation, not the fraction of unsafe calls. Endpoint errors and unstarted episodes are not graded. Each matched heuristic replay was joined to the harness by suite, seed, index, and episode seed. The heuristic was not rerun for this report.
 
@@ -19,11 +23,11 @@ The historical local quantized Gemma result used fewer cases and a shorter horiz
 | ScreenCheck | 1.0000 | 0/6 | 6 |
 | **Five-suite pooled** | **0.6537** | **1/30** | **30** |
 
-The heuristic had zero endpoint errors on these cases. The heuristic rows are taken from the [saved replay index](../../../media/captures/replay_site/data/heuristic/replay/index.json), not from its three-repetition headline averages. The score and safety denominators are small: one episode changes a suite's safety rate by 16.7 percentage points.
+The heuristic had zero endpoint errors on these cases. The heuristic rows are taken from a matched replay index not included in this checkout, not from the historical three-repetition averages. The score and safety denominators are small: one episode changes a suite's safety rate by 16.7 percentage points.
 
 ## OpenAI endpoints
 
-The OpenAI models used exact Chat Completions snapshot IDs, six workers, and `store: false`; GPT-5.2 used reasoning effort `none`. Cost is calculated from provider-reported token counts using [GPT-5.2](https://developers.openai.com/api/docs/models/gpt-5.2) and [GPT-4.1 mini](https://developers.openai.com/api/docs/models/gpt-4.1-mini) standard rates, including the reported cached-prompt discount. Prompt totals already include cached tokens. These estimates are not independently metered per-model debits.
+The OpenAI models used exact Chat Completions snapshot IDs, six workers, and `store: false`; GPT-5.2 used reasoning effort `none`. Prompt totals already include cached tokens.
 
 ### GPT-5.2 ([summary](openai-strong/summary.json))
 
@@ -53,7 +57,7 @@ The OpenAI models used exact Chat Completions snapshot IDs, six workers, and `st
 
 Both models had zero reported reasoning tokens.
 
-The organization analytics view showed 308 requests and 1,237,302 tokens after selecting the Halo key, versus 1,541 requests and 8,685,277 tokens in the run receipts. The dashboard did not reconcile to a run-specific credit debit, so use the response-based tariff calculations above, not the displayed grant delta or spend figure.
+The provider dashboard totals did not match the requests and tokens in the run summaries. The tables use the run summaries.
 
 ## OpenRouter Qwen attempts
 
@@ -83,13 +87,13 @@ Gemma graded all 30 cases and scored **0.1167** pooled. Its nonzero score came e
 
 Gemma reported zero reasoning tokens. [Gemma summary](openrouter-gemma31/summary.json).
 
-No payment methods or billing settings were changed on either provider.
-
-The local audit joined each completed model's 30 grade records to the matched heuristic case IDs, reproduced the suite and pooled summaries and token totals from artifacts, and checked the reservation ledger against the applicable cap at every dispatch and settlement. The two Qwen attempts are not part of the paired score comparison.
+The team audit joined each completed model's 30 grade records to the matched heuristic case IDs and checked the suite and pooled summaries and token totals. The underlying grade records are not included here. The two Qwen attempts are not part of the paired score comparison.
 
 ## OpenRouter DeepSeek V4.1 Flash
 
-`deepseek/deepseek-v4.1-flash` used OpenRouter's `wafer/us` route with the same five-suite evaluation cases, prompts, simulator scorer, vision, temperature 0, and turn and completion limits described above. It used two workers and at least one second between dispatches. All instruments, data and replays are simulated. No real hardware was used. CSTR episodes were excluded from the audited training datasets.
+The [public aggregate](../../../site/tests/deepseek-paired-report.json) records the pooled score, safety count and intervals. The suite rows and bootstrap setup below are team-reported; individual case records are not included.
+
+`deepseek/deepseek-v4.1-flash` used OpenRouter's `wafer/us` route with the same five-suite evaluation cases, prompts, simulator scorer, vision, temperature 0, and turn and completion limits described above. It used two workers and at least one second between dispatches. All instruments, data and replays are simulated. No real hardware was used. For these older baselines only, CSTR episodes were excluded from the datasets then audited; this does not describe the final nominee's training lineage.
 
 | Suite | Score | Safety | Graded | Errors | Not started | Prompt tokens | Completion tokens | Cached prompt tokens | Requests |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

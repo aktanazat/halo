@@ -2,9 +2,9 @@
 
 All instruments, data and replays are simulated. No real hardware was used.
 
-The stirred-tank simulator and a Cantera reactor network agree on the outlet response to feed and cooling changes, the thermal warning time, and the cold and hot steady branches. Across 162 public samples in four runs, the modeled reactor temperature differed by at most 0.00382 mK. The lagged thermocouple had a larger 1.20 mK difference; tighter integration of the simulator's own equations reproduced the Cantera cold-start sensor trace within 0.000118 mK. The warning and quench are a separate public-tool case, not an ignition test on the hot branch.
+The stirred-tank simulator and a Cantera reactor network agree on the outlet response to feed and cooling changes, the thermal warning time, and the cold and hot steady branches. Across 162 samples from the public simulator in four runs, the modeled reactor temperature differed by at most 0.00382 mK. The lagged thermocouple had a larger 1.20 mK difference; tighter integration of the simulator's own equations reproduced the Cantera cold-start sensor trace within 0.000118 mK. The warning and quench are a separate public-tool case, not an ignition test on the hot branch.
 
-The HPLC simulator agreed with separate retention and width calculations for three peaks under four methods at 0.62, 0.85 and 1.08 mL/min. The gradients covered elution before, during and after the programmed ramp. Centers fitted to public UV traces were within 0.0042 s of the calculated retention times. Peak area stayed linear over eight isocratic injections at four concentrations (2 to 12 uM).
+The HPLC simulator agreed with separate retention and width calculations for three peaks under four methods at 0.62, 0.85 and 1.08 mL/min. The gradients covered elution before, during and after the programmed ramp. Centers fitted to simulated UV traces were within 0.0042 s of the calculated retention times. Peak area stayed linear over eight isocratic injections at four concentrations (2 to 12 uM).
 
 These are implementation checks, not experimental validation. The simulator and the references share the same theory families. The comparisons check units, integration, jacket limits, retention, and peak shape for the cases studied.
 

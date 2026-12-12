@@ -57,7 +57,7 @@ def test_five_suite_baselines_match_source_aggregates():
         cells = [cell.strip() for cell in line.strip("|").split("|")]
         if len(cells) == 4 and cells[0] in labels:
             expected[labels[cells[0]]] = (float(cells[1]), int(cells[2]), int(cells[3]))
-    # The retained paired report is copied byte-for-byte from the FrontierEval run.
+    # The public projection retains the paired report’s score and safety fields.
     deepseek = json.loads((SITE / "tests/deepseek-paired-report.json").read_text(encoding="utf-8"))
     assert deepseek["model"] == "deepseek/deepseek-v4.1-flash"
     expected["DeepSeek V4.1 Flash"] = (

@@ -146,8 +146,6 @@ body.menu-open .menu-panel a{opacity:1;transform:none}
 .hero-copy{display:contents}
 .hero .kicker{margin-bottom:22px}
 .hero .page-lede{margin-top:28px}
-.hero-copy>:nth-child(2){--d:90ms}
-.hero-copy>:nth-child(3){--d:180ms}
 @media (min-width:1000px){
   .hero{grid-template-columns:var(--margin) minmax(0,1fr);column-gap:var(--gut)}
   .hero .kicker{grid-column:1;grid-row:1;margin:0;padding-top:16px}
@@ -412,9 +410,7 @@ figcaption.res-bar>span:nth-child(1)::before{content:"Fig. " counter(fig);margin
 /* ------------------------------------------------------------ motion */
 .js:not(.rm) [data-r]{opacity:0;transform:translate3d(0,18px,0);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0ms)}
 .js:not(.rm) [data-r].in{opacity:1;transform:none}
-.js:not(.rm) .hero [data-r],.js:not(.rm) [data-r].fold{opacity:1;transform:none;transition:none;animation:lo-rise 1s var(--ease) var(--d,0ms) both}
-.js:not(.rm) .hero-row>[data-r]{--d:260ms}
-@keyframes lo-rise{from{opacity:0;transform:translate3d(0,22px,0)}}
+.js:not(.rm) .hero [data-r],.js:not(.rm) .w-hero [data-r],.js:not(.rm) [data-r].fold{opacity:1;transform:none;transition:none}
 .js:not(.rm) .chan-tr .n,.js:not(.rm) .chan-tr .s{transform:scaleX(0);transition:transform 1.3s var(--ease) calc(var(--i,0) * 90ms + 380ms)}
 .js:not(.rm) .chan-tr .r,.js:not(.rm) .chan-tr .p{opacity:0;transition:opacity .6s var(--ease) calc(var(--i,0) * 90ms + 1100ms)}
 .js:not(.rm) .chan.in .chan-tr i{transform:none;opacity:1}
@@ -438,9 +434,9 @@ figcaption.res-bar>span:nth-child(1)::before{content:"Fig. " counter(fig);margin
 @keyframes lo-vt-out{to{opacity:0}}
 @keyframes lo-vt-in{from{opacity:0;transform:translate3d(0,10px,0)}}
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }
-.rm *,.rm *::before,.rm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+.rm *,.rm *::before,.rm *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
 
 @media print{
   .nav,.scroll-line,.menu-panel,.skip,.tools{display:none}

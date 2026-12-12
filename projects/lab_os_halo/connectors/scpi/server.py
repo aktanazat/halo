@@ -496,7 +496,6 @@ class _Handler(socketserver.BaseRequestHandler):
 
 
 class _Server(socketserver.ThreadingTCPServer):
-    allow_reuse_address = True
     daemon_threads = False
     block_on_close = True
 
@@ -530,7 +529,7 @@ class ScpiServer:
     def start(self) -> None:
         self._server = _Server(Interpreter(self.host, self.dialect))
         self._thread = threading.Thread(
-            target=self._server.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True
+            target=self._server.serve_forever, kwargs={"poll_interval": 0.05}, daemon=False
         )
         self._thread.start()
 
@@ -539,9 +538,9 @@ class ScpiServer:
             return
         self._server.stopping.set()
         self._server.shutdown()
-        self._server.server_close()
         assert self._thread is not None
         self._thread.join()
+        self._server.server_close()
         self._server = self._thread = None
 
     def __enter__(self) -> ScpiServer:

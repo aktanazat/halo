@@ -44,7 +44,7 @@ def load_values():
     sections = [
         text.split("### GPT-5.2", 1)[1].split("### GPT-4.1 mini", 1)[0],
         text.split("### GPT-4.1 mini", 1)[1].split("## OpenRouter Qwen", 1)[0],
-        text.split("## OpenRouter Gemma 4 31B", 1)[1],
+        text.split("## OpenRouter Gemma 4 31B", 1)[1].split("## OpenRouter DeepSeek", 1)[0],
     ]
     gpt, mini, gemma = [table(section) for section in sections]
     scores, safety = [], []
