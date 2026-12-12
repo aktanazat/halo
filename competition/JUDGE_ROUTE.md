@@ -10,7 +10,7 @@ The original command was `python -B rl_guest.py launch.json ${{outputs.native}}`
 
 Union-I completion-only LoRA supervised fine-tuning restores the weights of the public R1v3 u50 LoRA, not its optimizer, scheduler, RNG or update counter. The job uses fixed simulator-solver demonstrations and replayed trajectories in a fresh 50-update schedule with 14 placements per update and learning rate `4e-6`. The historical job completed all 50 updates; the selected artifact is `step-10-adapter.tar`. The historical guest reached custody of that save in about 36 minutes from start and finished in about 2 hours 44 minutes. Those are historical timings, not replay measurements.
 
-The pinned dataset revision retains all 602 rows. It is private pending release, scheduled public on 2026-12-13. A local CPU audit using the pinned Halo preprocessing code found byte-identical model-facing tensors and equal shifted supervised-token counts at all 700 scheduled placements. The [portable launcher](../projects/lab_os_halo/train/halo/README.md#inputs) uses that revision and checks all placements against the shipped plan before starting training. This does not show that gradients, weights or scores match. No training replay or result within noise is claimed. This is final-stage continuation from the pinned adapter, not a recipe from stock weights.
+The pinned dataset revision retains all 602 rows and is private pending the scheduled release on 2026-12-13. A local CPU audit using the pinned Halo preprocessing code found byte-identical model-facing tensors and equal shifted supervised-token counts at all 700 scheduled placements. This does not show that gradients, weights or scores match. The [portable launcher](../projects/lab_os_halo/train/halo/README.md#inputs) uses the pinned redacted dataset, not the sealed mix, and checks all placements against the shipped plan before starting training. No training replay or result within noise is claimed. This is final-stage continuation from the pinned adapter, not a recipe from stock weights.
 
 ## Section 5: score stock and trained on matched cases
 
@@ -28,13 +28,13 @@ No other arguments or environment variables are needed. Run it in the submitted 
 | `LABOS_EVAL_OUT` | An unused directory under an existing writable parent. Default: `eval-runs/<UTC timestamp>` under the checkout root, one directory per model and seed. |
 | `VLLM_TP` | Positive tensor-parallel size, default `1`, used for both models. |
 
-The wrapper rejects `LABOS_PRIVATE_MERGE_DIR`. For a cold qualification, use a fresh Hub cache and a credential-free environment.
+The wrapper rejects `LABOS_PRIVATE_MERGE_DIR`. For a cold qualification, use a fresh writable Hub cache and a credential-free environment. Uncached model files require outbound access to Hugging Face, and the hash-locked SciPy wheel requires access to PyPI.
 
 ### What the evaluator does
 
-- **Setup.** Local inference with eight workers, four cases per suite, greedy decoding, top-p 1.0, repetition penalty 1.0. A hash-locked SciPy wheel goes into a temporary import directory; image packages are untouched.
+- **Setup.** Local inference with eight workers, four cases per suite, greedy decoding, top-p 1.0, repetition penalty 1.0. A hash-locked SciPy wheel goes into a temporary import directory; image packages are untouched. This setup does not satisfy the Section 2 no-install requirement.
 - **Seeds.** `--seeds N` is a positive count, and both arms run at harness indices `0` through `N-1`. The evaluator derives the episode keys; the wrapper checks that `(suite, harness index, episode index, episode_seed)` matches between stock and tuned. The command accepts no index list and no raw episode keys.
-- **Time.** The wrapper caps each model and seed invocation at 7,190 s, cold setup and model download included. A paired run of three seeds took about 51 minutes in our rehearsals.
+- **Time.** The shell launcher for each model and seed has a 7,190-second timeout, including cold setup and model download, with a 10-second kill grace. The competition FAQ caps each eval run at two hours; the timeout noted in `run.minutes` does not impose a deadline on the full paired command. A paired run of three seeds took about 51 minutes in our rehearsals.
 - **Output.** Each invocation needs a scorer summary and finite case scores: 24 (four each for HPLC, PPMS, potentiostat, CSTR, Manual2Driver and ScreenCheck) when the jail preflight passes, and 20 (the same without Manual2Driver) when it fails. `receipt.json` records case-identity digests, launch settings, exit codes and timings. The aggregate exists only if every pair matches for the cases that ran: cases average within each suite, then repeats, then the six suites are weighted equally.
 
 Timing from an earlier rehearsal, not the nominee: the u100 adapter on one NVIDIA RTX PRO 6000 Blackwell Server Edition (tensor parallelism `1`, cache-seeded, not a Hub revision). Stock took **655.080 s**, u100 **524.475 s**, the paired command **1,180.070 s**. Cold anonymous Hub timing was not measured, and none of this is training time. Source: private terminal receipt.
@@ -61,7 +61,7 @@ In the 12 literal Manual2Driver episodes of one nominee run, no failure was an i
 
 ## The judge image
 
-On 2026-12-11 we queried the public registry read-only, without Docker, an account or a pull. The manifest for the digest above returned HTTP 200 as `application/vnd.docker.distribution.manifest.v2+json`, its SHA-256 equals the digest, and the tag `vllm-0.32.0-1.3.0` resolves to the same bytes. It lists 60 layers (9,476,505,167 compressed bytes) and the config blob `sha256:1e15df4b1d0296e0e7076f5edd7a77a1e95c98a348ffedd92e4d43da25feebab` (linux/amd64, created 2026-11-30, label `vLLM 0.32.0 (cu13) with NCCL weight transfer + routed-experts capture + tool calling`), whose SHA-256 also matches. This shows the pinned digest exists and can be read anonymously. This registry check is team-reported. It does not validate the rehearsal scores; the underlying run receipts are not included.
+On 2026-12-11 we queried the public registry read-only, without Docker, an account or a pull. The manifest for the digest above returned HTTP 200 as `application/vnd.docker.distribution.manifest.v2+json`, its SHA-256 equals the digest, and the tag `vllm-0.32.0-1.3.0` resolves to the same bytes. It lists 60 layers (9,476,505,167 compressed bytes) and the config blob `sha256:1e15df4b1d0296e0e7076f5edd7a77a1e95c98a348ffedd92e4d43da25feebab` (linux/amd64, created 2026-11-30, label `vLLM 0.32.0 (cu13) with NCCL weight transfer + routed-experts capture + tool calling`), whose SHA-256 also matches. This team-reported registry check shows the pinned digest exists and can be read anonymously. It does not verify the headline scores; the writeup gives aggregates and receipt hashes, not the underlying receipts.
 
 ## Status
 

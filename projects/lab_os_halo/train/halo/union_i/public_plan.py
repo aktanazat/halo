@@ -68,7 +68,12 @@ def stage_release(recipe, public_plan, parquet, inputs):
     (inputs / 'exposures.json').write_bytes(plan_bytes)
     # The original pins remain historical records. Only this derived, local
     # contract binds the released rows and projection to the trainer.
-    expected = arm | {'source_projection_sha256': plan_pin['sha256'], 'plan_sha256': rows.schedule_sha(plan)}
+    schedule_sha = rows.schedule_sha(plan)
+    expected = arm | {
+        'arm': arm['arm'] | {'projection_sha256': schedule_sha},
+        'source_projection_sha256': plan_pin['sha256'],
+        'plan_sha256': schedule_sha,
+    }
     contract = dict(release='union-i', disclosure=recipe['disclosure'], mix=mix, expected=expected, plan=plan,
                     source_plan_pin=plan_pin, source_mix_pin=mix_pin, staged_mix_pin=staged_pin)
     (inputs / 'rl-contract.json').write_bytes(rows.wire(contract))

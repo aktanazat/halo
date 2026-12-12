@@ -204,7 +204,7 @@
     if (cnt) cnt.textContent = S.busy ? 'checking' : (document.hidden ? 'paused' : 'next ' + S.next + ' s');
     var ag = $('lv-ago');
     if (ag) {
-      var t = S.okAt ? 'Updated ' + agoSec(S.okAt) : (S.err ? 'Not updated yet' : 'Connecting');
+      var t = S.okAt ? 'Checked ' + agoSec(S.okAt) : (S.err ? 'No successful check yet' : 'Connecting');
       if (ag.textContent !== t) ag.textContent = t;
     }
     var al = $('lv-alert');
@@ -772,10 +772,6 @@
       if (!rev || !rev.sha) throw new Error('no revision');
       if (rev.sha === S.sha) { loadTraj(rev.sha); return null; }
       return getJSON(HF + '/datasets/' + REPO + '/resolve/' + rev.sha + '/live.json').then(function (d) { apply(d, rev.sha); });
-    }).catch(function () {
-      return getJSON(HF + '/datasets/' + REPO + '/resolve/main/live.json?t=' + Date.now()).then(function (d) {
-        apply(d, S.sha || 'main');
-      });
     }).then(function () { S.err = null; S.fail = 0; S.okAt = Date.now(); }, function (e) {
       S.err = e;
       S.fail++;

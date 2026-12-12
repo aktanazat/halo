@@ -53,9 +53,9 @@
   </div>
 </header>
 <section class="res" id="command"><div class="res-copy"><p class="res-index">01 / 04</p><h2>The command</h2><p class="res-line">Judge route, distinct from the internal harness screen.</p></div><div class="res-stage"><figure class="res-desk"><figcaption class="res-bar"><span>eval_command, three seeds</span><button type="button" class="copy" data-copy="cmd-reproduce">Copy</button></figcaption><div class="res-body"><pre class="cmd" id="cmd-reproduce" tabindex="0">python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3</pre></div></figure><div class="res-prose"><p>Run from the root of the submitted checkout inside the pinned judge image. With no overrides, the wrapper uses the nominee revision in the manifest. Each run scores stock Gemma and the nominee in the same job. The two headline runs took about 51 minutes each on one A100 80GB.</p><p>The headline averages 0.685207 for the nominee (0.680897 and 0.689517) and 0.016430 for stock (0.019755 and 0.013105). In three separate public-tree reruns, the nominee scored 0.666494, 0.676096 and 0.699879; stock scored 0.019602, 0.020622 and 0.014689. The paired differences were 0.646892, 0.655473 and 0.685190. The five observed nominee means span 0.666494 to 0.699879; this is not a pass band. The paired difference can differ in the last digit from a subtraction of the displayed means. Manual2Driver moved 0.083 between the two headline runs.</p><p>The command needs a host that passes the Bubblewrap preflight, which checks the host and not each case. Manual2Driver drivers still run as host subprocesses without per-case network or filesystem confinement. If the preflight fails, the wrapper writes <code>jail_unavailable.txt</code>, scores five suites (20 results, not 24, per model and seed), counts Manual2Driver as zero for both arms and can still exit 0. Look for that file in the output directory before reading an aggregate.</p></div></div></section>
-<section class="res" id="pins"><div class="res-copy"><p class="res-index">02 / 04</p><h2>Inputs</h2><p class="res-line">Everything the command touches, by exact revision.</p></div><div class="res-stage"><dl class="spec spec-code">
+<section class="res" id="pins"><div class="res-copy"><p class="res-index">02 / 04</p><h2>Artifact pins</h2><p class="res-line">The judge command loads stock and merged weights, not the standalone adapter.</p></div><div class="res-stage"><dl class="spec spec-code">
 <div><dt>Nominee</dt><dd><code>prod-unioni-lr4e6-b23b4596aa-u10</code><small>The u10 save.</small></dd></div>
-<div><dt>Adapter revision</dt><dd><code>d39aa73cbc79a4db6cd145a8fca583fa86cdec0c</code></dd></div>
+<div><dt>Standalone adapter revision</dt><dd><code>d39aa73cbc79a4db6cd145a8fca583fa86cdec0c</code><small>For lineage; not loaded by the judge command.</small></dd></div>
 <div><dt>Merged-model revision</dt><dd><code>c49843852322be6d949a8776e828b69ac75f7274</code></dd></div>
 <div><dt>Base model</dt><dd><code>google/gemma-4-26B-A4B-it</code></dd></div>
 <div><dt>Base revision</dt><dd><code>4d7ae4984b7db7de8f8457170b3f1a419ee76d52</code></dd></div>
@@ -67,7 +67,7 @@
         <a href="https://labos-halo-lab-os.static.hf.space">This site<small>a static Hugging Face Space</small></a>
         <a href="./live.html">Live results<small>refreshes attempted about every ten minutes</small></a>
         <a href="https://huggingface.co/datasets/labos-halo/lab-os-live">Live dataset on Hugging Face<small>the feed behind the live page</small></a>
-        <a href="https://github.com/whitecircle/halo">White Circle Halo<small>the scoring harness</small></a>
+        <a href="https://github.com/whitecircle/halo">White Circle Halo<small>the upstream competition repository</small></a>
         <a href="https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52">Base model at the pinned revision<small>google/gemma-4-26B-A4B-it</small></a>
         <a href="https://github.com/vllm-project/vllm">vLLM</a>
         <a href="https://github.com/aktanazat/halo/tree/lab-os-ft-gemma">Public repository<small>aktanazat/halo, branch lab-os-ft-gemma</small></a>

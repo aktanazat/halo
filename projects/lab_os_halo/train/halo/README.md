@@ -38,7 +38,7 @@ docker run --rm --gpus 1 --network none --memory 192g --entrypoint python \
   -B /repo/projects/lab_os_halo/train/halo/union_i/replay_union_i.py
 ```
 
-No install is needed inside the image. The launcher retains the validated local archives; the selected adapter is `step-10-adapter.tar`. The submitted merged model was made from the selected adapter and the pinned base at coefficient 1.0. Use the published merged revision for evaluation, not the R1v3 initializer.
+No install is needed inside the image. The launcher retains the validated local archives; the selected adapter is `step-10-adapter.tar`. The submitted merged model was made from the historical update-10 adapter and the pinned base at coefficient 1.0. The [judge command](../../../../competition/JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases) scores the published merged revision, not the R1v3 initializer or a replayed adapter. This route does not provide a verified merge and matched evaluation of the replayed adapter.
 
 To inspect the command and pins without CUDA, credentials, assets or Docker:
 

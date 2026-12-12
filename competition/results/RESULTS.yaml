@@ -299,7 +299,7 @@ train:
     stock_operator: Stock Gemma
     candidate_operator: Gemma, post-trained
 release:
-  source: READINESS.md; decision halo-final-publication-20261206
+  source: competition/submission.yaml; competition/DATASET_CARD.md; competition/MODEL_CARD.md
   protocol: Pinned artifacts and publication requirements; the training dataset is private pending release
   n: null
   arm: selected release
@@ -430,15 +430,15 @@ replay:
   arm: selected release
   freeze_source: Section 2 base-checkout parity is not established. The portable final-stage route uses the pinned redacted dataset and shipped placement plan. Training replay has not been run.
   values:
-    submission_timing: 'Section 2 records the judged eval command (see `run.*` in the manifest). The two headline runs took about 51 minutes per paired run on one A100 80GB PCIe on the judge image. The evaluator is not present in the Halo base checkout. The separate final-stage training route has not been replayed and requires approved input bytes.'
+    submission_timing: 'Section 2 records the judged eval command (see `run.*` in the manifest). The two headline runs took about 51 minutes per paired run on one A100 80GB PCIe on the judge image. The evaluator is not present in the Halo base checkout. The separate final-stage training route uses the pinned redacted dataset and shipped placement plan. Training replay has not been run.'
     static_port: 8847
     article: 'Section 2 gives the judged eval command, measured on one A100 80GB PCIe. It needs the submitted checkout and does not run on the Halo base. The separate final-stage route uses the pinned redacted dataset and shipped ordered plan. Training replay has not been run.'
 panel:
-  source: READINESS.md; no FinalPanel receipt is reported
+  source: competition/WRITEUP.md (development panel status); no FinalPanel receipt is included
   protocol: Held-out TRAIN selection and matched development comparisons
   n: null
   arm: selected candidate / same-job B100
-  freeze_source: Approved matched FinalPanel plus ordered input digest, rights, overlap and retained capability receipts
+  freeze_source: Matched FinalPanel qualification is not established in this submission
   values:
     selection_clearance: |-
       Not complete: the selection-panel digest, actual ordered optimizer-input digests and a lineage-specific overlap and fair-play disposition are not part of this submission. See the [disclosed exposures](DATASET_CARD.md#train-and-evaluation-split).

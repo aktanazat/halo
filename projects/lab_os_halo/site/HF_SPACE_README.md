@@ -16,7 +16,7 @@ All instruments, data and replays are simulated. No real hardware was used.
 
 White Circle Halo Competition, `ft-gemma` track. Team lead: @aktanazat
 
-The [submission site](https://labos-halo-lab-os.static.hf.space/) is built from the Vite project in [`web/`](web/). From that directory, run `npm ci` and `npm run build`. The legacy benchmark page remains at [`index.html`](index.html).
+The [submission site](https://labos-halo-lab-os.static.hf.space/) is built from the Vite project in [`web/`](https://github.com/aktanazat/halo/tree/lab-os-ft-gemma/projects/lab_os_halo/site/web). From that directory, run `npm ci` and `npm run build`. The legacy benchmark page remains at [`index.html`](https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/projects/lab_os_halo/site/index.html).
 
 ## Nominee and evaluation status
 
