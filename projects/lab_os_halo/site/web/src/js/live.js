@@ -174,8 +174,8 @@
 
   function health() {
     if (!S.data) return S.err ? { k: 'off', label: 'Offline' } : { k: 'load', label: 'Connecting' };
-    if (Date.now() > FINAL_MS) return { k: 'final', label: 'Final snapshot' };
     if (S.err) return { k: 'off', label: 'Reconnecting' };
+    if (Date.now() >= FINAL_MS) return { k: 'final', label: 'Window ended' };
     var m = ageMin(S.data.generated_utc);
     if (m === null || m <= FRESH_MIN) return { k: 'ok', label: 'Live' };
     if (m <= STALE_MIN) return { k: 'warn', label: 'Delayed' };
@@ -185,7 +185,7 @@
   function alertText(h) {
     var d = S.data;
     if (!d) return S.err ? { c: 'bad', t: 'The feed is unreachable right now. Retrying in ' + S.next + ' s. Fixed results are on the Results page.' } : null;
-    if (h.k === 'final') return { c: '', t: 'The refresh job has ended. This is the final snapshot, built ' + when(d.generated_utc) + '.' };
+    if (h.k === 'final') return { c: '', t: 'The scheduled refresh window has ended. Showing the snapshot built ' + when(d.generated_utc) + '.' };
     if (S.err) return { c: 'bad', t: 'The last check failed. Showing the snapshot built ' + when(d.generated_utc) + ' (' + ago(d.generated_utc) + '). Retrying in ' + S.next + ' s.' };
     if (h.k === 'warn') return { c: 'warn', t: 'The feed is later than usual. The last snapshot was built ' + ago(d.generated_utc) + '. Refreshes are attempted about every ten minutes.' };
     if (h.k === 'bad') return { c: 'bad', t: 'The feed has not updated for ' + Math.round(ageMin(d.generated_utc)) + ' min. The numbers below come from the snapshot built ' + when(d.generated_utc) + '.' };
@@ -223,11 +223,19 @@
       meta.textContent = S.err ? 'Feed unreachable, retrying in ' + S.next + ' s.' : 'Waiting for data.';
       return;
     }
-    meta.replaceChildren(
-      'Feed revision ',
-      el('a', { class: 'text-link', href: HF + '/datasets/' + REPO + '/commit/' + S.sha, text: S.sha.slice(0, 7) }),
-      ', built ' + when(d.generated_utc) + ' (' + ago(d.generated_utc) + '). Checked ' +
-      (S.checked ? clock(S.checked) : 'n/a') + '.');
+    var link = meta.querySelector('a');
+    if (!link) {
+      link = el('a', { class: 'text-link' });
+      meta.replaceChildren('Feed revision ', link, '');
+    }
+    var href = HF + '/datasets/' + REPO + '/commit/' + S.sha;
+    if (link.getAttribute('href') !== href) {
+      link.href = href;
+      link.textContent = S.sha.slice(0, 7);
+    }
+    var details = ', built ' + when(d.generated_utc) + ' (' + ago(d.generated_utc) + '). Checked ' +
+      (S.checked ? clock(S.checked) : 'n/a') + '.';
+    if (link.nextSibling.nodeValue !== details) link.nextSibling.nodeValue = details;
   }
 
   function paintNotice(d) {
