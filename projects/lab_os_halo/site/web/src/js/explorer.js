@@ -17,12 +17,8 @@
 
   function f6(v) { return v.toFixed(6); }
   function f3(v) { return v.toFixed(3); }
-  function stockFor(r, view) {
-    if (view === 'run1' && r.stockRun1 !== undefined) return r.stockRun1;
-    if (view === 'run2' && r.stockRun2 !== undefined) return r.stockRun2;
-    return r.stock;
-  }
-  function stockKind(r) { return state.view !== 'mean' && r.id === 'all' ? 'paired stock' : 'stock mean of 2 runs'; }
+  function score(r) { return state.view === 'mean' ? { tuned: r.mean, stock: r.stock, delta: r.delta } : r.runs[Number(state.view)]; }
+  function stockKind() { return state.view === 'mean' ? 'five-run stock mean' : 'paired stock'; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
   /* chart rows */
@@ -47,13 +43,13 @@
     '<h3>Selected</h3><div class="dn"></div>' +
     '<div><div class="big tn" data-big>0.000000</div><p class="exp-note" data-bigsub></p></div>' +
     '<dl class="dl"></dl>' +
-    '<p class="exp-note">Gains and differences are calculated from the figures shown. Simulated, team-run, not official judge scores.</p>';
+    '<p class="exp-note">Differences and means are rounded after calculation. Simulated, team-run, not official judge scores.</p>';
   var dn = detail.querySelector('.dn');
   var big = detail.querySelector('[data-big]');
   var bigsub = detail.querySelector('[data-bigsub]');
   var dl = detail.querySelector('.dl');
 
-  function viewLabel() { return state.view === 'mean' ? 'Mean of 2 runs' : (state.view === 'run1' ? 'Run 1' : 'Run 2'); }
+  function viewLabel() { return state.view === 'mean' ? 'Mean of five runs' : D.labels[Number(state.view)]; }
 
   function paint() {
     var meanView = state.view === 'mean';
@@ -62,8 +58,8 @@
     box.setAttribute('data-show-prev', state.prev && meanView ? '1' : '0');
     rows.forEach(function (r) {
       var el = rowEls[r.id];
-      var nom = r[state.view];
-      var st = stockFor(r, state.view);
+      var result = score(r);
+      var nom = result.tuned, st = result.stock;
       el.setAttribute('aria-pressed', r.id === state.sel ? 'true' : 'false');
       el.querySelector('.track.nom i').style.setProperty('--v', nom);
       el.querySelector('.track.stock i').style.setProperty('--v', st);
@@ -71,29 +67,29 @@
       pt.style.display = r.prev === undefined ? 'none' : '';
       if (r.prev !== undefined) pt.querySelector('i').style.setProperty('--v', r.prev);
       var rg = el.querySelector('.rg');
-      rg.style.setProperty('--a', Math.min(r.run1, r.run2));
-      rg.style.setProperty('--b', Math.max(r.run1, r.run2));
+      rg.style.setProperty('--a', Math.min.apply(null, r.runs.map(function (x) { return x.tuned; })));
+      rg.style.setProperty('--b', Math.max.apply(null, r.runs.map(function (x) { return x.tuned; })));
       el.querySelector('.val').textContent = f3(nom);
-      var lab = ', nominee ' + f6(nom) + ', ' + stockKind(r) + ' ' + f6(st);
+      var lab = ', nominee ' + f6(nom) + ', ' + stockKind() + ' ' + f6(st);
       if (meanView && r.prev !== undefined) lab += ', previous nominee ' + f6(r.prev);
       el.querySelector('.sr').textContent = lab + '. ' + viewLabel() + '.';
     });
     var r = rows.filter(function (x) { return x.id === state.sel; })[0];
-    var nom = r[state.view];
-    var st = stockFor(r, state.view);
+    var result = score(r);
+    var nom = result.tuned, st = result.stock;
     dn.textContent = r.full;
-    var gain = nom - st, signedGain = (gain >= 0 ? '+' : '') + f6(gain);
+    var gain = result.delta, signedGain = (gain >= 0 ? '+' : '') + f6(gain);
     var gainLabel = 'Difference vs. ' + stockKind(r);
     bigsub.textContent = 'Nominee, ' + viewLabel().toLowerCase() + '. ' + gainLabel + ': ' + signedGain + '.';
     big.textContent = f6(nom);
-    var stockLbl = (r.id === 'all') ? (meanView ? 'Stock, mean of 2 paired arms' : 'Stock, paired arm of ' + viewLabel().toLowerCase()) : 'Stock, mean of 2 runs';
-    var spread = Math.abs(r.run1 - r.run2);
+    var stockLbl = meanView ? 'Stock, mean of five paired arms' : 'Stock, ' + viewLabel();
+    var values = r.runs.map(function (x) { return x.tuned; });
+    var spread = Math.max.apply(null, values) - Math.min.apply(null, values);
     var d2 = '<dt>' + stockLbl + '</dt><dd>' + f6(st) + '</dd>' +
-      '<dt>Nominee, run 1</dt><dd>' + f6(r.run1) + '</dd>' +
-      '<dt>Nominee, run 2</dt><dd>' + f6(r.run2) + '</dd>' +
-      '<dt>Nominee, mean of 2</dt><dd>' + f6(r.mean) + '</dd>' +
+      r.runs.map(function (x, i) { return '<dt>Nominee, ' + esc(D.labels[i]) + '</dt><dd>' + f6(x.tuned) + '</dd>'; }).join('') +
+      '<dt>Nominee, mean of five</dt><dd>' + f6(r.mean) + '</dd>' +
       '<dt>' + gainLabel + '</dt><dd' + (gain >= 0 ? ' class="pos"' : '') + '>' + signedGain + '</dd>' +
-      '<dt>Run 1 to run 2 spread</dt><dd>' + f6(spread) + '</dd>';
+      '<dt>Five-run spread</dt><dd>' + f6(spread) + '</dd>';
     if (r.prev !== undefined) {
       d2 += '<dt>Previous nominee, mean of 3</dt><dd>' + f6(r.prev) + '</dd>' +
         '<dt>Nominee mean minus previous</dt><dd>' + (r.mean - r.prev >= 0 ? '+' : '') + f6(r.mean - r.prev) + '</dd>';
@@ -101,8 +97,8 @@
     dl.innerHTML = d2;
     if (note) {
       note.textContent = meanView
-        ? 'Nominee and stock are means of 2 judge-route runs. The previous nominee is a mean of 3 runs of the same command; its equal-weight mean is shown on the All row only. Range marks on the nominee bar show the lower and higher run.'
-        : 'Per-suite stock is shown as the mean of 2 runs; stock scores per suite and per run are not recorded separately. The equal-weight row uses the paired stock arm of the selected run. The previous nominee has only a 3-run mean, so it is hidden here.';
+        ? 'The five runs reuse the public evaluation cases at the same three harness indices as checkpoint selection. The previous nominee uses a separate three-run cohort and is shown only on the All row. Range marks show the low and high tuned scores.'
+        : 'Both arms show the selected paired run. The previous nominee has only a three-run mean and is hidden here.';
     }
     chips.forEach(function (c) {
       var k = c.getAttribute('data-toggle');

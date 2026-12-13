@@ -128,9 +128,6 @@
       return r.json();
     });
   }
-  function suiteRow(d, key) {
-    return d.scoreboard.suites.filter(function (s) { return s.suite === key; })[0];
-  }
   function afterPaint(fn) {
     if (LO.RM) { fn(); return; }
     requestAnimationFrame(function () { requestAnimationFrame(fn); });
@@ -252,32 +249,7 @@
 
   /* ------------------------------------------------------------ scoreboard */
 
-  function setStat(i, text, val, dec, plus, sub) {
-    var dd = $('live-stats') && $('live-stats').querySelectorAll('.stat dd')[i];
-    if (!dd) return;
-    var n = dd.querySelector('.n');
-    var s = dd.querySelector('.sub');
-    if (!n) { n = el('span', { class: 'n' }); dd.replaceChildren(n); }
-    if (!s) { s = el('span', { class: 'sub' }); dd.appendChild(s); }
-    n.classList.remove('lv-load');
-    s.textContent = sub;
-    n.textContent = val === null ? text : formatNum(val, dec, plus);
-  }
 
-  function renderStats(d) {
-    var o = d.scoreboard.overall;
-    var m = suiteRow(d, 'manual2driver');
-    var jr = num(d.judge_route_mean);
-    if (o.cand.n) setStat(0, '', +o.cand.mean, 6, false, 'Mean, n=' + o.cand.n + ' simulated runs');
-    else if (jr !== null) setStat(0, '', jr, 6, false, 'Judge-route mean, n not reported; simulated');
-    else setStat(0, 'pending', null, 0, false, 'Judge-route mean, n not reported; simulated');
-    if (o.stock.n) setStat(1, '', +o.stock.mean, 6, false, 'Stock mean, n=' + o.stock.n + ' simulated runs');
-    else setStat(1, 'pending', null, 0, false, 'Judge-route details pending; simulated');
-    if (o.cand.n) setStat(2, '', +o.delta, 6, true, 'Matched difference, n=' + o.cand.n + ' simulated runs');
-    else setStat(2, 'pending', null, 0, false, 'Matched difference, n=0 simulated runs');
-    if (m && m.cand.runs) setStat(3, '', +m.cand.mean, 6, false, 'Judge-route mean, n=' + m.cand.runs + ' simulated runs');
-    else setStat(3, 'pending', null, 0, false, 'Judge-route details pending; simulated');
-  }
 
   function barRow(name, full, stock, cand, lo, hi, vals, total) {
     var tn = el('i', { style: '--v:0' });
@@ -299,22 +271,13 @@
   function renderScore(d) {
     var sb = d.scoreboard;
     var o = sb.overall;
-    var m2d = suiteRow(d, 'manual2driver');
     if (!o.cand.n) {
       var reported = num(d.judge_route_mean);
-      setNum('n-score', reported === null ? 'pending' : fx(reported, 6), reported === null ? 'Judge-route run pending; simulated' : 'Judge-route mean, n not reported; simulated');
-      fill('p-score', reported === null ? 'Judge-route run pending for ' : 'The team-run judge-route mean for ', el('strong', { text: 'the nominee' }), reported === null ? '. Internal harness scores are reported separately.' : ' is ' + fx(reported, 6) + '. Detailed matched rows are not available here. Internal harness scores are separate.');
       fill('live-score', el('p', { class: 'lv-empty', text: reported === null ? 'Judge-route run pending.' : 'Detailed matched rows are not available here.' }));
       fill('live-bars');
       fill('live-runs');
       return;
     }
-    setNum('n-score', sg(o.delta), 'Nominee minus stock, n=' + o.cand.n + ' simulated runs', +o.delta, 6, true);
-    fill('p-score', 'The current nominee', '. Across ' + o.cand.n +
-      ' team runs it averages ' + fx(o.cand.mean) + ' against ' + fx(o.stock.mean) + ' for stock Gemma. Its run means span ' +
-      fx(o.cand.min) + ' to ' + fx(o.cand.max) +
-      (num(o.cand.seed_min) !== null && num(o.cand.seed_max) !== null ? ' and its single-seed scores span ' + fx(o.cand.seed_min) + ' to ' + fx(o.cand.seed_max) : '; single-seed scores are unavailable') +
-      '. Manual2Driver is ' + fx(m2d && m2d.cand.mean) + ' for the nominee and ' + fx(m2d && m2d.stock.mean) + ' for stock.');
     var rows = sb.suites.map(function (s) {
       var c = s.cand;
       return el('tr', null,
@@ -548,9 +511,6 @@
 
   function renderM2D(d) {
     var m = d.m2d;
-    var row = suiteRow(d, 'manual2driver');
-    var mv = row && row.cand.mean !== null && row.cand.mean !== undefined ? +row.cand.mean : null;
-    setNum('n-m2d', fx(mv, 6), 'Nominee judge-route mean, two team runs; simulated', mv, 6, false);
     fill('live-m2d-prose', el('p', { text: m.status }), el('h3', { text: 'Diagnosis' }),
       el('ul', null, m.diagnosis.map(function (t) { return el('li', { text: t }); })));
     fill('live-m2d-log', el('ol', { class: 'live-log' }, m.log.slice().reverse().map(function (e) {
@@ -749,7 +709,7 @@
       if (S.prev[k] !== undefined && S.prev[k] !== j) changed.push(k);
       S.prev[k] = j;
     });
-    [renderStats, renderScore, renderChall, renderScreen, renderTrain, renderM2D, renderRelease].forEach(function (f) {
+    [renderScore, renderChall, renderScreen, renderTrain, renderM2D, renderRelease].forEach(function (f) {
       try { f(d); } catch (e) { if (window.console) console.error(e); }
     });
     ROW_HOSTS.forEach(diffRows);
@@ -766,7 +726,6 @@
     } else {
       st.textContent = 'Updated without reload at ' + clock(new Date()) + (changed.length ? ': ' + changed.join(', ') + '.' : '.');
       changed.forEach(function (k) { flash($(k)); });
-      if (changed.indexOf('scoreboard') >= 0) Array.prototype.forEach.call($('live-stats').querySelectorAll('.stat'), flash);
     }
     paintStatus();
     loadTraj(sha);

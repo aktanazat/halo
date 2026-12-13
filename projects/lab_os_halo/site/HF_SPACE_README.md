@@ -24,23 +24,23 @@ prod-unioni-lr4e6-b23b4596aa-u10 is the ft-gemma nominee, the u10 save from Unio
 
 The training mix is the sealed union-I mix: 602 distinct rows in 700 slots, 345 new Potentiostat and PPMS rows from deterministic-solver chunks and 257 replay rows from the earlier `full507` bundle. The row audit is structural; it did not replay the 257 replay rows or execute the rendering proof.
 
-On two complete runs of the literal judge-route command (official image, three harness seeds per run, equal weight across six suites), prod-unioni-lr4e6-b23b4596aa-u10 scored 0.685207 on average (run 1 0.680897, run 2 0.689517). The paired stock arm of the same runs scored 0.016430 on average (0.019755 and 0.013105), so the paired differences are 0.661142 and 0.676412, mean 0.668777. Both runs are reported and neither was picked. The previous nominee prod-a3ba75011e82-u50 scored 0.682062 on three runs of the same command (mean paired difference 0.663527); the per-run ranges overlap, so the runs do not separate the two. These are team-run results, not judge-reported scores. The nominee was chosen on literal-route selection runs that share harness seeds 0 to 2 with the scored runs. On those nine-seed selection runs its paired difference was 0.6434 against 0.6388 for the previous nominee; it was picked from many saves scored on the same seeds, so treat 0.6434 as optimistic. No cold judge qualification is claimed.
+Across five complete team executions of the literal judge-route command (two team rehearsals and three public-tree reruns), tuned scored 0.682576 against 0.017555 stock, mean paired difference +0.665022 across six equally weighted simulated suites. All five runs reuse the same public cases at harness indices 0 to 2 that we used for checkpoint selection. They measure repeatability on those cases, not performance on fresh judge cases. These are not official judge scores.
 
-Three later public-tree reruns gave paired differences of 0.646892, 0.655473 and 0.685190, separate from the two-run headline.
+Without ScreenCheck the same five runs scored 0.635758 tuned against 0.021066 stock (+0.614693). An ancestor corpus included ScreenCheck behavior informed by a reserved grader; exact per-save exposure is unknown. See the [evidence appendix](https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/EVIDENCE.md).
 
-| Suite | Stock, mean of 2 runs | prod-unioni-lr4e6-b23b4596aa-u10, mean of 2 runs |
+| Suite | Stock, five-run mean | Tuned, five-run mean |
 |---|---:|---:|
-| HPLC | 0.098581 | 0.892113 |
-| PPMS | 0 | 0.472384 |
-| Potentiostat | 0 | 0.668376 |
-| CSTR | 0 | 0.848092 |
-| Manual2Driver | 0 | 0.313611 |
-| ScreenCheck | 0 | 0.916667 |
+| HPLC | 0.104327 | 0.894451 |
+| PPMS | 0.001001 | 0.471988 |
+| Potentiostat | 0.000000 | 0.675838 |
+| CSTR | 0.000000 | 0.844739 |
+| Manual2Driver | 0.000000 | 0.291776 |
+| ScreenCheck | 0.000000 | 0.916667 |
 
 ## Open problems
 
-- Manual2Driver scored 0.313611 on average on the judge route (run 1 0.272236, run 2 0.354987). It is not solved.
-- Graders were read for Manual2Driver diagnosis only.
+- Manual2Driver had the lowest tuned suite mean, 0.291776 versus 0 for stock; scores ranged from 0.209941 to 0.399956.
+- The judge route runs Manual2Driver as a host subprocess without per-case filesystem or network confinement.
 - An earlier candidate LoRA revision carried a `sha256-manifest.json` that still named the previous nominee adapter. A repair commit changed only that file and left the adapter weights unchanged; the merged repository is not affected (details in the model card).
 
 ## Model and data

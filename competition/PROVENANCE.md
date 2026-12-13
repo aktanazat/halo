@@ -47,7 +47,7 @@ The prior nominee f3w2rftr6 u50 continued from F3ePot u100 for 50 updates on the
 | Recipe referenced by f3w2rftr6 seal | `<private-bucket-uri-withheld>`, SHA-256 `4d3b74c0e3c21578cd92ef9029791abc1b4d9b837a9da9ba10862b591457e7a97` |
 | Inherited potentiostat-lineage row audit | `<private-bucket-uri-withheld>`, SHA-256 `b2cc9a68b39257c92b972ed3eab95c3229165111cef63b629e2d6508ddd92b4a`; hard `CLEAN`, duplicate `CLEAN`, provenance `WARN` (589 inherited replay rows) |
 
-The [writeup](WRITEUP.md#compass-selection-team-built-supplementary-panel) separates the five-replica COMPASS TRAIN screen from the fresh matched rehearsal. The parent rehearsal is not evidence for f3w2rftr6 u50.
+The [evidence appendix](EVIDENCE.md#compass-selection-team-built-supplementary-panel) separates the five-replica COMPASS TRAIN screen from the five-run nominee cohort. The parent rehearsal is not evidence for f3w2rftr6 u50.
 
 The historical table below asks whether the documented source includes outputs from Llama, gpt-oss, OpenAI, Gemini, Claude, Grok or Kimi. A NO is based on the named generator receipts, not a fresh inspection of every row. Counts across stages are not additive and do not establish optimizer exposure.
 

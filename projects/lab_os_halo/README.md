@@ -4,14 +4,14 @@ Lab OS is a White Circle Halo `ft-gemma` entry that teaches Gemma 4 26B-A4B to o
 
 All instruments, data and replays are simulated. No real hardware was used.
 
-We continued a LoRA adapter on Gemma 4 26B-A4B-it using simulated instrument tasks; the selected checkpoint is `prod-unioni-lr4e6-b23b4596aa-u10`. On two team runs of the judge command, the tuned model scored 0.685207 against 0.016430 for stock, on matched cases. Each score averages case scores within each of six suites and weights the suites equally; it is not a visit pass rate. These are team results, not judge scores. Manual2Driver was the weakest suite at 0.313611. The writeup has the per-run scores and training details.
+We continued a LoRA adapter on Gemma 4 26B-A4B-it using simulated instrument tasks. Across five complete team executions of the literal judge-route command (two team rehearsals and three public-tree reruns), tuned scored 0.682576 against 0.017555 stock, mean paired difference +0.665022 across six equally weighted simulated suites. All five runs reuse the same public cases at harness indices 0 to 2 that we used for checkpoint selection. They measure repeatability on those cases, not performance on fresh judge cases. These are not official judge scores.
 
-Three later public-tree reruns gave paired differences of 0.646892, 0.655473 and 0.685190, separate from the two-run headline. Part of model selection used the same harness seeds as the headline runs.
+Without ScreenCheck the same five runs scored 0.635758 tuned against 0.021066 stock (+0.614693). An ancestor corpus included ScreenCheck behavior informed by a reserved grader; exact per-save exposure is unknown. See the [evidence appendix](../../competition/EVIDENCE.md).
 
-Earlier checkpoints trained without CSTR episodes; later CSTR work uses separate TRAIN cases. A quarantined Manual2Driver grading-path exposure and a dependency probe that surfaced imports and strings but no seeds or episodes are documented in the writeup, with the evaluation limits.
+Earlier checkpoints trained without CSTR episodes; later CSTR work uses separate TRAIN cases. A quarantined Manual2Driver grading-path exposure and a dependency probe that surfaced imports and strings but no seeds or episodes are documented in the [dataset integrity record](../../competition/DATASET_CARD.md#integrity-record-and-open-limits).
 
 - [Submission](../../competition/SUBMISSION.md) and [manifest](../../competition/submission.yaml): pins, results and what is still pending.
-- [Writeup](../../competition/WRITEUP.md): matched results, methods, failures and provenance.
+- [Writeup](../../competition/WRITEUP.md): matched results, methods and limits. [Evidence](../../competition/EVIDENCE.md) gives details.
 - [Replay site](https://labos-halo-lab-os.static.hf.space/): recorded evidence, no live model call.
 - [Reproduce](REPRODUCE.md): public CPU checks. Model evaluation is in the [judge route](../../competition/JUDGE_ROUTE.md).
 

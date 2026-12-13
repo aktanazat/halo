@@ -1,6 +1,6 @@
 # Submission package manifest
 
-This manifest inventories helper scripts and package text for compatibility checks. See [competition/submission.yaml](../../../competition/submission.yaml) for the submission and [competition/WRITEUP.md](../../../competition/WRITEUP.md) for the two-run headline, separate public-tree reruns and evaluation limitations. The X post URL field stays blank until posted, then must be filled before cutoff.
+This manifest inventories helper scripts and package text for compatibility checks. See [competition/submission.yaml](../../../competition/submission.yaml) for the submission and [competition/WRITEUP.md](../../../competition/WRITEUP.md) for the five-run headline and evaluation limitations. The X post URL field stays blank until posted, then must be filled before cutoff.
 
 All instruments, data and replays are simulated. No real hardware was used.
 

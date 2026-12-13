@@ -2,10 +2,10 @@
 
 All instruments, data and replays are simulated. No real hardware was used.
 
-**Result:** A LoRA-tuned Gemma 4 scores 0.685 versus 0.016 for stock on matched cases (paired difference 0.669). The score weights six simulated lab suites equally.  
-**Runs:** Two headline team runs; three later public-tree reruns are reported separately.  
+**Result:** Stock 0.017555, tuned 0.682576, paired gain +0.665022 across six equally weighted simulated suites.\
+**Runs:** Five team measurements: two earlier rehearsals and three public-tree reruns.\
 **Reproduce:** `python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3`  
-**Caveat:** Selection reused harness seeds; Manual2Driver cases lack per-case filesystem and network isolation.  
+**Caveat:** All five runs reuse the public cases used for checkpoint selection; Manual2Driver cases lack per-case filesystem and network isolation.\
 **Evidence:** [Project overview](projects/lab_os_halo/README.md), [results](competition/results/RESULTS.yaml), [judge route](competition/JUDGE_ROUTE.md) and [GPU-free preview](projects/lab_os_halo/REPRODUCE.md#preview-the-judge-command-without-a-gpu).
 
 ### Efficiency and simulator checks
@@ -279,24 +279,26 @@ Lab OS is our `ft-gemma` entry: a LoRA post-train of `google/gemma-4-26B-A4B-it`
 
 All instruments, data and replays are simulated. No real hardware was used.
 
-The nominee is `prod-unioni-lr4e6-b23b4596aa-u10`: the u10 save of Union-I completion-only LoRA supervised fine-tuning (50 updates completed, learning rate 4e-6), continued from the previous nominee `prod-a3ba75011e82-u50`, which stays on record as its predecessor. On two complete runs of the literal judge-route command (official image, three harness seeds per run, equal weight across six suites) it averaged **0.685207** against **0.016430** for the paired stock arm, a mean paired difference of 0.668777. Run 1 scored 0.680897 against 0.019755, run 2 scored 0.689517 against 0.013105; both are reported and neither was picked. Three later public-tree reruns gave paired differences of 0.646892, 0.655473 and 0.685190, separate from the two-run headline. These are team-run scores, not judge-reported ones.
+Across five complete team executions of the literal judge-route command (two team rehearsals and three public-tree reruns), tuned scored 0.682576 against 0.017555 stock, mean paired difference +0.665022 across six equally weighted simulated suites. All five runs reuse the same public cases at harness indices 0 to 2 that we used for checkpoint selection. They measure repeatability on those cases, not performance on fresh judge cases. These are not official judge scores.
 
-The predecessor scored 0.682062 on three runs of the same command (mean paired difference 0.663527), so the runs do not separate the two. The nominee was chosen on nine-seed selection runs that share seeds 0 to 2 with the scored runs, from many saves scored on the same seeds. Treat its selection score as optimistic.
+Without ScreenCheck the same five runs scored 0.635758 tuned against 0.021066 stock (+0.614693). An ancestor corpus included ScreenCheck behavior informed by a reserved grader; exact per-save exposure is unknown. See the [evidence appendix](competition/EVIDENCE.md).
+
+The predecessor scored 0.682062 on three runs of the same command (mean paired difference 0.663527), so the runs do not separate the two. The nominee was chosen from many saves on nine public harness seeds, including every case in the headline cohort. The runs are repeatability evidence, not a fresh-case estimate.
 
 Hub artifacts live under the `labos-halo` organization: the LoRA adapter, the merged BF16 model (LoRA scale 1.0) and the Space `labos-halo/lab-os`. The submission pins their revisions.
 
 **Where to look**
 
 - [Submission](competition/SUBMISSION.md): every pin (Hub revisions, adapter archive, judge image) and the `submission.yaml` [manifest](competition/submission.yaml).
-- [Writeup](competition/WRITEUP.md): per-suite scores, methods, failures and receipts.
+- [Writeup](competition/WRITEUP.md): per-suite scores, methods and limits. [Evidence](competition/EVIDENCE.md) gives run figures and receipt hashes.
 - [Judge route](competition/JUDGE_ROUTE.md): the rerun command, runtime and release gates.
 - [Model card](competition/MODEL_CARD.md) and [dataset card](competition/DATASET_CARD.md): training data, audits and limits. [Provenance](competition/PROVENANCE.md) traces the data lineage.
 - [Training data](https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f): the 602 rows at revision `e7150ff672e5524162f986b6e2c86b0b5232818f`.
 
 **What we do not claim**
 
-- Manual2Driver is not solved: 0.313611 on average (run 1 0.272236, run 2 0.354987; the runs differ by 0.083).
+- Manual2Driver had the lowest tuned suite mean, 0.291776 versus 0 for stock; scores ranged from 0.209941 to 0.399956. The judge route runs drivers as host subprocesses without per-case filesystem or network confinement.
 - CSTR is not held out. Earlier checkpoints trained without CSTR; later ones did not, as the dataset card records.
 - Train and eval separation is checked, not proven. The audit of the 602 training rows is structural: it did not replay the 257 replay rows or execute the rendering proof.
-- Earlier development arms accessed an 88-case holdout subset before selection was fixed, and a ScreenCheck escape probe was designed after reading a reserved grader. Those historical results are not blind. Graders were read for Manual2Driver diagnosis only.
+- Prior grader-informed ScreenCheck training and other exposures limit the interpretation. See the [integrity record](competition/DATASET_CARD.md#integrity-record-and-open-limits); no independence or clearance is established.
 - An earlier candidate LoRA revision carried a `sha256-manifest.json` that still named the previous nominee adapter. A repair commit changed only that file; the adapter weights and the merged repository are unaffected ([model card](competition/MODEL_CARD.md)).

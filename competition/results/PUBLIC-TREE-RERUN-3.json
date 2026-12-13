@@ -1,6 +1,6 @@
 {
   "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
-  "scope": "Team-reported third public-tree rerun, not an official judge score or part of the two-run headline. This summary does not include raw case records.",
+  "scope": "Team-reported third public-tree rerun, included in the five-run headline, not an official judge score. This summary does not include raw case records.",
   "commit": "f78609b80865c2ccde523f73cb5da78b696d279b",
   "tree": "7393357323235375d6e1ce7df6fd719013c9bee8",
   "argv": ["python3", "-B", "projects/lab_os_halo/submission/eval_command.py", "--seeds", "3"],

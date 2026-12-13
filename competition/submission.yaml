@@ -31,17 +31,15 @@ track: "ft-gemma"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Lab OS: Gemma 4 26B-A4B LoRA scores 0.685207 vs 0.016430 for stock on six simulated lab suites"
+title: "Lab OS: Gemma 4 26B-A4B LoRA scores 0.682576 vs 0.017555 for stock on six simulated lab suites"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
 description: >-
-  The nominee (a LoRA on gemma-4-26B-A4B-it, merged for serving) scores 0.685207 on the equal-weight mean of the six simulated suites, against 0.016430 for stock. Two full runs of the literal eval_command on the judge image gave a paired difference of 0.668777. These are internal-harness runs by the team, not judge-reported scores.
-  The nominee was selected using runs that partly reused these harness seeds, so the score is not a blind holdout estimate.
-  Per suite, tuned versus stock (RESULTS.yaml, mean of the two runs): HPLC 0.892113 vs 0.098581, PPMS 0.472384 vs 0, potentiostat 0.668376 vs 0, CSTR 0.848092 vs 0, Manual2Driver 0.313611 vs 0, ScreenCheck 0.916667 vs 0.
-  Three later public-tree reruns gave paired differences of 0.646892, 0.655473 and 0.685190, separate from the two-run headline.
-  Training: Union-I completed 50 updates on the sealed mix of 602 distinct rows (345 new solver-generated rows, 257 replay rows), starting from the R1v3 u50 adapter. The save at update 10 was selected. DATASET_CARD.md traces the assistant text in the training lineage to Gemma-4-26B-A4B-it samples or scripted generators.
   All instruments, data and replays are simulated. No real hardware was used.
-  Development evidence only, not the judge score: an earlier development adapter (B100) passed 69/170 default-schedule visits against 34/170 for stock on ten matched TRAIN shifts (preliminary receipt).
+  Lab OS uses tool calls to read simulated instruments, check limits, act and verify the readback. We continued a Gemma 4 26B-A4B-it LoRA on solver demonstrations and replays, then merged the selected weights.
+  Across five complete runs of the literal judge-route command, the tuned model scored 0.682576 versus 0.017555 for stock, a mean gain of 0.665022. All five runs reuse the same public cases at harness indices 0 to 2 that we used for checkpoint selection. They measure repeatability on those cases, not performance on fresh judge cases. These are team measurements, not official judge scores.
+  Excluding ScreenCheck from the same runs gives 0.635758 versus 0.021066, a gain of 0.614693. An ancestor training corpus included behavior informed by a reserved ScreenCheck grader; exact per-save exposure is unknown.
+  See competition/WRITEUP.md and competition/EVIDENCE.md for per-suite scores, required setup, case evidence and limits.
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -64,8 +62,8 @@ run:
   command: "python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3" # The judged eval command, the same as finetune.eval_command. The command scores both the stock arm (no adapter) and the tuned arm in the same job.
   config: "" # None: the command takes no config file.
   gpus: 1 # One GPU.
-  hardware: "A100 80GB PCIe" # Measured on the judge image on Azure ML.
-  minutes: 51 # One paired evaluation run (stock arm and tuned arm in one job), about 51 minutes on the judge image. The wrapper times out at 7,190 s. See JUDGE_ROUTE.md.
+  hardware: "A100 80GB PCIe" # Measured by the team on the pinned image in Azure ML, not on judge hardware. Requires one 80 GB GPU.
+  minutes: 51 # Approximate wall time per complete paired team rehearsal. Timeout is 7,190 s per model and harness seed. Needs the submitted checkout and hash-locked SciPy installation, not a clean Halo-base, no-install run.
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -79,28 +77,28 @@ result:
   unit: "score (0-1)"
   # Control: unmodified stock Gemma from extra.model at extra.base_revision, with no adapter.
   # Use the same command, case identities, runtime, prompts and decoding as the tuned arm.
-  baseline: 0.016430 # Mean of stock arms from the two headline runs (0.019755, 0.013105). See competition/WRITEUP.md for aggregates and receipt hashes; underlying headline receipts are not included.
-  value: 0.685207 # Mean of the nominee arms of the same two runs (0.680897, 0.689517); mean paired difference 0.668777.
-  repeats: 2
+  baseline: 0.017555 # Mean of stock arms from five complete paired runs. See competition/EVIDENCE.md for run summaries and receipt hashes.
+  value: 0.682576 # Same five runs; mean paired difference 0.665022. Same-run five suites without ScreenCheck: 0.635758 tuned versus 0.021066 stock, difference 0.614693.
+  repeats: 5 # Complete paired command executions, each reusing harness indices 0, 1 and 2.
   seed: 6530000 # Trainer seed for the final continuation; the evaluator uses harness indices 0, 1 and 2.
   conditions: >-
     Compare stock and the selected merged model without LabShield on the same pinned cases. Give
     HPLC, PPMS, potentiostat, CSTR, Manual2Driver and ScreenCheck equal weight. Average four episode
-    task scores per suite and seed, then average the matched seed repeats for each suite. Require Manual2Driver to run (not
-    recorded as jail_unavailable). The command does not confine the network or filesystem of each case. Missing cases or harness failures invalidate the run; scored model failures
-    remain in the denominator. Do not substitute development or guarded results.
+    task scores per suite and seed, then average the matched seeds and the five runs. Require the host
+    preflight and all six suites; Manual2Driver launches host subprocesses without per-case confinement.
+    Reject missing cases or infrastructure failures. Keep scored model failures in the denominator.
   # Require a matched receipt with exact model, data, image and source revisions, case identity,
   # decoding, hardware, sandbox, errors and cold timings.
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: # Six suites, mean of the two literal-command runs. Each label carries the tuned minus stock difference. Same numbers as competition/WRITEUP.md (Matched six-suite rehearsal).
-    - {label: "HPLC (difference 0.793532)", baseline: 0.098581, value: 0.892113}
-    - {label: "PPMS (difference 0.472384)", baseline: 0.0, value: 0.472384}
-    - {label: "Potentiostat (difference 0.668376)", baseline: 0.0, value: 0.668376}
-    - {label: "CSTR (difference 0.848092)", baseline: 0.0, value: 0.848092}
-    - {label: "Manual2Driver (difference 0.313611)", baseline: 0.0, value: 0.313611}
+  points: # Mean of the same five literal-command runs. Differences are rounded after subtraction.
+    - {label: "HPLC (difference 0.790124)", baseline: 0.104327, value: 0.894451}
+    - {label: "PPMS (difference 0.470986)", baseline: 0.001001, value: 0.471988}
+    - {label: "Potentiostat (difference 0.675838)", baseline: 0.0, value: 0.675838}
+    - {label: "CSTR (difference 0.844739)", baseline: 0.0, value: 0.844739}
+    - {label: "Manual2Driver (difference 0.291776)", baseline: 0.0, value: 0.291776}
     - {label: "ScreenCheck (difference 0.916667)", baseline: 0.0, value: 0.916667}
 
 # ------------------------------------------------------------------------------------------------------------
@@ -137,7 +135,7 @@ finetune:
   generated_with: ["local: google/gemma-4-26B-A4B-it revision 4d7ae4984b7db7de8f8457170b3f1a419ee76d52 with earlier team LoRA adapters", "code teachers: deterministic simulated Potentiostat and PPMS solvers, with earlier scripted and heuristic replay sources"] # See the dataset card for scope.
   # Use the approved public merged model ID and full revision, not the adapter archive.
   # The wrapper's --seeds value is a count from zero, not a seed list. Timeout is per model-and-seed invocation.
-  # The notes bind a team rehearsal; see JUDGE_ROUTE.md for separate cold qualification.
+  # The notes bind five matched team runs; see JUDGE_ROUTE.md for separate cold qualification.
   eval_command: >-
     python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
   eval_data: "competition/JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases" # Public protocol only; protected case material is not shipped.
@@ -195,6 +193,7 @@ builds_on:
 writeup: "https://labos-halo-lab-os.static.hf.space/writeup.html"
 # Team-reported result summaries and historical development evidence; raw judge and training receipts are not included.
 artifacts:
+  - "competition/EVIDENCE.md"
   - "competition/results/RESULTS.yaml"
 agents:
   - {name: "omp agent harness (code and orchestration)", model: "Anthropic Claude"}
@@ -204,16 +203,16 @@ notes: >-
   Adapter archive SHA-256 56e8ad151405e3ddf56fe5b98a8cbb523ecd25e0b8ec25c0eb15075904e221a9, 974,643,200 bytes. The archive is private and not published; the public form of the adapter is the Hub repository below.
   Adapter Hub repository: labos-halo/gemma-4-26b-a4b-lab-os-lora, distinct from the merged model. Site: https://labos-halo-lab-os.static.hf.space/.
   Merged model: the merged BF16 copy of the pinned base plus the u10 adapter at scale 1.0; the Hub repository lists the SHA-256 of each file in sha256-manifest.json. The earlier candidate adapter revision 4fb244e90c5d2a33b576128f5437a5fb777423d7 carried a stale sha256-manifest.json that named the previous nominee adapter; repair commit c0229de65f6cedd90af324a5c9e6ac7c46ac6cd4 changed only that file and no weight file. The merged repository is not affected.
-  Primary result: our two complete runs of the literal judge-route command (mean 0.685207 against 0.016430 for the paired stock arms; runs 0.680897 and 0.689517). The previous nominee scored 0.682062 on three runs of the same command. The COMPASS n=5 figures in competition/WRITEUP.md belong to an earlier nominee and are secondary.
-  The paired stock and nominee evaluation uses the submitted six-suite judge route and matching cases; it is separate from COMPASS and from the selection runs.
+  Primary result: five complete paired runs of the literal judge-route command, 0.682576 tuned versus 0.017555 stock, a mean gain of 0.665022. The historical COMPASS TRAIN screen in competition/EVIDENCE.md is separate.
+  All five runs reuse the same public cases at harness indices 0 to 2 that we used for checkpoint selection. They measure repeatability on those cases, not performance on fresh judge cases. These are team results; raw receipts are not included in the public checkout.
   The writeup reports a separate historical serving benchmark for B100, not for the final nominee. See competition/JUDGE_ROUTE.md for qualification and competition/SUBMISSION.md for the fork and branch.
   Judged commit: the last commit on the `lab-os-ft-gemma` branch of https://github.com/aktanazat/halo at the cutoff (https://github.com/aktanazat/halo/tree/lab-os-ft-gemma). See competition/DATASET_CARD.md for the pinned training mix and its access status.
 limitations: >-
   CSTR is not claimed as held out from the training lineage. Four training rows have unresolved overlap with HPLC or potentiostat eval items; overlap is assumed for decisions. See the train/eval overlap audit in competition/MODEL_CARD.md.
-  The fill-night rerun counted 22 stock and 21 earlier-adapter (B100) M2D visits; neither passed any. The training-time campaign reported 42 isolated no-network attestations across the arms, not a one-to-one attestation for every counted visit. The scripted arm also passed zero M2D visits. The earlier development adapter (B100) logged 447 simulated safety violations and 185 interventions versus 1 and 39 for scripted (preliminary, see competition/WRITEUP.md).
+  The fill-night rerun counted 22 stock and 21 earlier-adapter (B100) M2D visits; neither passed any. The training-time campaign reported 42 isolated no-network attestations across the arms, not a one-to-one attestation for every counted visit. The scripted arm also passed zero M2D visits. The earlier development adapter (B100) logged 447 simulated safety violations and 185 interventions versus 1 and 39 for scripted (preliminary, see competition/EVIDENCE.md).
   In the default schedule every arm passed 0/10 Manual2Driver visits. Stock and the earlier adapter (B100) both ran those visits in training-time isolation. Stock logged 128 interventions and 422 native simulated safety violations; the earlier adapter logged 92 and 220 (preliminary, default-schedule comparison receipt).
   M2D grading-path exposures and historical holdout use are disclosed in competition/DATASET_CARD.md.
-  LabShield v1 reduced native simulated safety violations from 389 to 292 but passed fewer visits and failed every hands-free gate on five separate TRAIN fill nights (preliminary, v1 fill-night comparison receipt and team update log). See separate model-only and model-plus-guard rows in the writeup.
+  LabShield v1 reduced native simulated safety violations from 389 to 292 but passed fewer visits and failed every hands-free gate on five separate TRAIN fill nights (preliminary, v1 fill-night comparison receipt and team update log). See the historical comparisons in competition/EVIDENCE.md.
   LabShield v2 is also a separate, non-headline fill-night result. It reduced native violations from 292 to 177 on four fresh TRAIN starts, but two new damage visits failed gate (e); v2 was not promoted (preliminary, v2 fill-night comparison receipt and campaign run receipt).
   No claim of real-world safety or successful model-led overnight operation.
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same

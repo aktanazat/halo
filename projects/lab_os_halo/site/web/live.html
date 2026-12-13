@@ -70,34 +70,34 @@
 <li><a href="#training">Training</a></li><li><a href="#m2d">Manual2Driver</a></li><li><a href="#replay">Replay</a></li><li><a href="#release">Release</a></li>
 </ul></nav>
 <section class="band"><dl class="stats lv-stats" id="live-stats" aria-label="Headline numbers">
-<div class="stat lead"><dt>Nominee mean, team-run</dt><dd><span class="n lv-load">&nbsp;</span><span class="sub">&nbsp;</span></dd></div>
-<div class="stat"><dt>Stock mean, same runs</dt><dd><span class="n lv-load">&nbsp;</span><span class="sub">&nbsp;</span></dd></div>
-<div class="stat"><dt>Difference, nominee minus stock</dt><dd><span class="n lv-load">&nbsp;</span><span class="sub">&nbsp;</span></dd></div>
-<div class="stat"><dt>Manual2Driver judge-route mean</dt><dd><span class="n lv-load">&nbsp;</span><span class="sub">&nbsp;</span></dd></div>
+<div class="stat lead"><dt>Nominee mean, team-run</dt><dd><span class="n">0.682576</span><span class="sub">Five matched runs; simulated</span></dd></div>
+<div class="stat"><dt>Stock mean, same runs</dt><dd><span class="n">0.017555</span><span class="sub">Five matched runs; simulated</span></dd></div>
+<div class="stat"><dt>Difference, nominee minus stock</dt><dd><span class="n">+0.665022</span><span class="sub">Five matched runs; simulated</span></dd></div>
+<div class="stat"><dt>Manual2Driver judge-route mean</dt><dd><span class="n">0.291776</span><span class="sub">Five matched runs; simulated</span></dd></div>
 </dl></section>
 <section class="res lv-sec" id="scoreboard">
     <div class="res-copy">
       <p class="res-index" data-r>01 / 07</p>
       <h2 data-r>Scoreboard</h2>
-      <p class="res-num" data-r id="n-score">&nbsp;<small>Nominee minus stock</small></p>
-      <p class="res-line" data-r>Stock Gemma and the nominee, suite by suite, over every matched team run.</p>
+      <p class="res-num" data-r id="n-score">+0.665022<small>Nominee minus stock, five matched runs</small></p>
+      <p class="res-line" data-r>Frozen headline above; live-feed records below are a separate archive and may contain fewer runs.</p>
     </div>
     <div class="res-stage">
       <div class="res-prose">
-        <p data-r id="p-score">Loading the scoreboard.</p>
+        <p data-r id="p-score">Across five complete team executions of the literal judge-route command (two team rehearsals and three public-tree reruns), tuned scored 0.682576 against 0.017555 stock, mean paired difference +0.665022 across six equally weighted simulated suites. All five runs reuse the same public cases at harness indices 0 to 2 that we used for checkpoint selection. They measure repeatability on those cases, not performance on fresh judge cases. These are not official judge scores. Without ScreenCheck the same five runs scored 0.635758 tuned against 0.021066 stock (+0.614693). An ancestor corpus included ScreenCheck behavior informed by a reserved grader; exact per-save exposure is unknown. <a href="./results.html">All five runs and six suites</a>.</p>
       </div>
       <figure class="res-desk" data-r>
-        <figcaption class="res-bar"><span>Per-suite scores</span><span>mean and spread over runs and seeds</span></figcaption>
+        <figcaption class="res-bar"><span>Per-suite scores in live feed</span><span>mean and spread over runs and seeds</span></figcaption>
         <div class="res-body" id="live-score"><div class="lv-skel" style="--h:300px"></div></div>
-        <div class="res-foot">Team-run on the judge image or the submitted harness, not official judge scores.</div>
+        <div class="res-foot">Feed records are not official judge scores and are not the frozen five-run cohort above.</div>
       </figure>
       <figure class="res-desk" data-r>
         <figcaption class="res-bar"><span>Score by suite</span><span>zero to one</span></figcaption>
         <div class="res-body" id="live-bars"><div class="lv-skel" style="--h:260px"></div></div>
-        <div class="res-foot">Bars are the mean over runs. The range is the lowest and highest run.</div>
+        <div class="res-foot">Bars are the mean over the runs in the feed. The range is the lowest and highest run.</div>
       </figure>
       <figure class="res-desk" data-r>
-        <figcaption class="res-bar"><span>Every run</span><span>overall mean, stock against nominee</span></figcaption>
+        <figcaption class="res-bar"><span>Runs in live feed</span><span>overall mean, stock against nominee</span></figcaption>
         <div class="res-body" id="live-runs"><div class="lv-skel" style="--h:220px"></div></div>
         <div class="res-foot">The judge-route command schedules 72 cases per arm: four cases in each of six suites, across harness seeds 0, 1 and 2.</div>
       </figure>
@@ -178,7 +178,7 @@
     <div class="res-copy">
       <p class="res-index" data-r>05 / 07</p>
       <h2 data-r>Manual2Driver log</h2>
-      <p class="res-num" data-r id="n-m2d">0.313611<small>Nominee judge-route mean, two team runs</small></p>
+      <p class="res-num" data-r id="n-m2d">0.291776<small>Nominee judge-route mean, five complete runs</small></p>
       <p class="res-line" data-r>Historical probes and the current team-run judge-route result.</p>
     </div>
     <div class="res-stage">

@@ -14,8 +14,8 @@ tags:
 
 All instruments, data and replays are simulated. No real hardware was used.
 
-**Result:** Paired difference 0.669; tuned 0.685 versus stock 0.016 across six simulated suites.  
-**Runs:** Two headline team runs; three later public-tree reruns are reported separately.  
+**Result:** Paired gain +0.665022; tuned 0.682576 versus stock 0.017555 across six simulated suites.\
+**Runs:** Five matched team measurements, all reusing the public cases used for checkpoint selection.\
 **Reproduce:** `python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3`  
 **Caveat:** Selection reused harness seeds; Manual2Driver cases lack per-case filesystem and network isolation.  
 **Evidence:** [Results](results/RESULTS.yaml) and [judge route](JUDGE_ROUTE.md).
@@ -78,7 +78,7 @@ The nominee is the u10 save of Union-I completion-only LoRA supervised fine-tuni
 | Runtime kit | `640bbcb7e04e461b47ef94dd3abfacd79472d0fa7de4d9e937c04b31518f7c5b` |
 | SDK | `599994818438d6a84590a616b9e50661ef9de52b54273972ac63b4ed8f094fb4` |
 | Base manifest | `e3899ded637f9207fe1c4625777ecd2efac2d179cbca2c94859a2eb4c30bce20` |
-| Selection pins | `8d91b8bd78718ccb5a1e9a5554d0fc243f152065c14c1bc56150115374bc76a4` |
+| Solver source pins for selecting the 345 new simulator rows | `8d91b8bd78718ccb5a1e9a5554d0fc243f152065c14c1bc56150115374bc76a4` |
 
 Byte sizes and storage versions for these artifacts are in the [custody record](CUSTODY.md#nominee-union-i-u10).
 
@@ -278,21 +278,25 @@ The [provenance note](PROVENANCE.md) traces the historical B100 source classes a
 
 The separately generated R3 M2D families were magnet power supply, HPLC pump, source measurement unit and balance; `temp_controller` was held out. Historical M2D generation and replay used isolated, black-box training-time TRAIN interfaces. These development runs are not ancestors of the nominee, and a seed admission list is not proof of optimizer exposure. Track B expert iteration is a separate pack of 204 distinct `(suite, seed)` TRAIN rows from `[6540000,6549900)`, sampled from the merged B100 teacher and not part of the frozen R4 optimizer input (preliminary, team update log, RL update at 17:30Z, and R4 qualification receipt).
 
-**Evaluation panels that use TRAIN seeds.** These are evaluation evidence, not training inputs and not held-out performance. The [judge route](JUDGE_ROUTE.md) is separate from those TRAIN panels. Literal-route nominee selection reused judge harness seeds 0 to 2.
+**Evaluation panels that use TRAIN seeds.** These are evaluation evidence, not training inputs and not held-out performance. The [judge route](JUDGE_ROUTE.md) is separate from those TRAIN panels. All five runs reuse the same public cases at harness indices 0 to 2 that we used for checkpoint selection. They measure repeatability on those cases, not performance on fresh judge cases.
 
-- Overnight demo, [fill-night](WRITEUP.md#fill-night-schedule-matched-overnight-results) (five TRAIN campaign seeds, 22 stock and 21 earlier-adapter (B100) M2D visits; the training-time campaign reported 42 no-network isolation attestations across the model arms, without binding every counted visit to one) and [default schedule](WRITEUP.md#default-schedule-matched-overnight-results) (ten TRAIN campaign seeds from `6557000`, stock and B100 both running M2D in training-time isolation). Both use TRAIN CSTR cases (preliminary, comparison receipts and team update log).
-- LabShield [v1](WRITEUP.md#labshield-v1-separate-fill-night-comparison) and [v2](WRITEUP.md#labshield-v2-separate-fill-night-comparison) each ran on a separate TRAIN campaign cohort. Guarded rows are not model-only evaluations.
-- [Single-station panel](WRITEUP.md#paired-train-seed-panel): 50 shared TRAIN episode seeds from `6559000`. The Core-5 development panel uses separate TRAIN seeds, distinct from the 36-case COMPASS selection panel; the [open-model Core-5 evaluation](WRITEUP.md#gemma-vs-larger-open-models-same-lab-os-tool-protocol) used TRAIN `[6559000,6559180)` and overlaps the earlier 50-case diagnostic's seed range, so it is not an independent replication.
-- [Serving benchmark](WRITEUP.md#how-it-runs): a separate 100-episode Core-5 TRAIN panel, seeds `6555000` through `6555099`, with a 10-episode subset for the single-stream rows (final serving benchmark, serving benchmark report).
+- Overnight demo, [fill-night](EVIDENCE.md#fill-night-schedule-matched-overnight-results) (five TRAIN campaign seeds, 22 stock and 21 earlier-adapter (B100) M2D visits; the training-time campaign reported 42 no-network isolation attestations across the model arms, without binding every counted visit to one) and [default schedule](EVIDENCE.md#default-schedule-matched-overnight-results) (ten TRAIN campaign seeds from `6557000`, stock and B100 both running M2D in training-time isolation). Both use TRAIN CSTR cases (preliminary, comparison receipts and team update log).
+- LabShield [v1](EVIDENCE.md#labshield-v1-separate-fill-night-comparison) and [v2](EVIDENCE.md#labshield-v2-separate-fill-night-comparison) each ran on a separate TRAIN campaign cohort. Guarded rows are not model-only evaluations.
+- [Single-station panel](EVIDENCE.md#paired-train-seed-panel): 50 shared TRAIN episode seeds from `6559000`. The Core-5 development panel uses separate TRAIN seeds, distinct from the 36-case COMPASS selection panel; the [open-model Core-5 evaluation](EVIDENCE.md#gemma-vs-larger-open-models-same-lab-os-tool-protocol) used TRAIN `[6559000,6559180)` and overlaps the earlier 50-case diagnostic's seed range, so it is not an independent replication.
+- [Serving benchmark](EVIDENCE.md#how-it-runs): a separate 100-episode Core-5 TRAIN panel, seeds `6555000` through `6555099`, with a 10-episode subset for the single-stream rows (final serving benchmark, serving benchmark report).
 
 ### Integrity record and open limits
 
-- A sampling worker exposed M2D grading-path code; its work was quarantined and replaced without integration. A separate RL dependency probe surfaced grading-path imports and strings but no seeds or episodes, and that worker was removed from M2D work (evaluation integrity record). The R3 worker also reported a search that returned protected path snippets after teacher implementation; the receipt records no source file opened and no dependency on those snippets (teacher implementation receipt).
+- We quarantined a sampler after a worker read Manual2Driver grading code, and the documented training chain did not use that sampler or its outputs.
+- A separate dependency check exposed Manual2Driver imports and text but no evaluation cases, and its records show no Manual2Driver training inputs produced from the check.
+- A search during Manual2Driver development surfaced evaluation references, and we treated the resulting 480 examples as exposed and excluded them from the documented training chain. The worker also read part of a diagnostic; whether it influenced the excluded pool is unknown. In separate teacher work, a search returned protected path snippets after implementation; the record reports no source file opened and no use of those snippets.
 - Sealed and FreshSim evaluation are tracked separately; protected case identities and transcripts are not release data.
 - Row-level seed lineage is incomplete: B100 and W-PP are audited as whole-mix supersets and seedless rows stay unresolved ([lineage audit 2](#lineage-audit-2-shared-trunk)). An earlier row-level audit of a 1,101-row union (the `full507` bundle, 720 of the 950 parent-mix rows, rftr6 u50 and the 151-row ppmspot tail) could tuple-check 278 rows and left 4 unresolved ([model card](MODEL_CARD.md#traineval-overlap-audit)). Shared templates led to some exact opening-text matches, and seed separation is not evidence of whole-trajectory independence (dataset audit record).
-- Earlier experimental arms accessed an 88-case holdout subset before selection was fixed. Historical ScreenCheck filtering used holdout inputs, and a ScreenCheck escape probe was designed after seeing a reserved grader. Those historical results are not blind. Byte custody and the overlap audit do not resolve the fair-play disposition.
+- We scored early experiments on 88 cases from our own reserved set before fixing the selection rule, and while none of those tuned checkpoints is an ancestor of the submitted model, we cannot rule out an indirect effect on an earlier training decision.
+- An earlier model in the training chain used a dataset containing ScreenCheck examples designed after reviewing a reserved-case grader, but the records do not show which of those examples reached the checkpoint we inherited. An independent historical filter used holdout inputs; whether its outputs entered the selected chain is unknown. No final replay row is bound to a changed example.
+- We chose the checkpoint using public evaluation seeds that include the three used in the reported reruns, so those reruns measure repeatability on reused cases rather than performance on unseen cases.
 
-**Selected-lineage clearance remains pending.** The historical incidents, replacements and exclusions need a release disposition bound to the ordered F3 optimizer-input digests and the selection-panel digest, without releasing protected case identities. Neither private archive hashes nor the row audits alone establish blind selection or independence.
+These are scoped lineage findings, not organizer clearance. Shared templates and unresolved seedless rows prevent a finding of independence. Protected case identities and transcripts are not release data.
 
 ## Reproduction and rights
 
