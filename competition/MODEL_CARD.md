@@ -88,6 +88,10 @@ Five complete paired runs of the literal judge-route command scored 0.682576 tun
 
 Checkpoint selection used public harness indices 0 to 8, including indices 0 to 2 used by the submitted rerun command. The selection score is likely optimistic and does not establish that this save outperforms its predecessor on unseen cases ([selection evidence](EVIDENCE.md#selection-training-and-integrity)). The COMPASS panel is a secondary team-built screen of the earlier nominee, not a matched or judge result and not a figure for this nominee ([COMPASS](EVIDENCE.md#compass-selection-team-built-supplementary-panel)).
 
+### General capability check
+
+In a team-run [general capability check](EVIDENCE.md#general-capability-check) on 2,641 paired items, no metric fell more than 0.4 percentage points below stock; zero was within the measured 95% confidence intervals on these subsets. This is not an official judge result. The check covers IFEval, MMLU (not MMLU-Pro), GSM8K and strict native-call correctness on pinned BFCL subsets (not the official aggregate).
+
 ### Historical B100 development evidence
 
 The separate [paired TRAIN-seed panel](EVIDENCE.md#paired-train-seed-panel) evaluated the verified full B100 BF16 merge on Azure ML A100. B100 passed **30/50** single-station visits against stock's **0/50**, with mean scores of **0.528** and **0.002**, respectively (preliminary, Azure ML run receipts `sm-bench-20261206t095654z-f5b436ff6f25` / `sm-bench-20261206t095654z-309d64462d99`). These are neither held-out nor overnight outcomes.

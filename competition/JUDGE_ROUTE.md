@@ -59,6 +59,23 @@ In the 12 literal Manual2Driver episodes of one nominee run, no failure was an i
 - Do not pass a raw TRAIN key as the harness seed, and do not run the Core-5 route as a six-suite proof. Keep protected cases and transcripts private, and diagnostic scores out of Section 3.
 - **Training and evaluation are separate.** `run.command` and `finetune.eval_command` are the same evaluation command above. `finetune.command` records the original training guest command, not a command for this checkout. Section 2 asks for the same command on clean Halo base and submitted checkouts with immutable anonymous inputs and no installation; the evaluator needs the submitted checkout. See the [final training stage](#final-training-stage) and the [dataset card](DATASET_CARD.md#pinned-dataset-and-access).
 
+## Judge step: general capability check
+
+For the organizer’s general check, use matched items and decoding for the pinned stock and merged models. The team ran the following check on 2,641 items per arm on one A100 with vLLM 0.32.0. It is neither an official judge result nor part of the Section 3 lab score. See the [evidence appendix](EVIDENCE.md#general-capability-check) and [machine-readable receipt](results/retention.json).
+
+| Metric | Paired items | Stock | Tuned | Tuned minus stock (pp) | Paired bootstrap 95% CI (pp) |
+|---|---:|---:|---:|---:|---:|
+| MMLU exact | 1,000 | 81.600% | 83.100% | +1.500 | [0.000, +2.900] |
+| IFEval strict prompt | 541 | 89.094% | 89.279% | +0.185 | [−1.479, +1.848] |
+| IFEval loose prompt | 541 | 90.943% | 90.573% | −0.370 | [−2.218, +1.294] |
+| GSM8K exact | 500 | 96.200% | 95.800% | −0.400 | [−1.400, +0.600] |
+| BFCL simple | 400 | 91.750% | 93.250% | +1.500 | [0.000, +3.250] |
+| BFCL multiple | 200 | 87.000% | 89.500% | +2.500 | [−0.500, +5.500] |
+
+MMLU is not MMLU-Pro. BFCL measures strict native-call correctness on the pinned simple and multiple subsets, not the official BFCL aggregate. IFEval strict and loose score the same 541 prompts.
+
+Tuned was at most 0.400 percentage points below stock on any metric. Zero is within the measured confidence intervals on these subsets, at the lower bound for MMLU and BFCL simple and inside the other four intervals.
+
 ## The judge image
 
 On 2026-12-11 we queried the public registry read-only, without Docker, an account or a pull. The manifest for the digest above returned HTTP 200 as `application/vnd.docker.distribution.manifest.v2+json`, its SHA-256 equals the digest, and the tag `vllm-0.32.0-1.3.0` resolves to the same bytes. It lists 60 layers (9,476,505,167 compressed bytes) and the config blob `sha256:1e15df4b1d0296e0e7076f5edd7a77a1e95c98a348ffedd92e4d43da25feebab` (linux/amd64, created 2026-11-30, label `vLLM 0.32.0 (cu13) with NCCL weight transfer + routed-experts capture + tool calling`), whose SHA-256 also matches. This team-reported registry check shows the pinned digest exists and can be read anonymously. It does not verify the headline scores; the evidence appendix gives aggregates and receipt hashes, not the underlying receipts.

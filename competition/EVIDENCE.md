@@ -22,6 +22,23 @@ All five runs used the same case identities in both arms: four cases per suite a
 
 The two earlier rehearsals took 3,073 s and 3,033 s for the full paired commands; judge-hardware timing was not measured. The [third public-tree summary](results/PUBLIC-TREE-RERUN-3.json) records 144 outcomes, including six stock model failures scored zero, from code at `f78609b8`. It is a team run at that commit, not a new run on the final submission. None of the five runs was scored by judges.
 
+## General capability check
+
+On one A100 with vLLM 0.32.0, the team compared pinned stock Gemma with the pinned merged nominee on 2,641 matched items per arm: instruction following (IFEval), knowledge (MMLU), math (GSM8K) and tool use (BFCL). This is not an official judge result. The [retention receipt](results/retention.json) records the exact model revisions, benchmark pins, runtime and 10,000-draw paired item bootstrap.
+
+| Metric | Paired items | Stock | Tuned | Tuned minus stock (pp) | Paired bootstrap 95% CI (pp) |
+|---|---:|---:|---:|---:|---:|
+| MMLU exact | 1,000 | 81.600% | 83.100% | +1.500 | [0.000, +2.900] |
+| IFEval strict prompt | 541 | 89.094% | 89.279% | +0.185 | [−1.479, +1.848] |
+| IFEval loose prompt | 541 | 90.943% | 90.573% | −0.370 | [−2.218, +1.294] |
+| GSM8K exact | 500 | 96.200% | 95.800% | −0.400 | [−1.400, +0.600] |
+| BFCL simple | 400 | 91.750% | 93.250% | +1.500 | [0.000, +3.250] |
+| BFCL multiple | 200 | 87.000% | 89.500% | +2.500 | [−0.500, +5.500] |
+
+MMLU is not MMLU-Pro. BFCL measures strict native-call correctness on the pinned simple and multiple subsets, not the official BFCL aggregate. IFEval strict and loose score the same 541 prompts.
+
+Tuned was at most 0.400 percentage points below stock on any metric. Zero is within the measured confidence intervals on these subsets, at the lower bound for MMLU and BFCL simple and inside the other four intervals.
+
 ## Selection, training and integrity
 
 On the selection panel using harness indices `0` through `8`, the submitted save's paired gain was 0.6434 versus 0.6388 for the previous nominee. The difference between candidates changed sign across the three blocks: +0.026, −0.026 and +0.014. This does not establish a ranking. Selection used every public case in the reported reruns and screened multiple saves, so repetition on the headline cases cannot remove selection bias.

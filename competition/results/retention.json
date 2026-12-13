@@ -1,0 +1,139 @@
+{
+  "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+  "result_scope": "Team-run general capability check; not an official judge result or part of the lab score.",
+  "source_report_sha256": "1984e8ac96707938cf418cfb5b98a480f10633b02ddf95964cca15923f48aa58",
+  "items_per_arm": 2641,
+  "models": {
+    "stock": {
+      "repo": "google/gemma-4-26B-A4B-it",
+      "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+      "chat_template_sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+    },
+    "tuned": {
+      "repo": "labos-halo/gemma-4-26b-a4b-lab-os-merged",
+      "revision": "c49843852322be6d949a8776e828b69ac75f7274",
+      "chat_template_sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+    }
+  },
+  "runtime": {
+    "accelerator": "one A100",
+    "versions": {
+      "vllm": "0.32.0",
+      "torch": "2.13.0+cu130",
+      "huggingface-hub": "2.2.0",
+      "transformers": "5.19.0",
+      "numpy": "2.2.6",
+      "pyarrow": "26.0.0"
+    }
+  },
+  "protocol": {
+    "decoding": "zero-shot greedy with the judge chat template",
+    "seed": 20261213,
+    "max_new_tokens": {
+      "ifeval": 1280,
+      "gsm8k": 768,
+      "mmlu": 32,
+      "bfcl_simple": 256,
+      "bfcl_multiple": 256
+    },
+    "workers": 32
+  },
+  "pins": {
+    "source_commit": "dbaef52e18dd3432340eb86512574b9d996f5f9c",
+    "ifeval_scorer_commit": "ad3f4d0cad1cfcdb815f1e795f7947e49ed9f2e9",
+    "bfcl_data_revision": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8"
+  },
+  "score_units": "Fractions; multiply differences and their confidence bounds by 100 for percentage points.",
+  "bootstrap": {
+    "confidence": 0.95,
+    "draws": 10000,
+    "seed": 20261213,
+    "method": "paired item percentile bootstrap"
+  },
+  "scope": {
+    "mmlu": "MMLU exact accuracy, not MMLU-Pro.",
+    "ifeval": "Strict and loose accuracy on the same prompts; count those items once.",
+    "bfcl": "Strict native-call correctness via JSON value and argument equality on pinned simple and multiple subsets, not the official aggregate."
+  },
+  "benchmarks": {
+    "mmlu": {
+      "paired_items": 1000,
+      "metrics": {
+        "exact": {
+          "stock": 0.816,
+          "tuned": 0.831,
+          "tuned_minus_stock": 0.015,
+          "paired_bootstrap_95_ci": [
+            0,
+            0.029
+          ]
+        }
+      }
+    },
+    "ifeval": {
+      "paired_items": 541,
+      "metrics": {
+        "prompt_level_strict_acc": {
+          "stock": 0.8909426987060998,
+          "tuned": 0.8927911275415896,
+          "tuned_minus_stock": 0.0018484288354898336,
+          "paired_bootstrap_95_ci": [
+            -0.014787430683918669,
+            0.018484288354898338
+          ]
+        },
+        "prompt_level_loose_acc": {
+          "stock": 0.9094269870609981,
+          "tuned": 0.9057301293900185,
+          "tuned_minus_stock": -0.0036968576709796672,
+          "paired_bootstrap_95_ci": [
+            -0.022181146025878003,
+            0.012939001848428836
+          ]
+        }
+      }
+    },
+    "gsm8k": {
+      "paired_items": 500,
+      "metrics": {
+        "exact": {
+          "stock": 0.962,
+          "tuned": 0.958,
+          "tuned_minus_stock": -0.004,
+          "paired_bootstrap_95_ci": [
+            -0.014,
+            0.006
+          ]
+        }
+      }
+    },
+    "bfcl_simple": {
+      "paired_items": 400,
+      "metrics": {
+        "strict_native_call": {
+          "stock": 0.9175,
+          "tuned": 0.9325,
+          "tuned_minus_stock": 0.015,
+          "paired_bootstrap_95_ci": [
+            0,
+            0.0325
+          ]
+        }
+      }
+    },
+    "bfcl_multiple": {
+      "paired_items": 200,
+      "metrics": {
+        "strict_native_call": {
+          "stock": 0.87,
+          "tuned": 0.895,
+          "tuned_minus_stock": 0.025,
+          "paired_bootstrap_95_ci": [
+            -0.005,
+            0.055
+          ]
+        }
+      }
+    }
+  }
+}

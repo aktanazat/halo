@@ -454,7 +454,7 @@ panel:
     core5_article: 'No final-pick Core-5 result is reported. The Core-5 tables above are the preliminary comparison of the earlier development adapter (B100); the final nominee is reported in the matched six-suite rehearsal.'
     sealed: 'Not reported. No cleared aggregate score for the sealed panel is part of this submission, and no protected cases or transcripts are shown.'
     freshsim: 'Not reported. No cleared aggregate score for the FreshSim panel is part of this submission.'
-    rl: 'No separate Track B RL model-score result is reported. The Union-I nominee was trained with completion-only LoRA supervised fine-tuning and scored in the six-suite rehearsal. The preregistered BFCL V4 retention check did not run; no retention claim is made.'
+    rl: 'No separate Track B RL model-score result is reported. The Union-I nominee was trained with completion-only LoRA supervised fine-tuning and scored in the six-suite rehearsal. The preregistered BFCL V4 check did not run; the separate team-run general capability check used pinned BFCL subsets, not the official aggregate.'
     card_clearance: 'No scores are reported for the sealed, FreshSim or separate Track B RL development panels.'
 shield:
   source: v1 fill-night comparison receipt
