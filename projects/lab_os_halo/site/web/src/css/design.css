@@ -147,6 +147,13 @@
 .demo-section .res-stage{margin-top:28px}
 
 /* Team credit cards, with no third-party visuals. */
+.founder-story{width:var(--wrap);margin:clamp(24px,6vw,90px) auto;padding:clamp(24px,5vw,76px);display:grid;gap:clamp(18px,4vw,58px);border:1px solid var(--line-2);border-radius:var(--r-panel);background:var(--pane);box-shadow:var(--glint)}
+#scroll-story .founder-story h2{margin:.16em 0;font-size:clamp(2rem,5vw,4.6rem);line-height:1;letter-spacing:-.045em}
+#scroll-story .founder-story p+p{margin-block-start:1em}
+.founder-story .founder-line{margin:0;color:var(--ink-2);max-width:32ch}
+.team-story{margin-bottom:clamp(28px,5vw,66px)}
+@media (min-width:780px){.founder-story{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);align-items:start}}
+
 .team-makers{width:var(--wrap);margin-inline:auto;min-width:0;padding-block:calc(var(--nav-h) + clamp(34px,6vw,86px)) clamp(46px,8vw,110px)}
 .team-makers h1{margin:10px 0 .46em;font-size:clamp(52px,8vw,115px);line-height:1;letter-spacing:-.063em}
 .team-maker-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:12px;margin:0;padding:0}

@@ -6,13 +6,13 @@ All instruments, data and replays are simulated. No real hardware was used.
 
 At step 25, the simulator accepts **11.615 K**. At step 26, the sample reads **7.0 K**. [See the readback.](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback) The earlier checkpoint sees `settled: false`, waits 116 simulated seconds, checks again, then measures and passes. Stock runs out of calls. This TRAIN replay is neither the submitted model nor a shift handover.
 
-The reply tells you whether to measure, wait or stop. We post-trained open [Gemma 4 26B-A4B-it](https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52) (26B total, about 4B active per token) for White Circle Halo's `ft-gemma` track. The aim is to run it beside the instruments and leave the next scientist a log. We did not test an unattended shift or measure memory or latency on a small node.
+We post-trained open [Gemma 4 26B-A4B-it](https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52) (26B total, about 4B active per token) for Halo's `ft-gemma` track. We haven't tested deployment on a small node or measured memory or latency there.
 
 **{{rehearsal.stock_mean}} stock → {{rehearsal.nominee_mean}} tuned (+{{rehearsal.delta}}).** Simulated task scores from 0 to 1, not pass rates. Five paired team runs reused the same 72 public selection cases per arm (indices 0 to 2) across six equally weighted suites. We don't have a score on independently chosen cases. [Suite scores](#matched-six-suite-results) · [ScreenCheck exposure](EVIDENCE.md#selection-training-and-integrity) · [Check the evidence](#how-to-reproduce)
 
 ## What was on the bench
 
-Six separate jobs, not one shift. Four paired replays use an earlier checkpoint on TRAIN cases; reactor and driver replays show stock only. None runs the submitted model.
+Six jobs, not one shift. Four paired replays show an earlier checkpoint on TRAIN cases; reactor and driver replays show stock only. None uses the submitted model.
 
 - [PPMS](https://labos-halo-lab-os.static.hf.space/demos.html#demo-ppms): the temperature is set, but the sample is still cold.
 - [Potentiostat](https://labos-halo-lab-os.static.hf.space/demos.html#demo-potentiostat): both arms recalibrate. A rejected frequency argument holds up stock's impedance test.
@@ -23,13 +23,13 @@ Six separate jobs, not one shift. Four paired replays use an earlier checkpoint 
 
 ## How we trained it
 
-We taught the model what to do after an instrument replied by training on demonstrated responses, without rewards. We continued a pinned Gemma LoRA on 345 new demos (207 potentiostat, 138 PPMS) and 257 replays. We submitted update 10, after 140 draws from 135 distinct rows.
+We continued a pinned Gemma LoRA on demonstrated responses, without rewards: 345 new demos (207 potentiostat, 138 PPMS) and 257 replays. We submitted update 10 after 140 draws from 135 distinct rows.
 
 The [602-row dataset](DATASET_CARD.md#pinned-dataset-and-access), [solver and selector](../projects/lab_os_halo/train/halo/union_i/datagen/README.md) and [700-placement plan](../projects/lab_os_halo/train/halo/union_i/plan.public.json) cover the continuation, not inherited training. The simulator audit replayed and matched the 345 new demos.
 
 ## Matched six-suite results
 
-Both arms got identical cases and opening prompts, with greedy decoding and LabShield off.
+Both arms got identical cases and prompts, greedy decoding and LabShield off.
 
 | Suite | Stock | Tuned |
 |---|---:|---:|
@@ -59,7 +59,7 @@ Across [ten simulated development nights](EVIDENCE.md#default-schedule-matched-o
 
 ## Inspect the evidence or rerun the benchmark
 
-**No GPU needed to inspect the evidence.** Start with the [five paired summaries](EVIDENCE.md#matched-run-evidence) and the [third rerun's 144 score outcomes](results/PUBLIC-TREE-RERUN-3.json). That team run used `f78609b8`, not the final checkout. These are not raw tool receipts.
+**No GPU needed:** inspect the [five paired summaries](EVIDENCE.md#matched-run-evidence) and the [third rerun summary](results/PUBLIC-TREE-RERUN-3.json): aggregates over 144 scored outcomes at `f78609b8`, not the final checkout. No individual scores or raw tool records.
 
 Use a disposable environment without sensitive mounts or credentials. Bubblewrap checks the host only; scored drivers run without per-case filesystem or network confinement. Require 24 scores per arm and index (0 to 2), four per suite. Keep scored model errors; reject missing cases, infrastructure failures, `jail_unavailable` or `jail_unavailable.txt`, even at exit 0.
 
@@ -83,7 +83,9 @@ We don't have a score on independently chosen cases. A failed preflight skipped 
 
 [Gemma 4 26B-A4B-it](https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52) (Apache-2.0); [White Circle Halo](https://github.com/whitecircle/halo) at base `db5cca3f2f529557a50dc9c76d116469dfbbdb32` and training SDK `14a6ce3199ce22005bd683e8f60c67391637b4bc` (eval: Halo 1.3.0, vLLM 0.32.0). See [connector versions](../projects/lab_os_halo/connectors/requirements-connectors.txt) and the [manifest](submission.yaml) for protocol and prior-driver references. Simulators are not vendor implementations; protected manuals are not included.
 
-## Team
+## Who we are
+
+Davis Rens co-founded SuperMatics to design superconducting materials and hardware in software. It was acquired in November 2026, nine months after it started. For Halo, Davis and longtime friend Aktan Azat tested one model across six simulated lab jobs. Now they're building [Verulam](https://verulam.aktan.us/) for the instruments labs already own, using their existing controls. The plan starts with electron microscopes. People will choose Witness, Suggest, Confirm or Operate. Off means off.
 
 Team lead: @aktanazat
 

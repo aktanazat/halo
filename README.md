@@ -1,12 +1,49 @@
-## Lab OS submission
+## Lab OS: Can one model run the bench?
 
 All instruments, data and replays are simulated. No real hardware was used.
 
-**Result:** Stock 0.017555, tuned 0.682576, paired gain +0.665022 across six equally weighted simulated suites.\
-**Runs:** Five team measurements: two earlier rehearsals and three public-tree reruns.\
-**Reproduce:** `python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3`  
-**Caveat:** All five runs reuse the public cases used for checkpoint selection; Manual2Driver cases lack per-case filesystem and network isolation.\
-**Evidence:** [Project overview](projects/lab_os_halo/README.md), [results](competition/results/RESULTS.yaml), [judge route](competition/JUDGE_ROUTE.md) and [GPU-free preview](projects/lab_os_halo/REPRODUCE.md#preview-the-judge-command-without-a-gpu).
+Give Gemma a cryostat and it checks the sample readback. Give it a manual and it attempts to write a driver. The same LoRA-tuned open Gemma 4 26B-A4B (about 4B active of 26B) takes on six separate simulated lab jobs. Could it run beside the bench on a small computer? We haven’t tested that deployment.
+
+| Five paired team runs | Stock | Tuned |
+|---|---:|---:|
+| Six-suite mean | 0.017555 | 0.682576 |
+| Without ScreenCheck | 0.021066 | 0.635758 |
+
+Team runs reused checkpoint-selection cases. No score on independently chosen cases and no official scores.
+
+Use these weights to study simulated tool use, verification and recovery, not for physical control, clinical work or unattended operation.
+
+Davis Rens co-founded SuperMatics to design superconducting materials and hardware in software. It was acquired in November 2026, nine months after it started. Davis and longtime friend Aktan Azat built Lab OS for Halo to test one model across six simulated jobs. Now they're building [Verulam](https://verulam.aktan.us/) for the instruments labs already own, through their existing controls. The plan starts with electron microscopes. People will choose Witness, Suggest, Confirm or Operate. Off means off.
+
+## Use it
+
+Serve the merged BF16 weights with vLLM:
+
+```sh
+vllm serve labos-halo/gemma-4-26b-a4b-lab-os-merged \
+  --revision c49843852322be6d949a8776e828b69ac75f7274 \
+  --tokenizer-revision c49843852322be6d949a8776e828b69ac75f7274 \
+  --host 127.0.0.1 --dtype bfloat16 \
+  --enable-auto-tool-choice --tool-call-parser gemma4
+```
+
+In the [judge image](competition/JUDGE_ROUTE.md), run from the submitted checkout:
+
+```sh
+python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
+```
+
+<details>
+<summary>Run evidence and scope</summary>
+
+
+A cryostat can accept a command without reaching its setpoint. Lab OS trains one open model to check what came back before moving on. It takes on PPMS, potentiostat, CSTR, HPLC and ScreenCheck tasks, plus attempts to write a driver from a manual. [Manual2Driver was the weakest suite](competition/WRITEUP.md#matched-six-suite-results): 0.291776 tuned, with run means from 0.209941 to 0.399956.
+
+**Matched team runs:** Stock **0.017555**, tuned **0.682576**, mean paired gain **+0.665022** across six equally weighted suites. Two rehearsals and three public-tree reruns used the same public cases at harness indices 0 to 2, all used for checkpoint selection. These are repeatability measurements, not official scores or fresh-case evidence.
+
+**Rerun:** `python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3`. One paired run took about 51 minutes on one A100 80GB PCIe; the wrapper allows 7,190 s per model and seed. Manual2Driver runs as subprocesses inside the judge container without per-case filesystem or network isolation. Bubblewrap is a host preflight only.
+
+[Project overview](projects/lab_os_halo/README.md) · [Results](competition/results/RESULTS.yaml) · [Judge route](competition/JUDGE_ROUTE.md) · [GPU-free preview](projects/lab_os_halo/REPRODUCE.md#preview-the-judge-command-without-a-gpu)
 
 ### Efficiency and simulator checks
 
@@ -18,17 +55,16 @@ See [efficiency measurements](projects/lab_os_halo/submission/EFFICIENCY.md) for
 
 [Reference checks](projects/lab_os_halo/connectors/VALIDATION.md) found a maximum CSTR reactor temperature difference of 0.00382 mK and a maximum HPLC retention difference of 0.00418 s. Cyclic voltammetry whole-trace RMSE was at most 1.38% of the reference peak, and four impedance fit parameters differed by 1.24% or less. These checks compare numerical implementations, not physical instruments.
 
+
+</details>
+
+<details>
+<summary>Upstream Halo handbook</summary>
+
 <p align="center">
     <img src="/logo.png" height="100" alt="Halo logo: a white ring on black">
     <h3 align="center">Halo Competition</h3>
 </p>
-
-
-> **Lab OS submission (Halo ft-gemma, Gemma 4 26B-A4B LoRA).** Judge command: `python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3`  
-> Hardware: 1x A100 80GB PCIe. One paired three-seed run takes about 51 minutes. The wrapper times out each model and seed at 7,190 s.  
-> Route, rehearsal facts and limits: `competition/JUDGE_ROUTE.md`. Training data: `competition/DATASET_CARD.md`.  
-> All instruments, data and replays are simulated. No real hardware was used.
-
 
 <p align="center">
   <a href="https://whitecircle.com/halo/competition/terms.md"><strong>Terms</strong></a> ·
@@ -263,7 +299,7 @@ A bug in Halo, or a question about how Halo works, goes in an [issue](https://gi
 
 ## Halo
 
-Halo is an open-source framework built by [White Circle](https://whitecircle.com) for training large language and multimodal models: pre-training, SFT, preference optimization and asynchronous multi-turn RL, on one GPU or across nodes. The full README, with the benchmarks and the design, is on [`main`](https://github.com/whitecircle/halo#readme).
+Halo is an open-source framework built by [White Circle](https://whitecircle.com) for training large language and multimodal models: pre-training, SFT, preference optimization and asynchronous multi-turn RL, on one GPU or across nodes. The full README, with the benchmarks and the design, is on [`main`](https://github.com/whitecircle/halo/blob/main/README.md).
 
 - **2026-12-01 , Halo 1.3.0.** The release this branch starts from, on Transformers 5.24.1 ([release notes](https://github.com/whitecircle/halo/releases/tag/v1.3.0)).
 
@@ -273,19 +309,19 @@ Documentation: [human-docs/](human-docs/README.md) is the guide for people, and 
 
 Changes to Halo are under the [Halo License](LICENSE). Code that is separate from Halo, such as your training scripts, data pipelines and evals, is under Apache-2.0. A trained model follows the license of its base model. The [Competition Terms](https://whitecircle.com/halo/competition/terms.md) have the details.
 
-## Lab OS submission
 
-Lab OS is our `ft-gemma` entry: a LoRA post-train of `google/gemma-4-26B-A4B-it` for operating simulated lab instruments (HPLC, PPMS, potentiostat, CSTR, Manual2Driver and ScreenCheck).
+</details>
 
-All instruments, data and replays are simulated. No real hardware was used.
+<details>
+<summary>Submission pins and limits</summary>
 
-Across five complete team executions of the literal judge-route command (two team rehearsals and three public-tree reruns), tuned scored 0.682576 against 0.017555 stock, mean paired difference +0.665022 across six equally weighted simulated suites. All five runs reuse the same public cases at harness indices 0 to 2 that we used for checkpoint selection. They measure repeatability on those cases, not performance on fresh judge cases. These are not official judge scores.
+## Lab OS submission details
 
-Without ScreenCheck the same five runs scored 0.635758 tuned against 0.021066 stock (+0.614693). An ancestor corpus included ScreenCheck behavior informed by a reserved grader; exact per-save exposure is unknown. See the [evidence appendix](competition/EVIDENCE.md).
+Lab OS is our White Circle Halo `ft-gemma` entry, tuned from `google/gemma-4-26B-A4B-it`.
 
-The predecessor scored 0.682062 on three runs of the same command (mean paired difference 0.663527), so the runs do not separate the two. The nominee was chosen from many saves on nine public harness seeds, including every case in the headline cohort. The runs are repeatability evidence, not a fresh-case estimate.
-
-Hub artifacts live under the `labos-halo` organization: the LoRA adapter, the merged BF16 model (LoRA scale 1.0) and the Space `labos-halo/lab-os`. The submission pins their revisions.
+- **Without ScreenCheck:** 0.021066 stock, 0.635758 tuned (+0.614693) across the same five runs. An ancestor corpus included examples informed by a reserved ScreenCheck grader; we do not know which examples each save saw. See the [evidence appendix](competition/EVIDENCE.md).
+- **Predecessor:** 0.682062 across three runs of the same command (mean paired gain 0.663527). The runs do not separate the two saves. Selection screened many saves on nine public harness seeds, including all the cases in the headline result.
+- **Hub artifacts:** The LoRA adapter, merged BF16 model (LoRA scale 1.0) and Space (`labos-halo/lab-os`) are separate. The submission pins their revisions.
 
 **Where to look**
 
@@ -297,8 +333,9 @@ Hub artifacts live under the `labos-halo` organization: the LoRA adapter, the me
 
 **What we do not claim**
 
-- Manual2Driver had the lowest tuned suite mean, 0.291776 versus 0 for stock; scores ranged from 0.209941 to 0.399956. The judge route runs drivers as host subprocesses without per-case filesystem or network confinement.
-- CSTR is not held out. Earlier checkpoints trained without CSTR; later ones did not, as the dataset card records.
-- Train and eval separation is checked, not proven. The audit of the 602 training rows is structural: it did not replay the 257 replay rows or execute the rendering proof.
-- Prior grader-informed ScreenCheck training and other exposures limit the interpretation. See the [integrity record](competition/DATASET_CARD.md#integrity-record-and-open-limits); no independence or clearance is established.
+- Manual2Driver was the weakest tuned suite: 0.291776 versus 0 for stock, with tuned scores from 0.209941 to 0.399956. Driver isolation applies to training, not judge cases.
+- CSTR is not held out. The dataset card shows where it entered training.
+- The 602-row audit checked structure; it neither replayed the 257 inherited rows nor ran the rendering proof. See the [integrity record](competition/DATASET_CARD.md#integrity-record-and-open-limits) for grader exposure and unresolved lineage. The checks do not establish independence or redistribution rights.
 - An earlier candidate LoRA revision carried a `sha256-manifest.json` that still named the previous nominee adapter. A repair commit changed only that file; the adapter weights and the merged repository are unaffected ([model card](competition/MODEL_CARD.md)).
+
+</details>

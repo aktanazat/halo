@@ -2,7 +2,7 @@
 
 All instruments, data and replays are simulated. No real hardware was used.
 
-One small open model for the whole lab. The aim is to run it on a computer beside the instruments and leave the next scientist a log. In a [recorded TRAIN replay](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback), the simulator accepted 11.615 K, but the sample read 7.0 K. An earlier checkpoint waited before measuring. The log shows one decision, not a shift handover. We post-trained open Gemma 4 (26B total, about 4B active per token) for six separate simulated jobs. We did not test an unattended shift or an on-site deployment.
+The command worked. The sample wasn't ready. In a [recorded TRAIN replay](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback), the simulator accepted 11.615 K, but the sample read 7.0 K. An earlier checkpoint waited before measuring. The log shows one decision, not a shift handover. We post-trained open Gemma 4 (26B total, about 4B active per token) for six separate simulated jobs. A computer beside the instruments and a log for the next scientist are goals, not deployments we tested.
 
 **0.017555 stock → 0.682576 tuned (+0.665022).** These are simulated task scores from 0 to 1, not pass rates. Five paired team runs (two rehearsals and three public-tree reruns) reused the same 72 public selection cases per arm (indices 0 to 2) across six equally weighted suites. We don't have a score on independently chosen cases. Manual2Driver was weakest (0.291776 tuned).
 
@@ -23,7 +23,7 @@ We submitted update 10 of a planned 50-update continuation from a pinned parent 
 
 ## Run both arms
 
-**No GPU needed to inspect the evidence.** See the [five paired summaries](EVIDENCE.md#matched-run-evidence) and the [third rerun's 144 score outcomes](results/PUBLIC-TREE-RERUN-3.json), from `f78609b8`, not the final checkout.
+**No GPU needed to inspect the evidence.** See the [five paired summaries](EVIDENCE.md#matched-run-evidence) and the [third rerun summary](results/PUBLIC-TREE-RERUN-3.json): aggregates over 144 scored outcomes at `f78609b8`, not the final checkout. No individual scores or raw tool records.
 
 Use a disposable environment without sensitive mounts or credentials. Bubblewrap checks the host only; scored drivers run without per-case filesystem or network confinement. Require 24 scores per arm and index (0 to 2), four per suite. Keep scored model errors. Reject missing scores, infrastructure failures, `jail_unavailable` or `jail_unavailable.txt`, even at exit 0.
 
@@ -35,11 +35,13 @@ python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
 
 The [route](JUDGE_ROUTE.md#host-requirements) needs the checkout and a hash-locked SciPy wheel, outside Section 2's clean-base, no-install contract. Earlier pairs took about 51 minutes on an A100 80GB PCIe; cold setup in 30 minutes is unverified.
 
-[Training command and placement plan](JUDGE_ROUTE.md#final-training-stage) · [Model card](MODEL_CARD.md) · [Manifest](submission.yaml). Placement match is not training reproduction. The [TRAIN replays](https://labos-halo-lab-os.static.hf.space/demos.html#recorded) do not run the submitted model. No X post is part of this submission yet.
+[Training command and placement plan](JUDGE_ROUTE.md#final-training-stage) · [Model card](MODEL_CARD.md) · [Manifest](submission.yaml). Placement match is not training reproduction. The [TRAIN replays](https://labos-halo-lab-os.static.hf.space/demos.html#recorded) do not run the submitted model.
 
 ## Acknowledgment
 
 Made by [Aktan Azat](https://www.linkedin.com/in/aktanazat/) and [Davis Rens](https://www.linkedin.com/in/davisrens/).
+
+Davis co-founded SuperMatics to design superconducting materials and hardware in software. It was acquired in November 2026, nine months after it started. Davis and longtime friend Aktan built Lab OS for Halo to test how much of the simulated bench one model could handle. Now they're building [Verulam](https://verulam.aktan.us/) for the instruments labs already own, through their existing controls. The plan starts with electron microscopes, with people choosing Witness, Suggest, Confirm or Operate. Off means off.
 
 Team lead: @aktanazat
 
