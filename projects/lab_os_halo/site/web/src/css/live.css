@@ -40,6 +40,7 @@
 .lv-nav a:hover,.lv-nav a.on{color:var(--ink)}
 .lv-nav a.on::after{transform:none}
 .lv-sec{scroll-margin-top:calc(var(--nav-h) + 64px)}
+@media (max-width:700px){#replay{scroll-margin-top:28px}}
 .lv-stats+.band-cap{margin-top:20px}
 
 /* ------------------------------------------------------------ update feedback */

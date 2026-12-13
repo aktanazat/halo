@@ -20,7 +20,7 @@ Hashes are SHA-256 of the file bytes, relative to this directory.
 | `check_public.py` | `0a75265b9e8fe87a2ea7b4a0d1a5428086e8dfe8265cfc1b96c0a600b1aaf0f0` |
 | `test_check_public.py` | `bee0b7357d0b5959f75b01362016be2cf07ed56317a55b4411dbe981cb04f574` |
 | `PUBLIC_ALLOWLIST.txt` | `af19e39587291bd84c4b8e439e2047e9c1273501a033681a271eab870d6d3fbd` |
-| `EFFICIENCY.md` | `29e0b2758acdf0a760d9fc56b5a2db414ff8fd04a194f3d96c9de06e47f9fc71` |
+| `EFFICIENCY.md` | `f6f58ede9e2467eea5e7774d08ab79a0742a4583be65add85ef70a91e393d953` |
 | `candidate/SUBMISSION.md` | `5989ad00625d13e0d06471b5ad21ed87f8e5b87135afbba535c5d4e15dc459bb` |
 | `candidate/submission.yaml` | `88bede7e3332ecd81630c077cef5a6184d917e173ba38b329c6fcfffdcbcf2cd` |
 | `test_candidate.py` | `386d02a39648549d26c556e9143c1b0abccb5b95399f7d4a5ea946f4d59076df` |

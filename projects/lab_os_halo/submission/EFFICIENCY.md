@@ -15,14 +15,14 @@ All instruments, data and replays are simulated. No real hardware was used.
 
 ## Matched judge-harness action counts
 
-The tuned arm recorded fewer tool or GUI-action attempts per case overall, though not in every suite. We compared 144 paired run-case observations across two [team rehearsals](../../../competition/EVIDENCE.md#matched-run-evidence). Both arms ran the same 72 distinct selection cases twice on harness indices 0 to 2. These were reused cases, not a fresh evaluation or a judge result. The rehearsals ran the candidate merge whose weight files matched the submitted revision byte for byte; the comparison does not establish identical serving behavior on a different route. The three public-tree reruns did not retain full action traces for this analysis.
+The tuned arm recorded fewer tool or GUI-action attempts per case overall, though not in every suite. We compared 144 paired run-case observations across two [team rehearsals](../../../competition/EVIDENCE.md#matched-run-evidence). Both arms ran the same 72 distinct selection cases twice on harness indices 0 to 2. These were reused cases, not a fresh evaluation or a judge result. The rehearsals ran the candidate merge whose weight files matched the submitted revision byte for byte; the comparison does not establish identical serving behavior on a different route. This page reports aggregate counts, not the team rehearsals’ full action traces. The three public-tree reruns did not retain the traces needed for this analysis.
 
 | Recorded per case | Stock median | Tuned median | Paired median difference | 95% bootstrap interval |
 |---|---:|---:|---:|---:|
 | Tool or GUI-action attempts | 60 | 23 | −33 | [−35, −33] |
 | Attempts with `observation.ok: false` | 54.5 | 0 | −51.5 | [−54.5, −35.5] |
 
-An attempt is one [replay step](../../lab_os/evals/run_baselines.py), including malformed proposals recorded without dispatch. An `ok: false` step is a recorded rejection or failure, not a grade or safety outcome. We included scored model failures. The paired difference is the median of tuned minus stock on each matched case in each run. The 10,000 bootstrap resamples draw distinct case identities within each suite, keeping the repeats and both arms together. These intervals describe the measured case mix. On these cases, the paired median difference was positive in Manual2Driver (+8 attempts) and PPMS (+8.5 attempts).
+An attempt is one [replay step](../../lab_os/evals/run_baselines.py), including malformed proposals recorded without dispatch. An `ok: false` step is a recorded rejection or failure, not a grade or safety outcome. We included scored model failures. The paired difference is the median of tuned minus stock on each matched case in each run. For each of 10,000 draws (seed 42), we resampled case identities with replacement within each suite, keeping both rehearsals and both arms together for each sampled identity. These intervals describe the measured case mix. On these cases, the paired median difference was positive in Manual2Driver (+8 attempts) and PPMS (+8.5 attempts).
 
 These records do not establish a difference in tokens, model turns, successfully dispatched tool calls, or model latency. The available launcher clocks include setup, and stock always ran before tuned.
 
