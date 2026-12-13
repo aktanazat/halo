@@ -41,3 +41,4 @@
 .cl-cap{min-height:3.3em;margin:18px 0 0;font-size:clamp(17px,1.4vw,20px);line-height:1.45;color:var(--ink);max-width:60ch}
 .cl .res-foot{margin-top:8px}
 .js .loop{display:none}
+@media (max-width:700px){#cmd-judge{white-space:pre-wrap;overflow-wrap:anywhere}}
