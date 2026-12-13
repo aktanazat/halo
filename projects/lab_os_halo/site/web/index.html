@@ -47,22 +47,22 @@
 <main id="main">
 <header class="hero stage">
   <div class="hero-copy">
-    <p class="kicker" data-r>Gemma 4 post-training for simulated instruments</p>
+    <p class="kicker" data-r>Post-training for simulated instruments</p>
     <p class="wordmark" aria-hidden="true">Lab OS</p>
-    <h1 class="page-h" data-r>The call is not the job.</h1>
+    <h1 class="page-h" data-r>Has the sample settled?</h1>
     <a class="stage-cue pill" href="#overview"><span>See suite scores</span><i aria-hidden="true">&darr;</i></a>
   </div>
 </header>
 <section class="overview" id="overview" aria-label="Overview">
   <div class="hero-row">
     <div class="hero-side" data-r>
-      <p class="page-lede">Lab OS fine-tunes one open Gemma model to read simulated instruments, check limits, act, and check what happened. Across six suites, the team-run score rose from 0.017555 stock to 0.682576 tuned. Figure 1 shows where the gains were largest.</p>
+      <p class="page-lede">A temperature command can succeed before the sample settles. We tuned Gemma 4 to act on that readback. Six-suite mean: 0.017555 stock, 0.682576 tuned. Separate <a class="text-link" href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/EVIDENCE.md#general-capability-check">team capability check</a>: largest observed drop was 0.4 percentage points on 2,641 matched items.</p>
       <p class="hero-for">Built for the White Circle Halo Competition (Lab OS, ft-gemma track).</p>
       <dl class="hero-meta">
         <dt>Base</dt><dd>gemma-4-26B-A4B-it</dd>
         <dt>Adapter</dt><dd>LoRA, update 10 of a 50-update plan</dd>
         <dt>Scored with</dt><dd><a class="text-link" href="#run">Judge command</a></dd>
-        <dt>Runs</dt><dd>Five pairs on reused public selection cases: two team rehearsals and three public-tree reruns. Not fresh-case or official judge scores.</dd>
+        <dt>Runs</dt><dd>Five paired team runs: two rehearsals and three public-tree reruns. All reuse public selection cases at harness indices 0 to 2. Not fresh-case or official judge scores.</dd>
       </dl>
       <p class="hero-cap">All instruments, data and replays are simulated. No real hardware was used.</p>
     </div>

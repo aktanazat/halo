@@ -180,7 +180,7 @@ final_review: true # Final version handed in.
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-# Coding-agent session trajectories are not attached to this submission; a redacted export is under owner review.
+# Coding-agent session trajectories are not attached. The session logs mix development work with private operational records, and a redaction audit found no rows that could be released as-is.
 builds_on:
   - "https://github.com/whitecircle/halo"
   - "https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52"

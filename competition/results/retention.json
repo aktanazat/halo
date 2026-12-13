@@ -1,6 +1,7 @@
 {
   "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
   "result_scope": "Team-run general capability check; not an official judge result or part of the lab score.",
+  "receipt_scope": "Summary only; does not contain the exact item list, scorer invocation or paired item outcomes.",
   "source_report_sha256": "1984e8ac96707938cf418cfb5b98a480f10633b02ddf95964cca15923f48aa58",
   "items_per_arm": 2641,
   "models": {
@@ -41,7 +42,20 @@
   "pins": {
     "source_commit": "dbaef52e18dd3432340eb86512574b9d996f5f9c",
     "ifeval_scorer_commit": "ad3f4d0cad1cfcdb815f1e795f7947e49ed9f2e9",
-    "bfcl_data_revision": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8"
+    "bfcl_data_revision": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+    "ifeval_data_revision": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+    "gsm8k_data_revision": "740312add88f781978c0658806c59bc2815b9866",
+    "mmlu_data_revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "ifeval_data_repo": "google/IFEval",
+    "gsm8k_data_repo": "openai/gsm8k",
+    "mmlu_data_repo": "cais/mmlu"
+  },
+  "subset_selection": {
+    "ifeval": "All 541 rows of ifeval_input_data.jsonl, keyed by the input key.",
+    "gsm8k": "Indices 0 through 499 from main/test-00000-of-00001.parquet, in file row order.",
+    "mmlu": "Sorted zero-based indices from random.Random(20261213).sample(range(row_count), 1000), for all/test-00000-of-00001.parquet in file row order.",
+    "bfcl_simple": "All rows of BFCL_v4_simple_python.json, matched by ID to possible_answer/BFCL_v4_simple_python.json.",
+    "bfcl_multiple": "All rows of BFCL_v4_multiple.json, matched by ID to possible_answer/BFCL_v4_multiple.json."
   },
   "score_units": "Fractions; multiply differences and their confidence bounds by 100 for percentage points.",
   "bootstrap": {

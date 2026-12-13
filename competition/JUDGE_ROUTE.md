@@ -74,7 +74,7 @@ For the organizer’s general check, use matched items and decoding for the pinn
 
 MMLU is not MMLU-Pro. BFCL measures strict native-call correctness on the pinned simple and multiple subsets, not the official BFCL aggregate. IFEval strict and loose score the same 541 prompts.
 
-Tuned was at most 0.400 percentage points below stock on any metric. Zero is within the measured confidence intervals on these subsets, at the lower bound for MMLU and BFCL simple and inside the other four intervals.
+Across these subsets, the largest observed drop was 0.400 percentage points. All six 95% paired bootstrap intervals included zero, at the lower bound for MMLU and BFCL simple and inside the other four. These intervals do not establish equivalence.
 
 ## The judge image
 

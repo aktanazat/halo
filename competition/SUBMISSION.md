@@ -2,9 +2,11 @@
 
 All instruments, data and replays are simulated. No real hardware was used.
 
-A tool call is not the job. Lab OS fine-tunes one open Gemma model to read simulated instrument state, check limits, act, and use the reply to decide what to do next.
+Has the sample settled? Lab OS tunes one open Gemma to check state and limits, act, and use the reply to decide what’s next.
 
-**0.017555 stock → 0.682576 tuned (+0.665022).** Five team runs on six equally weighted suites used the same public cases used for checkpoint selection. This is repeatability, not fresh-case or official judge scoring. Without ScreenCheck the mean was **0.021066 → 0.635758 (+0.614693)** across the other five suites. A weight ancestor’s training corpus included ScreenCheck examples changed after we reviewed how a reserved fault was scored. We do not know which changed examples the inherited save consumed. This cut does not establish independence.
+**0.017555 stock → 0.682576 tuned (+0.665022).** Five paired team runs across six equally weighted suites reused selection cases at harness indices 0 to 2: repeatability, not fresh-case or official scores. A separate [team check](EVIDENCE.md#general-capability-check) on 2,641 paired items found a largest observed drop of 0.4 percentage points from stock.
+
+Without ScreenCheck: **0.021066 → 0.635758 (+0.614693)**. A weight ancestor’s corpus included examples revised after review of a reserved ScreenCheck grader. Which revised examples the inherited save consumed is unknown. Omitting ScreenCheck does not establish independence.
 
 ## What we submitted
 
@@ -33,6 +35,6 @@ For the training command, recipe and placement plan, see [the final-stage route]
 
 Davis Rens acknowledges and approves agent-authored changes to this repository for the ft-gemma submission.
 
-Coding-agent session trajectories are not attached to this submission; a redacted export is under owner review.
+Coding-agent session trajectories are not attached. The session logs mix development work with private operational records, and a redaction audit found no rows that could be released as-is.
 
 - Rules read and accepted by: @aktanazat, 2026-12-01

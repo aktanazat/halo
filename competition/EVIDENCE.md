@@ -24,9 +24,11 @@ The two earlier rehearsals took 3,073 s and 3,033 s for the full paired commands
 
 ## General capability check
 
-On one A100 with vLLM 0.32.0, the team compared pinned stock Gemma with the pinned merged nominee on 2,641 matched items per arm: instruction following (IFEval), knowledge (MMLU), math (GSM8K) and tool use (BFCL). This is not an official judge result. The [retention receipt](results/retention.json) records the exact model revisions, benchmark pins, runtime and 10,000-draw paired item bootstrap.
+On one A100 with vLLM 0.32.0, the team compared pinned stock Gemma with the pinned merged nominee on 2,641 matched items per arm: instruction following (IFEval), knowledge (MMLU), math (GSM8K) and tool use (BFCL). This is not an official judge result. The [retention summary receipt](results/retention.json) records the model and data revisions, source and IFEval scorer commits, runtime and reported 10,000-draw paired bootstrap intervals. It does not include an exact item list, scorer invocation or paired item outcomes.
 
-| Metric | Paired items | Stock | Tuned | Tuned minus stock (pp) | Paired bootstrap 95% CI (pp) |
+N is the paired item count; Δ is tuned minus stock. Confidence intervals use a paired bootstrap. Swipe the table sideways on a narrow screen to see the intervals.
+
+| Metric | N | Stock | Tuned | Δ (pp) | 95% CI (pp) |
 |---|---:|---:|---:|---:|---:|
 | MMLU exact | 1,000 | 81.600% | 83.100% | +1.500 | [0.000, +2.900] |
 | IFEval strict prompt | 541 | 89.094% | 89.279% | +0.185 | [−1.479, +1.848] |
@@ -37,7 +39,9 @@ On one A100 with vLLM 0.32.0, the team compared pinned stock Gemma with the pinn
 
 MMLU is not MMLU-Pro. BFCL measures strict native-call correctness on the pinned simple and multiple subsets, not the official BFCL aggregate. IFEval strict and loose score the same 541 prompts.
 
-Tuned was at most 0.400 percentage points below stock on any metric. Zero is within the measured confidence intervals on these subsets, at the lower bound for MMLU and BFCL simple and inside the other four intervals.
+IFEval used all 541 prompts; GSM8K used test-row indices 0 to 499; MMLU used 1,000 indices drawn without replacement from the all-subject test file with Python random seed 20261213. BFCL used all items in the pinned simple Python and multiple subsets.
+
+Across these subsets, the largest observed drop was 0.400 percentage points. All six 95% paired bootstrap intervals included zero, at the lower bound for MMLU and BFCL simple and inside the other four. These intervals do not establish equivalence.
 
 ## Selection, training and integrity
 

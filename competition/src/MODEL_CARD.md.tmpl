@@ -90,7 +90,7 @@ Checkpoint selection used public harness indices 0 to 8, including indices 0 to 
 
 ### General capability check
 
-In a team-run [general capability check](EVIDENCE.md#general-capability-check) on 2,641 paired items, no metric fell more than 0.4 percentage points below stock; zero was within the measured 95% confidence intervals on these subsets. This is not an official judge result. The check covers IFEval, MMLU (not MMLU-Pro), GSM8K and strict native-call correctness on pinned BFCL subsets (not the official aggregate).
+In a team-run [general capability check](EVIDENCE.md#general-capability-check) on 2,641 paired items, the largest observed drop was 0.4 percentage points. All six 95% paired bootstrap intervals included zero, but they do not establish equivalence. This is not an official judge result. The check covers IFEval, MMLU (not MMLU-Pro), GSM8K and strict native-call correctness on pinned BFCL subsets (not the official aggregate).
 
 ### Historical B100 development evidence
 

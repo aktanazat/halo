@@ -168,7 +168,10 @@ body.menu-open .menu-panel a{opacity:1;transform:none}
 .stage-cue:hover{color:var(--ink);border-color:var(--ink-3)}
 .stage-cue i{font-style:normal;font-size:15px;transition:transform .4s var(--ease)}
 .stage-cue:hover i{transform:translateY(3px)}
-@media (max-width:700px){.hero.stage .stage-cue{grid-column:1;grid-row:4;justify-self:start;margin-top:20px}}
+@media (max-width:700px){
+  .hero.stage{min-height:clamp(420px,64svh,560px)}
+  .hero.stage .stage-cue{grid-column:1;grid-row:4;justify-self:start;margin-top:20px}
+}
 .overview{width:var(--wrap);margin:0 auto;padding:clamp(56px,8vw,112px) 0}
 .hero-row{display:grid;grid-template-columns:minmax(0,1fr);gap:44px}
 .hero-side{display:grid;align-content:start;gap:28px}
