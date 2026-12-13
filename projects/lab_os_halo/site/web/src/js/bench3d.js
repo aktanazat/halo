@@ -52,7 +52,7 @@ export function mount(host, opts) {
   const rig = new Group();
   scene.add(rig);
 
-  const col = { ink: new Color(), ink3: new Color(), sig: new Color(), line: new Color() };
+  const col = { ink: new Color(), ink3: new Color(), sig: new Color() };
   const mk = (cls, props) => new cls(props);
 
   // model block
@@ -110,11 +110,10 @@ export function mount(host, opts) {
     col.ink.set(css('--ink'));
     col.ink3.set(css('--ink-3'));
     col.sig.set(css('--sig'));
-    col.line.set(css('--line-2'));
     modelEdges.material.color.copy(col.ink);
     shell.material.color.copy(col.ink3);
     panel.material.color.set(css('--bg'));
-    grid.material.color.copy(col.line);
+    grid.material.color.set(css('--grid-ink'));
     slab.material.color.copy(col.sig);
     slabEdges.material.color.copy(col.ink3);
     wires.forEach((w) => w.material.color.copy(col.ink3));
@@ -176,12 +175,9 @@ export function mount(host, opts) {
 
   // sizing
   function size() {
-    const w = Math.max(280, host.clientWidth);
-    const h = Math.round(Math.min(Math.max(w * (w < 560 ? 0.8 : 0.44), 280), 560));
+    const w = canvas.clientWidth, h = canvas.clientHeight;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(w, h, false);
-    canvas.style.width = '100%';
-    canvas.style.height = h + 'px';
     camera.aspect = w / h;
     camera.position.set(0, 0.5, w < 560 ? 14.5 : 9.6);
     camera.lookAt(0, 0, 0);

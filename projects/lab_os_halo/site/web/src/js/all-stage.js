@@ -135,15 +135,6 @@
   $$('.hero').forEach(field);
 
   /* ---------- demo host: lazy-load data-demo mounts ---------- */
-  var initialDemo = d.body.dataset.page === 'demos'
-    ? d.getElementById(location.hash.slice(1)) : null;
-  if (initialDemo && !initialDemo.matches('.demo-section')) initialDemo = null;
-  if (initialDemo) {
-    var releaseDemoJump = function () { initialDemo = null; };
-    ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange'].forEach(function (event) {
-      window.addEventListener(event, releaseDemoJump, { once: true, passive: true });
-    });
-  }
   $$('[data-demo]').forEach(function (el) {
     var name = el.getAttribute('data-demo'), fallback = $('.demo-fallback', el), started = false;
     fallback.textContent = 'Loading demo…';
@@ -161,10 +152,6 @@
         el.textContent = '';
         mod.mount(el, data);
         el.setAttribute('data-mounted', '');
-        if (initialDemo && (initialDemo.contains(el) ||
-            (el.compareDocumentPosition(initialDemo) & Node.DOCUMENT_POSITION_FOLLOWING))) {
-          initialDemo.scrollIntoView({ block: 'start', behavior: 'instant' });
-        }
       }).catch(function () {
         fallback.textContent = 'The demo could not load. Refresh the page to try again. All instruments, data and replays are simulated. No real hardware was used.';
         el.replaceChildren(fallback);
@@ -172,7 +159,8 @@
       });
     }
     if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '320px 0px' });
+      var topInset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '-' + topInset + 'px 0px 0px' });
       io.observe(el);
     } else load();
   });

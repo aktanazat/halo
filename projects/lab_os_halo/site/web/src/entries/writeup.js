@@ -2,5 +2,6 @@
 import '../css/site.css';
 import '../css/all-stage.css';
 import '../css/writeup.css';
+import '../css/design.css';
 import '../js/site.js';
 import '../js/all-stage.js';

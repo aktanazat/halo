@@ -60,7 +60,7 @@ The [dataset integrity record](DATASET_CARD.md#integrity-record-and-open-limits)
 - Review of a reserved ScreenCheck grader informed changes to 5,024 of 6,300 source episodes. Examples derived from that source entered a weight ancestor’s training corpus. We cannot establish which changed examples the inherited save consumed, whether a separate legacy holdout-filtered artifact fed the selected chain, or whether any final replay row descends from a changed example.
 - We chose the checkpoint using public evaluation seeds that include the three used in the reported reruns, so those reruns measure repeatability on reused cases rather than performance on unseen cases.
 
-These are scoped lineage findings, not organizer clearance. Shared templates and unresolved seedless rows prevent a finding of independence. Protected case identities and transcripts are not release data. The judge route launches Manual2Driver host subprocesses without per-case filesystem or network confinement.
+These are scoped lineage findings, not organizer clearance. Shared templates and unresolved seedless rows prevent a finding of independence. Protected case identities and transcripts are not release data. Bubblewrap checks the host setup only. During scoring, model-written Manual2Driver drivers run as subprocesses inside the judge container without per-case filesystem or network confinement.
 
 ## Simulated protocol applications
 

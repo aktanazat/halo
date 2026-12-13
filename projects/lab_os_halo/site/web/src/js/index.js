@@ -6,7 +6,7 @@
   var $ = LO.$, $$ = LO.$$, steps = ['read', 'check', 'act', 'verify'];
   var tabs = $$('[role="tab"]', fig), scene = $('.cl-scene', fig), cap = $('.cl-cap', fig), play = $('.cl-play', fig);
   var text = $$('.loop li span').map(function (s) { return s.textContent; });
-  var i = 0, auto = !LO.RM, vis = false, timer = 0;
+  var i = 0, auto = false, vis = false, timer = 0;
   function set(n) {
     i = n;
     fig.setAttribute('data-step', steps[n]);
@@ -19,6 +19,7 @@
     stop();
     if (auto && vis) timer = setInterval(function () { set((i + 1) % steps.length); }, 3000);
     play.textContent = auto ? 'Pause' : 'Play';
+    play.setAttribute('aria-label', auto ? 'Pause the control loop' : 'Play the control loop');
   }
   tabs.forEach(function (t, k) {
     t.addEventListener('click', function () { auto = false; set(k); run(); });

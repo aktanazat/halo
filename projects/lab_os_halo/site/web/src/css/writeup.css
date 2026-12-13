@@ -26,7 +26,7 @@
 }
 .writeup{min-width:0;max-width:44rem;color:var(--ink-2)}
 .w-hero{display:grid;gap:20px;padding-bottom:32px;margin-bottom:44px;border-bottom:1px solid var(--line)}
-.w-hero h1{margin:0;font-size:clamp(38px,5vw,72px);line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+.w-hero h1{margin:0;font:400 clamp(38px,5vw,72px)/.98 Georgia,"Times New Roman",serif;letter-spacing:-.045em;text-wrap:balance}
 .w-meta{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:0;padding:0}
 .writeup h2{position:relative;margin:2.3em 0 .6em;font-size:clamp(26px,2.6vw,34px);line-height:1.12;letter-spacing:-.025em;scroll-margin-top:calc(var(--nav-h) + 24px)}
 .writeup h3{position:relative;margin:1.9em 0 .5em;font-size:21px;line-height:1.25;letter-spacing:-.015em}

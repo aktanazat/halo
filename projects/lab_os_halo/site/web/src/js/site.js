@@ -13,7 +13,7 @@
   var themeBtn = $('.theme-btn');
   function setTheme(t, persist) {
     root.setAttribute('data-theme', t);
-    $$('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', t === 'light' ? '#f2f0e9' : '#07080a'); });
+    $$('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', t === 'light' ? '#f2f0e9' : '#090909'); });
     if (themeBtn) themeBtn.setAttribute('aria-label', t === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
     if (persist) { try { localStorage.setItem('lo-theme', t); } catch (e) { /* storage unavailable */ } }
   }
@@ -24,15 +24,6 @@
       var swap = function () { setTheme(next, true); d.dispatchEvent(new CustomEvent('lo:theme')); };
       if (!RM && d.startViewTransition) d.startViewTransition(swap); else swap();
     });
-  }
-  if (window.matchMedia) {
-    var sysq = matchMedia('(prefers-color-scheme: light)');
-    var onSys = function (e) {
-      var stored = null;
-      try { stored = localStorage.getItem('lo-theme'); } catch (x) { /* none */ }
-      if (stored !== 'light' && stored !== 'dark') { setTheme(e.matches ? 'light' : 'dark', false); d.dispatchEvent(new CustomEvent('lo:theme')); }
-    };
-    if (sysq.addEventListener) sysq.addEventListener('change', onSys);
   }
 
   /* ---------- compact navigation ---------- */
@@ -57,6 +48,18 @@
       if (e.key === 'Escape' && d.body.classList.contains('menu-open')) { menu(false); menuBtn.focus(); }
     });
     window.addEventListener('resize', function () { if (d.body.classList.contains('menu-open') && !menuBtn.getClientRects().length) menu(false); });
+  }
+
+  /* A feed link may be inserted after boot. Leave off-site destinations out of the Space frame. */
+  if (window.parent !== window) {
+    function openFeedLinkOutsideFrame(e) {
+      var link = e.target.closest && e.target.closest('a[href]:not([target])');
+      if (!link || !/^https?:$/.test(link.protocol) || link.origin === location.origin) return;
+      link.target = '_blank';
+      link.relList.add('noopener', 'noreferrer');
+    }
+    d.addEventListener('click', openFeedLinkOutsideFrame, true);
+    d.addEventListener('auxclick', openFeedLinkOutsideFrame, true);
   }
 
   /* ---------- reveal ---------- */
@@ -85,7 +88,7 @@
   }
   function startReveal() {
     tagAuto();
-    var all = $$('[data-r]');
+    var all = $$('[data-r], [data-photo]');
     if (RM || !('IntersectionObserver' in window)) {
       all.forEach(function (el) { el.classList.add('in'); });
       return;

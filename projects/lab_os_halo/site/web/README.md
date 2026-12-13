@@ -21,6 +21,6 @@ Static site for the Lab OS entry in the Halo `ft-gemma` track: a LoRA post-train
 
 The internal harness screen and judge-route command are separate evaluations. Team-run scores are not official judge scores.
 
-The Inter Tight faces are distributed under [SIL OFL 1.1](./src/fonts/InterTight-OFL.txt). The site preloads smaller faces with the same outlines and metrics for its core glyphs. Other glyphs in the original faces still load on demand.
+Overview illustrates the six separate jobs with HeroViz and ScrollStory. The PPMS chart and Replay Theater show fixed recordings; the earlier TRAIN checkpoint is not the submitted model. [Watch it wait](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback) opens the paused, unsettled readback at call 26. [Stock vs tuned](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-compare) opens both recordings at shared call 25. Demos keeps direct recording links and a readable PPMS transcript when JavaScript or a replay fetch is unavailable. Its PPMS browser simulator re-executes the archived commands with ideal resistance, not the recorded contact fault. The separate 10 K challenge runs visitor commands in the browser. Neither runs a model or assigns a benchmark score.
 
 All instruments, data and replays are simulated. No real hardware was used.

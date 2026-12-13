@@ -1,0 +1,180 @@
+<svg class="hv-lab" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 432" role="img" aria-labelledby="hv-map-title hv-map-desc" data-hv-state="check">
+  <title id="hv-map-title">Gemma 4 and six instrument stations</title>
+  <desc id="hv-map-desc">Manual2Driver, PPMS, Potentiostat, CSTR, HPLC, and ScreenCheck surround one compute module. All instruments, data and replays are simulated. No real hardware was used.</desc>
+  <defs>
+    <linearGradient id="hv-metal" x2="0" y2="1">
+      <stop stop-color="#363a3f"/><stop offset="1" stop-color="#15171a"/>
+    </linearGradient>
+    <linearGradient id="hv-face" x2="0" y2="1">
+      <stop stop-color="#33373c"/><stop offset=".13" stop-color="#23262b"/><stop offset="1" stop-color="#0e1014"/>
+    </linearGradient>
+    <linearGradient id="hv-side" x2="1" y2="1">
+      <stop stop-color="#282c32"/><stop offset="1" stop-color="#101216"/>
+    </linearGradient>
+    <linearGradient id="hv-shelf" x2="1" y2="1">
+      <stop stop-color="#14171b"/><stop offset="1" stop-color="#090b0e"/>
+    </linearGradient>
+    <radialGradient id="hv-spot">
+      <stop stop-color="#a8aeb7" stop-opacity=".16"/><stop offset="1" stop-color="#a8aeb7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hv-halo">
+      <stop stop-color="#eceae4" stop-opacity=".29"/><stop offset=".58" stop-color="#eceae4" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#eceae4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hv-glow">
+      <stop stop-color="#fffdf5" stop-opacity=".83"/><stop offset=".34" stop-color="#fffdf5" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#fffdf5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hv-scan-fill" x2="0" y2="1">
+      <stop stop-color="#eceae4" stop-opacity="0"/><stop offset="1" stop-color="#eceae4" stop-opacity=".10"/>
+    </linearGradient>
+    <clipPath id="hv-board-clip"><path d="M68 32H592l32 32v292l-32 36H68l-32-36V64Z"/></clipPath>
+    <pattern id="hv-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M0 22V0H22" fill="none" stroke="#97a1ac" stroke-opacity=".13"/>
+      <circle cx="1" cy="1" r=".8" fill="#97a1ac" fill-opacity=".21"/>
+    </pattern>
+    <radialGradient id="hv-grid-fade"><stop stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <mask id="hv-grid-mask"><rect x="30" y="36" width="600" height="360" fill="url(#hv-grid-fade)"/></mask>
+    <g id="hv-seat">
+      <ellipse cy="31" rx="47" ry="13" fill="#030405" opacity=".56"/>
+      <path d="M-52 20H39L55 8V16L40 28H-52Z" fill="#0a0c0e" stroke="#52575e"/>
+      <path d="M-52 20L-36 8H55L39 20Z" fill="url(#hv-shelf)" stroke="#747a80"/>
+      <path d="M-52 20H39M-39 24h12m59 0h6" fill="none" stroke="#b0b4b7" stroke-opacity=".65"/>
+    </g>
+    <g id="hv-jack"><circle r="4.25" fill="#101214" stroke="#7e848c"/><circle r="1.15" fill="#cccac4"/></g>
+    <path id="hv-long-plate" d="M-78 49h151l5 5v17H-78Z M-72 54v11"/>
+    <path id="hv-short-plate" d="M-35 49h65l5 5v17h-70Z M-29 54v11"/>
+  </defs>
+  <style>
+    .hv-lab .hv-crate{fill:url(#hv-shelf);stroke:#c2c3bc;stroke-opacity:.72;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.35}
+    .hv-lab .hv-ink{fill:none;stroke:#d8d8cf;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+    .hv-lab .hv-faint{opacity:.52}
+    .hv-lab .hv-label{font:500 16px ui-monospace,Consolas,monospace;letter-spacing:.065em;text-anchor:middle;fill:#d3d0c6}
+    .hv-lab .hv-plate{fill:#101216;stroke:#a8a8a1;stroke-opacity:.25}
+    .hv-lab [data-hv-station]{opacity:.64}
+    .hv-lab [data-hv-station].hv-active{opacity:1}
+    .hv-lab .hv-active .hv-label{fill:#eceae4}
+    .hv-lab .hv-active .hv-plate{stroke-opacity:.55}
+    .hv-lab .hv-light{opacity:0}
+    .hv-lab .hv-active .hv-light{opacity:.78}
+    .hv-lab[data-hv-phase="return"] .hv-active .hv-light,.hv-lab[data-hv-phase="respond"] .hv-active .hv-light{opacity:1}
+    .hv-lab [data-hv-wire]{fill:none;stroke:#717780;stroke-opacity:.65;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+    .hv-lab [data-hv-wire].hv-active{stroke:#e3e2d9;stroke-opacity:.78;stroke-width:1.65}
+    .hv-lab .hv-scan-strip{opacity:.14;transform:translateY(178px)}
+    .hv-lab .hv-node-ready{opacity:.64}
+    .hv-lab .hv-node-data{opacity:.28}
+    .hv-lab[data-hv-phase="command"] .hv-node-data,.hv-lab[data-hv-phase="return"] .hv-node-data{opacity:1}
+    .hv-lab[data-hv-phase="checked"] .hv-node-ready{opacity:1}
+    .hv-lab [data-hv-outcome] path{display:none}
+    .hv-lab[data-hv-state="check"] [data-hv-icon="check"],.hv-lab[data-hv-state="retry"] [data-hv-icon="retry"],
+    .hv-lab[data-hv-state="reject"] [data-hv-icon="reject"],.hv-lab[data-hv-state="warn"] [data-hv-icon="warn"],
+    .hv-lab[data-hv-state="ack"] [data-hv-icon="ack"]{display:block}
+    .hv-lab[data-hv-state="pending"] [data-hv-outcome]{opacity:0}
+  </style>
+  <g class="hv-backplane">
+    <path d="M68 38H592l32 32v288l-32 37H68l-32-37V70Z" fill="#040506" stroke="#888c91" stroke-opacity=".21"/>
+    <path d="M68 32H592l32 32v292l-32 36H68l-32-36V64Z" fill="#0c0e12" fill-opacity=".84" stroke="#bfc1c4" stroke-opacity=".26"/>
+    <ellipse cx="330" cy="218" rx="320" ry="207" fill="url(#hv-spot)" opacity=".8"/>
+    <path d="M75 45h510l26 25v281l-26 28H75l-26-28V70Z" fill="none" stroke="#9b9fa6" stroke-opacity=".17" stroke-dasharray="2 6"/>
+    <rect x="30" y="36" width="600" height="360" fill="url(#hv-grid)" mask="url(#hv-grid-mask)"/>
+    <g clip-path="url(#hv-board-clip)">
+      <g class="hv-scan-strip"><path d="M22 64h616v49H22z" fill="url(#hv-scan-fill)"/><path d="M22 113h616" fill="none" stroke="#eceae4" stroke-opacity=".24"/></g>
+    </g>
+    <path d="M36 82V64l32-32h35m454 0h35l32 32v18M36 338v18l32 36h35m454 0h35l32-36v-18M18 110h11m-11 14h7m-7 183h7m-7 14h11m602-211h11m-7 14h7m-7 183h7m-11 14h11" fill="none" stroke="#d0d0cb" stroke-opacity=".53"/>
+    <path d="M330 18v9m-4.5-4.5h9m-4.5 380v9m-4.5-4.5h9M36 216H25m599 0h11" fill="none" stroke="#c0c3c6" stroke-opacity=".33"/>
+  </g>
+  <path data-hv-wire="manual2driver" d="M273 204H214l-17-17v-30l-42-42"/>
+  <path data-hv-wire="ppms" class="hv-active" d="M330 181v-66"/>
+  <path data-hv-wire="potentiostat" d="M387 204h59l17-17v-30l42-42"/>
+  <path data-hv-wire="cstr" d="M273 236H214l-17 17v17l-42 42"/>
+  <path data-hv-wire="hplc" d="M330 255v57"/>
+  <path data-hv-wire="screencheck" d="M387 236h59l17 17v17l42 42"/>
+  <path d="M240 204l7-7m-7 39l7 7m173-39l-7-7m7 39l-7 7M156 174h15m318 0h15M156 262h15m318 0h15" fill="none" stroke="#9a9fa6" stroke-opacity=".35"/>
+  <g data-hv-station="manual2driver" transform="translate(143 92)">
+    <ellipse class="hv-light" cy="-2" rx="94" ry="68" fill="url(#hv-halo)"/>
+    <use href="#hv-seat"/>
+    <path class="hv-crate" d="M-31-21l13-10 19 1v49l-18-3-14 4zM1-30l17-2 12 6v38l-12 4-17 3z"/>
+    <path class="hv-ink" d="M-31-21l14-3 18 4 17-5 12-1M1-20v39m-25-35 7-1 10 2m-17 6 7-1 10 2m-17 6 7-1 10 2m17-13 4-1 5 0m-9 8 4-1 5 0"/>
+    <path class="hv-ink hv-faint" d="m28-13 14-1 8 5v21l-16 3-6-5m6 5V-6l16-3"/>
+    <use class="hv-plate" href="#hv-long-plate" transform="translate(0 -115)"/><text class="hv-label" y="-50">MANUAL2DRIVER</text>
+  </g>
+  <g data-hv-station="ppms" class="hv-active" transform="translate(330 92)">
+    <ellipse class="hv-light" cy="-2" rx="94" ry="68" fill="url(#hv-halo)"/>
+    <use href="#hv-seat"/>
+    <path class="hv-crate" d="M-23-25v33c0 11 46 11 46 0v-33z"/>
+    <ellipse class="hv-crate" cy="-25" rx="23" ry="8"/>
+    <ellipse class="hv-ink hv-faint" cy="-25" rx="14" ry="4"/>
+    <path class="hv-ink" d="M0-26v-16h16v11M-23-14c0 10 46 10 46 0M-23-9c0 10 46 10 46 0M-10 4h20M-6 9H6m17-29h9v28h-9"/>
+    <path class="hv-ink hv-faint" d="M-15-20v28m7-25V5m16-22V5m7-25v28m22-22h10v15H37z"/>
+    <use class="hv-plate" href="#hv-short-plate" transform="translate(0 -115)"/><text class="hv-label" y="-50">PPMS</text>
+  </g>
+  <g data-hv-station="potentiostat" transform="translate(517 92)">
+    <ellipse class="hv-light" cy="-2" rx="94" ry="68" fill="url(#hv-halo)"/>
+    <use href="#hv-seat"/>
+    <path class="hv-crate" d="M-36-9l10-9H11v27L2 16h-38zM-36-9H2l9-9M2-9v25"/>
+    <path class="hv-ink" d="M-31-4h18v11h-18zM-29 2h4l2-3 3 5 3-2h2m5 4h5m2-23v-13h30v12M5-12v-11h29v5m-20 4v-22h8v23"/>
+    <path class="hv-crate" d="M17-10v19c0 8 24 8 24 0v-19z"/>
+    <ellipse class="hv-crate" cx="29" cy="-10" rx="12" ry="4"/>
+    <path class="hv-ink" d="M22-18v13m6-18v18m6-13v13M17 3c0 5 24 5 24 0"/>
+    <use class="hv-plate" href="#hv-long-plate" transform="translate(0 -115)"/><text class="hv-label" y="-50">POTENTIOSTAT</text>
+  </g>
+  <g data-hv-station="cstr" transform="translate(143 329)">
+    <ellipse class="hv-light" cy="-2" rx="94" ry="68" fill="url(#hv-halo)"/>
+    <use href="#hv-seat"/>
+    <path class="hv-crate" d="M-21-23v27c0 14 42 14 42 0v-27z"/>
+    <ellipse class="hv-crate" cy="-23" rx="21" ry="8"/>
+    <path class="hv-ink" d="M-21-5c0 11 42 11 42 0M-7-27v-12H7v12m-7 6V1m-8 0H8m-20 13v8m24-8v8m9-39h12v-13h12m-66 13h-12v-13h-12m78 0v28H21"/>
+    <path class="hv-ink hv-faint" d="M-13-14v16m26-16v16m-9 15v6H-5"/>
+    <use class="hv-plate" href="#hv-short-plate"/><text class="hv-label" y="65">CSTR</text>
+  </g>
+  <g data-hv-station="hplc" transform="translate(330 329)">
+    <ellipse class="hv-light" cy="-2" rx="94" ry="68" fill="url(#hv-halo)"/>
+    <use href="#hv-seat"/>
+    <path class="hv-crate" d="M-35-23l9-8h51v39l-9 9h-51zM-35-23h51l9-8m-9 8v40"/>
+    <path class="hv-ink" d="M-29-16H9v21h-38zM-30 11H9m-33-10h4l4-1 4-13 3 12 5 1 3-6 3 6h4M-22-31v-10h9v10m5 0v-10h9v10m5 0v-10h9v10m10 17h15v22H25m8-21V4"/>
+    <path class="hv-ink hv-faint" d="M20-12v17m14 7h6"/>
+    <use class="hv-plate" href="#hv-short-plate"/><text class="hv-label" y="65">HPLC</text>
+  </g>
+  <g data-hv-station="screencheck" transform="translate(517 329)">
+    <ellipse class="hv-light" cy="-2" rx="94" ry="68" fill="url(#hv-halo)"/>
+    <use href="#hv-seat"/>
+    <path class="hv-crate" d="M-37-28l8-6h65v31l-7 6h-66zM-37-28h66l7-6m-7 6V3m-34 0v9m-16 4l7-6h28l7 6z"/>
+    <path class="hv-ink" d="M-31-22h54v19h-54zM-25-17h22m-22 5h12m-12 5h13m19-10h10m-9 5h6"/>
+    <path class="hv-ink hv-faint" d="M-35 19l4-5h9m43 0h9l4 5"/>
+    <use class="hv-plate" href="#hv-long-plate"/><text class="hv-label" y="65">SCREENCHECK</text>
+  </g>
+  <use href="#hv-jack" x="155" y="115"/><use href="#hv-jack" x="330" y="115"/><use href="#hv-jack" x="505" y="115"/>
+  <use href="#hv-jack" x="155" y="312"/><use href="#hv-jack" x="330" y="312"/><use href="#hv-jack" x="505" y="312"/>
+  <g transform="translate(330 214)">
+    <ellipse cy="37" rx="77" ry="17" fill="#020304" opacity=".7"/>
+    <path d="M-74-24l24-13H49l25 20v49L51 43H-74Z" fill="#080a0d" stroke="#696e75" stroke-opacity=".56"/>
+    <path d="M-74 31H50l24-13m-124-1h86" fill="none" stroke="#a8aab0" stroke-opacity=".30"/>
+    <path d="M-59-20l20-17H56L35-20Z" fill="url(#hv-metal)" stroke="#a1a2a5"/>
+    <path d="M-59-20H35V28l-5 5h-84l-5-5Z" fill="url(#hv-face)" stroke="#aaadb0"/>
+    <path d="M35-20l21-17v47L35 28Z" fill="url(#hv-side)" stroke="#818890"/>
+    <path d="M-58-19h92l21-17m-90 3h77m-94 62h80" stroke="#eceae4" stroke-opacity=".64" fill="none"/>
+    <path d="M-46-11H7v31h-53Z" fill="#101216" stroke="#9a9da2" stroke-opacity=".52"/>
+    <path d="M-40-4h23m-23 5h15m-15 5h19m-19 8h25m15 0h4m34-17 13-11m-13 16 13-11m-13 16 13-11" fill="none" stroke="#adb0b2" stroke-opacity=".42"/>
+    <path d="M13-3h14m-14 6h14m-14 6h14m-14 6h14m-14 6h14" fill="none" stroke="#a4a7ac" stroke-opacity=".55"/>
+    <g class="hv-node-ready"><circle cx="18" cy="-11" r="6" fill="url(#hv-glow)"/><circle cx="18" cy="-11" r="1.7" fill="#eceae4"/></g>
+    <g class="hv-node-data"><circle cx="26" cy="-11" r="6" fill="url(#hv-glow)"/><circle cx="26" cy="-11" r="1.45" fill="#eceae4"/></g>
+    <use class="hv-plate" href="#hv-long-plate"/><text class="hv-label" y="65">GEMMA 4</text>
+  </g>
+  <g data-hv-pulse="trail" opacity="0" fill="#eceae4">
+    <g opacity=".78"><circle r="7" fill="url(#hv-glow)"/><circle r="2.1"/></g>
+    <g opacity=".49"><circle r="5.5" fill="url(#hv-glow)"/><circle r="1.6"/></g>
+    <g opacity=".27"><circle r="1.2"/></g>
+  </g>
+  <g data-hv-pulse="command" opacity="0"><circle r="16" fill="url(#hv-glow)"/><circle r="4.15" fill="#2b2d31" stroke="#fffdf5" stroke-width="1.75"/></g>
+  <g data-hv-pulse="readback" opacity="0"><circle r="18" fill="url(#hv-glow)"/><circle r="3.7" fill="#fffdf5"/></g>
+  <g data-hv-outcome="" transform="translate(385 178)">
+    <circle r="13.5" fill="#181b20" stroke="#989da5"/>
+    <g fill="none" stroke="#f2f0e9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path data-hv-icon="check" d="m-5 0 3.5 3.5L5-4"/>
+      <path data-hv-icon="retry" d="M4-3a5 5 0 1 0 .6 6M4-6v4H0"/>
+      <path data-hv-icon="warn" d="M0-5v6m0 3v1"/>
+      <path data-hv-icon="reject" d="M-4-4l8 8m0-8-8 8"/>
+      <path data-hv-icon="ack" d="M-4 0h8"/>
+    </g>
+  </g>
+</svg>

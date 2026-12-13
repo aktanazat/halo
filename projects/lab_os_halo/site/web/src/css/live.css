@@ -16,15 +16,19 @@
 .lv-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .lv-pill{display:inline-flex;align-items:center;gap:10px;font:400 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 .lv-ring{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+#lv-count{min-inline-size:9ch;text-align:right}
 .lv-ring svg{flex:none;width:28px;height:28px;transform:rotate(-90deg)}
 .lv-ring circle{fill:none;stroke-width:2}
 .lv-ring .bg{stroke:var(--line-2)}
 .lv-ring .fg{stroke:var(--ink);stroke-linecap:round;stroke-dasharray:69.12;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
-.live-state{font-size:clamp(18px,1.6vw,22px);font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--ink)}
+.live-state{min-block-size:2lh;font-size:clamp(18px,1.6vw,22px);font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--ink)}
 .live-meta{min-height:3.2em;font:400 12px/1.6 var(--mono);color:var(--ink-3);overflow-wrap:anywhere}
 .lv-ago{min-height:1.4em;font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .live-notice{padding:8px 0 8px 14px;border-left:2px solid var(--line-2);font-size:14px;line-height:1.45;color:var(--ink)}
 .live-notice[hidden]{display:none}
+#lv-alert{min-block-size:calc(2lh + 16px)}
+#lv-alert[hidden]{display:block;visibility:hidden}
+@media (max-width:360px){#lv-alert{min-block-size:calc(3lh + 16px)}}
 .live-notice.warn{border-color:var(--warn);color:var(--warn)}
 .live-notice.bad{border-color:var(--bad);color:var(--bad)}
 .lv-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
