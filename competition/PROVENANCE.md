@@ -26,7 +26,7 @@ m2dsoup-w25 was built by the team's LoRA averaging builder (job m2dsoup-w25, see
 
 ## f3w2rftr6 u50 lineage and pins (prior nominee)
 
-The weight lineage is Gemma 4 26B-A4B (`google/gemma-4-26B-A4B-it@4d7ae4984b7db7de8f8457170b3f1a419ee76d52`), W-PP-4000, R6d-B step 100 (B100), F3 u300, F3r u80, F3e u100, F3ePot u100, then f3w2rftr6 u50. W-PP and R6d-B were LoRA supervised fine-tuning stages; the R6d-B config marks assistant completions for loss. F3ePot and f3w2rftr6 likewise used completion-only LoRA supervised fine-tuning. The redacted dataset at `labos-halo/lab-os-train` revision `e7150ff672e5524162f986b6e2c86b0b5232818f` describes the final Union-I mix, not the full ancestor datasets. Its status is private pending release; the model revisions are pinned above.
+The weight lineage is Gemma 4 26B-A4B (`google/gemma-4-26B-A4B-it@4d7ae4984b7db7de8f8457170b3f1a419ee76d52`), W-PP-4000, R6d-B step 100 (B100), F3 u300, F3r u80, F3e u100, F3ePot u100, then f3w2rftr6 u50. W-PP and R6d-B were LoRA supervised fine-tuning stages; the R6d-B config marks assistant completions for loss. F3ePot and f3w2rftr6 likewise used completion-only LoRA supervised fine-tuning. The [public redacted dataset revision](https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f) contains the 602 rows of the final Union-I mix, not the full ancestor datasets. The model revisions are pinned above.
 
 | Artifact | Object and digest |
 |---|---|

@@ -128,7 +128,7 @@ finetune:
   recipe: "projects/lab_os_halo/train/halo/union_i/kit/r1.yaml"
   # Literal historical Azure ML guest command. See JUDGE_ROUTE.md for the distinct local replay and input gates.
   command: 'python -B rl_guest.py launch.json ${{outputs.native}}'
-  # Private pending release, scheduled public 2026-12-13. Only the source field of 50 CSTR rows was replaced with <internal>; all 602 rows are retained.
+  # Public pinned revision: https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f. Only the source field of 50 CSTR rows was replaced with <internal>; all 602 rows are retained.
   # A CPU audit found token-identical rendering at all 700 placements under pinned preprocessing. The original input bytes are pinned separately in recipe.json.
   dataset: "labos-halo/lab-os-train@e7150ff672e5524162f986b6e2c86b0b5232818f"
   dataset_code: "projects/lab_os_halo/train/halo/union_i/datagen/" # Solver and selector for the 345 new rows; see competition/DATASET_CARD.md#generation-code-and-generating-models for inherited generators.

@@ -15,9 +15,9 @@ The container does not download inputs. Stage the following in a host directory 
 | `base/` | Files named in `recipe.json` from `google/gemma-4-26B-A4B-it` revision `4d7ae4984b7db7de8f8457170b3f1a419ee76d52`. Provide regular file paths accessible inside the mount, not Hub cache links pointing outside it. About 52 GB. Observe the model license. |
 | `parent/` | `adapter_config.json` and `adapter_model.safetensors` from the [public R1v3 u50 LoRA revision](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-lora/tree/03ea7f82321f90e8842d47a9ad45165334eebe92). Use the two hashes in `recipe.json`, not the inherited Hub checksum manifest at that revision. The native parent tar is a lineage pin; the restore uses only these two members and does not resume trainer state. |
 | `halo-sdk.tar` | Use `git archive --format=tar 14a6ce3199ce22005bd683e8f60c67391637b4bc > "$ASSETS/halo-sdk.tar"` from a clean clone containing the [historical Halo commit](https://github.com/whitecircle/halo/commit/14a6ce3199ce22005bd683e8f60c67391637b4bc). The hash in `recipe.json` is for the uncompressed tar. The launcher stages only `halo/` and `scripts/training/sft.py`, as the historical guest did. |
-| `data/train-00000-of-00001.parquet` | The pinned [redacted training dataset](https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f), scheduled to become public at `2026-12-13 at 12:00 UTC`. The launcher checks both the shard hash and the reconstructed LF JSONL hash. It uses [`union_i/plan.public.json`](union_i/plan.public.json) for update and slot order, not the original mix or exposure files. |
+| `data/train-00000-of-00001.parquet` | The public [pinned redacted training dataset](https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f) contains all 602 rows. The launcher checks both the shard hash and the reconstructed LF JSONL hash. It uses [`union_i/plan.public.json`](union_i/plan.public.json) for update and slot order, not the original mix or exposure files. |
 
-After the dataset becomes public, download the pinned shard without credentials:
+Download the pinned shard without credentials:
 
 ```sh
 HF_HUB_DISABLE_IMPLICIT_TOKEN=1 hf download labos-halo/lab-os-train \

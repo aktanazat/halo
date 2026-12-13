@@ -302,7 +302,7 @@ train:
     candidate_operator: Gemma, post-trained
 release:
   source: competition/submission.yaml; competition/DATASET_CARD.md; competition/MODEL_CARD.md
-  protocol: Pinned artifacts and publication requirements; the training dataset is private pending release
+  protocol: Pinned artifacts and publication requirements; the 602-row final-stage training dataset is public at https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f
   n: null
   arm: selected release
   freeze_source: Release requires owner and rights approval, anonymous checks of artifacts intended for public access, and a fork ancestry check

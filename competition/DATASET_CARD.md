@@ -30,7 +30,7 @@ Base model: `google/gemma-4-26B-A4B-it@4d7ae4984b7db7de8f8457170b3f1a419ee76d52`
 
 The 602 distinct rows of the union-I mix are pinned at [`labos-halo/lab-os-train`](https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f), revision `e7150ff672e5524162f986b6e2c86b0b5232818f`. They fill 700 scheduled slots over 50 updates.
 
-The pinned dataset is private pending release, scheduled to become public on 2026-12-13. Anonymous access has not been verified.
+The pinned revision is publicly available on Hugging Face.
 
 | Item | SHA-256 |
 |---|---|
@@ -300,7 +300,7 @@ These are scoped lineage findings, not organizer clearance. Shared templates and
 
 ## Reproduction and rights
 
-We publish the final-stage solver, selector and placement plan and pin the 602-row continuation dataset. We provide a continuation recipe from the pinned parent LoRA, not a release of the full training corpus and generation code used to train that parent. The rows are pending public release; once available, judges can attempt the documented continuation from the pinned base model and parent LoRA. Neither portable attempt reached an attested optimizer update, and we have not demonstrated reproduced weights or scores. Organizer acceptance of this narrower release scope has not been confirmed.
+We publish the final-stage solver, selector and placement plan and pin the 602-row continuation dataset. We provide a continuation recipe from the pinned parent LoRA, not a release of the full training corpus and generation code used to train that parent. Judges can attempt the documented continuation from the pinned base model and parent LoRA. Neither portable attempt reached an attested optimizer update, and we have not demonstrated reproduced weights or scores. Organizer acceptance of this narrower release scope has not been confirmed.
 
 Historical B100 receipts support digest checks and sampled regeneration of 220 shared W-PP anchor rows from frozen episodes. All 8,882 ordered R6d-B rows were reconstructed from pinned sources and matched the canonical split and Arrow bytes. That reconstruction used the target row order and did not regenerate every upstream trajectory or DAgger state. The F3 mix, generator rows and audit pins above identify the continuation inputs. They are not a complete independent recreation or a verified public export.
 

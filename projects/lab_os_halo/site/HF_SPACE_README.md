@@ -49,7 +49,7 @@ Without ScreenCheck the same five runs scored 0.635758 tuned against 0.021066 st
 
 - Merged BF16 (LoRA scale 1.0): `labos-halo/gemma-4-26b-a4b-lab-os-merged@c49843852322be6d949a8776e828b69ac75f7274`
 - LoRA adapter: `labos-halo/gemma-4-26b-a4b-lab-os-lora@d39aa73cbc79a4db6cd145a8fca583fa86cdec0c`
-- Dataset: `labos-halo/lab-os-train@e7150ff672e5524162f986b6e2c86b0b5232818f`, private pending release and scheduled public 2026-12-13. All 602 rows are retained; only the `source` field of 50 CSTR rows was replaced with `<internal>`. A CPU audit found token-identical rendering at all 700 placements under pinned preprocessing, not training replay.
+- Dataset: [Public pinned revision of `labos-halo/lab-os-train`](https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f). All 602 rows are retained; only the `source` field of 50 CSTR rows was replaced with `<internal>`. A CPU audit found token-identical rendering at all 700 placements under pinned preprocessing, not training replay.
 - Space: `labos-halo/lab-os`
 
 ## What to explore in the app
