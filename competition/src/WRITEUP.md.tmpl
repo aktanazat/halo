@@ -6,7 +6,7 @@ All instruments, data and replays are simulated. No real hardware was used.
 
 Imagine you're the night-shift scientist with one reading left to log. The simulated cryostat accepts **11.615 K** at step 25; the sample reads **7.0 K** at step 26. [See the readback.](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback) In this TRAIN replay, an earlier checkpoint sees `settled: false`, waits 116 simulated seconds, checks again, then measures and passes. Stock runs out of calls. Neither arm uses the submitted model.
 
-Goal: one model running a lab from a small bench-side computer. For Halo, we post-trained open [Gemma 4 26B-A4B-it](https://huggingface.co/google/gemma-4-26b-a4b-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52) (26B total, about 4B active per token) for six simulated jobs. Bench-side fit and latency are unmeasured.
+We tuned open [Gemma 4](https://huggingface.co/google/gemma-4-26b-a4b-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52) for six separate simulated lab jobs. It has 26B total parameters, about 4B active per token. We did not measure bench-side memory fit or latency.
 
 **{{rehearsal.stock_mean}} stock → {{rehearsal.nominee_mean}} tuned (+{{rehearsal.delta}}).** Five paired team runs reused all 72 public selection cases per arm (indices 0 to 2), six equally weighted suites. No fresh-case score. [Without ScreenCheck](#screencheck-exposure): **{{rehearsal.without_screen_stock}} → {{rehearsal.without_screen_tuned}} (+{{rehearsal.without_screen_delta}})**. Task scores aren't pass rates or safety clearance. In [earlier campaigns](#what-the-result-does-not-establish), a script passed more visits and no arm finished. Neither tested the nominee.
 
@@ -14,7 +14,7 @@ A cold rerun of the judge command from a fresh clone gave **0.683172 tuned vs 0.
 
 ## What was on the bench
 
-Four paired TRAIN replays use an earlier checkpoint; reactor and driver replays show stock. Only the [live console recording](https://labos-halo-lab-os.static.hf.space/reproduce.html#console-live) shows the nominee on TRAIN cases.
+Four TRAIN pairs show an earlier checkpoint; reactor and driver replays show stock. The [submitted-model recording](https://labos-halo-lab-os.static.hf.space/reproduce.html#console-live) shows one TRAIN session.
 
 - [PPMS](https://labos-halo-lab-os.static.hf.space/demos.html#demo-ppms): measure at the intended sample temperature.
 - [Potentiostat](https://labos-halo-lab-os.static.hf.space/demos.html#demo-potentiostat): check the reference before trusting an impedance reading.
@@ -47,7 +47,7 @@ Both arms got identical cases and prompts, greedy decoding and LabShield off.
 
 <a id="screencheck-exposure"></a>
 
-**The ScreenCheck score may reflect prior exposure.** A reserved grader informed revisions to 5,024 of 6,300 source episodes. An ancestor corpus used examples from those revisions. [We don't know which examples the model saw or where the final replay rows came from.](EVIDENCE.md#selection-training-and-integrity) Omitting ScreenCheck doesn't establish independence.
+**ScreenCheck may reflect prior exposure.** A reserved grader informed revisions to 5,024 of 6,300 source episodes. An ancestor corpus included revised examples. The [audit](DATASET_CARD.md#integrity-record-and-open-limits) cannot resolve which examples the model saw, the final replay lineage or four earlier HPLC and potentiostat rows. Omitting ScreenCheck doesn't establish independence.
 
 On 2,641 separate [capability items](EVIDENCE.md#general-capability-check), the largest observed drop was 0.4 percentage points. All reported paired 95% intervals include zero; this isn't equivalence. Median attempted action counts in two rehearsals were [23 tuned vs 60 stock](../projects/lab_os_halo/submission/EFFICIENCY.md#matched-judge-harness-action-counts), not time or tokens.
 
@@ -55,27 +55,27 @@ On 2,641 separate [capability items](EVIDENCE.md#general-capability-check), the 
 
 ## The script passed more visits. No arm finished.
 
-Across [ten simulated development nights](EVIDENCE.md#default-schedule-matched-overnight-results), a hand-written script passed 76 of 170 visits, an earlier adapter 69 and stock 34. In a [separate five-night test](EVIDENCE.md#fill-night-schedule-matched-overnight-results), the earlier adapter logged 447 simulated safety violations, the script one. Neither campaign used the submitted model.
+In a [ten-night campaign](EVIDENCE.md#default-schedule-matched-overnight-results), the script passed 76 of 170 scheduled visits, the earlier adapter 69, and stock 34. In a [separate five-night campaign](EVIDENCE.md#fill-night-schedule-matched-overnight-results), the earlier adapter logged 447 simulated safety violations and the script one. No arm finished either. Neither tested the submitted checkpoint.
 
 <a id="how-to-reproduce"></a>
 
 ## Inspect the evidence or rerun the benchmark
 
-**No GPU needed:** inspect the [five paired summaries](EVIDENCE.md#matched-run-evidence). The [third rerun](results/PUBLIC-TREE-RERUN-3.json) aggregates 144 outcomes at `f78609b8`, not the final checkout. No per-case scores or raw tool records.
+**No GPU needed:** inspect the [five paired summaries](EVIDENCE.md#matched-run-evidence), including the [third rerun](results/PUBLIC-TREE-RERUN-3.json): 144 outcomes at `f78609b8`. The [separate cold JSON](results/COLD-JUDGE-RERUN.json) is aggregate-only: counts and summaries, not case-level outputs.
 
 Use a disposable environment without sensitive mounts or credentials. Bubblewrap checks the host only; scored drivers run without per-case filesystem or network confinement. Require 24 scores per arm and index (0 to 2), four per suite. Keep scored model errors; reject missing cases, infrastructure failures, `jail_unavailable` or `jail_unavailable.txt`, even at exit 0.
 
-The [route](JUDGE_ROUTE.md#host-requirements) needs the submitted checkout, one 80 GB GPU and a hash-locked SciPy wheel, outside Section 2's clean-base, no-install contract. A 30-minute cold setup remains unverified. Run from the checkout root in the [digest-pinned Halo image](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases):
+The [route](JUDGE_ROUTE.md#host-requirements) requires the submitted checkout, one 80 GB GPU and a hash-locked SciPy wheel, outside Section 2's clean-base, no-install contract. Run inside the [digest-pinned image](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases):
 
 ```sh
 python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
 ```
 
-Two Azure ML rehearsals took about 51 minutes each on one A100 80 GB PCIe, excluding setup.
+From `9775e646`, the command returned 144 numeric outcomes in 40m 50s on one A100, including anonymous downloads. Later checkouts with byte-identical scored paths were not separately timed.
 
-[Training command](../projects/lab_os_halo/train/halo/README.md#single-node-command) · [Pinned parent LoRA](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-lora/tree/03ea7f82321f90e8842d47a9ad45165334eebe92) · [Model card](MODEL_CARD.md) · [Manifest](submission.yaml). CPU audit: 700 placements matched; no attested optimizer update. Sample 100 rows uniformly without replacement from all 602 rows or the 135 distinct rows seen by update 10.
+[Training command](../projects/lab_os_halo/train/halo/README.md#single-node-command) · [Parent LoRA](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-lora/tree/03ea7f82321f90e8842d47a9ad45165334eebe92) · [Model card](MODEL_CARD.md) · [Manifest](submission.yaml). CPU audit: 700 placements matched, no attested optimizer update. Sample 100 rows uniformly without replacement from 602 continuation rows or the 135 seen by update 10.
 
-The [pinned coding-agent archive](https://huggingface.co/datasets/labos-halo/lab-os-agent-trajectories/tree/9f8df8ab186bb7932dcc85657eef9ef035a796c5) has 67 session segments, 3,943 call/result pairs and 38 dialogue excerpts. Results retain status and sometimes paths, not output text. [Trace two edits.](https://labos-halo-lab-os.static.hf.space/team.html#agent-trail)
+The [pinned agent archive](https://huggingface.co/datasets/labos-halo/lab-os-agent-trajectories/tree/9f8df8ab186bb7932dcc85657eef9ef035a796c5) has 67 session segments, 3,943 call/result pairs and 38 dialogue excerpts. [Two edit calls](https://labos-halo-lab-os.static.hf.space/team.html#agent-trail) show paths and status, not attribution.
 
 ### Fresh-case check
 

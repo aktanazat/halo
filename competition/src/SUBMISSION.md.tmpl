@@ -2,7 +2,7 @@
 
 All instruments, data and replays are simulated. No real hardware was used.
 
-Imagine you're the night-shift scientist with one reading left to log. In a [recorded TRAIN replay](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback), the simulated cryostat accepted 11.615 K, but the sample read 7.0 K. An earlier checkpoint checked the readback, waited, and only then measured. Our goal is one model running a lab from a computer beside the bench. For Halo, we tested one open Gemma 4 (26B total, about 4B active per token) on six separate simulated jobs, not a deployment or a shift handover.
+In a [TRAIN replay](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback), the simulated cryostat accepted 11.615 K, but the sample read 7.0 K. An earlier checkpoint waited, checked again, then measured. For Halo, we tuned open Gemma 4 for six separate simulated jobs. It has 26B total parameters, about 4B active per token. We did not measure bench-side memory fit or latency.
 
 **{{rehearsal.stock_mean}} stock → {{rehearsal.nominee_mean}} tuned (+{{rehearsal.delta}}).** These are simulated task scores from 0 to 1, not pass rates. Five paired team runs (two rehearsals and three public-tree reruns) reused the same 72 public selection cases per arm (indices 0 to 2) across six equally weighted suites. We don't have a score on independently chosen cases. Manual2Driver was weakest ({{rehearsal.manual2driver_tuned}} tuned).
 
@@ -27,11 +27,11 @@ We submitted update 10 of a planned 50-update continuation from a pinned parent 
 
 ## Run both arms
 
-**No GPU needed to inspect the evidence.** See the [five paired summaries](EVIDENCE.md#matched-run-evidence) and the [third rerun summary](results/PUBLIC-TREE-RERUN-3.json): aggregates over 144 scored outcomes at `f78609b8`, not the final checkout. No individual scores or raw tool records.
+**No GPU needed to inspect the evidence.** Read the [five paired summaries](EVIDENCE.md#matched-run-evidence), including the [third rerun](results/PUBLIC-TREE-RERUN-3.json): 144 outcomes at `f78609b8`, not the final checkout. The [sixth run's aggregate-only JSON](results/COLD-JUDGE-RERUN.json) contains counts and summary scores, not case-level outputs.
 
 Use a disposable environment without sensitive mounts or credentials. Bubblewrap checks the host only; scored drivers run without per-case filesystem or network confinement. Require 24 scores per arm and index (0 to 2), four per suite. Keep scored model errors. Reject missing scores, infrastructure failures, `jail_unavailable` or `jail_unavailable.txt`, even at exit 0.
 
-The [route](JUDGE_ROUTE.md#host-requirements) needs one 80 GB GPU, the submitted checkout and a hash-locked SciPy wheel, outside Section 2's clean-base, no-install contract. Cold setup within 30 minutes is unverified.
+The [route](JUDGE_ROUTE.md#host-requirements) needs one 80 GB GPU, the submitted checkout and a hash-locked SciPy wheel, outside Section 2's clean-base, no-install contract.
 
 From the submitted checkout root, inside the digest-pinned [Halo image](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases), run:
 
@@ -39,9 +39,9 @@ From the submitted checkout root, inside the digest-pinned [Halo image](JUDGE_RO
 python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
 ```
 
-Two earlier Azure ML paired rehearsals took about 51 minutes each on one A100 80 GB PCIe. That was evaluation time, not cold setup time.
+From fresh clone `9775e646`, the pinned command returned 144 numeric outcomes in 40m 50s on one A100, including anonymous downloads. Scored paths were byte-identical in later checkouts, which were not separately timed.
 
-[Training command and placement plan](JUDGE_ROUTE.md#final-training-stage) · [Model card](MODEL_CARD.md) · [Manifest](submission.yaml). Placement match is not training reproduction. The [TRAIN replays](https://labos-halo-lab-os.static.hf.space/demos.html#recorded) do not run the submitted model.
+[Training command and placement plan](JUDGE_ROUTE.md#final-training-stage) · [Model card](MODEL_CARD.md) · [Manifest](submission.yaml). Placement match is not training reproduction. Watch the [submitted-model recording](https://labos-halo-lab-os.static.hf.space/reproduce.html#console-live) of one TRAIN session or the [earlier replays](https://labos-halo-lab-os.static.hf.space/demos.html#recorded).
 
 ## Acknowledgment
 

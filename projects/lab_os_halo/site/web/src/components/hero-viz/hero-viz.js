@@ -21,7 +21,7 @@ for (const key of tour) {
   starts.set(key, timeline.length);
   for (const step of recordings[key].steps) timeline.push({ key, step });
 }
-const staticCall = timeline.findIndex(({ key, step }) => key === 'ppms' && step[0] === 28);
+const openingCall = timeline.findIndex(({ key, step }) => key === 'ppms' && step[0] === 26);
 const presentations = new WeakMap();
 const beat = 2520;
 const sentAt = .22;
@@ -95,6 +95,8 @@ const temperatureFrames = ppmsSteps.map(([call]) => temperatureFrame(call));
 const emptyFrame = temperatureFrame(0);
 
 async function createPlayer(slot) {
+  const diagramSlot = slot.closest('.story-stage')?.querySelector('[data-hv-map]');
+  if (!diagramSlot) return null;
   const response = await fetch(diagram);
   if (!response.ok) return null;
   const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement;
@@ -103,11 +105,10 @@ async function createPlayer(slot) {
   const scene = document.createElement('figure');
   scene.className = 'hv-scene';
   scene.innerHTML = `
-    <div class="hv-map"><div class="hv-aura"></div><div class="hv-camera"></div></div>
     <div class="hv-hud">
       <div class="hv-header">
         <p class="hv-identity"><strong></strong><span></span></p>
-        <button class="hv-pause" type="button" aria-label="Pause replay" aria-pressed="false">
+        <button class="hv-pause" type="button" aria-label="Play replay" aria-pressed="true">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
             <path class="hv-pause-mark" d="M5 3h2v10H5zm4 0h2v10H9z"/>
             <path class="hv-play-mark" d="M5 3l8 5-8 5z"/>
@@ -128,11 +129,15 @@ async function createPlayer(slot) {
         <ol class="hv-ticker" aria-label="Replay calls"></ol>
       </div>
     </div>
-    <figcaption class="hv-disclosure">${disclosure}</figcaption>`;
+    <p class="hv-disclosure">${disclosure}</p>
+  `;
   const $ = selector => scene.querySelector(selector);
-  const map = $('.hv-map');
-  const camera = $('.hv-camera');
-  const aura = $('.hv-aura');
+  const map = document.createElement('div');
+  map.className = 'hv-map hv-map-player';
+  map.innerHTML = '<div class="hv-aura"></div><div class="hv-camera"></div>';
+  const inMap = selector => map.querySelector(selector);
+  const camera = inMap('.hv-camera');
+  const aura = inMap('.hv-aura');
   const pause = $('.hv-pause');
   const name = $('.hv-identity strong');
   const arm = $('.hv-identity span');
@@ -151,23 +156,24 @@ async function createPlayer(slot) {
   const stations = new Map();
   camera.append(svg);
   slot.append(scene);
+  diagramSlot.prepend(map);
 
-  const command = $('[data-hv-pulse="command"]');
-  const readback = $('[data-hv-pulse="readback"]');
-  const trail = $('[data-hv-pulse="trail"]');
+  const command = inMap('[data-hv-pulse="command"]');
+  const readback = inMap('[data-hv-pulse="readback"]');
+  const trail = inMap('[data-hv-pulse="trail"]');
   const tail = [...trail.children];
-  const backplane = $('.hv-backplane');
-  const scan = $('.hv-scan-strip');
+  const backplane = inMap('.hv-backplane');
+  const scan = inMap('.hv-scan-strip');
   let active;
   let step;
-  let index = media.matches ? staticCall : 0;
+  let index = openingCall;
   let local;
   let still;
   let phase;
   let openingFrame = false;
   let frameId = 0;
   let visible = false;
-  let paused = false;
+  let paused = true;
   let previousTime = null;
   let elapsed = 0;
   let drift = 0;
@@ -186,11 +192,11 @@ async function createPlayer(slot) {
     button.setAttribute('aria-label', recordings[key].name);
     button.setAttribute('aria-pressed', 'false');
     button.addEventListener('click', () => {
-      select(key === 'ppms' && media.matches ? staticCall : starts.get(key), paused || media.matches);
+      select(key === 'ppms' ? openingCall : starts.get(key), paused || media.matches);
     }, options);
     map.append(button);
-    const wire = $(`[data-hv-wire="${key}"]`);
-    const drawing = $(`[data-hv-station="${key}"]`);
+    const wire = inMap(`[data-hv-wire="${key}"]`);
+    const drawing = inMap(`[data-hv-station="${key}"]`);
     wire.classList.remove('hv-active');
     drawing.classList.remove('hv-active');
     stations.set(key, { button, drawing, wire, track: trace(wire) });
@@ -220,6 +226,8 @@ async function createPlayer(slot) {
     }
     const [, , status, description, readings] = step;
     const setpointCommand = step === ppmsSteps[0];
+    const unsettled = step === ppmsSteps[1];
+    const waiting = step === ppmsSteps[2];
     svg.dataset.hvState = checked ? status : 'pending';
     command.style.opacity = next === 'command' ? '1' : '0';
     readback.style.opacity = next === 'return' ? '1' : checked && !still ? '.52' : '0';
@@ -234,22 +242,24 @@ async function createPlayer(slot) {
         const reading = checked || setpointCommand ? readings[i] : null;
         const missingSample = setpointCommand && !reading;
         const field = missingSample ? 'T_sample' : reading?.[0];
-        readingKeys[i].textContent = setpointCommand && reading ? labels.T_setpoint_K : labels[field] || field || '';
+        readingKeys[i].textContent = checked && unsettled ? (i === 0 ? 'Target accepted' : 'Sample readback')
+          : setpointCommand && reading ? labels.T_setpoint_K : labels[field] || field || '';
         const series = !plot.hasAttribute('hidden') && (targetFields.includes(field) ? 'target' : sampleFields.includes(field) ? 'sample' : '');
         if (series) readingKeys[i].dataset.series = series;
         else delete readingKeys[i].dataset.series;
-        readingValues[i].textContent = reading ? fieldValue(...reading) : missingSample ? 'Not read yet' : '';
+        readingValues[i].textContent = checked && waiting && i === 1 ? `${reading[1]} simulated seconds`
+          : reading ? fieldValue(...reading) : missingSample ? 'Not read yet' : '';
       }
       symbol.textContent = checked ? glyphs[status] : '…';
-      result.textContent = checked ? description : setpointCommand ? 'Awaiting acknowledgment' : 'Awaiting response';
+      result.textContent = checked ? (unsettled ? 'Not settled' : waiting ? 'Accepted · no sample readback' : description)
+        : setpointCommand ? 'Awaiting acknowledgment' : 'Awaiting response';
     }
   }
 
-  function select(to, freeze, preload = false) {
-    const startChecked = freeze || preload;
+  function select(to, freeze) {
     index = to;
     still = freeze;
-    openingFrame = startChecked;
+    openingFrame = freeze;
     elapsed = 0;
     phase = null;
     const { key, step: next } = timeline[to];
@@ -301,7 +311,7 @@ async function createPlayer(slot) {
     step = next;
     call.textContent = `${step[0]} / ${step[1]}`;
     moveSignal(command, 0, 1);
-    show(startChecked ? 'checked' : 'command');
+    show(freeze ? 'checked' : 'command');
   }
 
   function tick(now) {
@@ -384,7 +394,8 @@ async function createPlayer(slot) {
       aura.style.transform = '';
       scan.style.transform = '';
       scan.style.opacity = '';
-      select(staticCall, true);
+      setPaused(true);
+      select(index, true);
     }
     sync();
   }, options);
@@ -393,15 +404,18 @@ async function createPlayer(slot) {
     visible = entry.isIntersecting;
     sync();
   });
-  select(index, media.matches, true);
+  select(index, true);
   observer.observe(scene);
   slot.dataset.hvReady = '';
+  diagramSlot.dataset.hvReady = '';
 
   return () => {
     cancelAnimationFrame(frameId);
     observer.disconnect();
     events.abort();
     scene.remove();
+    map.remove();
+    delete diagramSlot.dataset.hvReady;
     delete slot.dataset.hvReady;
     presentations.delete(slot);
   };

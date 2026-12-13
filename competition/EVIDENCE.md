@@ -27,9 +27,9 @@ The two earlier rehearsals took 3,073 s and 3,033 s for the full paired commands
 
 ### Cold judge command rerun
 
-The team cloned the public fork at [`9775e646`](https://github.com/aktanazat/halo/tree/9775e64664e24b4934e477bb51e379c79459f7fd) and ran `python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3` in the [digest-pinned judge image](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases) on one A100. The literal command took 40m 50s including anonymous downloads. Scored paths were byte-identical at `58d038c7` and the submitted `03e03fd8`; neither checkout was measured separately. This timing does not establish a cold setup limit.
+From fresh clone [`9775e646`](https://github.com/aktanazat/halo/tree/9775e64664e24b4934e477bb51e379c79459f7fd), the team ran `python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3` in the [digest-pinned judge image](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases). The literal command took 40m 50s on one A100, including anonymous downloads. Later checkouts `58d038c7` and `03e03fd8` had byte-identical scored paths and were not timed separately. The route installs a hash-locked SciPy wheel outside the clean-base, no-install contract; use a disposable environment with no sensitive mounts or credentials.
 
-The rerun scored 24 stock and 24 tuned outcomes at each of indices 0, 1 and 2, with four cases per suite per arm per index (144 numeric outcomes). The arms used matched cases. The [public receipt](results/COLD-JUDGE-RERUN.json) includes the route, aggregate scores and SHA-256 of the underlying team receipt, not per-case records.
+The command returned 144 numeric outcomes, including scored model failures. Both arms scored the same four cases per suite at each of indices 0, 1 and 2. The [aggregate-only JSON](results/COLD-JUDGE-RERUN.json) contains the route, counts, summary scores and underlying team receipt hash, not case-level outputs.
 
 | Suite | Stock | Tuned |
 |---|---:|---:|

@@ -80,7 +80,7 @@ All four occur in `nominee-w25-parent`, `nominee-m2dsoup-parent`, `subset450-lr3
 
 ## Evaluation and limitations
 
-{{judge.card}}
+Five paired team runs of the literal judge-route command scored {{rehearsal.nominee_mean}} tuned versus {{rehearsal.stock_mean}} stock (+{{rehearsal.delta}}) across six equally weighted simulated suites. Without ScreenCheck: {{rehearsal.without_screen_tuned}} tuned versus {{rehearsal.without_screen_stock}} stock (+{{rehearsal.without_screen_delta}}). A reserved grader influenced part of an ancestor corpus; the audit cannot resolve per-save exposure. The five runs reuse public selection cases at indices 0 to 2 and are not official judge scores. See the [evidence appendix](EVIDENCE.md#matched-run-evidence) for the three public-tree reruns included in that mean. The separate [anonymous cold rerun](EVIDENCE.md#cold-judge-command-rerun) reused those cases and is not included. Historical F3ePot u100 scores are not results for this checkpoint.
 
 | | Stock Gemma | {{model.label}} |
 |---|---:|---:|
@@ -110,4 +110,4 @@ Use for research on simulated tool use, read-back, verification and recovery. Do
 
 Use the adapter only with the exact base revision above. The matched rehearsal requires the merged BF16 checkpoint. The historical [B100 serving benchmark](EVIDENCE.md#how-it-runs) uses a different tool loop and does not measure this nominee's serving performance.
 
-For judging, follow the [judge route](JUDGE_ROUTE.md) and pair both pinned models on the same cases. The adapter archive is distinct from the pinned public adapter revision. {{judge.card_repro}}
+For judging, follow the [judge route](JUDGE_ROUTE.md) and pair both pinned models on the same cases. The adapter archive is distinct from the pinned public adapter revision. The public merged revision is pinned above. The [separate anonymous cold rerun](EVIDENCE.md#cold-judge-command-rerun) completed the pinned command on the same selection cases at `9775e646`; its JSON receipt contains aggregates only.

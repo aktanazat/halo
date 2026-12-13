@@ -37,7 +37,6 @@
 .story-stage .page-lede{margin:17px 0 12px;max-width:40ch}
 .hero-score{font-size:clamp(15px,1.4vw,20px);line-height:1.35;font-weight:600;font-variant-numeric:tabular-nums}
 .hero-scope{margin-top:6px;color:var(--ink-2);font-size:13px;line-height:1.4;max-width:56ch}
-.story-stage .hero-cap{margin-top:12px;max-width:43ch}
 .story-actions .score-link{font-size:12px;font-weight:500;color:var(--ink-2)}
 .story-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:24px;font-size:14px;font-weight:600}
 .story-actions .pill{display:inline-flex;gap:12px;align-items:center;min-height:46px;padding:8px 18px;background:var(--ink);color:var(--bg);border-color:var(--ink);transition:transform .3s var(--ease)}
@@ -176,7 +175,6 @@
   .hero.story-stage{gap:23px;padding-top:calc(var(--nav-h) + 23px)}
   .story-stage .kicker{margin-bottom:13px}
   .story-stage .page-lede{margin:15px 0 9px;font-size:16px;line-height:1.4}
-  .story-stage .hero-cap{font-size:12.5px;line-height:1.45}
   .story-actions{margin-top:14px;gap:8px 14px;font-size:12px}
   .story-actions .pill{min-height:40px}
   .replay-plot{margin-top:12px}
@@ -194,11 +192,13 @@
   .exhibit-grid,.vision{grid-template-columns:minmax(0,1fr)}
 }
 
-.story-viz[data-hv-slot]{--hv-width:100%;align-self:start}
 .story-viz:not([data-hv-ready])>.hv-scene{visibility:hidden}
 @media (min-width:1000px){
+  .hero.story-stage{row-gap:24px;grid-template-rows:auto 1fr auto}
   .story-intro{grid-area:1 / 1}
+  .story-summary{grid-area:2 / 1;align-self:start}
   .story-viz{grid-area:1 / 2}
+  .story-map{grid-area:2 / 2;align-self:start}
   .story-stage .decision-log{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gut)}
   .story-stage .decision-log .kicker{grid-area:1 / 1}
   .decision-log .replay-chart{grid-area:1 / 2 / 5 / 3;align-self:center}

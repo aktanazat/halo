@@ -170,7 +170,7 @@ async function mountTerminalCast(root) {
   const bar = element('div', 'terminal-cast__bar');
   const status = element('p', 'terminal-cast__status');
   status.setAttribute('role', 'status');
-  bar.append(element('p', 'terminal-cast__label', frames ? 'Live session recording' : 'Recorded output'), status);
+  bar.append(element('p', 'terminal-cast__label', frames ? 'Submitted-model recording' : 'Recorded output'), status);
   const output = element('pre', 'terminal-cast__output');
   output.id = `${root.id}-output`;
   output.tabIndex = 0;

@@ -37,11 +37,13 @@ The wrapper rejects `LABOS_PRIVATE_MERGE_DIR`. For a cold qualification, use a f
 - **Time.** The shell launcher for each model and seed has a 7,190-second timeout, including cold setup and model download, with a 10-second kill grace. This is a wrapper timeout, not an overall deadline for the paired command. `run.minutes` reports observed wall time for a paired rehearsal. A paired run of three seeds took about 51 minutes in our rehearsals.
 - **Output.** Each invocation needs a scorer summary and finite case scores: 24 (four each for HPLC, PPMS, potentiostat, CSTR, Manual2Driver and ScreenCheck) when the jail preflight passes, and 20 (the same without Manual2Driver) when it fails. `receipt.json` records case-identity digests, launch settings, exit codes and timings. The aggregate exists only if every pair matches for the cases that ran: cases average within each suite, then repeats, then the six suites are weighted equally.
 
-Timing from an earlier rehearsal, not the nominee: the u100 adapter on one NVIDIA RTX PRO 6000 Blackwell Server Edition (tensor parallelism `1`, cache-seeded, not a Hub revision). Stock took **655.080 s**, u100 **524.475 s**, the paired command **1,180.070 s**. Cold anonymous Hub timing was not measured, and none of this is training time. Source: private terminal receipt.
+Timing from an earlier rehearsal, not the nominee: the u100 adapter on one NVIDIA RTX PRO 6000 Blackwell Server Edition (tensor parallelism `1`, cache-seeded, not a Hub revision). Stock took **655.080 s**, u100 **524.475 s**, the paired command **1,180.070 s**. This rehearsal used cached weights and did not measure training. Source: private terminal receipt.
 
 ### Host requirements
 
 The host needs Bubblewrap (`bwrap`), util-linux (`unshare`), uidmap (`newuidmap`, `newgidmap`) and a root process with subordinate UID and GID ranges of at least two IDs in `/etc/subuid` and `/etc/subgid`. The container must allow the needed namespaces, an unmasked procfs source for a private `/proc`, and a writable local temporary filesystem that permits ownership changes. The wrapper checks all of this in a preflight (`jail_preflight` in `eval_command.sh`). It installs no sandbox tools and escalates nothing, and a failed preflight does not stop the run.
+
+Use a disposable environment without sensitive mounts or credentials. The [anonymous cold run](EVIDENCE.md#cold-judge-command-rerun) measured the literal command at fresh clone `9775e646`: 144 numeric outcomes in 40m 50s on one A100, including anonymous downloads. Later byte-identical scored paths were not separately timed.
 
 <a id="manual2driver-and-the-jail-read-the-preflight-line"></a>
 
@@ -88,7 +90,7 @@ On 2026-12-11 we queried the public registry read-only, without Docker, an accou
 - **Score.** Across five complete runs of the literal eval command, the six-suite mean was 0.682576 versus 0.017555 for stock, a paired gain of 0.665022. These are team measurements, not official scores. The two earlier team rehearsals used the candidate merge revision; the three public-tree runs used the [published revision with matching model weights](MODEL_CARD.md). See the [evidence appendix](EVIDENCE.md#matched-run-evidence) for individual runs and the [writeup](WRITEUP.md#what-the-result-does-not-establish) for exposure and selection limits. All five runs reuse the same public cases at harness indices 0 to 2 that we used for checkpoint selection. They measure repeatability on those cases, not performance on fresh judge cases.
 - **Third public-tree rerun.** The [summary](results/PUBLIC-TREE-RERUN-3.json) records the team run at `f78609b8`, not a new measurement on the final submission. It recorded all 144 planned outcomes, with six stock model failures scored zero.
 - **Run fields.** Section 2 `run.*` summarizes the team's judge-image timings (receipts not included): one A100 80GB PCIe, about 51 minutes for one paired run, measured on Azure ML, not judge hardware.
-- **Cold-load scope.** A full anonymous cold load was not verified. Historical training-time jobs verified the image identity and exercised a separately provisioned Manual2Driver path with private model staging. They do not establish per-case confinement or anonymous cold loading on the judge route. The pinned stock shard accepted an anonymous HEAD request.
+- **Cold-load scope.** The [aggregate-only JSON](results/COLD-JUDGE-RERUN.json) records the separate sixth team run. It reused the same selection cases and did not verify per-case confinement. Earlier training-time Manual2Driver isolation checks used a separately provisioned path and do not apply to scoring.
 
 What the repository includes and leaves out:
 

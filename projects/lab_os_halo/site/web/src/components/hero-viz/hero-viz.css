@@ -1,40 +1,25 @@
 /* All instruments, data and replays are simulated. No real hardware was used. */
-[data-hv-slot] {
-  --hv-tail: 12.25rem;
-  --hv-default-width: 57%;
+[data-hv-slot], [data-hv-map] {
   --hv-bone: #eceae4;
   --hv-muted: #b3b5b8;
   --hv-setpoint: #d7bb91;
   --hv-sample: #b5ddd8;
   --hv-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
-  position: relative;
-  display: block;
+  display: grid;
   min-inline-size: 0;
   isolation: isolate;
 }
 
-[data-hv-slot]::before {
-  content: '';
-  display: block;
-  inline-size: var(--hv-width, var(--hv-default-width));
-  margin-inline-start: auto;
-  aspect-ratio: 660 / 432;
-}
-
-[data-hv-slot]::after {
-  content: '';
-  display: block;
-  block-size: var(--hv-tail);
-}
-
 [data-hv-slot][data-hv-ready] > .hv-fallback { visibility: hidden; }
+[data-hv-map] { margin: 0; }
+[data-hv-map][data-hv-ready] > .hv-map-fallback,
+[data-hv-map]:not([data-hv-ready]) > .hv-map-player { visibility: hidden; }
+[data-hv-map] > .hv-map { grid-area: 1 / 1; }
+[data-hv-map] > .hv-suites { grid-area: 2 / 1; }
 
 .hv-scene, .hv-fallback {
-  position: absolute;
-  inset: 0 0 0 auto;
-  inline-size: var(--hv-width, var(--hv-default-width));
+  grid-area: 1 / 1;
   display: grid;
-  grid-template-rows: auto auto auto;
   place-content: start stretch;
   min-inline-size: 0;
   margin: 0;
@@ -43,7 +28,7 @@
   font: inherit;
 }
 
-.hv-scene *, .hv-fallback * { box-sizing: border-box; }
+.hv-scene *, .hv-fallback *, .hv-map * { box-sizing: border-box; }
 
 .hv-map {
   isolation: isolate;
@@ -158,7 +143,7 @@
   background: var(--hv-sample);
   vertical-align: .1em;
 }
-.hv-readings dd { font-size: .83rem; overflow-wrap: anywhere; }
+.hv-readings dd { font-size: 1rem; overflow-wrap: anywhere; }
 .hv-result { display: flex; align-items: baseline; gap: .42rem; min-block-size: 2.05em; color: var(--hv-muted); }
 .hv-result > span[aria-hidden] { flex: none; inline-size: 1.24em; color: inherit; text-align: center; }
 .hv-scene[data-phase='checked'] .hv-result { color: var(--hv-bone); }
@@ -195,7 +180,6 @@
 .hv-spark .hv-target { stroke: var(--hv-setpoint); fill: none; }
 .hv-spark .hv-target circle { fill: #17191e; }
 .hv-spark .hv-sample { fill: var(--hv-sample); }
-.hv-fallback .hv-spark g path { display: none; }
 .hv-fallback .hv-target { transform: translateX(-2px); }
 .hv-fallback .hv-sample { transform: translateX(2px); }
 .hv-spark {
@@ -249,10 +233,9 @@
 }
 .hv-ticker li[aria-current] button, .hv-ticker button:hover { background: #cbd5e322; color: var(--hv-bone); }
 .hv-ticker button:focus-visible { outline: 2px solid var(--hv-bone); outline-offset: -2px; }
-.hv-disclosure { margin: .55rem 3.3% 0; color: var(--ink-2, var(--hv-muted)); font: 400 .72rem/1.35 system-ui, sans-serif; }
+.hv-disclosure, .hv-suites { margin: .5rem 3.3%; color: var(--ink-2, var(--hv-muted)); font: 400 .75rem/1.35 system-ui, sans-serif; }
 
 @media (max-width: 760px) {
-  [data-hv-slot] { --hv-default-width: 100%; --hv-tail: 16.5rem; }
   .hv-map > img, .hv-camera { transform: perspective(750px) rotateX(4deg) rotateY(-3deg) scale(1.015); }
   .hv-hud { block-size: 14.8rem; margin-inline: 1%; padding-inline: .72rem; }
   .hv-hud:has(.hv-monitor) {
@@ -272,7 +255,7 @@
     border-block-start: 1px solid #a3a9b32e;
   }
   .hv-fallback .hv-spark { max-block-size: 3.25rem; }
-  .hv-disclosure { margin-inline: 1%; }
+  .hv-disclosure, .hv-suites { margin-inline: 1%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
