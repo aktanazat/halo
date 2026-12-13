@@ -1,0 +1,122 @@
+{
+  "title": "New-seed evaluation",
+  "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+  "scope": "Separate team run on the frozen judge harness, grader, runner and image, with an external seed wrapper. Not an organizer score or Section 3 rerun.",
+  "outer_seeds": [
+    4999,
+    6134,
+    3991
+  ],
+  "overlap_caveat": "36/72 cases share their exact initial user text with released training and 60/72 with selection; 0 world-seed matches against the 345 attested training rows; seeds unavailable for the 257 predecessor rows. 0/72 full tuples match the 216 selection tuples.",
+  "pair_counts": {
+    "scored_pairs": 72,
+    "episodes_per_suite_per_seed": 4,
+    "stock_model_failures_graded_as_failures": 13
+  },
+  "aggregate_equal_weight_six_suite_mean": {
+    "pairs": 72,
+    "stock": 0.007507,
+    "tuned": 0.676065,
+    "tuned_minus_stock": 0.668558,
+    "paired_bootstrap_ci_95": [
+      0.623843,
+      0.709865
+    ]
+  },
+  "suites": {
+    "HPLC": {
+      "pairs": 12,
+      "stock": 0.045045,
+      "tuned": 0.938156,
+      "tuned_minus_stock": 0.893112
+    },
+    "PPMS": {
+      "pairs": 12,
+      "stock": 0.0,
+      "tuned": 0.534899,
+      "tuned_minus_stock": 0.534899
+    },
+    "Potentiostat": {
+      "pairs": 12,
+      "stock": 0.0,
+      "tuned": 0.653105,
+      "tuned_minus_stock": 0.653105
+    },
+    "CSTR": {
+      "pairs": 12,
+      "stock": 0.0,
+      "tuned": 0.81722,
+      "tuned_minus_stock": 0.81722
+    },
+    "Manual2Driver": {
+      "pairs": 12,
+      "stock": 0.0,
+      "tuned": 0.196344,
+      "tuned_minus_stock": 0.196344
+    },
+    "ScreenCheck": {
+      "pairs": 12,
+      "stock": 0.0,
+      "tuned": 0.916667,
+      "tuned_minus_stock": 0.916667
+    }
+  },
+  "text_match_groups": {
+    "training_exact_text_match": {
+      "pairs": 36,
+      "stock": 0.015015,
+      "tuned": 0.70872,
+      "tuned_minus_stock": 0.693705,
+      "suite_pairs": {
+        "HPLC": 12,
+        "Potentiostat": 12,
+        "PPMS": 12
+      }
+    },
+    "training_no_exact_text_match": {
+      "pairs": 36,
+      "stock": 0.0,
+      "tuned": 0.64341,
+      "tuned_minus_stock": 0.64341,
+      "suite_pairs": {
+        "CSTR": 12,
+        "Manual2Driver": 12,
+        "ScreenCheck": 12
+      }
+    },
+    "selection_exact_text_match": {
+      "pairs": 60,
+      "stock": 0.009009,
+      "tuned": 0.627945,
+      "tuned_minus_stock": 0.618936,
+      "suite_pairs": {
+        "CSTR": 12,
+        "HPLC": 12,
+        "Manual2Driver": 12,
+        "Potentiostat": 12,
+        "PPMS": 12
+      }
+    },
+    "selection_no_exact_text_match": {
+      "pairs": 12,
+      "stock": 0.0,
+      "tuned": 0.916667,
+      "tuned_minus_stock": 0.916667,
+      "suite_pairs": {
+        "ScreenCheck": 12
+      }
+    }
+  },
+  "text_match_group_scope": "The two references split the same 72 pairs. These descriptive case-weighted means compare different suites and do not isolate an effect of text overlap.",
+  "interval_method": "20,000 paired bootstrap replicates, 12 draws with replacement per suite. 95% percentile interval describes case-resampling uncertainty, not independent training runs.",
+  "provenance": {
+    "evaluator_commit": "c08832fa9e735b4bded1aa8220a17225333de05a",
+    "evaluator_tree": "68414e4ca9dda20deabf74d09205a4099bb52e5b",
+    "judge_image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+    "stock": "google/gemma-4-26B-A4B-it@4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+    "tuned": "labos-halo/gemma-4-26b-a4b-lab-os-merged@c49843852322be6d949a8776e828b69ac75f7274",
+    "paired_result_sha256": "519705d9852139bc5cce0dff78d412eecf6a21fc946a2c38adff2859d7d8ff60",
+    "selection_proof_sha256": "5f86e52f4a27e66ccc3dac08ab8dd8beb5924f15c60e5088f21cd409a43539bc",
+    "text_group_membership_sha256": "0b941b241a9238ff3a51140010134b2eb59e534c9d902c308329c8cb2d8847c8"
+  }
+}

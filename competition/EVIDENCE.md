@@ -19,6 +19,8 @@ The [manifest](submission.yaml) reports five complete executions of the literal 
 | **Headline: all five** | **0.017555** | **0.682576** | **+0.665022** | |
 | Cold rerun (sixth team run, separate) | 0.019602 | 0.683172 | +0.663570 | `9a52e38a262d18542de2a4e9789b542bf0e4e31cdf8bb1dfd333c8c307daa6bc` |
 
+[New-seed evaluation](#new-seed-evaluation): **0.676065 tuned vs 0.007507 stock** on 72 simulated pairs. Separate team run, not an organizer result. 36/72 cases share their exact initial user text with released training and 60/72 with selection; 0 world-seed matches against the 345 attested training rows; seeds unavailable for the 257 predecessor rows. 0/72 full tuples match the 216 selection tuples.
+
 A cold rerun of the judge command from a fresh clone gave **0.683172 tuned vs 0.019602 stock**. [Sixth team run](#cold-judge-command-rerun), same selection indices 0 to 2; not an organizer result. The five-run mean and ranges exclude this rerun.
 
 All five runs used the same case identities in both arms: four cases per suite at each of harness indices 0 to 2. Checkpoint selection used these public cases, so the reruns measure repeatability, not fresh-case performance. We average cases within suites, then weight seeds, suites and runs equally. Means and differences are rounded after calculation. Removing ScreenCheck leaves **0.021066 stock, 0.635758 tuned, +0.614693** across the other five equally weighted suites.
@@ -40,6 +42,41 @@ The command returned 144 numeric outcomes, including scored model failures. Both
 | Manual2Driver | 0.000000 | 0.281352 |
 | ScreenCheck | 0.000000 | 0.916667 |
 | **Equal-weight mean** | **0.019602** | **0.683172** |
+
+## New-seed evaluation
+
+**0.676065 tuned vs 0.007507 stock** across 72 paired simulated cases, 12 per suite. The equal-weight six-suite gain was **+0.668558** (paired bootstrap 95% CI **[+0.623843, +0.709865]**). 36/72 cases share their exact initial user text with released training and 60/72 with selection; 0 world-seed matches against the 345 attested training rows; seeds unavailable for the 257 predecessor rows. 0/72 full tuples match the 216 selection tuples.
+
+This team run used the same frozen harness, grader, runner and judge image as the [submitted route](JUDGE_ROUTE.md), with an external seed wrapper. It is not an organizer score or a Section 3 rerun. We fixed the three outer seeds (4999, 6134 and 3991) before inference and scored four cases per suite per seed. A separate one-case Manual2Driver canary contributes no scores. An earlier attempt that skipped Manual2Driver was discarded. The frozen harness graded all 13 stock `model_failure` dispositions as failures; the other 59 stock and all 72 tuned outcomes were marked `scored`. All 72 pairs remain in the analysis.
+
+The selection proof checked 730 receipt hashes and identified 216 distinct selection tuples spanning indices 0 to 8. A tuple includes suite, outer seed, episode position and derived episode seed. Briefing hashes matched across all 72 pairs. The initial ScreenCheck frames were byte-identical across the scoring arms (12/12). An independent Mac reconstruction matched 0/12 scored PNG digests; this compares environments, not arms. The exact initial user text audit excludes image parts; Unicode NFKC, case folding and whitespace collapse yield the same counts as literal text. The [ScreenCheck exposure caveat](#selection-training-and-integrity) still applies.
+
+Suite scores for the new-seed evaluation. 36/72 cases share their exact initial user text with released training and 60/72 with selection; 0 world-seed matches against the 345 attested training rows; seeds unavailable for the 257 predecessor rows. 0/72 full tuples match the 216 selection tuples.
+
+| Suite | Pairs | Stock | Tuned | Tuned minus stock |
+| --- | ---: | ---: | ---: | ---: |
+| HPLC | 12 | 0.045045 | 0.938156 | +0.893112 |
+| PPMS | 12 | 0.000000 | 0.534899 | +0.534899 |
+| Potentiostat | 12 | 0.000000 | 0.653105 | +0.653105 |
+| CSTR | 12 | 0.000000 | 0.817220 | +0.817220 |
+| Manual2Driver | 12 | 0.000000 | 0.196344 | +0.196344 |
+| ScreenCheck | 12 | 0.000000 | 0.916667 | +0.916667 |
+| **Equal-weight mean** | **72** | **0.007507** | **0.676065** | **+0.668558** |
+
+### Scores by exact initial user text match
+
+These descriptive case-weighted means compare different suite mixes and do not isolate an effect of text overlap. Each suite falls entirely into one group per reference; the selection nonmatch group is ScreenCheck only. The two references split the same 72 pairs. 36/72 cases share their exact initial user text with released training and 60/72 with selection; 0 world-seed matches against the 345 attested training rows; seeds unavailable for the 257 predecessor rows. 0/72 full tuples match the 216 selection tuples.
+
+| Exact initial user text group | Pairs | Stock | Tuned | Tuned minus stock |
+| --- | ---: | ---: | ---: | ---: |
+| Matched released training text | 36 | 0.015015 | 0.708720 | +0.693705 |
+| No match in released training text | 36 | 0.000000 | 0.643410 | +0.643410 |
+| Matched selection text | 60 | 0.009009 | 0.627945 | +0.618936 |
+| No match in selection text | 12 | 0.000000 | 0.916667 | +0.916667 |
+
+The interval uses 20,000 bootstrap replicates, drawing 12 paired cases with replacement within each suite and taking the 2.5th and 97.5th percentiles of the differences. It describes case-resampling uncertainty, not variability over independent retraining. Point estimates and differences were rounded separately after calculation.
+
+Evaluator commit `c08832fa9e735b4bded1aa8220a17225333de05a`. Selection proof SHA-256: `5f86e52f4a27e66ccc3dac08ab8dd8beb5924f15c60e5088f21cd409a43539bc`. Paired result SHA-256: `519705d9852139bc5cce0dff78d412eecf6a21fc946a2c38adff2859d7d8ff60`. Text group membership proof SHA-256: `0b941b241a9238ff3a51140010134b2eb59e534c9d902c308329c8cb2d8847c8`.
 
 ## General capability check
 

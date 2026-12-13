@@ -80,6 +80,7 @@ result:
   baseline: 0.017555 # Mean of stock arms from five complete paired runs. See competition/EVIDENCE.md for run summaries and receipt hashes.
   value: 0.682576 # Same five runs; mean paired difference 0.665022. Same-run five suites without ScreenCheck: 0.635758 tuned versus 0.021066 stock, difference 0.614693.
   repeats: 5 # Complete paired command executions, each reusing harness indices 0, 1 and 2.
+  # Separate team new-seed evaluation (not this metric or an organizer result): see competition/EVIDENCE.md.
   seed: null # The paired evaluation uses three public harness indices, listed in conditions.
   conditions: >-
     Compare stock and the selected merged model without LabShield on the same pinned cases. Give

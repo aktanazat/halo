@@ -4,7 +4,9 @@ All instruments, data and replays are simulated. No real hardware was used.
 
 In a [TRAIN replay](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback), the simulated cryostat accepted 11.615 K, but the sample read 7.0 K. An earlier checkpoint waited, checked again, then measured. For Halo, we tuned open Gemma 4 for six separate simulated jobs. It has 26B total parameters, about 4B active per token. We did not measure bench-side memory fit or latency.
 
-**{{rehearsal.stock_mean}} stock → {{rehearsal.nominee_mean}} tuned (+{{rehearsal.delta}}).** These are simulated task scores from 0 to 1, not pass rates. Five paired team runs (two rehearsals and three public-tree reruns) reused the same 72 public selection cases per arm (indices 0 to 2) across six equally weighted suites. We don't have a score on independently chosen cases. Manual2Driver was weakest ({{rehearsal.manual2driver_tuned}} tuned).
+**{{rehearsal.stock_mean}} stock → {{rehearsal.nominee_mean}} tuned (+{{rehearsal.delta}}).** These are simulated task scores from 0 to 1, not pass rates. Five paired team runs (two rehearsals and three public-tree reruns) reused the same 72 public selection cases per arm (indices 0 to 2) across six equally weighted suites. Manual2Driver was weakest ({{rehearsal.manual2driver_tuned}} tuned).
+
+[New-seed evaluation](EVIDENCE.md#new-seed-evaluation): **0.676065 tuned vs 0.007507 stock** on 72 simulated pairs, +0.668558 (paired bootstrap 95% CI [+0.623843, +0.709865]). Separate team run, not an organizer result. 36/72 cases share their exact initial user text with released training and 60/72 with selection; 0 world-seed matches against the 345 attested training rows; seeds unavailable for the 257 predecessor rows. 0/72 full tuples match the 216 selection tuples.
 
 A cold rerun of the judge command from a fresh clone gave **0.683172 tuned vs 0.019602 stock**. [Sixth team run](EVIDENCE.md#cold-judge-command-rerun), same selection indices 0 to 2; not an organizer result.
 

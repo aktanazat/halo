@@ -4,11 +4,13 @@ All instruments, data and replays are simulated. No real hardware was used.
 
 ## Step 26
 
-Imagine you're the night-shift scientist with one reading left to log. The simulated cryostat accepts **11.615 K** at step 25; the sample reads **7.0 K** at step 26. [See the readback.](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback) In this TRAIN replay, an earlier checkpoint sees `settled: false`, waits 116 simulated seconds, checks again, then measures and passes. Stock runs out of calls. Neither arm uses the submitted model.
+The simulated cryostat accepts **11.615 K** at step 25; the sample reads **7.0 K** at step 26. [See the readback.](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback) In this TRAIN replay, an earlier checkpoint sees `settled: false`, waits 116 simulated seconds, checks again, then measures and passes. Stock runs out of calls. Neither arm uses the submitted model.
 
 We tuned open [Gemma 4](https://huggingface.co/google/gemma-4-26b-a4b-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52) for six separate simulated lab jobs. It has 26B total parameters, about 4B active per token. We did not measure bench-side memory fit or latency.
 
-**{{rehearsal.stock_mean}} stock → {{rehearsal.nominee_mean}} tuned (+{{rehearsal.delta}}).** Five paired team runs reused all 72 public selection cases per arm (indices 0 to 2), six equally weighted suites. No fresh-case score. [Without ScreenCheck](#screencheck-exposure): **{{rehearsal.without_screen_stock}} → {{rehearsal.without_screen_tuned}} (+{{rehearsal.without_screen_delta}})**. Task scores aren't pass rates or safety clearance. In [earlier campaigns](#what-the-result-does-not-establish), a script passed more visits and no arm finished. Neither tested the nominee.
+**{{rehearsal.stock_mean}} stock → {{rehearsal.nominee_mean}} tuned (+{{rehearsal.delta}}).** Five paired team runs reused all 72 public selection cases per arm (indices 0 to 2), six equally weighted suites. [Without ScreenCheck](#screencheck-exposure): **{{rehearsal.without_screen_stock}} → {{rehearsal.without_screen_tuned}} (+{{rehearsal.without_screen_delta}})**. Task scores aren't pass rates or safety clearance. [Earlier campaigns](#what-the-result-does-not-establish) excluded the nominee.
+
+[New-seed evaluation](#new-seed-evaluation): **0.676065 tuned vs 0.007507 stock** on 72 simulated pairs. Separate team run, not an organizer result. 36/72 cases share their exact initial user text with released training and 60/72 with selection; 0 world-seed matches against the 345 attested training rows; seeds unavailable for the 257 predecessor rows. 0/72 full tuples match the 216 selection tuples.
 
 A cold rerun of the judge command from a fresh clone gave **0.683172 tuned vs 0.019602 stock**. [Sixth team run](EVIDENCE.md#cold-judge-command-rerun), same selection indices 0 to 2; not an organizer result.
 
@@ -61,7 +63,7 @@ In a [ten-night campaign](EVIDENCE.md#default-schedule-matched-overnight-results
 
 ## Inspect the evidence or rerun the benchmark
 
-**No GPU needed:** inspect the [five paired summaries](EVIDENCE.md#matched-run-evidence), including the [third rerun](results/PUBLIC-TREE-RERUN-3.json): 144 outcomes at `f78609b8`. The [separate cold JSON](results/COLD-JUDGE-RERUN.json) is aggregate-only: counts and summaries, not case-level outputs.
+Inspect the [five paired summaries](EVIDENCE.md#matched-run-evidence), including the [third rerun](results/PUBLIC-TREE-RERUN-3.json) at `f78609b8`, or the [aggregate-only cold JSON](results/COLD-JUDGE-RERUN.json) without a GPU.
 
 Use a disposable environment without sensitive mounts or credentials. Bubblewrap checks the host only; scored drivers run without per-case filesystem or network confinement. Require 24 scores per arm and index (0 to 2), four per suite. Keep scored model errors; reject missing cases, infrastructure failures, `jail_unavailable` or `jail_unavailable.txt`, even at exit 0.
 
@@ -77,9 +79,9 @@ From `9775e646`, the command returned 144 numeric outcomes in 40m 50s on one A10
 
 The [pinned agent archive](https://huggingface.co/datasets/labos-halo/lab-os-agent-trajectories/tree/9f8df8ab186bb7932dcc85657eef9ef035a796c5) has 67 session segments, 3,943 call/result pairs and 38 dialogue excerpts. [Two edit calls](https://labos-halo-lab-os.static.hf.space/team.html#agent-trail) show paths and status, not attribution.
 
-### Fresh-case check
+### New-seed evaluation
 
-We discarded a separate-index attempt: preflight skipped Manual2Driver. Selection used indices 0 to 8. Choose independent items; check shared cases and templates before scoring both arms. New IDs don't establish independence.
+New seeds do not imply new prompts. An earlier attempt skipped Manual2Driver and was discarded. [Method and overlap audit](EVIDENCE.md#new-seed-evaluation).
 
 ## Third-party materials
 

@@ -69,9 +69,10 @@
   </div>
   <div class="story-summary">
     <p class="page-lede">This earlier checkpoint read the sample, waited, and checked again before measuring.</p>
-    <p class="hero-score">Submitted model: 0.683 tuned vs stock Gemma 0.018.</p>
-    <p class="hero-scope">Five paired team runs reused all 72 public selection cases per arm. No fresh-case score. Without ScreenCheck: 0.636 tuned vs 0.021 stock. <a class="text-link" href="./writeup.html#screencheck-exposure">ScreenCheck may reflect prior exposure</a>.</p>
     <div class="story-actions"><a class="pill" href="./demos.html#ppms-readback">Watch it wait <span aria-hidden="true">&rarr;</span></a><a class="text-link" href="./reproduce.html#console-live">Submitted-model recording</a><a class="text-link score-link" href="./results.html">Submitted scores</a></div>
+    <p class="hero-score">Submitted model: 0.683 tuned vs stock Gemma 0.018.</p>
+    <p class="hero-scope">Five paired team runs reused all 72 public selection cases per arm. Without ScreenCheck: 0.636 tuned vs 0.021 stock. <a class="text-link" href="./writeup.html#screencheck-exposure">ScreenCheck may reflect prior exposure</a>.</p>
+    <p class="hero-scope" id="new-seed-proof"><a class="text-link" href="./results.html#fresh-results">New-seed evaluation</a>: <strong>0.676065 tuned vs 0.007507 stock</strong> on 72 simulated pairs. Separate team run, not an organizer result. 36/72 cases share their exact initial user text with released training and 60/72 with selection; 0 world-seed matches against the 345 attested training rows; seeds unavailable for the 257 predecessor rows. 0/72 full tuples match the 216 selection tuples.</p>
     <p class="hero-aim">One tuned Gemma for six separate simulated lab jobs: 26B total parameters, about 4B active per token. The goal is a small on-site node. We did not measure its memory fit or latency.</p>
     <p class="hero-scope">A cold rerun from a fresh clone gave <strong>0.683172 tuned vs 0.019602 stock</strong>. <a class="text-link" href="./results.html#cold-rerun">Sixth team run</a>, same selection indices 0 to 2; not an organizer result.</p>
   </div>
@@ -118,12 +119,12 @@
     <div class="hero-side" data-r>
       <p class="kicker">Measured / submitted checkpoint</p>
       <h2>0.018 <span aria-label="to">&rarr;</span> 0.683</h2>
-      <p class="page-lede">Simulated task scores from 0 to 1, not pass rates. Five paired team runs reused the same 72 public selection cases per model across six equally weighted suites. We don’t have a score on independently chosen cases.</p>
+      <p class="page-lede">Simulated task scores from 0 to 1, not pass rates. Five paired team runs reused the same 72 public selection cases per model across six equally weighted suites.</p>
       <dl class="hero-meta">
         <dt>Model</dt><dd>Gemma 4 26B-A4B-it: 26B total parameters, about 4B active per token</dd>
         <dt>Weakest suite</dt><dd><a class="text-link" href="./m2d.html">Manual2Driver</a> at 0.291776 tuned vs 0.000000 stock. The result does not show reliable driver writing.</dd>
         <dt>Exposure check</dt><dd><a class="text-link" href="./writeup.html#screencheck-exposure">Without ScreenCheck</a>: 0.021066 stock → 0.635758 tuned. This does not establish independence.</dd>
-        <dt>Check it</dt><dd><a class="text-link" href="./writeup.html#fresh-case-check">Fresh-case check</a> · <a class="text-link" href="#run">Judge command</a></dd>
+        <dt>Check it</dt><dd><a class="text-link" href="./writeup.html#fresh-case-check">New-seed evaluation</a> · <a class="text-link" href="#run">Judge command</a></dd>
       </dl>
     </div>
     <figure class="chan" data-r><figcaption class="res-bar"><span>Score by suite, zero to one</span><span>Five paired team runs</span></figcaption><div class="chan-scale" aria-hidden="true"><span><span>0</span><span>.25</span><span>.5</span><span>.75</span><span>1</span></span></div><ol>
@@ -133,7 +134,7 @@
       <li class="chan-row" style="--v:0.844739;--s:0.000000;--a:0.831540;--b:0.859355;--i:3"><span class="chan-nm">CSTR</span><span class="chan-tr" aria-hidden="true"><i class="n"></i><i class="s"></i><i class="r"></i></span><span class="chan-v"><b><span class="chan-exact">0.844739</span><span class="chan-rounded" aria-hidden="true">0.845</span></b><small>stock <span class="chan-exact">0.000000</span><span class="chan-rounded" aria-hidden="true">0.000</span></small></span><span class="sr">Five tuned runs ranged from 0.831540 to 0.859355.</span></li>
       <li class="chan-row" style="--v:0.916667;--s:0.000000;--a:0.916667;--b:0.916667;--i:4"><span class="chan-nm">ScreenCheck<sup><a class="text-link" href="#screencheck-note" aria-label="ScreenCheck prior exposure note">†</a></sup></span><span class="chan-tr" aria-hidden="true"><i class="n"></i><i class="s"></i><i class="r"></i></span><span class="chan-v"><b><span class="chan-exact">0.916667</span><span class="chan-rounded" aria-hidden="true">0.917</span></b><small>stock <span class="chan-exact">0.000000</span><span class="chan-rounded" aria-hidden="true">0.000</span></small></span><span class="sr">All five tuned runs scored 0.916667.</span></li>
       <li class="chan-row" style="--v:0.291776;--s:0.000000;--a:0.209941;--b:0.399956;--i:5"><span class="chan-nm">Manual2Driver</span><span class="chan-tr" aria-hidden="true"><i class="n"></i><i class="s"></i><i class="r"></i></span><span class="chan-v"><b><span class="chan-exact">0.291776</span><span class="chan-rounded" aria-hidden="true">0.292</span></b><small>stock <span class="chan-exact">0.000000</span><span class="chan-rounded" aria-hidden="true">0.000</span></small></span><span class="sr">Five tuned runs ranged from 0.209941 to 0.399956.</span></li>
-    </ol><p class="chan-key"><span><i class="n"></i>Tuned, five-run mean</span><span><i class="r"></i>Tuned run range</span><span><i class="s"></i>Stock Gemma</span></p><p class="res-foot chan-footnote" id="screencheck-note">† <a class="text-link" href="./writeup.html#screencheck-exposure">ScreenCheck may reflect prior exposure</a>.</p><p class="res-foot">Same public selection cases at indices 0 to 2. Team measurements in simulation, not official judge scores. <a class="text-link" href="./writeup.html#fresh-case-check">Fresh-case check</a>.</p></figure>
+    </ol><p class="chan-key"><span><i class="n"></i>Tuned, five-run mean</span><span><i class="r"></i>Tuned run range</span><span><i class="s"></i>Stock Gemma</span></p><p class="res-foot chan-footnote" id="screencheck-note">† <a class="text-link" href="./writeup.html#screencheck-exposure">ScreenCheck may reflect prior exposure</a>.</p><p class="res-foot">Same public selection cases at indices 0 to 2. Team measurements in simulation, not official judge scores. <a class="text-link" href="./writeup.html#fresh-case-check">New-seed evaluation</a>.</p></figure>
   </div>
 </section>
 <div id="scroll-story" role="region" aria-label="Lab OS">
