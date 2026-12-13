@@ -64,7 +64,7 @@
 }
 #sim-lab .sl-challenge-actions label { display: grid; min-width: 0; gap: 4px }
 #sim-lab .sl-challenge-actions input { width: 100%; font-family: var(--sl-mono) }
-#sim-lab .sl-tallies { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2.25fr); gap: 8px; color: var(--sl-muted); font-size: 12px }
+#sim-lab .sl-tallies { color: var(--sl-muted); font-size: 12px }
 #sim-lab .sl-tallies p { padding: 8px; border-top: 1px solid #303133 }
 #sim-lab .sl-tallies b { font: 650 15px var(--sl-mono); color: var(--sl-bone) }
 #sim-lab .sl-tallies small { display: block; height: 3em; margin-top: 2px; overflow: auto; font-size: 11px }

@@ -49,10 +49,9 @@
     <h1 class="page-h">One small open model for the whole lab.</h1>
     <p class="page-lede">The simulator accepted 11.615 K. The sample read 7.0 K. In this TRAIN replay, an earlier checkpoint checked the readback, waited, and only then measured. Our goal: run a lab from a small computer beside the bench.</p>
     <p class="hero-score">Tuned 0.683 vs stock Gemma 0.018 across six simulated jobs.</p>
-    <p class="hero-scope">Five paired team runs reused all 72 public selection cases per arm. No fresh-case score. Without ScreenCheck: 0.636 tuned vs 0.021 stock. <a class="text-link" href="./writeup.html#screencheck-exposure">ScreenCheck may reflect prior exposure</a>.</p>
-    <p class="hero-score-note"><a class="text-link" href="./writeup.html#what-the-result-does-not-establish">In an earlier campaign</a>, a script passed 76 of 170 visits to the earlier adapter’s 69. No arm finished. The submitted checkpoint wasn’t in that test.</p>
+    <p class="hero-scope">Five paired team runs reused all 72 public selection cases per arm. No fresh-case score. Without ScreenCheck: 0.636 tuned vs 0.021 stock. <a class="text-link" href="./writeup.html#screencheck-exposure">ScreenCheck may reflect prior exposure</a>. <a class="text-link" href="./results.html#limits">Limits&nbsp;<span aria-hidden="true">&rarr;</span></a></p>
     <p class="hero-cap">All instruments, data and replays are simulated. No real hardware was used.</p>
-    <div class="story-actions"><a class="pill" href="./demos.html#ppms-readback">Watch it wait <span aria-hidden="true">&rarr;</span></a><a class="text-link" href="./demos.html#ppms-compare">Stock vs tuned</a><a class="text-link score-link" href="./results.html">See the scores</a></div>
+    <div class="story-actions"><a class="pill" href="./demos.html#ppms-readback">Watch it wait <span aria-hidden="true">&rarr;</span></a><a class="text-link" href="./demos.html#ppms-compare">Stock vs tuned</a><a class="text-link score-link" href="./results.html">Submitted scores</a></div>
   </div>
   <figure class="decision-log">
     <figcaption class="kicker">Earlier checkpoint · simulated TRAIN replay</figcaption>
@@ -170,7 +169,8 @@
       <div class="ss-frame">
         <header class="ss-heading">
           <p class="ss-label" data-copy="scroll.model.name">Gemma 4 26B-A4B</p>
-          <h2 id="ss-model-title" data-copy="scroll.model.title">One small model</h2>
+          <h2 id="ss-model-title" data-copy="scroll.model.title">One open model</h2>
+          <p>Bench-side memory use and latency are unmeasured.</p>
         </header>
         <div class="ss-stage ss-model-stage">
           <svg class="ss-model-field" viewBox="0 0 640 350" aria-hidden="true" focusable="false">

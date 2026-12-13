@@ -47,7 +47,7 @@
   <div class="hero-copy">
     <p class="kicker" data-r>Demos</p>
     <h1 class="page-h" data-r>Six stops in a simulated lab.</h1>
-    <p class="page-lede" data-r>Start with the cold sample. Explore paired replays from an earlier TRAIN checkpoint, stock-only reactor and driver replays, or simulators that run no model. For the submitted checkpoint, <a class="text-link" href="./results.html">see the matched scores</a>.</p>
+    <p class="page-lede" data-r>Start with the cold sample. Explore paired replays from an earlier TRAIN checkpoint and stock-only reactor and driver replays. <a class="text-link" href="#demo-cstr-sim">Try the reactor simulator</a> without running a model, or <a class="text-link" href="./results.html">see the submitted checkpoint’s scores</a>.</p>
     <p class="hero-cap">All instruments, data and replays are simulated. No real hardware was used.</p>
     <details class="demo-jump-rest"><summary>Browse all exhibits</summary><nav class="demo-jump" aria-label="Demo sections"><a href="#recorded">Earlier TRAIN pairs</a><a href="#demo-ppms">PPMS replay</a><a href="#demo-potentiostat">Potentiostat replay</a><a href="#demo-hplc">HPLC replay</a><a href="#demo-comparison">ScreenCheck, side by side</a><a href="#untuned">Historical stock-only replays</a><a href="#demo-cstr">Reactor replay</a><a href="#demo-screencheck">Stock ScreenCheck replay</a><a href="#demo-manual2driver">Manual2Driver replay</a><a href="#sim-lab">PPMS simulator</a><a href="#demo-sim_potentiostat">Potentiostat simulator</a><a href="#demo-cstr-sim">Reactor simulator</a><a href="#bench">3D bench</a><a href="#protocols">Protocol evidence</a><a href="#validation">Validation</a></nav></details>
   </div>
@@ -165,7 +165,7 @@
           <button type="button" data-sl-watch>Watch the model drive</button>
           <button type="button" data-sl-next disabled>Next call</button>
         </fieldset>
-        <p>Earlier tuned checkpoint · training panel</p>
+        <p>Earlier TRAIN checkpoint · <span data-sl-archive-count>50</span> recorded calls to map the sample phase boundary</p>
       </div>
       <div class="sl-stage">
         <div class="sl-cryo">
@@ -215,7 +215,7 @@
       </div>
       <div class="sl-challenge">
         <div class="sl-challenge-head">
-          <div><p class="sl-challenge-title">10 K challenge</p><p>Get the sample to 10 K. Prove it settled in the fewest calls.</p></div>
+          <div><p class="sl-challenge-title">10 K readback drill</p><p>Set a 10 K target, wait, then use telemetry to confirm the sample temperature and the simulator’s settled flag. Your call count is practice feedback only.</p></div>
           <fieldset data-sl-enable disabled><button type="button" data-sl-start>Your turn</button></fieldset>
         </div>
         <fieldset class="sl-challenge-actions" data-sl-challenge disabled>
@@ -227,7 +227,6 @@
         </fieldset>
         <div class="sl-tallies">
           <p><b data-sl-count>0</b> Your calls <small data-sl-proof>Readback pending</small></p>
-          <p><b data-sl-archive-count>50</b> Archived calls <small>Different experiment: map the sample phase boundary.</small></p>
         </div>
       </div>
       <form class="sl-controls" data-sl-form>

@@ -36,7 +36,7 @@
 .hero.story-stage .page-h{max-width:23ch;font:400 clamp(34px,4.3vw,66px)/1.02 var(--editorial);letter-spacing:-.048em;text-wrap:balance}
 .story-stage .page-lede{margin:17px 0 12px;max-width:40ch}
 .hero-score{font-size:clamp(15px,1.4vw,20px);line-height:1.35;font-weight:600;font-variant-numeric:tabular-nums}
-.hero-scope,.hero-score-note{margin-top:6px;color:var(--ink-2);font-size:13px;line-height:1.4;max-width:56ch}
+.hero-scope{margin-top:6px;color:var(--ink-2);font-size:13px;line-height:1.4;max-width:56ch}
 .story-stage .hero-cap{margin-top:12px;max-width:43ch}
 .story-actions .score-link{font-size:12px;font-weight:500;color:var(--ink-2)}
 .story-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:24px;font-size:14px;font-weight:600}
