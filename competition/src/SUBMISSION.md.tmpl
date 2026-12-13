@@ -13,8 +13,8 @@ Without ScreenCheck: **{{rehearsal.without_screen_stock}} → {{rehearsal.withou
 - Track: `ft-gemma`. Team lead: @aktanazat. No best-use partner track is claimed.
 - Public fork branch: [aktanazat/halo, lab-os-ft-gemma](https://github.com/aktanazat/halo/tree/lab-os-ft-gemma). The judged revision is the last commit on that branch at cutoff.
 - Base: `google/gemma-4-26B-A4B-it@4d7ae4984b7db7de8f8457170b3f1a419ee76d52`.
-- Merged nominee: `labos-halo/gemma-4-26b-a4b-lab-os-merged@c49843852322be6d949a8776e828b69ac75f7274`.
-- Adapter: `labos-halo/gemma-4-26b-a4b-lab-os-lora@d39aa73cbc79a4db6cd145a8fca583fa86cdec0c`.
+- Merged nominee: [public model card](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-merged); evaluated weight revision `c49843852322be6d949a8776e828b69ac75f7274`.
+- Adapter: [public model card](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-lora); submitted weight revision `d39aa73cbc79a4db6cd145a8fca583fa86cdec0c`.
 - Final-stage training mix: `labos-halo/lab-os-train@e7150ff672e5524162f986b6e2c86b0b5232818f` (602 rows). Use this pin for exact retraining inputs. The [datagen package](../projects/lab_os_halo/train/halo/union_i/datagen/README.md) contains the solver and selector for the 345 new rows; it does not rebuild the inherited replay data. See the [dataset card](DATASET_CARD.md#pinned-dataset-and-access) for access and its [reproduction and rights notes](DATASET_CARD.md#reproduction-and-rights) for inherited limits.
 
 The final stage continued a pinned LoRA on simulator solver demonstrations and fixed replay trajectories. We used the save at update 10 of a completed 50-update schedule. Start with the [writeup](WRITEUP.md) for the readback example and suite scores, then check the [paired summaries and lineage notes](EVIDENCE.md).

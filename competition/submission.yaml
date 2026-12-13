@@ -190,7 +190,7 @@ builds_on:
   - "https://www.qdusa.com/products/ppms.html"
   - "https://www.gamry.com/application-notes/EIS/basics-of-electrochemical-impedance-spectroscopy/"
   - "https://www.palmsens.com/knowledgebase-article/cyclic-voltammetry/"
-  - "https://www.agilent.com/en/support/liquid-chromatography/hplc-troubleshooting-guide"
+  - "Agilent, HPLC Troubleshooting Guide (vendor page; returned HTTP 403 to an anonymous checker)"
 writeup: "https://labos-halo-lab-os.static.hf.space/writeup.html"
 # Team-reported result summaries and historical development evidence; raw judge and training receipts are not included.
 artifacts:
