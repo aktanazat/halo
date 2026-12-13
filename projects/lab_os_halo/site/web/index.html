@@ -49,20 +49,20 @@
   <div class="hero-copy">
     <p class="kicker" data-r>Lab OS &middot; Halo ft-gemma track &middot; simulated lab</p>
     <p class="wordmark" aria-hidden="true">Lab OS</p>
-    <h1 class="page-h" data-r>One open Gemma for the simulated overnight shift.</h1>
+    <h1 class="page-h" data-r>The call is not the job.</h1>
     <a class="stage-cue pill" href="#overview"><span>Figure 1</span><i aria-hidden="true">&darr;</i></a>
   </div>
 </header>
 <section class="overview" id="overview" aria-label="Overview">
   <div class="hero-row">
     <div class="hero-side" data-r>
-      <p class="page-lede">A LoRA adapter on Google's open Gemma 4 26B-A4B. It reads simulated instrument state, checks the written limits, acts, then reads the result back. Figure 1 has the whole result.</p>
+      <p class="page-lede">Lab OS fine-tunes one open Gemma model to read simulated instruments, check limits, act, and check what happened. Across six suites, the team-run score rose from 0.017555 stock to 0.682576 tuned. Figure 1 shows where the gains were largest.</p>
       <p class="hero-for">Built for the White Circle Halo Competition (Lab OS, ft-gemma track).</p>
       <dl class="hero-meta">
         <dt>Base</dt><dd>gemma-4-26B-A4B-it</dd>
         <dt>Adapter</dt><dd>LoRA, update 10 of a 50-update plan</dd>
         <dt>Scored with</dt><dd><code>eval_command.py --seeds 3</code></dd>
-        <dt>Runs</dt><dd>Five paired runs: two team rehearsals and three public-tree reruns, all on the same three public selection seeds.</dd>
+        <dt>Runs</dt><dd>Five pairs on reused public selection cases: two team rehearsals and three public-tree reruns. Not fresh-case or official judge scores.</dd>
       </dl>
       <p class="hero-cap">All instruments, data and replays are simulated. No real hardware was used.</p>
     </div>
@@ -107,9 +107,7 @@
 </div>
 <div class="tabpanel" role="tabpanel" id="panel-judge" aria-labelledby="tab-judge">
 <div class="res-bar"><span>eval_command, three seeds</span><button type="button" class="copy" data-copy="cmd-judge">Copy</button></div>
-<div class="res-body"><pre class="cmd" id="cmd-judge" tabindex="0"><span class="c"># from the team repository root, inside the pinned judge image</span>
-python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3 \
-  --trained <span class="s">labos-halo/gemma-4-26b-a4b-lab-os-merged@c49843852322be6d949a8776e828b69ac75f7274</span></pre></div>
+<div class="res-body"><pre class="cmd" id="cmd-judge" tabindex="0">python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3</pre></div>
 </div>
 <div class="tabpanel" role="tabpanel" id="panel-load" aria-labelledby="tab-load" hidden>
 <div class="res-bar"><span>Transformers, pinned revision</span><button type="button" class="copy" data-copy="cmd-load">Copy</button></div>

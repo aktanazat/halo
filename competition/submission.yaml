@@ -36,10 +36,10 @@ title: "Lab OS: Gemma 4 26B-A4B LoRA scores 0.682576 vs 0.017555 for stock on si
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
 description: >-
   All instruments, data and replays are simulated. No real hardware was used.
-  Lab OS uses tool calls to read simulated instruments, check limits, act and verify the readback. We continued a Gemma 4 26B-A4B-it LoRA on solver demonstrations and replays, then merged the selected weights.
-  Across five complete runs of the literal judge-route command, the tuned model scored 0.682576 versus 0.017555 for stock, a mean gain of 0.665022. All five runs reuse the same public cases at harness indices 0 to 2 that we used for checkpoint selection. They measure repeatability on those cases, not performance on fresh judge cases. These are team measurements, not official judge scores.
-  Excluding ScreenCheck from the same runs gives 0.635758 versus 0.021066, a gain of 0.614693. An ancestor training corpus included behavior informed by a reserved ScreenCheck grader; exact per-save exposure is unknown.
-  See competition/WRITEUP.md and competition/EVIDENCE.md for per-suite scores, required setup, case evidence and limits.
+  Lab OS asks one open Gemma model to do more than send a tool call: read simulated instrument state, check limits, act and use the reply to decide the next step. We continued a Gemma 4 26B-A4B-it LoRA on solver demonstrations and fixed replays, then merged the selected weights.
+  Across five complete team runs of the literal judge-route command, the six-suite mean rose from 0.017555 stock to 0.682576 tuned (mean paired difference 0.665022). The runs repeat the public cases at harness indices 0 to 2 already used for checkpoint selection. They measure repeatability, not performance on fresh cases or official judge scores.
+  Without ScreenCheck the same runs score 0.021066 stock and 0.635758 tuned, a gain of 0.614693. Review of a reserved ScreenCheck grader informed changes to source episodes; derived examples entered an ancestor corpus. Exact per-save exposure is unknown. Omitting the suite does not establish independence elsewhere.
+  See competition/WRITEUP.md for suite scores and the inspection route, and competition/EVIDENCE.md for the paired summaries and integrity record.
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
