@@ -34,7 +34,7 @@ The [dataset integrity record](DATASET_CARD.md#integrity-record-and-open-limits)
 - A separate dependency check exposed Manual2Driver imports and text but no evaluation cases, and its records show no Manual2Driver training inputs produced from the check.
 - A search during Manual2Driver development surfaced evaluation references, and we treated the resulting 480 examples as exposed and excluded them from the documented training chain. The worker also read part of a diagnostic; whether it influenced the excluded pool is unknown. In separate teacher work, a search returned protected path snippets after implementation; the record reports no source file opened and no use of those snippets.
 - We scored early experiments on 88 cases from our own reserved set before fixing the selection rule, and while none of those tuned checkpoints is an ancestor of the submitted model, we cannot rule out an indirect effect on an earlier training decision.
-- Review of a reserved ScreenCheck grader informed changes to 5,024 of 6,300 examples in a corpus admitted to the training of a weight ancestor. We cannot establish which changed examples the inherited save consumed, whether a separate legacy holdout-filtered artifact fed the selected chain, or whether any final replay row descends from a changed example.
+- Review of a reserved ScreenCheck grader informed changes to 5,024 of 6,300 source episodes. Examples derived from that source entered a weight ancestor’s training corpus. We cannot establish which changed examples the inherited save consumed, whether a separate legacy holdout-filtered artifact fed the selected chain, or whether any final replay row descends from a changed example.
 - We chose the checkpoint using public evaluation seeds that include the three used in the reported reruns, so those reruns measure repeatability on reused cases rather than performance on unseen cases.
 
 These are scoped lineage findings, not organizer clearance. Shared templates and unresolved seedless rows prevent a finding of independence. Protected case identities and transcripts are not release data. The judge route launches Manual2Driver host subprocesses without per-case filesystem or network confinement.
@@ -63,9 +63,13 @@ On a separate development panel with one station per episode, B100 passed 30/50 
 
 A previous nominee averaged 0.751368 across five development-panel replicas. This supplementary screen was not a stock-paired judge-route result and did not score the selected model. Source: COMPASS cohort in the [results ledger](results/RESULTS.yaml).
 
-### Gemma vs larger open models (same Lab OS tool protocol)
+### Gemma and Qwen on matched Core-5 cases
 
-On the 144 shared scored Core-5 cases, B100 passed 81 and Qwen3-235B-A22B passed none. Qwen returned HTTP 400 on the other 36 attempted cases, all ScreenCheck; the cause was not confirmed. Across all 180 attempted cases, B100 passed 113 and stock Gemma passed none. This Lab OS tool-protocol comparison does not rank the models beyond this setup. A separate default-schedule replay on three shared development campaigns compared B100 (21/51 passes), GPT-5.4 (18/51) and GPT-5.4-mini (7/51). All arms skipped Manual2Driver because no training-time isolated executor was available; those visits counted as interventions, not passes. See the historical reference and Core-5 cohorts in the [results ledger](results/RESULTS.yaml).
+On the 144 shared scored Core-5 cases, B100 passed 81 and Qwen3-235B-A22B passed none. Qwen returned HTTP 400 on the other 36 attempted cases, all ScreenCheck; the cause was not confirmed. Across all 180 attempted cases, B100 passed 113 and stock Gemma passed none. This Lab OS tool-protocol comparison does not rank the models beyond this setup.
+
+### Historical GPT comparison on default-schedule campaigns
+
+A separate default-schedule replay on three shared development campaigns compared B100 (21/51 passes), GPT-5.4 (18/51) and GPT-5.4-mini (7/51). All arms skipped Manual2Driver because no training-time isolated executor was available; those visits counted as interventions, not passes. See the historical reference and Core-5 cohorts in the [results ledger](results/RESULTS.yaml).
 
 ## LabShield: optional guard before dispatch
 
@@ -81,4 +85,4 @@ Native simulated violations fell from 292 to 177, but the guard introduced irrev
 
 ## How it runs
 
-The [serving script](../projects/lab_os_halo/serve/serve.sh) exposes Gemma's native tool interface through vLLM. In a historical B100 benchmark using one A100 80 GB, vLLM 0.25.0, and 16 parallel simulated stations, FP8 with prefix caching processed 1,023 episodes per hour versus 930 for the BF16 reference. The score difference was +0.004 (paired 95% interval −0.019 to +0.027). This was a replicated tool loop, not the judge harness, and did not measure the selected model. This is a team-reported historical comparison on 100 fixed Core-5 TRAIN episodes. It changes precision and prefix caching together, so it does not isolate either change. The underlying serving receipts are not included.
+The [serving script](../projects/lab_os_halo/serve/serve.sh) exposes Gemma's native tool interface through vLLM. In a team-reported historical B100 comparison on one A100 80 GB with vLLM 0.25.0 and 16 parallel simulated stations, weight-only FP8 processed 1,023 episodes per hour versus 930 for BF16. Both arms used prefix caching and the same 100 Core-5 TRAIN episodes. The paired score difference was +0.004 (95% interval -0.019 to +0.027). These are measurements of those serving configurations, not of a caching effect or score equivalence. The benchmark used a replicated tool loop rather than the judge harness, did not test the submitted model, and the underlying serving receipts are not included.

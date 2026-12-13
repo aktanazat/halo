@@ -228,7 +228,7 @@ larger:
     gap_caption: Preliminary · separate development comparisons · {{larger.candidate_name}} provisional, not the final nominee
       pick
     card_result: |-
-      In the separate [open-model comparison](EVIDENCE.md#gemma-vs-larger-open-models-same-lab-os-tool-protocol), {{larger.candidate_name}} passed 81/144 shared scored cases and Qwen3-235B-A22B passed 0/144. Qwen returned HTTP 400 on the 36 ScreenCheck cases; the cause was not confirmed.
+      In the separate [open-model comparison](EVIDENCE.md#gemma-and-qwen-on-matched-core-5-cases), {{larger.candidate_name}} passed 81/144 shared scored cases and Qwen3-235B-A22B passed 0/144. Qwen returned HTTP 400 on the 36 ScreenCheck cases; the cause was not confirmed.
     candidate_name: B100
     title: Gemma vs larger open models (same Lab OS tool protocol)
 stage:
@@ -441,7 +441,7 @@ replay:
   values:
     submission_timing: 'Section 2 records the judged eval command (see `run.*` in the manifest). The two earlier team rehearsals took about 51 minutes per paired run on one A100 80GB PCIe on the judge image. The evaluator is not present in the Halo base checkout. The separate final-stage training route uses the pinned redacted dataset and shipped placement plan. Two portable training replay attempts did not reach an attested optimizer update; training reproducibility has not been verified.'
     static_port: 8847
-    article: 'Section 2 lists the evaluation command. The team timed it on one A100 80GB PCIe using the submitted checkout. It needs the submitted checkout and does not run on the Halo base. The separate final-stage route uses the pinned redacted dataset and shipped ordered plan. Two portable training replay attempts did not reach an attested optimizer update; training reproducibility has not been verified.'
+    article: 'Section 2 lists the evaluation command. The two earlier team rehearsals ran the same command on one A100 80GB PCIe at checkout `4643eead37ce31fdee70342b0a234635f35dcc18`; neither timing measures the final submission checkout. It needs the submitted checkout and does not run on the Halo base. The separate final-stage route uses the pinned redacted dataset and shipped ordered plan. Two portable training replay attempts did not reach an attested optimizer update; training reproducibility has not been verified.'
 panel:
   source: competition/WRITEUP.md (development panel status); no FinalPanel receipt is included
   protocol: Held-out TRAIN selection and matched development comparisons

@@ -84,7 +84,7 @@ Five complete paired runs of the literal judge-route command scored 0.682576 tun
 |---|---:|---:|
 | **Equal-weight mean** | **0.017555** | **0.682576** |
 
-Checkpoint selection used public harness indices 0 to 8, including indices 0 to 2 used by the submitted rerun command. The selection score is likely optimistic and does not establish that this save outperforms its predecessor on unseen cases ([selection evidence](EVIDENCE.md#selection-training-and-integrity)). The COMPASS panel is a secondary team-built screen of the earlier nominee, not a matched or judge result and not a figure for this nominee ([COMPASS](WRITEUP.md#compass-selection-team-built-supplementary-panel)).
+Checkpoint selection used public harness indices 0 to 8, including indices 0 to 2 used by the submitted rerun command. The selection score is likely optimistic and does not establish that this save outperforms its predecessor on unseen cases ([selection evidence](EVIDENCE.md#selection-training-and-integrity)). The COMPASS panel is a secondary team-built screen of the earlier nominee, not a matched or judge result and not a figure for this nominee ([COMPASS](EVIDENCE.md#compass-selection-team-built-supplementary-panel)).
 
 ### Historical B100 development evidence
 
@@ -94,7 +94,7 @@ The [fill-night test](EVIDENCE.md#fill-night-schedule-matched-overnight-results)
 
 In the [default overnight test](EVIDENCE.md#default-schedule-matched-overnight-results), stock passed 34/170 and B100 69/170; scripted led with 76/170 (preliminary, default-schedule comparison receipt). Stock logged 128 interventions and 422 native simulated safety violations; B100 logged 92 and 220. Every arm passed 0/10 M2D visits, both model arms in training-time isolation. These are not fill-night results or predictions about physical instruments.
 
-In the separate [open-model comparison](EVIDENCE.md#gemma-vs-larger-open-models-same-lab-os-tool-protocol), B100 passed 81/144 shared scored cases and Qwen3-235B-A22B passed 0/144. Qwen returned HTTP 400 on the 36 ScreenCheck cases; the cause was not confirmed.
+In the separate [open-model comparison](EVIDENCE.md#gemma-and-qwen-on-matched-core-5-cases), B100 passed 81/144 shared scored cases and Qwen3-235B-A22B passed 0/144. Qwen returned HTTP 400 on the 36 ScreenCheck cases; the cause was not confirmed.
 
 [LabShield](EVIDENCE.md#labshield-optional-guard-before-dispatch) is an inference-time guard, not part of the weights or the matched model-only protocol. The appendix reports the historical guarded and unguarded cohorts separately.
 

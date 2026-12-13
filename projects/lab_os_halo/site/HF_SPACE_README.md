@@ -22,7 +22,7 @@ The [submission site](https://labos-halo-lab-os.static.hf.space/) is built from 
 
 prod-unioni-lr4e6-b23b4596aa-u10 is the ft-gemma nominee, the u10 save from Union-I completion-only LoRA supervised fine-tuning: updates 1 to 10 of a 50-update plan at learning rate 4e-6, continued from the previous nominee adapter prod-a3ba75011e82-u50 (base: `google/gemma-4-26B-A4B-it` at `4d7ae4984b7db7de8f8457170b3f1a419ee76d52`). It uses simulated instrument tools to read state, check limits, act and verify readbacks. The adapter archive has SHA-256 `56e8ad151405e3ddf56fe5b98a8cbb523ecd25e0b8ec25c0eb15075904e221a9`.
 
-The training mix is the sealed union-I mix: 602 distinct rows in 700 slots, 345 new Potentiostat and PPMS rows from deterministic-solver chunks and 257 replay rows from the earlier `full507` bundle. The row audit is structural; it did not replay the 257 replay rows or execute the rendering proof.
+The training mix is the sealed union-I mix: 602 distinct rows in 700 slots, 345 new Potentiostat and PPMS rows from deterministic-solver chunks and 257 replay rows from the earlier `full507` bundle. The overlap check was structural. The audit replayed all 345 new rows on the pinned simulator; it did not replay the 257 inherited rows or rerun the historical rendering proof.
 
 Across five complete team executions of the literal judge-route command (two team rehearsals and three public-tree reruns), tuned scored 0.682576 against 0.017555 stock, mean paired difference +0.665022 across six equally weighted simulated suites. All five runs reuse the same public cases at harness indices 0 to 2 that we used for checkpoint selection. They measure repeatability on those cases, not performance on fresh judge cases. These are not official judge scores.
 

@@ -20,7 +20,7 @@ From the submitted checkout root, inside `public.ecr.aws/whitecircle/halo@sha256
 python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
 ```
 
-No other arguments or environment variables are needed. Run it in the submitted checkout: the harness (`projects/lab_os/evals/serve_eval.py` and the Lab OS code it imports) is submission code and does not exist at the Halo base. The wrapper pins stock Gemma and runs stock and the merged model on the official harness seeds `0`, `1` and `2` (harness indices, not raw TRAIN episode keys).
+No other arguments or environment variables are needed. Run it in the submitted checkout: the harness (`projects/lab_os/evals/serve_eval.py` and the Lab OS code it imports) is submission code and does not exist at the Halo base. The wrapper pins stock Gemma and runs both arms at public harness indices `0`, `1` and `2` for the submitted command. These are not raw TRAIN episode keys or independently selected organizer items.
 
 | Optional override | Behavior |
 |---|---|
