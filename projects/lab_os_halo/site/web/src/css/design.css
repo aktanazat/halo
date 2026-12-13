@@ -165,6 +165,7 @@
 .team-maker-links a:hover,.team-maker-links a:focus-visible{background:var(--ink);color:var(--bg)}
 .team-approval{border-block-start:1px solid var(--line);margin:22px 0 8px;padding-block-start:14px;font-size:14px}
 .team-makers .fine{font-size:13.5px;color:var(--ink-2)}
+.team-makers #agent-trail{margin-block:clamp(18px,4vw,36px);max-width:70ch}
 
 @media (max-width:999px){
   .hero.story-stage{grid-template-columns:minmax(0,1fr);min-height:0}

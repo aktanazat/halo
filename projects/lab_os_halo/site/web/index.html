@@ -47,10 +47,10 @@
   <div class="story-intro">
     <p class="kicker">Lab OS / White Circle Halo / ft-gemma</p>
     <h1 class="page-h">One small open model for the whole lab.</h1>
-    <p class="page-lede">The command worked. The sample wasn’t ready. The model checked the readback, waited, and only then measured.</p>
-    <p class="hero-score">Tuned 0.683 vs stock Gemma 0.018 on our simulated benchmark runs.</p>
-    <p class="hero-scope">Earlier checkpoint in the TRAIN replay. Five paired team runs reused public selection cases. No score on independently chosen cases.</p>
-    <p class="hero-score-note"><a class="text-link" href="./writeup.html#screencheck-exposure">ScreenCheck may reflect prior exposure</a>.</p>
+    <p class="page-lede">The simulator accepted 11.615 K. The sample read 7.0 K. In this TRAIN replay, an earlier checkpoint checked the readback, waited, and only then measured. Our goal: run a lab from a small computer beside the bench.</p>
+    <p class="hero-score">Tuned 0.683 vs stock Gemma 0.018 across six simulated jobs.</p>
+    <p class="hero-scope">Five paired team runs reused all 72 public selection cases per arm. No fresh-case score. Without ScreenCheck: 0.636 tuned vs 0.021 stock. <a class="text-link" href="./writeup.html#screencheck-exposure">ScreenCheck may reflect prior exposure</a>.</p>
+    <p class="hero-score-note"><a class="text-link" href="./writeup.html#what-the-result-does-not-establish">In an earlier campaign</a>, a script passed 76 of 170 visits to the earlier adapter’s 69. No arm finished. The submitted checkpoint wasn’t in that test.</p>
     <p class="hero-cap">All instruments, data and replays are simulated. No real hardware was used.</p>
     <div class="story-actions"><a class="pill" href="./demos.html#ppms-readback">Watch it wait <span aria-hidden="true">&rarr;</span></a><a class="text-link" href="./demos.html#ppms-compare">Stock vs tuned</a><a class="text-link score-link" href="./results.html">See the scores</a></div>
   </div>
@@ -280,14 +280,14 @@
 
   <section class="founder-story" id="why-we-built-this" aria-labelledby="founder-story-title">
     <header>
-      <p class="kicker">From materials to instruments</p>
+      <p class="kicker">Deployment goal</p>
       <h2 id="founder-story-title">Why we built this</h2>
-      <p class="founder-line">It starts with microscopes. Then the whole lab.</p>
+      <p class="founder-line">The plan starts with microscopes. The goal is the whole lab.</p>
     </header>
     <div class="res-prose">
       <p>Davis Rens co-founded SuperMatics to design superconducting materials and hardware in software. It was acquired in November 2026, nine months after it started.</p>
-      <p>For Halo, Davis and longtime friend Aktan Azat tested a different question: could one model work across the bench? One open Gemma, with about 4B parameters active per token, took on six separate simulated lab jobs from prompt to submission.</p>
-      <p>Now they’re building <a href="https://verulam.aktan.us/" target="_blank" rel="noopener noreferrer">Verulam</a> to run the instruments labs already own through their existing controls. The plan starts with electron microscopes. People will set the level of control: Witness, Suggest, Confirm or Operate. Off means off.</p>
+      <p>For Halo, Davis and longtime friend Aktan Azat started with a smaller question: could one model read an instrument’s reply and decide whether to measure, wait or stop? They tested one open Gemma on six separate simulated lab jobs.</p>
+      <p>Now they’re building <a href="https://verulam.aktan.us/" target="_blank" rel="noopener noreferrer">Verulam</a>, a control layer for instruments labs already own, starting with electron microscopes. It will work through existing controls. People will set the level of control: Witness, Suggest, Confirm or Operate. Off means off.</p>
     </div>
   </section>
 
@@ -297,7 +297,7 @@
         <header class="ss-heading">
           <p class="ss-label" data-copy="scroll.closet.label">Deployment vision</p>
           <h2 id="ss-closet-title" data-copy="scroll.closet.title">Put the computer beside the bench.</h2>
-          <p>That’s the goal. We haven’t tested this deployment.</p>
+          <p>The next test is whether the control layer can work on site under an operator’s limits. We haven’t measured memory fit or latency on a small node.</p>
         </header>
         <div class="ss-stage ss-rack-stage">
           <div class="ss-rack-glow ss-motion" aria-hidden="true"></div>

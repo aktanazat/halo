@@ -2,18 +2,18 @@
 
 All instruments, data and replays are simulated. No real hardware was used.
 
-Give Gemma a cryostat and it checks the sample readback. Give it a manual and it attempts to write a driver. The same LoRA-tuned open Gemma 4 26B-A4B (about 4B active of 26B) takes on six separate simulated lab jobs. Could it run beside the bench on a small computer? We haven’t tested that deployment.
+Our goal is one model running a lab from a computer beside the bench. For Halo, we tested one LoRA-tuned open Gemma 4 26B-A4B (about 4B active per token) across six separate simulated jobs. In an earlier TRAIN replay, a cryostat accepted the setpoint but the sample had not reached it. The checkpoint checked the readback and waited. We have not tested on-site deployment.
 
 | Five paired team runs | Stock | Tuned |
 |---|---:|---:|
 | Six-suite mean | 0.017555 | 0.682576 |
 | Without ScreenCheck | 0.021066 | 0.635758 |
 
-Team runs reused checkpoint-selection cases. No score on independently chosen cases and no official scores.
+Five paired team runs reused all 72 public selection cases per arm. No score on independently chosen cases and no official scores. [ScreenCheck may reflect prior exposure](competition/WRITEUP.md#screencheck-exposure). In an earlier campaign, a script passed more visits than the earlier adapter; neither campaign tested the submitted checkpoint, and no arm finished.
 
 Use these weights to study simulated tool use, verification and recovery, not for physical control, clinical work or unattended operation.
 
-Davis Rens co-founded SuperMatics to design superconducting materials and hardware in software. It was acquired in November 2026, nine months after it started. Davis and longtime friend Aktan Azat built Lab OS for Halo to test one model across six simulated jobs. Now they're building [Verulam](https://verulam.aktan.us/) for the instruments labs already own, through their existing controls. The plan starts with electron microscopes. People will choose Witness, Suggest, Confirm or Operate. Off means off.
+Davis Rens co-founded SuperMatics to design superconducting materials and hardware in software. It was acquired in November 2026, nine months after it started. Davis and longtime friend Aktan Azat built Lab OS for Halo to test the decisions a model makes between commands. Now they're building [Verulam](https://verulam.aktan.us/) around the instruments labs already own and the controls people already use. The plan starts with electron microscopes. People will choose Witness, Suggest, Confirm or Operate. Off means off.
 
 ## Use it
 

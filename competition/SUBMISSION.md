@@ -2,11 +2,13 @@
 
 All instruments, data and replays are simulated. No real hardware was used.
 
-The command worked. The sample wasn't ready. In a [recorded TRAIN replay](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback), the simulator accepted 11.615 K, but the sample read 7.0 K. An earlier checkpoint waited before measuring. The log shows one decision, not a shift handover. We post-trained open Gemma 4 (26B total, about 4B active per token) for six separate simulated jobs. A computer beside the instruments and a log for the next scientist are goals, not deployments we tested.
+The command worked. The sample wasn't ready. In a [recorded TRAIN replay](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback), the simulated cryostat accepted 11.615 K, but the sample read 7.0 K. An earlier checkpoint checked the readback and waited. Our goal is one model running a lab from a computer beside the bench. For Halo, we tested one open Gemma 4 (26B total, about 4B active per token) on six separate simulated jobs, not a deployment or a shift handover.
 
 **0.017555 stock → 0.682576 tuned (+0.665022).** These are simulated task scores from 0 to 1, not pass rates. Five paired team runs (two rehearsals and three public-tree reruns) reused the same 72 public selection cases per arm (indices 0 to 2) across six equally weighted suites. We don't have a score on independently chosen cases. Manual2Driver was weakest (0.291776 tuned).
 
 Without ScreenCheck: **0.021066 → 0.635758**. A reserved grader informed revisions used to build examples in an ancestor corpus. [We don't know which examples the model saw or where the final replay rows came from.](EVIDENCE.md#selection-training-and-integrity) Omitting ScreenCheck doesn't establish independence.
+
+In [earlier development campaigns](WRITEUP.md#what-the-result-does-not-establish), a script passed more visits than an earlier adapter. No arm finished either campaign, neither of which tested the nominee. Task scores are not safety clearance.
 
 On [2,641 separate capability items](EVIDENCE.md#general-capability-check), the largest observed drop was 0.4 percentage points. All six paired 95% intervals included zero, which does not establish equivalence.
 
@@ -27,13 +29,15 @@ We submitted update 10 of a planned 50-update continuation from a pinned parent 
 
 Use a disposable environment without sensitive mounts or credentials. Bubblewrap checks the host only; scored drivers run without per-case filesystem or network confinement. Require 24 scores per arm and index (0 to 2), four per suite. Keep scored model errors. Reject missing scores, infrastructure failures, `jail_unavailable` or `jail_unavailable.txt`, even at exit 0.
 
+The [route](JUDGE_ROUTE.md#host-requirements) needs one 80 GB GPU, the submitted checkout and a hash-locked SciPy wheel, outside Section 2's clean-base, no-install contract. Cold setup within 30 minutes is unverified.
+
 From the submitted checkout root, inside the digest-pinned [Halo image](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases), run:
 
 ```sh
 python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
 ```
 
-The [route](JUDGE_ROUTE.md#host-requirements) needs the checkout and a hash-locked SciPy wheel, outside Section 2's clean-base, no-install contract. Earlier pairs took about 51 minutes on an A100 80GB PCIe; cold setup in 30 minutes is unverified.
+Two earlier Azure ML paired rehearsals took about 51 minutes each on one A100 80 GB PCIe. That was evaluation time, not cold setup time.
 
 [Training command and placement plan](JUDGE_ROUTE.md#final-training-stage) · [Model card](MODEL_CARD.md) · [Manifest](submission.yaml). Placement match is not training reproduction. The [TRAIN replays](https://labos-halo-lab-os.static.hf.space/demos.html#recorded) do not run the submitted model.
 
@@ -41,12 +45,12 @@ The [route](JUDGE_ROUTE.md#host-requirements) needs the checkout and a hash-lock
 
 Made by [Aktan Azat](https://www.linkedin.com/in/aktanazat/) and [Davis Rens](https://www.linkedin.com/in/davisrens/).
 
-Davis co-founded SuperMatics to design superconducting materials and hardware in software. It was acquired in November 2026, nine months after it started. Davis and longtime friend Aktan built Lab OS for Halo to test how much of the simulated bench one model could handle. Now they're building [Verulam](https://verulam.aktan.us/) for the instruments labs already own, through their existing controls. The plan starts with electron microscopes, with people choosing Witness, Suggest, Confirm or Operate. Off means off.
+Davis co-founded SuperMatics to design superconducting materials and hardware in software. It was acquired in November 2026, nine months after it started. Davis and longtime friend Aktan built Lab OS for Halo to test the decisions a model makes between commands. Now they're building [Verulam](https://verulam.aktan.us/) around the instruments labs already own and the controls people already use. The plan starts with electron microscopes. People will choose Witness, Suggest, Confirm or Operate. Off means off.
 
 Team lead: @aktanazat
 
 Davis Rens acknowledges and approves the agent-authored repository changes for this ft-gemma submission.
 
-The [public dataset](https://huggingface.co/datasets/labos-halo/lab-os-agent-trajectories) has redacted records of actual coding-agent work: 8,459 rows from 67 sessions, with 3,943 tool-call/result pairs and 38 substantive dialogue rows. Browse the viewer or download the checksummed `trajectories-v2.tar.gz`; v1 remains available.
+The [pinned coding-agent archive](https://huggingface.co/datasets/labos-halo/lab-os-agent-trajectories/tree/9f8df8ab186bb7932dcc85657eef9ef035a796c5) has 67 session segments, 3,943 call/result pairs and 38 dialogue excerpts. Results retain status and sometimes paths, not output text. [Trace two edits.](https://labos-halo-lab-os.static.hf.space/team.html#agent-trail)
 
 - Rules read and accepted by: @aktanazat, 2026-12-01
