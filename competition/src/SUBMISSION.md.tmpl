@@ -35,6 +35,6 @@ For the training command, recipe and placement plan, see [the final-stage route]
 
 Davis Rens acknowledges and approves agent-authored changes to this repository for the ft-gemma submission.
 
-Coding-agent session trajectories are not attached. The session logs mix development work with private operational records, and a redaction audit found no rows that could be released as-is.
+The [redacted coding-agent session trajectories](https://huggingface.co/datasets/labos-halo/lab-os-agent-trajectories) are attached. The session logs mix development work with private operational records, and a redaction audit found no rows that could be released as-is.
 
 - Rules read and accepted by: @aktanazat, 2026-12-01

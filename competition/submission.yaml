@@ -179,8 +179,8 @@ final_review: true # Final version handed in.
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
-# Coding-agent session trajectories are not attached. The session logs mix development work with private operational records, and a redaction audit found no rows that could be released as-is.
+trajectories: ["https://huggingface.co/datasets/labos-halo/lab-os-agent-trajectories"]
+# redacted coding-agent trajectories; tarball sha256 c85e0ecc92116b6f4db852492390d7427fbca4e1dd751b8b01597d58376d5ff1
 builds_on:
   - "https://github.com/whitecircle/halo"
   - "https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
