@@ -12,7 +12,7 @@ Has the sample settled? A temperature command can succeed before the sample is r
 
 ## How we trained it
 
-A tool manual can tell the model what to call. The examples show what to do after the reply: continue, recover, or stop. For the final stage we continued a pinned Gemma 4 26B-A4B-it LoRA. We trained on assistant completions only, with next-token cross-entropy. There was no reward weighting or rollout during training. Simulator outcomes helped select some replay examples offline.
+A tool manual tells you how to ask for a reading. An example can show why you shouldn't take it yet. We wanted the model to learn when to go ahead, when to fix a problem, and when to stop. For the final stage we continued a pinned Gemma 4 26B-A4B-it LoRA. We trained on assistant completions only, with next-token cross-entropy. There was no reward weighting or rollout during training. Simulator outcomes helped select some replay examples offline.
 
 | Final-stage examples | Distinct rows | Why included |
 |---|---:|---|
@@ -21,9 +21,9 @@ A tool manual can tell the model what to call. The examples show what to do afte
 | Fixed replay examples from other tasks | 257 | Revisit driver writing, reactor control, chromatography and screen checks. |
 | **Full final-stage schedule** | **602** | 700 placements over 50 updates, including 98 repeats. |
 
-The job used a fresh optimizer at `4e-6` and 14 example placements per update. It completed 50 updates. We submitted the save from update 10, after 140 placements across 135 distinct rows in this stage, merged into the pinned base. See the [recipe](../projects/lab_os_halo/train/halo/union_i/recipe.json) and [dataset card](DATASET_CARD.md).
+We started with a fresh optimizer at `4e-6`. We ran 50 updates at 14 example placements per update. We didn't submit the last save. We used the save from update 10, after 140 placements across 135 distinct rows in this stage, and merged it into the pinned base. See the [recipe](../projects/lab_os_halo/train/halo/union_i/recipe.json) and [dataset card](DATASET_CARD.md).
 
-The gap between the update-10 save and the previous nominee changed sign across selection blocks. The comparison with stock measures the full checkpoint, not the effect of the new rows or the learning rate alone.
+The update-10 save gained more over stock than the previous nominee in some selection blocks and less in others. The comparison with stock measures the full checkpoint, not the effect of the new rows or the learning rate alone.
 
 The [row audit](DATASET_CARD.md#nominee-union-i-u10-continuation-of-a3ba75011e82-u50) replayed all 345 new demonstrations on the pinned simulator, not the 257 inherited replay rows. The [datagen package](../projects/lab_os_halo/train/halo/union_i/datagen/README.md) contains the historical solver and selector. From the retained solver pool, an equivalent command reproduced the receipt and exclusions byte for byte and matched all 345 row hashes. We did not recover the historical Git revision or literal command line. CPU regeneration checks produced slightly different fit values, so use the [pinned dataset](DATASET_CARD.md#pinned-dataset-and-access) for exact retraining inputs.
 
@@ -33,7 +33,7 @@ The organizer asks for a random sample of 100 training rows. For a review limite
 
 ## Matched six-suite results
 
-Both arms used the same cases and opening prompts, with greedy decoding and LabShield off. Later turns used each arm’s own replies and simulator readbacks. Each seed has four cases per suite; all six suites count equally. These are 0-to-1 task scores, not fractions of visits passed.
+We gave stock and tuned the same cases and opening prompts. We used greedy decoding and left LabShield off. From there, each model's own replies and the simulator's readbacks shaped its next turn. Each seed has four cases per suite; all six suites count equally. These are 0-to-1 task scores, not fractions of visits passed.
 
 | Suite | Why it is in the benchmark | Stock | Tuned |
 |---|---|---:|---:|
@@ -51,11 +51,11 @@ The [five paired summaries](EVIDENCE.md#matched-run-evidence) cover two earlier 
 
 **General capability check.** On [2,641 matched items](EVIDENCE.md#general-capability-check) for instruction following, knowledge, math and tool use, the observed changes ranged from −0.4 to +2.5 percentage points. Every reported paired 95% interval includes zero. This team check is separate from the lab score and official judging, and does not establish equivalent general capability.
 
-**What better task scores left unsolved.** On ten simulated development nights, the earlier B100 adapter passed 69 of 170 visits, up from stock’s 34. The script still passed 76. In a separate five-night repeated-batch test, B100 logged 447 simulated safety violations; the script logged one. No arm completed a successful campaign on either schedule. Neither test used the submitted model. The [connector check](EVIDENCE.md#simulated-protocol-applications) answered a different question: across 30 sequences, outputs from 339 actions matched direct simulator calls byte for byte. That tests integration, not model behavior or physical fidelity.
+**The script passed the most visits on ten simulated development nights.** On ten simulated development nights, stock passed 34 of 170 visits. On the same schedule, the earlier B100 adapter passed 69 and the script passed 76. We also tried a separate five-night test with repeated batches. B100 logged 447 simulated safety violations. The script logged one. No arm completed a successful campaign on either schedule. Neither test used the submitted model. We used the [connector check](EVIDENCE.md#simulated-protocol-applications) to ask whether instrument replies matched across interfaces. Across 30 sequences, outputs from 339 actions matched direct simulator calls byte for byte. That tests integration, not model behavior or physical fidelity.
 
 ## How to reproduce
 
-**Score the submitted weights.** From the submitted checkout root, in the [pinned Halo image](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases), run:
+**Run stock and the submitted model on the same cases.** From the submitted checkout root, run this command inside the [pinned Halo image](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases):
 
 ```sh
 python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
@@ -73,8 +73,8 @@ The organizer’s 30-minute setup limit excludes evaluation and retraining. The 
 
 - **Fresh cases.** We report no score on independently chosen cases. Selection used harness indices 0 through 8, including the three rerun indices. The [suite runner](../projects/lab_os/evals/run_baselines.py) derives seeds for the [simulator](../projects/lab_os/src/lab_os/halo_env.py); the submitted command takes a count starting at 0, not a list of fresh IDs. For a fresh-item check, select cases separately, check for exact and near duplicates against training, then run both models on the same cases with matched decoding. A different ID alone does not establish independence, especially for CSTR and Manual2Driver. [Connector examples](../projects/lab_os_halo/connectors/sequences/) are illustrations, not protected judge cases.
 - **ScreenCheck and inherited exposure.** Review of a reserved ScreenCheck grader informed changes to 5,024 of 6,300 source episodes. A weight ancestor’s training corpus included examples that incorporated those changes. Which changed examples the inherited save consumed, whether a legacy filtered artifact fed the chain, and whether final replay rows descend from changed examples are unresolved. The [integrity record](EVIDENCE.md#selection-training-and-integrity) also details quarantined Manual2Driver work and the possible indirect influence of early reserved-set work. These are scoped findings, not organizer clearance.
-- **Efficiency.** We report no matched improvement in token count, tool calls or latency for the submitted model. The [setup measurements](../projects/lab_os_halo/submission/EFFICIENCY.md) cover dependency installation, not model speed.
-- **Hands-free or safe operation.** Even in simulation, failures and interventions remained and the scripted operator won on total overnight passes. No physical deployment or real-world safety claim follows from these results.
+- **Efficiency.** Across two team rehearsals on the reused selection cases, the tuned arm recorded a median of 23 tool or GUI-action attempts per case, versus 60 for stock. These [matched counts](../projects/lab_os_halo/submission/EFFICIENCY.md#matched-judge-harness-action-counts) do not measure token use or model latency.
+- **Hands-free or safe operation.** Even in simulation, failures and interventions remained and the scripted operator won on total overnight passes. We tried checking calls before dispatch. In a separate TRAIN fill-night comparison, the team reported fewer native simulated violations with [LabShield v2](EVIDENCE.md#labshield-v2-separate-fill-night-comparison) than with v1, but also reported irreversible simulated damage in two visits that were clean with the guard off. We didn't promote it. The underlying v2 campaign receipts are not included. No physical deployment or real-world safety claim follows from these results.
 
 ## Third-party materials
 
