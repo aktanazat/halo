@@ -20,8 +20,11 @@
 .scene .res-foot{margin-top:10px}
 .demo-jump-rest{margin-top:12px;color:var(--ink-2)}
 .demo-jump-rest summary{cursor:pointer}
-#ppms-compare{display:block;scroll-margin-top:calc(var(--nav-h) + 12px)}
-.rt-entry{scroll-margin-top:calc(var(--nav-h) + 12px);max-width:62ch;margin:0 0 14px;color:var(--ink-2)}
+#ppms-compare{width:var(--wrap);margin:0 auto 12px;scroll-margin-top:calc(var(--nav-h) + 12px);color:var(--ink)}
+#replay-theater .rt-entry{scroll-margin-top:calc(var(--nav-h) + 12px);max-width:65ch}
+#replay-theater nav.rt-entry{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+#replay-theater nav.rt-entry a{display:inline-flex;align-items:center;min-height:28px;text-decoration:underline;text-underline-offset:3px}
+#replay-theater nav.rt-entry a:focus-visible{outline-color:currentColor;outline-offset:2px}
 .js:not(.rm) .demo-section .res-copy[data-r]{opacity:1;transform:none;transition:none}
 .demo-jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .demo-jump a{padding:8px 13px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2);font-size:14px;text-decoration:none}

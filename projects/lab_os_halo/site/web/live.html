@@ -60,6 +60,7 @@
 <p class="live-notice warn" id="lv-alert" hidden></p>
 <p class="live-notice" id="live-notice" hidden></p>
 <div class="lv-actions"><button type="button" class="chip" id="lv-now">Check now</button></div>
+<p class="live-scope">Feed status, revision and snapshot time describe only the public feed. The historical TRAIN replays, model-free simulator, and aggregate team-run results below are separate evidence, not live-feed traces.</p>
 <noscript><p class="live-noscript">This page needs JavaScript to read the live feed. The raw files are in the <a class="text-link" href="https://huggingface.co/datasets/labos-halo/lab-os-live" target="_blank" rel="noopener noreferrer">labos-halo/lab-os-live</a> dataset.</p></noscript>
 </div>
 </header>
@@ -67,6 +68,45 @@
 <li><a href="#scoreboard">Scoreboard</a></li><li><a href="#challengers">Challengers</a></li><li><a href="#screening">Screening</a></li>
 <li><a href="#training">Training</a></li><li><a href="#m2d">Manual2Driver</a></li><li><a href="#replay">Replay</a></li><li><a href="#release">Release</a></li>
 </ul></nav>
+<section class="lv-archive" aria-label="Archive desk">
+  <div class="lv-archive-intro">
+    <p class="lv-archive-kicker">Fixed exhibits, source-labeled</p>
+    <h2>Archive desk</h2>
+    <p>These fixed pages carry their own source and scope. A feed item is not identified as one of the archived traces without evidence.</p>
+  </div>
+  <div class="lv-archive-list">
+    <article class="lv-archive-item">
+      <p class="lv-archive-label">Earlier checkpoint, simulated TRAIN</p>
+      <h3>PPMS readback</h3>
+      <p>At call 26, the setpoint was 11.615 K; the sample read 7.0 K, with settled false.</p>
+      <a class="text-link" href="./demos.html#ppms-readback">Open the PPMS readback at call 26</a>
+    </article>
+    <article class="lv-archive-item">
+      <p class="lv-archive-label">Earlier checkpoint, simulated TRAIN</p>
+      <h3>HPLC replay</h3>
+      <p>A fixed replay pair from an earlier checkpoint, separate from the changing feed.</p>
+      <a class="text-link" href="./demos.html#demo-hplc">Open the HPLC replay</a>
+    </article>
+    <article class="lv-archive-item">
+      <p class="lv-archive-label">Historical stock-only replay</p>
+      <h3>Reactor, CSTR</h3>
+      <p>The Demos page labels this record as stock-only historical behavior, not tuned-model performance.</p>
+      <a class="text-link" href="./demos.html#demo-cstr">Open the CSTR replay</a>
+    </article>
+    <article class="lv-archive-item">
+      <p class="lv-archive-label">Model-free simulator</p>
+      <h3>Reactor controls</h3>
+      <p>Visitor-controlled simulated state. It runs no model and does not count toward submitted scores.</p>
+      <a class="text-link" href="./demos.html#demo-cstr-sim">Open the model-free CSTR simulator</a>
+    </article>
+    <article class="lv-archive-item">
+      <p class="lv-archive-label">Aggregate team-run measurements</p>
+      <h3>Five matched runs</h3>
+      <p>The Results page summarizes team-run scores on reused cases. They are not official judge scores.</p>
+      <a class="text-link" href="./results.html">Read the aggregate results</a>
+    </article>
+  </div>
+</section>
 <section class="band"><dl class="stats lv-stats" id="live-stats" aria-label="Headline numbers">
 <div class="stat lead"><dt>Nominee mean, team-run</dt><dd><span class="n">0.682576</span><span class="sub">Five matched runs; simulated</span></dd></div>
 <div class="stat"><dt>Stock mean, same runs</dt><dd><span class="n">0.017555</span><span class="sub">Five matched runs; simulated</span></dd></div>

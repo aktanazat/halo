@@ -1,0 +1,96 @@
+/* Lab OS paired scores. All instruments, data and replays are simulated. No real hardware was used. */
+.score-explorer,
+.score-figure {
+  --score-axis-offset: 0px;
+  --score-label: 3rem;
+  --score-value: 4.75rem;
+  --score-gap: 10px;
+  --score-pad: clamp(12px, 2vw, 24px);
+}
+
+.exp > .exp-head[hidden],
+.exp[data-show-prev="0"] .score-prev { display: none; }
+.exp[data-show-stock="0"] .score-arm.stock meter { visibility: hidden; }
+
+.exp > .exp-head { gap: 12px; }
+.exp-head .seg { flex-wrap: wrap; gap: 0 clamp(10px, 1.6vw, 22px); }
+.exp-head .seg button { min-height: 44px; }
+.exp-head .chip:disabled { opacity: .5; cursor: default; }
+.exp-head .seg button:focus-visible,
+.score-view > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.exp > .score-explorer { border: 1px solid var(--line-2); border-radius: var(--r-panel); background: var(--pane); }
+.score-view + .score-view { border-top: 1px solid var(--line); }
+.score-view > summary { padding: 12px var(--score-pad); min-height: 44px; cursor: pointer; color: var(--ink); }
+.score-view[open] > summary { font-weight: 600; }
+.score-view > summary::marker { color: var(--sig); }
+.score-explorer.is-enhanced .score-view { border: 0; }
+.score-explorer.is-enhanced .score-view > summary { display: none; }
+.score-panel { min-width: 0; padding: var(--score-pad); }
+.score-figure .res-bar { margin-bottom: 12px; }
+
+.score-axis {
+  position: relative;
+  height: 24px;
+  margin-inline: calc(var(--score-axis-offset) + var(--score-gap) + var(--score-label)) calc(var(--score-gap) + var(--score-value));
+  font: 400 11px / 1.4 var(--mono);
+  color: var(--ink-2);
+}
+.score-axis span { position: absolute; top: 0; transform: translateX(-50%); }
+.score-axis span:nth-child(1) { left: 0; }
+.score-axis span:nth-child(2) { left: 25%; }
+.score-axis span:nth-child(3) { left: 50%; }
+.score-axis span:nth-child(4) { left: 75%; }
+.score-axis span:last-child { left: 100%; }
+.score-pairs { margin: 0; }
+.score-row {
+  display: grid;
+  gap: 6px var(--score-gap);
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.score-row dt { font-weight: 600; color: var(--ink); }
+.score-row dd { min-width: 0; display: grid; gap: 5px; margin: 0; }
+.score-arm {
+  display: grid;
+  grid-template-columns: var(--score-label) minmax(0, 1fr) var(--score-value);
+  gap: var(--score-gap);
+  align-items: center;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.score-arm b { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
+.score-arm meter {
+  --score-bar: var(--bar-stock);
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 8px;
+  background: var(--sig-soft);
+  border: 0;
+  box-shadow: inset 1px 0 var(--line-2), inset -1px 0 var(--line-2);
+  border-radius: 0;
+}
+.score-arm.tuned meter { --score-bar: var(--bar-nom); }
+.score-arm meter::-webkit-meter-bar { background: transparent; border: 0; border-radius: 0; }
+.score-arm meter::-webkit-meter-optimum-value { background: var(--score-bar); border-radius: 0; }
+.score-arm meter::-moz-meter-bar { background: var(--score-bar); border-radius: 0; }
+.score-context,
+.score-prev { color: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.score-prev b { color: var(--ink); }
+.attempt-note { margin-top: 32px; padding-left: 18px; border-left: 2px solid var(--line-2); }
+.attempt-note h3 { font-size: clamp(18px, 2vw, 24px); color: var(--ink); }
+.attempt-note p { max-width: 78ch; margin-top: 10px; color: var(--ink-2); }
+
+@media (min-width: 680px) {
+  .score-explorer, .score-figure { --score-indent: 10.5rem; --score-axis-offset: calc(var(--score-indent) + var(--score-gap)); }
+  .score-row { grid-template-columns: var(--score-indent) minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.rm) .score-explorer.is-enhanced .score-view[open] meter { animation: score-reveal 180ms ease-out both; }
+  @keyframes score-reveal { from { opacity: .45; } }
+}
+@media (forced-colors: active) {
+  .score-arm meter { forced-color-adjust: none; --score-bar: ButtonText; background: Canvas; border: 1px solid ButtonText; }
+  .score-arm.tuned meter { --score-bar: Highlight; }
+}

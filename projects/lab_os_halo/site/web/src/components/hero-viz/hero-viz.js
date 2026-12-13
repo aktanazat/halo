@@ -13,6 +13,7 @@ const labels = {
   E_min_V: 'Lower potential', E_max_V: 'Upper potential', pressure_bar: 'Pressure',
   baseline_drift_mAU_min: 'Baseline drift', temperature_C: 'Column temperature',
   flow_mL_min: 'Flow', flow_L_s: 'Feed flow', T: 'Temperature', C_A: 'Concentration of A',
+  mode: 'Mode', seconds: 'Requested duration',
 };
 const starts = new Map();
 const timeline = [];
@@ -30,6 +31,13 @@ const samples = 50;
 const ppmsSteps = recordings.ppms.steps;
 const targetFields = ['temperature_K', 'T_setpoint_K'];
 const sampleFields = ['T_sample', 'T_sample_K'];
+const ppmsBeats = [
+  ['setpoint', 'Setpoint'], ['unsettled', 'Not settled'], ['stabilize', 'Wait request'],
+  ['settled', 'Settled'], ['transport', 'Transport'],
+];
+const callStart = ppmsSteps[0][0];
+const callX = call => 40 + 35 * (call - callStart);
+const temperatureY = kelvin => (40 - (kelvin - 6) * 5.5).toFixed(2);
 
 function trace(wire) {
   const result = new Float32Array((samples + 1) * 2);
@@ -57,37 +65,30 @@ function fieldValue(key, value, unit) {
   return unit ? `${exact} ${unit}` : exact;
 }
 
-function temperatureTrack(fields) {
-  return ppmsSteps.flatMap(([call, , , , readings]) => {
-    const reading = readings.find(([field, , unit]) => fields.includes(field) && unit === 'K');
-    return reading ? [{ call, reading }] : [];
-  });
-}
-
-const targets = temperatureTrack(targetFields);
-const measured = temperatureTrack(sampleFields);
-const temperatures = [...targets, ...measured].map(({ reading }) => reading[1]);
-const low = Math.min(...temperatures);
-const high = Math.max(...temperatures);
-const callStart = ppmsSteps[0][0];
-const callSpan = ppmsSteps.at(-1)[0] - callStart;
-
 function temperatureFrame(through) {
+  const targets = [];
+  const samples = [];
   const description = [];
-  const markup = [['target', labels.T_setpoint_K, targets], ['sample', labels.T_sample, measured]]
-    .map(([series, label, track]) => {
-      const observed = track.filter(({ call }) => call <= through);
-      if (!observed.length) return '';
-      const points = observed.map(({ call, reading }) => [
-        12 + 96 * (call - callStart) / callSpan,
-        (29 - 23 * (reading[1] - low) / (high - low)).toFixed(2),
-      ]);
-      description.push(`${label}: ${observed.map(({ call, reading }) => `call ${call}, ${fieldValue(...reading)}`).join('; ')}`);
-      const dots = points.map(([x, y], i) =>
-        `<circle cx="${x}" cy="${y}" r="2.05" data-call="${observed[i].call}"/>`).join('');
-      return `<g class="hv-${series}"><path d="M${points.map(point => point.join(' ')).join('L')}"/>${dots}</g>`;
-    }).join('');
-  return { markup, description: description.join('. ') || 'PPMS' };
+  for (const [call, , , , readings] of ppmsSteps) {
+    if (call > through) break;
+    for (const reading of readings) {
+      const [field, value, unit] = reading;
+      if (unit !== 'K') continue;
+      const target = targetFields.includes(field);
+      if (!target && !sampleFields.includes(field)) continue;
+      const label = `${target ? labels.T_setpoint_K : labels.T_sample}: call ${call}, ${fieldValue(...reading)}`;
+      description.push(label);
+      const x = callX(call) + (target ? -4 : 4);
+      const y = temperatureY(value);
+      const detail = `data-call="${call}"><title>${label}</title>`;
+      if (target) targets.push(`<path d="M${x - 3} ${y}h6" ${detail}</path>`);
+      else samples.push(`<circle cx="${x}" cy="${y}" r="2.8" ${detail}</circle>`);
+    }
+  }
+  return {
+    markup: `<g class="hv-target">${targets.join('')}</g><g class="hv-sample">${samples.join('')}</g>`,
+    description: `PPMS recorded points by call, not a continuous trace.${description.length ? ` ${description.join('; ')}.` : ''}`,
+  };
 }
 
 const temperatureFrames = ppmsSteps.map(([call]) => temperatureFrame(call));
@@ -117,8 +118,12 @@ async function createPlayer(slot) {
       <dl class="hv-readings"><div><dt></dt><dd></dd></div><div><dt></dt><dd></dd></div></dl>
       <p class="hv-result"><span aria-hidden="true"></span><span></span></p>
       <div class="hv-monitor">
-        <svg class="hv-spark" viewBox="0 0 120 35" role="img" aria-label="PPMS">
-          <path class="hv-spark-base" d="M0 34h120"/><g></g>
+        <div class="hv-plot-head"><span>Temperature · K</span><span data-hv-beat-note></span></div>
+        <svg class="hv-spark" data-hv-plot viewBox="0 0 200 46" role="img" aria-label="PPMS recorded points by call">
+          <rect data-hv-cursor x="28" y="3" width="24" height="40" rx="4" aria-hidden="true"/>
+          <path class="hv-spark-base" d="M22 7h176M22 23.5h176M22 40h176" aria-hidden="true"/>
+          <g class="hv-scale" aria-hidden="true"><text x="16" y="7">12</text><text x="16" y="23.5">9</text><text x="16" y="40">6</text></g>
+          <g data-hv-points></g>
         </svg>
         <ol class="hv-ticker" aria-label="Replay calls"></ol>
       </div>
@@ -136,7 +141,9 @@ async function createPlayer(slot) {
   const readingValues = scene.querySelectorAll('.hv-readings dd');
   const [symbol, result] = scene.querySelectorAll('.hv-result span');
   const plot = $('.hv-spark');
-  const curves = plot.querySelector('g');
+  const curves = $('[data-hv-points]');
+  const cursor = $('[data-hv-cursor]');
+  const beatNote = $('[data-hv-beat-note]');
   const ticker = $('.hv-ticker');
   const media = matchMedia('(prefers-reduced-motion: reduce)');
   const events = new AbortController();
@@ -208,6 +215,9 @@ async function createPlayer(slot) {
     scene.dataset.phase = next;
     svg.dataset.hvPhase = next;
     const checked = next === 'checked';
+    if (scene.hasAttribute('data-hv-beat')) {
+      beatNote.textContent = checked ? ppmsBeats[local][1] : 'Awaiting reply';
+    }
     const [, , status, description, readings] = step;
     const setpointCommand = step === ppmsSteps[0];
     svg.dataset.hvState = checked ? status : 'pending';
@@ -239,12 +249,20 @@ async function createPlayer(slot) {
     const startChecked = freeze || preload;
     index = to;
     still = freeze;
-    openingFrame = preload && !freeze;
+    openingFrame = startChecked;
     elapsed = 0;
     phase = null;
     const { key, step: next } = timeline[to];
+    const ppms = key === 'ppms';
     const station = stations.get(key);
     local = to - starts.get(key);
+    scene.dataset.hvCall = next[0];
+    if (ppms) {
+      scene.dataset.hvBeat = ppmsBeats[local][0];
+      cursor.setAttribute('x', callX(next[0]) - 12);
+    } else {
+      delete scene.dataset.hvBeat;
+    }
     if (active !== station) {
       if (active) {
         active.button.setAttribute('aria-pressed', 'false');
@@ -257,10 +275,19 @@ async function createPlayer(slot) {
       active.drawing.classList.add('hv-active');
       name.textContent = recordings[key].name;
       arm.textContent = recordings[key].arm;
-      plot.toggleAttribute('hidden', key !== 'ppms');
+      plot.toggleAttribute('hidden', !ppms);
       ticker.replaceChildren(...recordings[key].steps.map(([number]) => {
         const mark = document.createElement('li');
-        mark.textContent = number;
+        if (ppms) {
+          const seek = document.createElement('button');
+          seek.type = 'button';
+          seek.dataset.hvSeek = number;
+          seek.textContent = number;
+          seek.setAttribute('aria-label', `Call ${number}: ${ppmsBeats[number - callStart][1]}`);
+          mark.append(seek);
+        } else {
+          mark.textContent = number;
+        }
         return mark;
       }));
     }
@@ -334,11 +361,19 @@ async function createPlayer(slot) {
     aimY = ((event.clientY - bounds.top) / bounds.height - .5) * 7;
   }, { ...options, passive: true });
   scene.addEventListener('pointerleave', resetPointer, options);
-  pause.addEventListener('click', () => {
-    paused = !paused;
+  function setPaused(value) {
+    paused = value;
     pause.setAttribute('aria-label', paused ? 'Play replay' : 'Pause replay');
     pause.setAttribute('aria-pressed', String(paused));
     sync();
+  }
+  pause.addEventListener('click', () => setPaused(!paused), options);
+  ticker.addEventListener('focusin', () => setPaused(true), options);
+  ticker.addEventListener('click', event => {
+    const seek = event.target.closest('[data-hv-seek]');
+    if (!seek) return;
+    setPaused(true);
+    select(starts.get('ppms') + Number(seek.dataset.hvSeek) - callStart, true);
   }, options);
   media.addEventListener('change', () => {
     if (media.matches) {

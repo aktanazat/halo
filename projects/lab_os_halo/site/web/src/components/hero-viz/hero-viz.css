@@ -1,9 +1,11 @@
 /* All instruments, data and replays are simulated. No real hardware was used. */
 [data-hv-slot] {
-  --hv-tail: 10.65rem;
+  --hv-tail: 12.25rem;
   --hv-default-width: 57%;
   --hv-bone: #eceae4;
   --hv-muted: #b3b5b8;
+  --hv-setpoint: #d7bb91;
+  --hv-sample: #b5ddd8;
   --hv-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
   position: relative;
   display: block;
@@ -89,7 +91,7 @@
   position: relative;
   margin-inline: 3.3%;
   min-inline-size: 0;
-  block-size: 9.2rem;
+  block-size: 10.55rem;
   padding: .67rem .9rem .72rem;
   border: 1px solid #a3a9b342;
   border-radius: 1rem;
@@ -102,7 +104,7 @@
 
 .hv-hud:has(.hv-monitor) {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 32%);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
   align-content: start;
   gap: 0 .9rem;
 }
@@ -148,39 +150,65 @@
   vertical-align: .19em;
   margin-inline-end: .32rem;
 }
-.hv-readings dt[data-series='target']::before { inline-size: .58rem; border-block-start: 1px dashed currentColor; }
+.hv-readings dt[data-series='target']::before { inline-size: .62rem; border-block-start: 2px dashed var(--hv-setpoint); }
 .hv-readings dt[data-series='sample']::before {
   inline-size: .28rem;
   block-size: .28rem;
   border-radius: 50%;
-  background: var(--hv-bone);
+  background: var(--hv-sample);
   vertical-align: .1em;
 }
 .hv-readings dd { font-size: .83rem; overflow-wrap: anywhere; }
 .hv-result { display: flex; align-items: baseline; gap: .42rem; min-block-size: 2.05em; color: var(--hv-muted); }
-.hv-result > span[aria-hidden] { flex: none; inline-size: 1.24em; color: var(--hv-bone); text-align: center; }
+.hv-result > span[aria-hidden] { flex: none; inline-size: 1.24em; color: inherit; text-align: center; }
 .hv-scene[data-phase='checked'] .hv-result { color: var(--hv-bone); }
+.hv-scene[data-phase='checked'][data-hv-beat='unsettled'] .hv-result { color: #f1ce9c; }
+.hv-scene[data-phase='checked'][data-hv-beat='settled'] .hv-result { color: var(--hv-sample); }
 
 .hv-monitor {
   grid-area: 1 / 2 / span 4;
   align-self: end;
   justify-self: end;
   display: grid;
-  gap: .24rem;
-  inline-size: min(100%, 10.8rem);
+  gap: .27rem;
+  inline-size: min(100%, 16rem);
   min-inline-size: 0;
   margin-block-start: 2.05rem;
   padding-inline-start: .66rem;
   border-inline-start: 1px solid #a3a9b32e;
 }
+.hv-plot-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .15rem .55rem;
+  color: var(--hv-muted);
+  font-size: .65rem;
+}
+.hv-plot-head:has(+ .hv-spark[hidden]) { display: none; }
+[data-hv-beat-note] { color: var(--hv-bone); }
+.hv-scene[data-phase='checked'][data-hv-beat='unsettled'] [data-hv-beat-note] { color: #f1ce9c; }
+.hv-scene[data-phase='checked'][data-hv-beat='settled'] [data-hv-beat-note] { color: var(--hv-sample); }
 .hv-spark { display: block; inline-size: 100%; block-size: auto; }
 .hv-spark[hidden] { display: none; }
 .hv-spark-base { fill: none; stroke: #a3a9b32e; }
-.hv-spark .hv-target { stroke: #b1b0a9; fill: none; }
-.hv-spark .hv-target path { stroke-dasharray: 3 3; }
+.hv-spark .hv-target { stroke: var(--hv-setpoint); fill: none; }
 .hv-spark .hv-target circle { fill: #17191e; }
-.hv-spark .hv-sample { fill: var(--hv-bone); }
-.hv-spark .hv-sample path { fill: none; stroke: var(--hv-bone); stroke-width: 1.25; }
+.hv-spark .hv-sample { fill: var(--hv-sample); }
+.hv-fallback .hv-spark g path { display: none; }
+.hv-fallback .hv-target { transform: translateX(-2px); }
+.hv-fallback .hv-sample { transform: translateX(2px); }
+.hv-spark {
+  border: 1px solid #b2b9c12e;
+  border-radius: .5rem;
+  background: linear-gradient(165deg, #161a1e, #090b0e 82%);
+}
+.hv-spark [data-hv-cursor] { fill: #c9d4df22; }
+.hv-scene[data-phase='checked'][data-hv-beat='unsettled'] [data-hv-cursor],
+.hv-scene[data-hv-beat='stabilize'] [data-hv-cursor] { fill: #d7bb912c; }
+.hv-scene[data-phase='checked'][data-hv-beat='settled'] [data-hv-cursor] { fill: #b5ddd829; }
+.hv-spark .hv-scale { fill: #bdc1c8; font-size: 8px; text-anchor: end; dominant-baseline: central; }
+[data-hv-plot] .hv-target path { stroke-width: 2.3; stroke-dasharray: 2.5 1; }
 .hv-ticker {
   display: flex;
   gap: .25rem;
@@ -200,31 +228,50 @@
 }
 .hv-ticker li[data-done] { border-color: #eceae47a; }
 .hv-ticker li[aria-current] { border-color: var(--hv-bone); color: var(--hv-bone); font-weight: 650; }
-.hv-disclosure { margin: .55rem 3.3% 0; color: var(--hv-muted); font: 400 .72rem/1.35 system-ui, sans-serif; }
+.hv-ticker:has(button) {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  padding-inline: 11.25% 1.25%;
+}
+.hv-ticker li:has(button) { padding: 0; }
+.hv-ticker button {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 1.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: .25rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.hv-ticker li[aria-current] button, .hv-ticker button:hover { background: #cbd5e322; color: var(--hv-bone); }
+.hv-ticker button:focus-visible { outline: 2px solid var(--hv-bone); outline-offset: -2px; }
+.hv-disclosure { margin: .55rem 3.3% 0; color: var(--ink-2, var(--hv-muted)); font: 400 .72rem/1.35 system-ui, sans-serif; }
 
 @media (max-width: 760px) {
-  [data-hv-slot] { --hv-default-width: 100%; --hv-tail: 14.4rem; }
+  [data-hv-slot] { --hv-default-width: 100%; --hv-tail: 16.5rem; }
   .hv-map > img, .hv-camera { transform: perspective(750px) rotateX(4deg) rotateY(-3deg) scale(1.015); }
-  .hv-hud { block-size: 11.75rem; margin-inline: 1%; padding-inline: .72rem; }
+  .hv-hud { block-size: 14.8rem; margin-inline: 1%; padding-inline: .72rem; }
   .hv-hud:has(.hv-monitor) {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 1.35rem 1.14rem 3.1rem 2.12rem 2.5rem;
+    grid-template-rows: 1.35rem auto minmax(3.05rem, auto) minmax(1.6rem, auto) auto;
   }
   .hv-header { padding-inline-end: 2.8rem; }
   .hv-pause { inline-size: 2.75rem; block-size: 2.75rem; inset: .35rem .42rem auto auto; }
   .hv-monitor {
     grid-area: 5 / 1;
-    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
-    gap: .78rem;
-    align-items: center;
-    inline-size: 100%;
-    margin: 0;
-    padding: .33rem 0 0;
+    gap: .25rem;
+    justify-self: stretch;
+    inline-size: min(100%, 16rem);
+    margin: .28rem auto 0;
+    padding: .35rem 0 0;
     border: 0;
     border-block-start: 1px solid #a3a9b32e;
   }
-  .hv-spark { max-block-size: 2.08rem; }
-  .hv-ticker { grid-column: 2; }
+  .hv-fallback .hv-spark { max-block-size: 3.25rem; }
   .hv-disclosure { margin-inline: 1%; }
 }
 

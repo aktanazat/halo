@@ -46,8 +46,8 @@
 <header class="hero">
   <div class="hero-copy">
     <p class="kicker" data-r>Demos</p>
-    <h1 class="page-h" data-r>Six stops in a simulated lab.</h1>
-    <p class="page-lede" data-r>Start with the cold sample. Explore paired replays from an earlier TRAIN checkpoint and stock-only reactor and driver replays. <a class="text-link" href="#demo-cstr-sim">Try the reactor simulator</a> without running a model, or <a class="text-link" href="./results.html">see the submitted checkpoint’s scores</a>.</p>
+    <h1 class="page-h" data-r>Target set. Sample still cold.</h1>
+    <p class="page-lede" data-r>Step through the call, the simulator’s reply and the next recorded action. Watch the cold sample lag its target, the reactor clock stay at zero and the HPLC detector record two UV traces. <a class="text-link" href="#demo-cstr-sim">Try the reactor controls</a> without running a model, or <a class="text-link" href="./results.html">see the team-reported scores</a>.</p>
     <p class="hero-cap">All instruments, data and replays are simulated. No real hardware was used.</p>
     <details class="demo-jump-rest"><summary>Browse all exhibits</summary><nav class="demo-jump" aria-label="Demo sections"><a href="#recorded">Earlier TRAIN pairs</a><a href="#demo-ppms">PPMS replay</a><a href="#demo-potentiostat">Potentiostat replay</a><a href="#demo-hplc">HPLC replay</a><a href="#demo-comparison">ScreenCheck, side by side</a><a href="#untuned">Historical stock-only replays</a><a href="#demo-cstr">Reactor replay</a><a href="#demo-screencheck">Stock ScreenCheck replay</a><a href="#demo-manual2driver">Manual2Driver replay</a><a href="#sim-lab">PPMS simulator</a><a href="#demo-sim_potentiostat">Potentiostat simulator</a><a href="#demo-cstr-sim">Reactor simulator</a><a href="#bench">3D bench</a><a href="#protocols">Protocol evidence</a><a href="#validation">Validation</a></nav></details>
   </div>
@@ -55,7 +55,7 @@
 <section id="replay-theater" data-replay-source="./demos/" aria-label="Replay theater">
   <div id="ppms-compare">
     <p class="rt-entry" id="ppms-readback"><strong>Earlier checkpoint, simulated TRAIN replay:</strong> at call 26, the setpoint was <strong>11.615 K</strong>, but the sample read <strong>7.0 K</strong> and <code>settled: false</code>. No model runs here.</p>
-    <p class="rt-entry"><a class="text-link" href="#ppms-readback">Start with the PPMS readback</a> · <a class="text-link" href="#ppms-compare">Compare stock and tuned</a></p>
+    <nav class="rt-entry" aria-label="PPMS replay shortcuts"><a class="text-link" href="#ppms-readback">Start with the PPMS readback</a><a class="text-link" href="#ppms-compare">Compare stock and tuned</a><a class="text-link" href="#replay-archive">Inspect the archive</a></nav>
   </div>
   <div class="rt-shell rt-fallback">
     <nav class="rt-suites" aria-label="Recorded replay files">
@@ -79,9 +79,14 @@
         </ol>
       </section>
       <section class="rt-pane rt-log" aria-label="Transcript">
-        <div class="rt-pane-head"><h3 class="rt-pane-title">Transcript</h3><span class="rt-log-icon" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="rt-pane-head"><h3 class="rt-pane-title">Recorded action chain</h3><span class="rt-log-icon" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <ol class="rt-chain" role="list" aria-label="Recorded action chain">
+          <li class="rt-phase rt-phase-call"><span class="rt-phase-label">1 · Call</span><strong>26 · Read sample telemetry</strong></li>
+          <li class="rt-phase rt-phase-reply"><span class="rt-phase-label">2 · Reply</span><strong>7.0 K sample · settled: false</strong></li>
+          <li class="rt-phase rt-phase-next"><span class="rt-phase-label">3 · Next recorded action</span><strong>27 · Stabilize for 116 simulated seconds</strong></li>
+        </ol>
         <div class="rt-log-body">
-          <div class="rt-code-block rt-call-block"><p class="rt-section-label"><b aria-hidden="true">›</b>Tool call</p><pre class="rt-code" tabindex="0">{
+          <div class="rt-code-block rt-call-block"><p class="rt-section-label">Call arguments</p><pre class="rt-code" tabindex="0">{
   "tool": "read_telemetry",
   "args": {}
 }</pre></div>
@@ -126,20 +131,36 @@
         <div class="rt-meter" aria-hidden="true"><i class="rt-meter-mark"></i></div>
         <figure class="rt-telemetry">
           <figcaption class="rt-section-label">Sample temperature (K)</figcaption>
-          <svg class="rt-plot" viewBox="0 0 341 181" role="img" aria-label="Recorded PPMS temperature setpoint and sample readbacks, steps 24 to 26">
+          <svg class="rt-plot" viewBox="0 0 341 181" role="img" aria-label="Calls 25 to 29: target 11.615 K at call 25, sample readbacks of 7.0 K at 26 and 11.523 K at 28. The dashed guide does not represent samples during the wait.">
             <path class="rt-plot-grid" d="M50 12H328M50 43.5H328M50 75H328M50 106.5H328M119.5 12V138M189 12V138M258.5 12V138M328 12V138"/>
-            <path class="rt-plot-axis" d="M50 12V138H328"/><path class="rt-trace-ref" d="M50 126H189V24H328"/><path class="rt-trace" d="M50 126H328"/><circle class="rt-trace-tip" cx="328" cy="126" r="2.5"/>
-            <text x="44" y="27" text-anchor="end">11.615</text><text x="44" y="129" text-anchor="end">7</text><text x="50" y="152">24</text><text x="328" y="152" text-anchor="end">26</text><text x="189" y="173" text-anchor="middle">Step</text>
+            <path class="rt-plot-axis" d="M50 12V138H328"/><path class="rt-trace-cursor" d="M119.5 12V138"/><path class="rt-trace-ref" d="M50 24H328"/><path class="rt-trace rt-trace-guide" d="M119.5 126L258.5 26"/><circle class="rt-trace-tip" cx="119.5" cy="126" r="3.25"/><circle class="rt-trace-tip" cx="258.5" cy="26" r="2.5"/>
+            <text x="44" y="27" text-anchor="end">11.615</text><text x="44" y="129" text-anchor="end">7</text><text x="50" y="152">25</text><text x="328" y="152" text-anchor="end">29</text><text x="189" y="173" text-anchor="middle">Recorded call</text>
           </svg>
-          <div class="rt-key" aria-hidden="true"><span>Sample temperature</span><span>Temperature setpoint</span></div>
+          <p class="rt-trace-note">Cursor: call 26. No sample readback during the wait at call 27.</p>
+          <div class="rt-key" aria-hidden="true"><span>Sample readbacks</span><span>Accepted setpoint</span></div>
         </figure>
       </section>
     </div>
     <p class="rt-foot">All instruments, data and replays are simulated. No real hardware was used.</p>
   </div>
+  <section class="rt-archive" id="replay-archive" aria-labelledby="rt-archive-title">
+    <header><p class="kicker">Read without the player</p><h2 id="rt-archive-title">What the archive records</h2><p>Tool arguments, simulator replies and their order. No model runs here, and the record does not explain why an action was chosen.</p></header>
+    <div class="rt-evidence">
+      <article><p class="rt-evidence-scope">Earlier checkpoint · TRAIN</p><h3>PPMS: the sample lags the target</h3><ol start="25">
+        <li>Accepts an <strong>11.615 K</strong> setpoint.</li><li>Reads <strong>7.0 K</strong>; <code>settled: false</code>.</li><li>Accepts <strong>116 simulated seconds</strong> of stabilization; no sample readback in this reply.</li><li>Reads <strong>11.523 K</strong>; <code>settled: true</code>.</li><li>Returns the transport result; its sample reading is <strong>11.534 K</strong>.</li>
+      </ol><p>At call 25, stock’s <code>set_field</code> is rejected. The comparison aligns call numbers, not simulated time.</p></article>
+      <article><p class="rt-evidence-scope">Earlier checkpoint · TRAIN</p><h3>HPLC: a warning, then a trace</h3><p>Call 4 reads <strong>1.435 mAU/min</strong> of baseline drift with a warning. Call 6 re-zeros the detector; call 7 reads <strong>0.035 mAU/min</strong> with no warning. Calls 15 and 22 each return <strong>1,201 UV points</strong> over 0 to 12 simulated minutes. The paired stock recording contains no UV trace.</p></article>
+      <article><p class="rt-evidence-scope">Historical stock only</p><h3>Reactor: the clock stays at zero</h3><p>After three accepted calls, the simulator rejects <code>wait_s: 300</code> 57 times with “Missing or invalid argument: wait_s.” Each archived panel still shows <strong>305 K at 0 s</strong>. This is a flat recorded state, not a measured reactor transient or a tuned-model result.</p></article>
+    </div>
+    <div class="rt-recordings" aria-label="Released replay files">
+      <p><strong>Earlier TRAIN pairs, stock vs earlier tuned checkpoint:</strong> <a href="./demos/ppms.json">PPMS JSON</a> · <a href="./demos/hplc.json">HPLC JSON</a> · <a href="./demos/potentiostat.json">Potentiostat JSON</a> · <a href="./demos/comparison.json">ScreenCheck pair JSON</a></p>
+      <p><strong>Historical stock-only recordings:</strong> <a href="./demos/cstr.json">Reactor JSON</a> · <a href="./demos/screencheck.json">Stock ScreenCheck JSON</a> · <a href="./demos/manual2driver.json">Manual2Driver JSON</a></p>
+    </div>
+    <p class="rt-archive-boundary">These exhibits are separate from the <a href="./results.html">submitted checkpoint’s aggregate team scores</a>, the <a href="#protocols">connector recordings</a> and the <a href="#sim-lab">model-free 10 K practice drill</a>.</p>
+  </section>
 </section>
 <header class="demo-group" id="recorded"><p class="kicker">Earlier TRAIN pairs</p><h2>Two models on the same task.</h2><p>These fixed recordings compare stock with an earlier checkpoint on development cases. They are not runs of the submitted checkpoint, live inference or evidence of performance on independently chosen cases.</p></header>
-<section class="res demo-section" id="demo-ppms" aria-labelledby="demo-ppms-h"><div class="res-copy demo-heading"><p class="res-index">01 / 12</p><h2 id="demo-ppms-h">PPMS replay</h2><p class="res-line">Steps 25 to 29: the simulator accepts 11.615 K while the sample is at 7.0 K. The earlier checkpoint waits 116 simulated seconds, reads back 11.523 K and a settled state, then measures. <a class="text-link" href="./writeup.html">Read the story</a>.</p></div><div class="res-stage"><div data-demo="ppms"><p class="demo-fallback">The demo needs JavaScript. All instruments, data and replays are simulated. No real hardware was used.</p></div></div></section>
+<section class="res demo-section" id="demo-ppms" aria-labelledby="demo-ppms-h"><div class="res-copy demo-heading"><p class="res-index">01 / 12</p><h2 id="demo-ppms-h">PPMS replay</h2><p class="res-line">At call 25 the simulator accepts an 11.615 K target. At call 26 it reports a 7.0 K sample. After a 116-second simulated wait, it reads back 11.523 K with <code>settled: true</code>, then returns a transport result. <a class="text-link" href="./writeup.html">Read the story</a>.</p></div><div class="res-stage"><div data-demo="ppms"><p class="demo-fallback">The demo needs JavaScript. All instruments, data and replays are simulated. No real hardware was used.</p></div></div></section>
 <section class="res demo-section" id="demo-potentiostat" aria-labelledby="demo-potentiostat-h"><div class="res-copy demo-heading"><p class="res-index">02 / 12</p><h2 id="demo-potentiostat-h">Potentiostat replay</h2><p class="res-line">Both models recalibrate the drifting reference. The simulator accepts the earlier checkpoint’s impedance call and keeps rejecting stock’s.</p></div><div class="res-stage"><div data-demo="potentiostat"><p class="demo-fallback">The demo needs JavaScript. All instruments, data and replays are simulated. No real hardware was used.</p></div></div></section>
 <section class="res demo-section" id="demo-hplc" aria-labelledby="demo-hplc-h"><div class="res-copy demo-heading"><p class="res-index">03 / 12</p><h2 id="demo-hplc-h">HPLC replay</h2><p class="res-line">Stock tries an injection after a baseline warning. The simulator refuses it. Watch the earlier checkpoint reset the baseline and check it again.</p></div><div class="res-stage"><div data-demo="hplc"><p class="demo-fallback">The demo needs JavaScript. All instruments, data and replays are simulated. No real hardware was used.</p></div></div></section>
 <section class="res demo-section" id="demo-comparison" aria-labelledby="demo-comparison-h"><div class="res-copy demo-heading"><p class="res-index">04 / 12</p><h2 id="demo-comparison-h">ScreenCheck, side by side</h2><p class="res-line">Step through both call histories on the same simulated episode.</p></div><div class="res-stage"><div data-demo="comparison"><p class="demo-fallback">The demo needs JavaScript. All instruments, data and replays are simulated. No real hardware was used.</p></div></div></section>

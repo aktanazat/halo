@@ -49,26 +49,26 @@
 <header class="w-hero"><p class="kicker">Lab OS / White Circle Halo / ft-gemma</p><h1>The command worked. The sample wasn’t ready.</h1></header>
 <p>All instruments, data and replays are simulated. No real hardware was used.</p>
 <h2 id="what-we-built-and-why">Step 26<a class="anchor" href="#what-we-built-and-why" title="Link to this section">&para;</a></h2>
-<p>The simulator accepts <strong>11.615 K</strong>. The sample reads <strong>7.0 K</strong>. In this TRAIN replay, an earlier checkpoint sees <code>settled: false</code>, waits 116 simulated seconds, checks again, then measures and passes. Stock runs out of calls. Neither is the submitted model.</p>
+<p>Imagine you’re the night-shift scientist with one reading left to log. The simulator accepts <strong>11.615 K</strong>; the sample reads <strong>7.0 K</strong>. In this TRAIN replay, an earlier checkpoint sees <code>settled: false</code>, waits 116 simulated seconds, checks again, then measures and passes. Stock runs out of calls. Neither is the submitted model.</p>
 <p><a href="./demos.html#ppms-readback">See the 7.0 K readback</a> · <a href="#matched-six-suite-rehearsal">See the submitted model’s scores</a></p>
 <details class="toc-mobile"><summary>On this page</summary><ol><li><a href="#what-we-built-and-why">Step 26</a></li><li><a href="#six-stops">Six jobs</a></li><li><a href="#how-we-trained-it">Training</a></li><li><a href="#matched-six-suite-rehearsal">Scores</a></li><li><a href="#what-the-result-does-not-establish">Campaigns</a></li><li><a href="#how-to-reproduce">Reproduce</a></li><li><a href="#fresh-case-check">Fresh cases</a></li><li><a href="#third-party-materials">Materials</a></li><li><a href="#who-we-are">Who we are</a></li><li><a href="#platforms-used">Platforms</a></li></ol></details>
-<p id="vision">Our goal: one model running a lab from a small computer beside the bench. We post-trained open Gemma 4 (26B total, about 4B active per token). Small-node fit and latency are unmeasured.</p>
+<p id="vision">Goal: one model running a lab from a small bench-side computer. We post-trained open Gemma 4 (26B total, about 4B active per token). Bench-side fit and latency are unmeasured.</p>
 <h2 id="six-stops">What was on the bench<a class="anchor" href="#six-stops" title="Link to this section">&para;</a></h2>
-<p>Four paired TRAIN replays show an earlier checkpoint; reactor and driver replays show stock only. None uses the submitted model.</p>
+<p>Four paired TRAIN replays use an earlier checkpoint. Reactor and driver replays are stock only. None uses the nominee.</p>
 <ol>
-<li><a href="./demos.html#demo-ppms">PPMS: the sample is still cold.</a></li>
-<li><a href="./demos.html#demo-potentiostat">Potentiostat: stock’s frequency argument is rejected.</a></li>
-<li><a href="./demos.html#demo-hplc">HPLC: the earlier checkpoint rezeros; stock tries to inject.</a></li>
-<li><a href="./demos.html#demo-cstr">CSTR: stock runs the reactor.</a> Try the <a href="./demos.html#demo-cstr-sim">model-free widget</a>.</li>
-<li><a href="./demos.html#demo-comparison">ScreenCheck: same screen, two action histories.</a></li>
-<li><a href="./demos.html#demo-manual2driver">Manual2Driver: stock attempts a driver.</a></li>
+<li><a href="./demos.html#demo-ppms">PPMS</a>: measure at the intended sample temperature.</li>
+<li><a href="./demos.html#demo-potentiostat">Potentiostat</a>: check the reference before trusting an impedance reading.</li>
+<li><a href="./demos.html#demo-hplc">HPLC</a>: separate compounds without mistaking drift for peaks.</li>
+<li><a href="./demos.html#demo-cstr">CSTR</a>: use feed and cooling to steady a reaction. Try the <a href="./demos.html#demo-cstr-sim">model-free widget</a>.</li>
+<li><a href="./demos.html#demo-comparison">ScreenCheck</a>: read the panel before changing settings.</li>
+<li><a href="./demos.html#demo-manual2driver">Manual2Driver</a>: draft device code for commands and replies.</li>
 </ol>
 <h2 id="how-we-trained-it">How we trained it<a class="anchor" href="#how-we-trained-it" title="Link to this section">&para;</a></h2>
-<p>We continued a pinned Gemma LoRA on demonstrated responses, without rewards: 345 new demos (207 potentiostat, 138 PPMS) and 257 replays. We submitted update 10 after 140 draws from 135 distinct rows.</p>
+<p>We continued a pinned Gemma LoRA on demonstrations, without rewards: 345 new demos (207 potentiostat, 138 PPMS) and 257 replays. We submitted update 10 after 140 draws from 135 distinct rows.</p>
 <p>The public <a href="https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f" target="_blank" rel="noopener noreferrer">602-row dataset</a>, <a href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/projects/lab_os_halo/train/halo/union_i/datagen/README.md" target="_blank" rel="noopener noreferrer">solver and selector</a> and <a href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/projects/lab_os_halo/train/halo/union_i/plan.public.json" target="_blank" rel="noopener noreferrer">700-placement plan</a> cover the continuation, not <a href="./method.html#audit">inherited training</a>. All 345 new demos matched in simulator replay.</p>
 <h2 id="matched-six-suite-rehearsal">Matched six-suite results<a class="anchor" href="#matched-six-suite-rehearsal" title="Link to this section">&para;</a></h2>
 <p><strong>0.017555 stock → 0.682576 tuned (+0.665022).</strong> Five paired team runs reused all 72 public selection cases per arm (indices 0 to 2), six equally weighted simulated suites. <strong>No fresh-case score.</strong> <a href="#screencheck-exposure">Without ScreenCheck</a>: <strong>0.021066 → 0.635758 (+0.614693)</strong>. Task scores aren’t pass rates or safety clearance. Matched prompts, greedy decoding, LabShield off.</p>
-<p>In <a href="#what-the-result-does-not-establish">earlier campaigns</a>, a script passed more visits. No arm finished. Neither tested the nominee.</p>
+<p><a href="#what-the-result-does-not-establish">Earlier campaigns</a> excluded the nominee. No arm finished.</p>
 <div class="tw suite-scores" tabindex="0" role="region" aria-label="Six-suite scores"><table>
 <thead>
 <tr>
@@ -115,7 +115,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Manual2Driver was weakest.</strong> Tuned ranged from 0.209941 to 0.399956. One 12-case run found failures in syntax, missing classes and device protocol, not timeouts.</p>
+<p><strong>Manual2Driver was weakest.</strong> Tuned: 0.209941 to 0.399956. One 12-case run had syntax, missing-class and device protocol failures, not timeouts.</p>
 <p id="screencheck-exposure"><strong>The ScreenCheck score may reflect prior exposure.</strong> A reserved grader informed revisions to 5,024 of 6,300 source episodes. An ancestor corpus used examples from those revisions. <a href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/EVIDENCE.md#selection-training-and-integrity" target="_blank" rel="noopener noreferrer">We don’t know which examples the model saw or where the final replay rows came from.</a> Omitting ScreenCheck doesn’t establish independence.</p>
 <p>On <a href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/EVIDENCE.md#general-capability-check" target="_blank" rel="noopener noreferrer">2,641 separate capability items</a>, the largest observed drop was 0.4 percentage points. All paired 95% intervals include zero. This is not equivalence.</p>
 <p>In two rehearsals, tuned attempted a median of <a href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/projects/lab_os_halo/submission/EFFICIENCY.md#matched-judge-harness-action-counts" target="_blank" rel="noopener noreferrer">23 actions vs 60 for stock</a>. That counts actions, not time or tokens.</p>
@@ -128,12 +128,12 @@
 <p>The <a href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/JUDGE_ROUTE.md#host-requirements" target="_blank" rel="noopener noreferrer">route</a> requires the submitted checkout, one 80 GB GPU and a hash-locked SciPy wheel, outside Section 2’s clean-base, no-install contract. Cold setup within 30 minutes is unverified. From the checkout root inside the <a href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases" target="_blank" rel="noopener noreferrer">pinned Halo image</a>:</p>
 <pre class="judge-command"><code class="language-sh">python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
 </code></pre>
-<p>Two Azure ML paired rehearsals took about 51 minutes each on one A100 80 GB PCIe. That was evaluation time, not setup time.</p>
+<p>Two paired Azure ML evaluations took about 51 minutes each on one A100 80 GB PCIe, excluding setup.</p>
 <p><a href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/projects/lab_os_halo/train/halo/README.md#single-node-command" target="_blank" rel="noopener noreferrer">Training command and configs</a> · <a href="https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-lora/tree/03ea7f82321f90e8842d47a9ad45165334eebe92" target="_blank" rel="noopener noreferrer">Pinned parent LoRA</a>. CPU audit: 700 placements matched, no attested optimizer update. Sample 100 rows uniformly without replacement from 602 rows or the 135 seen by update 10; neither covers inherited training.</p>
 <p>Verify the <a href="https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-merged/tree/c49843852322be6d949a8776e828b69ac75f7274" target="_blank" rel="noopener noreferrer">merged weights</a> and <a href="https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-lora/tree/d39aa73cbc79a4db6cd145a8fca583fa86cdec0c" target="_blank" rel="noopener noreferrer">selected LoRA</a> against the <a href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/MODEL_CARD.md" target="_blank" rel="noopener noreferrer">model card</a> and <a href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/submission.yaml" target="_blank" rel="noopener noreferrer">manifest</a>.</p>
 <p>The <a href="https://huggingface.co/datasets/labos-halo/lab-os-agent-trajectories/tree/9f8df8ab186bb7932dcc85657eef9ef035a796c5" target="_blank" rel="noopener noreferrer">pinned coding-agent archive</a> has 67 session segments, 3,943 call/result pairs and 38 dialogue excerpts. Results retain status and sometimes paths, not output text. <a href="./team.html#agent-trail">Trace two edits.</a></p>
 <h2 id="fresh-case-check">Fresh-case check<a class="anchor" href="#fresh-case-check" title="Link to this section">&para;</a></h2>
-<p>We discarded a separate-index attempt: preflight skipped Manual2Driver. Selection used indices 0 to 8. Choose fresh items independently and check shared cases and templates before scoring both arms. New IDs alone don’t show independence.</p>
+<p>We discarded a separate-index attempt: preflight skipped Manual2Driver. Selection used indices 0 to 8. Choose fresh items independently and check for shared cases and templates before scoring both arms. New IDs alone don’t show independence.</p>
 <h2 id="third-party-materials">Third-party materials<a class="anchor" href="#third-party-materials" title="Link to this section">&para;</a></h2>
 <ul>
 <li><a href="https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52" target="_blank" rel="noopener noreferrer">Google Gemma 4 26B-A4B-it</a>, Apache-2.0 per the pinned model card.</li>
@@ -142,7 +142,7 @@
 </ul>
 <span id="team"></span>
 <h2 id="who-we-are">Who we are<a class="anchor" href="#who-we-are" title="Link to this section">&para;</a></h2>
-<p>Davis Rens co-founded SuperMatics to design superconducting materials and hardware in software. It was acquired in November 2026, nine months after it started. For Halo, Davis and longtime friend Aktan Azat tested the decisions a model makes between commands. Now they’re building <a href="https://verulam.aktan.us/" target="_blank" rel="noopener noreferrer">Verulam</a> around the instruments labs already own and the controls people already use. The plan starts with electron microscopes. People choose Witness, Suggest, Confirm or Operate. Off means off.</p>
+<p>Davis Rens co-founded SuperMatics to design superconducting materials and hardware in software. It was acquired in November 2026, nine months after it started. Davis and longtime friend Aktan Azat then built Lab OS for Halo to test decisions between commands. Now they’re building <a href="https://verulam.aktan.us/" target="_blank" rel="noopener noreferrer">Verulam</a>, a control layer for lab instruments, starting with electron microscopes. The plan lets people choose: Witness, Suggest, Confirm or Operate. Off means off.</p>
 <p>Team lead: @aktanazat</p>
 <h2 id="platforms-used">Platforms used<a class="anchor" href="#platforms-used" title="Link to this section">&para;</a></h2>
 <p>Azure ML: final training and evaluation. Blob: custody. Hugging Face: models, data, site. Google Cloud: earlier training and storage. Mac: input checks. GitHub: code and evidence. Claude and Codex in omp: development. OpenAI and OpenRouter: earlier comparisons (30 cases per scored model). RunPod: pilots, no optimizer update. Lovable: prototype. Modal: verification. Baseten: teacher pilot. White Circle: policy checks.</p>

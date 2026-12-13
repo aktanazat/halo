@@ -4,9 +4,9 @@ All instruments, data and replays are simulated. No real hardware was used.
 
 ## Step 26
 
-At step 25, the simulated cryostat accepts **11.615 K**. At step 26, the sample reads **7.0 K**. [See the readback.](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback) An earlier checkpoint sees `settled: false`, waits 116 simulated seconds, checks again, measures and passes. Stock runs out of calls. This is a TRAIN replay, not the submitted checkpoint or a shift handover.
+Imagine you're the night-shift scientist with one reading left to log. The simulated cryostat accepts **11.615 K** at step 25; the sample reads **7.0 K** at step 26. [See the readback.](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback) In this TRAIN replay, an earlier checkpoint sees `settled: false`, waits 116 simulated seconds, checks again, then measures and passes. Stock runs out of calls. Neither arm uses the submitted model.
 
-Our goal is one model running a lab from a small computer beside the bench. For Halo, we post-trained open [Gemma 4 26B-A4B-it](https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52) (26B total, about 4B active per token) for six simulated jobs. On-site memory and latency are unmeasured.
+Goal: one model running a lab from a small bench-side computer. For Halo, we post-trained open [Gemma 4 26B-A4B-it](https://huggingface.co/google/gemma-4-26b-a4b-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52) (26B total, about 4B active per token) for six simulated jobs. Bench-side fit and latency are unmeasured.
 
 **{{rehearsal.stock_mean}} stock → {{rehearsal.nominee_mean}} tuned (+{{rehearsal.delta}}).** Five paired team runs reused all 72 public selection cases per arm (indices 0 to 2), six equally weighted suites. No fresh-case score. [Without ScreenCheck](#screencheck-exposure): **{{rehearsal.without_screen_stock}} → {{rehearsal.without_screen_tuned}} (+{{rehearsal.without_screen_delta}})**. Task scores aren't pass rates or safety clearance. In [earlier campaigns](#what-the-result-does-not-establish), a script passed more visits and no arm finished. Neither tested the nominee.
 
@@ -14,16 +14,16 @@ Our goal is one model running a lab from a small computer beside the bench. For 
 
 Six jobs, not one shift. Four paired replays show an earlier checkpoint on TRAIN cases; reactor and driver replays show stock only. None uses the submitted model.
 
-- [PPMS](https://labos-halo-lab-os.static.hf.space/demos.html#demo-ppms): the temperature is set, but the sample is still cold.
-- [Potentiostat](https://labos-halo-lab-os.static.hf.space/demos.html#demo-potentiostat): stock's frequency argument is rejected.
-- [HPLC](https://labos-halo-lab-os.static.hf.space/demos.html#demo-hplc): the baseline drifts. Stock tries to inject; the earlier checkpoint rezeros and checks.
-- [Stirred-tank reactor](https://labos-halo-lab-os.static.hf.space/demos.html#demo-cstr): stock's calls. Try the [model-free browser controls](https://labos-halo-lab-os.static.hf.space/demos.html#demo-cstr-sim).
-- [ScreenCheck](https://labos-halo-lab-os.static.hf.space/demos.html#demo-comparison): same screen, two action histories.
-- [Manual2Driver](https://labos-halo-lab-os.static.hf.space/demos.html#demo-manual2driver): stock tries to turn a manual into working code.
+- [PPMS](https://labos-halo-lab-os.static.hf.space/demos.html#demo-ppms): measure at the intended sample temperature.
+- [Potentiostat](https://labos-halo-lab-os.static.hf.space/demos.html#demo-potentiostat): check the reference before trusting an impedance reading.
+- [HPLC](https://labos-halo-lab-os.static.hf.space/demos.html#demo-hplc): separate compounds without mistaking drift for peaks.
+- [Stirred-tank reactor](https://labos-halo-lab-os.static.hf.space/demos.html#demo-cstr): use feed and cooling to steady a reaction. Try the [model-free browser controls](https://labos-halo-lab-os.static.hf.space/demos.html#demo-cstr-sim).
+- [ScreenCheck](https://labos-halo-lab-os.static.hf.space/demos.html#demo-comparison): read the panel before changing settings.
+- [Manual2Driver](https://labos-halo-lab-os.static.hf.space/demos.html#demo-manual2driver): draft device code for commands and replies.
 
 ## How we trained it
 
-We continued a pinned Gemma LoRA on demonstrated responses, without rewards: 345 new demos (207 potentiostat, 138 PPMS) and 257 replays. We submitted update 10 after 140 draws from 135 distinct rows.
+We continued a pinned Gemma LoRA on demonstrations, without rewards: 345 new demos (207 potentiostat, 138 PPMS) and 257 replays. We submitted update 10 after 140 draws from 135 distinct rows.
 
 The public [602-row dataset](DATASET_CARD.md#pinned-dataset-and-access), [solver and selector](../projects/lab_os_halo/train/halo/union_i/datagen/README.md) and [700-placement plan](../projects/lab_os_halo/train/halo/union_i/plan.public.json) cover the continuation, not [inherited training](DATASET_CARD.md#reproduction-and-rights). All 345 new demos matched in simulator replay.
 
@@ -85,7 +85,7 @@ We discarded a separate-index attempt: preflight skipped Manual2Driver. Selectio
 
 ## Who we are
 
-Davis Rens co-founded SuperMatics to design superconducting materials and hardware in software. It was acquired in November 2026, nine months after it started. For Halo, Davis and longtime friend Aktan Azat tested the decisions a model makes between commands. Now they're building [Verulam](https://verulam.aktan.us/) around the instruments labs already own and the controls people already use. The plan starts with electron microscopes. People choose Witness, Suggest, Confirm or Operate. Off means off.
+Davis Rens co-founded SuperMatics to design superconducting materials and hardware in software. It was acquired in November 2026, nine months after it started. Davis and longtime friend Aktan Azat then built Lab OS for Halo to test decisions between commands. Now they're building [Verulam](https://verulam.aktan.us/), a control layer for lab instruments, starting with electron microscopes. The plan lets people choose: Witness, Suggest, Confirm or Operate. Off means off.
 
 Team lead: @aktanazat
 

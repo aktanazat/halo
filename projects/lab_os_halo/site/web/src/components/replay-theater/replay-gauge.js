@@ -11,7 +11,7 @@ const specs = {
   ppms: {
     icon: 'M7 5h18v22H7zM7 9h18M12 12v11m4-11v11m4-11v11M3 16h4m18 0h4',
     values: [['Sample temperature','T_sample','K'], ['Temperature setpoint','T_setpoint_K','K'], ['Field','B_field','T'], ['Field setpoint','fieldSet','T'], ['settled','settled'], ['switch','switch_state']],
-    trend: {title:'Sample temperature (K)', y:'T_sample', ref:'T_setpoint_K', readbacksOnly:true, labels:['Sample temperature','Temperature setpoint']},
+    trend: {title:'Sample temperature (K)', y:'T_sample', unit:'K', ref:'T_setpoint_K', readbacksOnly:true, labels:['Sample readbacks','Accepted setpoint']},
   },
   potentiostat: {
     icon: 'M3 5h26v22H3zM6 19h4l4-8 4 9 4-5h4',
@@ -21,12 +21,12 @@ const specs = {
   hplc: {
     icon: 'M4 5h9v22H4zM13 10h6v11h6m-12 2h5m7-6h4v8h-4zM7 8h3m-3 5h3m-3 5h3',
     values: [['Pressure','pressure_bar','bar'], ['Flow','flow_mL_min','mL/min'], ['Baseline drift','baseline_drift_mAU_min','mAU/min'], ['Column temperature','column_temp_C','°C'], ['Time remaining','time_min_remaining','min'], ['equilibrated','equilibrated']],
-    empty: {title:'UV chromatogram', xLabel:'Time (min)', yLabel:'Signal (mAU)'},
+    trend: {title:'Baseline drift (mAU/min)', y:'baseline_drift_mAU_min', unit:'mAU/min', readbacksOnly:true, labels:['Baseline readbacks']},
   },
   cstr: {
     icon: 'M7 10h18v13a5 5 0 0 1-5 5h-8a5 5 0 0 1-5-5zM16 4v15m-4 2 4-2 4 2M3 10h4m18 12h4',
     values: [['Temperature','T','K'], ['Concentration of A','C_A','mol/L'], ['Jacket heat','jacket_heat_W','W'], ['coolant_K','coolant_K','K'], ['Elapsed time','elapsed_s','s'], ['thermal_alarm','thermal_alarm']],
-    trend: {title:'Temperature (K)', y:'T', x:'elapsed_s', xLabel:'Elapsed time (s)'},
+    trend: {title:'Recorded reactor temperature (K)', y:'T', unit:'K', readbacksOnly:true, labels:['Reactor readbacks']},
   },
   comparison: {
     icon: 'M3 5h26v18H3zM11 27h10m-5-4v4M3 9h26M7 16h6m4-2h7m-7 4h5',
@@ -80,14 +80,16 @@ export function prepareGauge(kind, initial, steps) {
     }
     frames.push({
       values: {...panel, ...signals, T_setpoint_K: temperatureSet, fieldSet, budget: step.budget, ok: step.ok,
-        settled: temperatureSet === panel.T_setpoint_K ? panel.settled : null,
+        ...(kind === 'ppms' && {T_sample: step.panel?.T_sample ?? measurement?.T_sample_K, settled: step.panel?.settled}),
         kind: step.readback?.kind, pending: step.readback?.pending && JSON.stringify(step.readback.pending)},
       trace, traceStep,
+      waitSeconds: kind === 'ppms' && step.ok && step.tool === 'quench_recovery_or_stabilize' && args?.mode === 'stabilize' ? args.seconds : null,
       readback: step.panel,
     });
   }
   const trend = spec.trend && trendData(spec.trend, frames);
-  return {spec, frames, trend};
+  const detail = kind === 'ppms' ? trendData(spec.trend, frames, 24, 29) : null;
+  return {spec, frames, trend, detail};
 }
 
 function limits(values, pad) {
@@ -107,11 +109,35 @@ function chartData(title, xLabel, yLabel, x, y, ref, labels) {
   if (!bx || !by) return {title, xLabel, yLabel};
   return {title, xLabel, yLabel, labels, bx, by, x, y, ref, sx:scale(bx, X, W), sy:scale(by, Y + H, -H)};
 }
-function trendData({title, y, ref, x, xLabel, labels, readbacksOnly}, frames) {
-  const axis = frames.map((frame, index) => x ? frame.values[x] : index);
-  const values = frames.map(frame => (readbacksOnly ? frame.readback : frame.values)?.[y]);
-  const target = ref && frames.map(frame => frame.values[ref]);
-  return {...chartData(title, xLabel || 'Step', '', axis, values, target, labels), readbacksOnly};
+function trendData({title, y, unit, ref, labels, readbacksOnly}, frames, start = 0, end = frames.length - 1) {
+  const window = start ? frames.slice(start, end + 1) : frames;
+  const axis = window.map((_, index) => index + start);
+  const values = window.map(frame => (readbacksOnly ? frame.readback : frame.values)?.[y]);
+  const target = ref && window.map(frame => frame.values[ref]);
+  return {...chartData(title, 'Recorded call', '', axis, values, target, labels), unit, readbacksOnly, start, end};
+}
+
+function traceNote(chart, frame, index, selected) {
+  const here = `Call ${String(selected).padStart(2, '0')}`;
+  if (selected !== index) {
+    const prior = `call ${String(frame.traceStep).padStart(2, '0')}`;
+    return `${here} · awaiting reply${frame.trace ? ` · trace from ${prior}` : ''}`;
+  }
+  if (frame.trace) {
+    const origin = String(frame.traceStep).padStart(2, '0');
+    return index === frame.traceStep ? `${here} · ${chart.y.length.toLocaleString('en-US')} recorded points`
+      : `${here} · showing the last trace, from call ${origin}`;
+  }
+  if (Number.isFinite(frame.waitSeconds)) return `${here} · ${frame.waitSeconds} simulated seconds · no sample readback`;
+  const readback = chart.y?.[index - chart.start];
+  if (n(readback)) {
+    const clock = frame.readback?.elapsed_s;
+    const settled = frame.readback?.settled;
+    const state = n(clock) ? ` at ${clock} simulated s` : typeof settled === 'boolean' ? ` · settled: ${settled}` : '';
+    return `${here} · ${display(readback, chart.unit)}${state}`;
+  }
+  if (n(frame.values.T_sample) && chart.unit === 'K') return `${here} · ${frame.values.T_sample} K in transport result, not a telemetry point`;
+  return `${here} · ${chart.y ? 'no new readback' : 'no trace recorded yet'}`;
 }
 const measuredCharts = new WeakMap();
 function measuredData(m) {
@@ -160,8 +186,8 @@ export function mountGauge(pane) {
       <text x="45" y="16" text-anchor="end" data-axis="high"></text><text x="45" y="138" text-anchor="end" data-axis="low"></text>
       <text x="50" y="152" data-axis="start"></text><text x="328" y="152" text-anchor="end" data-axis="end"></text>
       <text x="189" y="173" text-anchor="middle" data-axis="x"></text><text x="71" y="23" data-axis="y"></text>
-      <path class="rt-trace-ref"/><path class="rt-trace"/><path class="rt-trace rt-trace-draw" pathLength="1"/><circle class="rt-trace-tip" r="2.5" hidden/>
-    </svg><div class="rt-key" aria-hidden="true"><span></span><span></span></div></figure>`;
+      <path class="rt-trace-cursor" hidden/><path class="rt-trace-ref"/><path class="rt-trace"/><path class="rt-trace-draw" pathLength="1"/><path class="rt-trace-samples"/><circle class="rt-trace-tip" r="3.25" hidden/>
+    </svg><p class="rt-trace-note"></p><div class="rt-key" aria-hidden="true"><span></span><span></span></div></figure>`;
   const find = (selector) => pane.querySelector(selector);
   const metrics = find('.rt-metrics');
   const icon = find('.rt-state-head path');
@@ -173,6 +199,9 @@ export function mountGauge(pane) {
   const axis = ['high','low','start','end','x','y'].map(key => find(`[data-axis="${key}"]`));
   const trace = find('.rt-trace');
   const drawingTrace = find('.rt-trace-draw');
+  const samples = find('.rt-trace-samples');
+  const cursor = find('.rt-trace-cursor');
+  const tracePosition = find('.rt-trace-note');
   const reference = find('.rt-trace-ref');
   const dot = find('.rt-trace-tip');
   const key = find('.rt-key');
@@ -196,7 +225,7 @@ export function mountGauge(pane) {
 
   return {
     progress,
-    show(recording, index, animate = false) {
+    show(recording, index, animate = false, selected = index) {
       if (spec !== recording.spec) {
         spec = recording.spec;
         icon.setAttribute('d', spec.icon);
@@ -214,7 +243,7 @@ export function mountGauge(pane) {
       }
       const frame = recording.frames[index];
       spec.values.forEach(([, field, unit], i) => {
-        const value = display(frame.values[field], unit);
+        const value = frame.values[field] == null && field === 'T_sample' ? 'No readback' : display(frame.values[field], unit);
         values[i].textContent = value;
         values[i].title = value;
       });
@@ -226,28 +255,48 @@ export function mountGauge(pane) {
         mark.hidden = !n(fieldSet);
         if (n(fieldSet)) mark.style.left = `${fit(Math.abs(fieldSet) / field_limit_T, 0, 1) * 100}%`;
       }
-      const chart = frame.trace ? measuredData(frame.trace) : recording.trend || spec.empty;
+      const detail = recording.detail;
+      const trend = detail && selected >= detail.start && selected <= detail.end ? detail : recording.trend;
+      const chart = frame.trace ? measuredData(frame.trace) : trend || spec.empty;
       if (chart !== oldChart) {
         oldChart = chart;
         caption.textContent = chart.title;
-        plot.setAttribute('aria-label', `${chart.title}; ${chart.xLabel}${chart.yLabel ? ', ' + chart.yLabel : ''}`);
+        plot.toggleAttribute('data-readbacks', Boolean(chart.readbacksOnly));
         const ticks = chart.bx ? [tick(chart.by[1]), tick(chart.by[0]), tick(chart.bx[0]), tick(chart.bx[1])] : ['', '', '', ''];
         [...ticks, chart.xLabel, chart.yLabel].forEach((value, i) => { axis[i].textContent = value; });
         key.hidden = !chart.labels;
-        keys.forEach((item, i) => { item.textContent = chart.labels?.[i] || ''; });
+        keys.forEach((item, i) => {
+          item.textContent = chart.labels?.[i] || '';
+          item.hidden = !chart.labels?.[i];
+        });
       }
+      const note = traceNote(chart, frame, index, selected);
+      tracePosition.textContent = note;
+      plot.setAttribute('aria-label', `${chart.title}; ${chart.xLabel}${chart.yLabel ? ', ' + chart.yLabel : ''}. ${note}`);
       const hasData = Boolean(chart.y);
       const recordedTrace = Boolean(frame.trace);
-      const count = recordedTrace ? chart.y.length : index + 1;
+      const start = chart.start ?? 0;
+      const count = recordedTrace ? chart.y.length : index - start + 1;
       const revealTrace = recordedTrace && frame.traceStep === index && animate;
-      const {d, point, tail} = recordedTrace ? chart.geometry : hasData ? line(chart, chart.y, count, chart.readbacksOnly, false, animate) : {d:'',point:null};
+      const {d, tail} = recordedTrace ? chart.geometry : hasData ? line(chart, chart.y, count, chart.readbacksOnly, false, animate && !chart.readbacksOnly) : {d:''};
       trace.setAttribute('d', revealTrace ? '' : d);
       reference.setAttribute('d', chart.ref ? line(chart, chart.ref, count, false, true).d : '');
       drawingTrace.setAttribute('d', revealTrace ? d : tail ?? '');
       drawing = revealTrace || Boolean(tail);
-      dot.toggleAttribute('hidden', !point || recordedTrace || drawing);
-      if (point && !recordedTrace) { dot.setAttribute('cx', point[0]); dot.setAttribute('cy', point[1]); }
-      else dot.removeAttribute('cx');
+      let marks = '';
+      if (chart.readbacksOnly && hasData) {
+        for (let i = 0; i < count; i++) if (n(chart.y[i])) marks += `M${chart.sx(chart.x[i]).toFixed(2)} ${chart.sy(chart.y[i]).toFixed(2)}h.05`;
+      }
+      samples.setAttribute('d', marks);
+      const callX = hasData && !recordedTrace ? chart.sx(selected) : null;
+      cursor.toggleAttribute('hidden', !n(callX));
+      if (n(callX)) cursor.setAttribute('d', `M${callX} ${Y}V${Y + H}`);
+      const hasReadback = n(callX) && selected === index && n(chart.y[selected - start]);
+      dot.toggleAttribute('hidden', !hasReadback || drawing);
+      if (hasReadback) {
+        dot.setAttribute('cx', callX);
+        dot.setAttribute('cy', chart.sy(chart.y[selected - start]));
+      } else dot.removeAttribute('cx');
       if (drawing) {
         drawingTrace.setAttribute('stroke-dasharray', '1 1');
         progress(0);

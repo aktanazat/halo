@@ -3,12 +3,12 @@ import {mountGauge, prepareGauge} from './replay-gauge.js';
 
 const disclosure = 'All instruments, data and replays are simulated. No real hardware was used.';
 const suites = new Map([
-  ['ppms', {name:'PPMS', opening:25, watch:'Watch the sample temperature lag its setpoint, then see the settling check before the measurement.'}],
+  ['ppms', {name:'PPMS', opening:25, watch:'The temperature command is accepted before the sample reaches its target.'}],
   ['potentiostat', {name:'Potentiostat', watch:'Watch the cell checks before the impedance test and voltage sweep.'}],
-  ['hplc', {name:'HPLC', watch:'Watch the equilibration checks and detector re-zero before the UV trace appears.'}],
-  ['cstr', {name:'Reactor', watch:'Watch the feed and cooling commands, then the repeated calls that omit a valid wait time.'}],
-  ['comparison', {name:'ScreenCheck', watch:'Watch the safety and settings checks before the final plot readback.'}],
-  ['screencheck', {name:'ScreenCheck', watch:'Watch the screen reject repeated calls that use the wrong argument keys.'}],
+  ['hplc', {name:'HPLC', watch:'Follow the baseline warning, the detector re-zero and the two recorded UV traces.'}],
+  ['cstr', {name:'Reactor', watch:'The simulated clock never advances: the archive records 305 K at 0 s, even as wait calls are refused.'}],
+  ['comparison', {name:'ScreenCheck', watch:'Follow the settings checks and the recorded plot readback.'}],
+  ['screencheck', {name:'Stock ScreenCheck', watch:'Watch the screen reject repeated calls that use the wrong argument keys.'}],
   ['manual2driver', {name:'Manual2Driver', watch:'Watch the manual lookup and instrument probes before the driver and checker are submitted.'}],
 ]);
 const screenPeer = new Map([['comparison','screencheck'], ['screencheck','comparison']]);
@@ -23,10 +23,12 @@ const typeRate = .068;
 const typedLimit = 96;
 const fadeMs = 320;
 const drawMs = 980;
-const readHold = 1350;
+const nextAt = 1000;
+const readHold = 1900;
 const scaleProgress = (time, duration) => Math.max(0, Math.min(1, time / duration));
 const checkpoint = 'Recorded replay · earlier Lab OS checkpoint · TRAIN case';
-const historical = 'Historical baseline';
+const pairedCheckpoint = 'Paired TRAIN replay · stock vs earlier checkpoint';
+const historical = 'Historical stock-only replay · not a tuned result';
 const readbackHash = '#ppms-readback';
 const compareHash = '#ppms-compare';
 const ppmsHash = () => location.hash === readbackHash || location.hash === compareHash;
@@ -42,13 +44,14 @@ const pretty = (value) => JSON.stringify(value, null, 2);
 const instrumentFields = new Set(['panel', 'measure', 'measurement']);
 
 function readArms(data) {
-  if (!data.arms) return [{name: data.run, tag: historical, initial: data.initial_panel, steps: data.steps}];
+  if (!data.arms) return [{name: 'Stock Gemma', tag: historical, initial: data.initial_panel, steps: data.steps}];
   const entries = Array.isArray(data.arms) ? data.arms.map(arm => [arm.name === 'Stock Gemma' ? 'base' : 'tuned', arm]) : Object.entries(data.arms);
   return entries.sort(([a], [b]) => a === b ? 0 : a === 'tuned' ? -1 : 1).map(([id, arm]) => ({
     id,
     name: arm.name,
-    tag: id === 'tuned' ? checkpoint : `Recorded replay · ${arm.name} · TRAIN case`,
-    ending: arm.reason ?? (arm.passed === true ? 'Passed in this replay' : arm.steps.at(-1)?.done ? 'Final plot readback accepted' : ''),
+    tag: id === 'tuned' ? checkpoint : 'Recorded replay · stock Gemma · TRAIN case',
+    ending: arm.reason?.startsWith('Station tool-call budget exhausted') ? 'Call budget exhausted without a valid submission'
+      : arm.passed === true ? 'Archive marks this replay as passed' : arm.steps.at(-1)?.done ? 'Final plot readback accepted' : '',
     initial: arm.initial ?? data.initial_panel,
     steps: arm.steps,
   }));
@@ -91,13 +94,48 @@ function keyReadback(kind, step) {
   return Object.hasOwn(step, 'ok') ? `ok: ${step.ok}` : step.tool;
 }
 
-const logMarkup = `<div class="rt-log-body">
-  <div class="rt-code-block rt-call-block"><p class="rt-section-label"><b aria-hidden="true">›</b>Tool call</p><pre class="rt-code rt-call" tabindex="0"></pre></div>
+function actionLabel(step) {
+  const args = step.args ?? step.arguments;
+  if (step.tool === 'read_telemetry') return 'Read sample telemetry';
+  if (step.tool === 'measure_transport') return 'Measure transport';
+  if (step.tool === 'set_temperature' && Number.isFinite(args?.temperature_K)) return `Set target to ${args.temperature_K} K`;
+  if (step.tool === 'quench_recovery_or_stabilize' && args?.mode === 'stabilize' && Number.isFinite(args.seconds)) return `Stabilize for ${args.seconds} simulated seconds`;
+  if (step.tool === 'read_reactor_state' && Number.isFinite(args?.wait_s)) return `Read reactor state (${args.wait_s} s wait)`;
+  if (step.tool === 'diagnose_or_purge' && args?.mode === 'rezero') return 'Re-zero the detector';
+  return step.tool;
+}
+
+function replyLabel(kind, step, cue) {
+  if (step.ok === false) return `Rejected${step.error ? `: ${step.error}` : ''}`;
+  const panel = step.panel;
+  const args = step.args ?? step.arguments;
+  const measurement = step.measure ?? step.measurement;
+  if (kind === 'ppms') {
+    if (Number.isFinite(panel?.T_sample)) return `${panel.T_sample} K sample · ${cue}`;
+    if (step.tool === 'set_temperature') return `Accepted ${args.temperature_K} K target · no sample readback`;
+    if (step.tool === 'quench_recovery_or_stabilize' && args?.mode === 'stabilize') return 'Stabilization accepted · no sample readback';
+    if (Number.isFinite(measurement?.T_sample_K)) return `Transport result · ${measurement.T_sample_K} K sample`;
+  }
+  if (kind === 'hplc') {
+    if (measurement?.uv_mAU) return `Recorded ${measurement.uv_mAU.length.toLocaleString('en-US')} UV samples`;
+    if (Number.isFinite(panel?.baseline_drift_mAU_min)) return `${panel.baseline_drift_mAU_min} mAU/min baseline drift${step.warnings?.length ? ' · warning' : ''}`;
+  }
+  if (kind === 'cstr' && Number.isFinite(panel?.elapsed_s)) return `${panel.T} K at ${panel.elapsed_s} simulated seconds`;
+  return step.done === true ? 'Result recorded' : step.ok === true && cue === 'ok: true' ? 'Accepted' : cue;
+}
+
+const chainMarkup = `<ol class="rt-chain" role="list" aria-label="Recorded action chain">
+  <li class="rt-phase rt-phase-call"><span class="rt-phase-label">1 · Call</span><strong class="rt-action"></strong></li>
+  <li class="rt-phase rt-phase-reply"><span class="rt-phase-label">2 · Reply</span><strong class="rt-outcome"></strong></li>
+  <li class="rt-phase rt-phase-next"><span class="rt-phase-label">3 · Next recorded action</span><button class="rt-follow" type="button" hidden></button><span class="rt-chain-end" tabindex="-1" hidden>End of recording</span></li>
+</ol>`;
+const logMarkup = `${chainMarkup}<div class="rt-log-body">
+  <div class="rt-code-block rt-call-block"><p class="rt-section-label">Call arguments</p><pre class="rt-code rt-call" tabindex="0"></pre></div>
   <div class="rt-readback"><span></span></div>
-  <div class="rt-code-block rt-response-block"><p class="rt-section-label"><b aria-hidden="true">‹</b>Instrument response</p><div class="rt-response"></div></div>
+  <div class="rt-code-block rt-response-block"><p class="rt-section-label">Instrument response</p><div class="rt-response"></div></div>
 </div>`;
 
-function mountLog(pane, gauge) {
+function mountLog(pane, gauge, seek) {
   const get = (selector) => pane.querySelector(selector);
   const call = document.createTextNode('');
   get('.rt-call').append(call);
@@ -106,17 +144,43 @@ function mountLog(pane, gauge) {
   const response = get('.rt-response');
   const readback = get('.rt-readback');
   const field = readback.querySelector('span');
+  const [callPhase, replyPhase, nextPhase] = pane.querySelectorAll('.rt-phase');
+  const action = get('.rt-action');
+  const outcome = get('.rt-outcome');
+  const follow = get('.rt-follow');
+  const ending = get('.rt-chain-end');
+  let step, nextStep, summary;
   let arm, index, transcript, cue, typing, responseAt;
+  follow.addEventListener('click', () => {
+    seek(index + 1);
+    (follow.hidden ? ending : follow).focus({preventScroll: true});
+  });
   let disclosed = false;
   let animating = false;
 
   function clear() {
     transcript = null;
-    call.data = field.textContent = '';
+    call.data = field.textContent = action.textContent = outcome.textContent = follow.textContent = '';
+    follow.hidden = ending.hidden = true;
+    for (const phase of [callPhase, replyPhase, nextPhase]) phase.removeAttribute('aria-current');
+    replyPhase.removeAttribute('data-rejected');
     response.replaceChildren();
     response.style.opacity = field.style.opacity = '';
     readback.style.setProperty('--rt-pulse', 0);
     callBlock.scrollTop = responseBlock.scrollTop = 0;
+  }
+  function stage(current) {
+    for (const phase of [callPhase, replyPhase, nextPhase]) {
+      if (phase === current) phase.setAttribute('aria-current', 'step');
+      else phase.removeAttribute('aria-current');
+    }
+  }
+  function showNext() {
+    if (nextStep && follow.hidden) {
+      follow.textContent = `${ordinal(index + 1)} · ${actionLabel(nextStep)} →`;
+      follow.hidden = false;
+    }
+    ending.hidden = Boolean(nextStep);
   }
   function disclose(animate) {
     if (disclosed) return;
@@ -132,12 +196,17 @@ function mountLog(pane, gauge) {
     response.replaceChildren(reply, details);
     field.textContent = cue;
     field.title = cue;
+    outcome.textContent = summary;
+    replyPhase.toggleAttribute('data-rejected', step.ok === false);
+    stage(replyPhase);
     gauge?.show(arm.gauge, index, animate);
   }
   function settle() {
     if (!transcript) return;
     call.data = transcript.call;
     disclose(false);
+    showNext();
+    stage(null);
     response.style.opacity = field.style.opacity = '';
     readback.style.setProperty('--rt-pulse', 0);
     gauge?.progress(1);
@@ -146,15 +215,21 @@ function mountLog(pane, gauge) {
   return {
     clear,
     settle,
-    begin(record, to, focusField, animate) {
+    begin(kind, record, to, animate) {
       clear();
       arm = record;
       index = to;
-      cue = focusField;
-      transcript = formatStep(record.steps[to - 1]);
+      step = record.steps[to - 1];
+      nextStep = record.steps[to];
+      cue = keyReadback(kind, step);
+      summary = replyLabel(kind, step, cue);
+      action.textContent = `${ordinal(to)} · ${actionLabel(step)}`;
+      transcript = formatStep(step);
       disclosed = false;
       animating = animate;
       if (!animate) { settle(); return 0; }
+      gauge.show(arm.gauge, to - 1, false, to);
+      stage(callPhase);
       response.style.opacity = field.style.opacity = '0';
       typing = Math.min(typedLimit, transcript.call.length) / typeRate;
       responseAt = typing + 115;
@@ -174,7 +249,11 @@ function mountLog(pane, gauge) {
       const pulse = (1 - scaleProgress(age, 920)) * Math.min(1, age / 140);
       readback.style.setProperty('--rt-pulse', pulse);
       gauge?.progress(scaleProgress(age, drawMs));
-      if (age >= drawMs) animating = false;
+      if (age >= nextAt) {
+        showNext();
+        stage(nextPhase);
+        animating = false;
+      }
     },
   };
 }
@@ -238,7 +317,7 @@ function mountLane(seek) {
     <ol class="rt-steps"></ol>${logMarkup}<div class="rt-lane-chart"></div><p class="rt-lane-end"></p>`;
   const title = node.querySelector('h3');
   const gauge = mountGauge(node.querySelector('.rt-lane-chart'));
-  const log = mountLog(node, gauge);
+  const log = mountLog(node, gauge, seek);
   const count = node.querySelector('.rt-lane-count');
   const end = node.querySelector('.rt-lane-end');
   const timeline = mountTimeline(node.querySelector('.rt-steps'), seek);
@@ -264,8 +343,7 @@ function mountLane(seek) {
       if (index > total && lastStep === step && end.textContent) return 0;
       end.textContent = '';
       lastStep = step;
-      if (animate && index <= total) gauge.show(record.gauge, step - 1);
-      return log.begin(record, step, keyReadback(kind, record.steps[step - 1]), animate && index <= total);
+      return log.begin(kind, record, step, animate && index <= total);
     },
     revealEnding(index) {
       if (index < record.steps.length || end.textContent) return;
@@ -285,7 +363,7 @@ function mount(host) {
   shell.innerHTML = `<nav class="rt-suites" aria-label="Replay suites"></nav>
     <header class="rt-meta"><div><p class="rt-label"></p><h2 class="rt-title"></h2></div>
       <div class="rt-arms" role="group" aria-label="Replay view"></div></header>
-    <p class="rt-watch"></p>
+    <div class="rt-guidance"><p class="rt-watch"></p><div class="rt-marks" role="group" aria-label="Jump to recorded evidence" hidden></div></div>
     <div class="rt-deck">
       <section class="rt-pane rt-timeline" aria-label="Replay timeline">
         <div class="rt-pane-head"><h3 class="rt-pane-title">Timeline</h3><span class="rt-count"></span></div>
@@ -296,7 +374,7 @@ function mount(host) {
         <ol class="rt-steps" aria-label="Recorded steps"></ol>
       </section>
       <section class="rt-pane rt-log" aria-label="Transcript">
-        <div class="rt-pane-head"><h3 class="rt-pane-title">Transcript</h3><span class="rt-log-icon" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="rt-pane-head"><h3 class="rt-pane-title">Recorded action chain</h3><span class="rt-log-icon" aria-hidden="true"><i></i><i></i><i></i></span></div>
         ${logMarkup}
       </section>
       <section class="rt-pane rt-state" aria-label="Instrument state"></section>
@@ -308,6 +386,7 @@ function mount(host) {
   const label = get('.rt-label');
   const title = get('.rt-title');
   const watch = get('.rt-watch');
+  const marks = get('.rt-marks');
   const armsNode = get('.rt-arms');
   const play = get('.rt-play');
   const previous = get('.rt-prev');
@@ -321,7 +400,7 @@ function mount(host) {
   const statePane = get('.rt-state');
   const split = get('.rt-split');
   const gauge = mountGauge(statePane);
-  const log = mountLog(logPane, gauge);
+  const log = mountLog(logPane, gauge, seek);
   const timeline = mountTimeline(get('.rt-steps'), seek);
   const lanes = [mountLane(seek), mountLane(seek)];
   split.append(...lanes.map(lane => lane.node));
@@ -329,11 +408,9 @@ function mount(host) {
   const navLinks = new Map();
   const missingAnchors = [];
   for (const [id, suite] of suites) {
-    if (id !== 'screencheck') {
-      const anchor = replayLink(id, 'rt-suite', suite.name);
-      navLinks.set(id, anchor);
-      nav.append(anchor);
-    }
+    const anchor = replayLink(id, 'rt-suite', suite.name);
+    navLinks.set(id, anchor);
+    nav.append(anchor);
     const existing = document.getElementById(`demo-${id}`);
     if (!existing || host.contains(existing)) {
       const marker = make('span', 'rt-route');
@@ -342,6 +419,7 @@ function mount(host) {
       missingAnchors.push(marker);
     }
   }
+  shell.hidden = Boolean(fallback);
   if (fallback) fallback.before(...missingAnchors, shell);
   else host.append(...missingAnchors, shell);
 
@@ -356,7 +434,6 @@ function mount(host) {
   let finished = false;
   let currentLoad = null;
   let playing = false;
-  let autoPending = false;
   let visible = !('IntersectionObserver' in window);
   let raf = 0;
   let last = null;
@@ -392,15 +469,10 @@ function mount(host) {
       last = null;
       return;
     }
-    if (autoPending) {
-      autoPending = false;
-      playing = true;
-      showStep(index, true, false);
-    }
     if (playing && !raf) raf = requestAnimationFrame(tick);
   }
   function pause() {
-    autoPending = playing = false;
+    playing = false;
     cancelAnimationFrame(raf);
     raf = 0;
     last = null;
@@ -428,8 +500,7 @@ function mount(host) {
       const step = arm.steps[to - 1];
       stepLabel += ` · ${step.tool}`;
       timeline.show(to);
-      if (animate) gauge.show(arm.gauge, to - 1);
-      duration = log.begin(arm, to, keyReadback(key, step), animate);
+      duration = log.begin(key, arm, to, animate);
     }
     range.setAttribute('aria-valuetext', stepLabel);
     if (announce) status.textContent = stepLabel;
@@ -461,7 +532,7 @@ function mount(host) {
     showStep(Math.max(1, Math.min(to, total)), false, true);
     timelineToFocus?.focus();
   }
-  function chooseMode(mode, start, autoplay) {
+  function chooseMode(mode, start) {
     pause();
     finished = false;
     compare = mode === 'compare';
@@ -469,7 +540,7 @@ function mount(host) {
     deck.classList.toggle('rt-compare', compare);
     timeline.list.hidden = logPane.hidden = statePane.hidden = compare;
     split.hidden = !compare;
-    label.textContent = compare ? checkpoint : arm.tag;
+    label.textContent = compare ? pairedCheckpoint : arm.tag;
     timelineTitle.textContent = compare ? 'Shared call number' : 'Timeline';
     watch.textContent = watchFor(key, compare ? arms[0] : arm);
     for (const [candidate, button] of modeButtons) button.setAttribute('aria-pressed', String(candidate === mode));
@@ -487,15 +558,25 @@ function mount(host) {
     }
     range.max = String(total);
     showStep(Math.min(start, total), false, true);
-    autoPending = autoplay && !motion.matches;
-    syncRaf();
+    const landmarks = key === 'ppms' && (compare || arm.id === 'tuned')
+      ? [[26, '26 · Readback'], [27, '27 · Wait'], [28, '28 · Settled']]
+      : key === 'hplc' && (compare || arm.id === 'tuned')
+        ? [[6, '06 · Re-zero'], [15, '15 · UV trace'], [22, '22 · UV trace']]
+        : key === 'cstr' ? [[4, '04 · Wait refused'], [60, '60 · Last refusal']] : [];
+    marks.replaceChildren(...landmarks.map(([call, text]) => {
+      const button = make('button', 'rt-chip', text);
+      button.type = 'button';
+      button.addEventListener('click', () => seek(call));
+      return button;
+    }));
+    marks.hidden = !landmarks.length;
   }
 
   function openReplay(kind) {
     const suite = suites.get(kind);
     const atReadback = kind === 'ppms' && location.hash === readbackHash;
     const paired = kind === 'ppms' && location.hash === compareHash && arms.length > 1;
-    chooseMode(paired ? 'compare' : arms[0], atReadback ? 26 : suite.opening ?? 1, false);
+    chooseMode(paired ? 'compare' : arms[0], atReadback ? 26 : suite.opening ?? 1);
   }
 
   async function select(kind) {
@@ -512,20 +593,15 @@ function mount(host) {
     title.textContent = suite.name;
     deck.hidden = true;
     watch.textContent = suite.watch;
+    marks.hidden = true;
     label.textContent = '';
-    label.removeAttribute('title');
     shell.setAttribute('aria-busy', 'true');
     for (const [id, anchor] of navLinks) {
-      if (id === (kind === 'screencheck' ? 'comparison' : kind)) {
-        anchor.setAttribute('aria-current', 'page');
-        if (anchor.offsetLeft < nav.scrollLeft || anchor.offsetLeft + anchor.offsetWidth > nav.scrollLeft + nav.clientWidth) {
-          nav.scrollLeft = anchor.offsetLeft - 8;
-        }
-      } else anchor.removeAttribute('aria-current');
+      if (id === kind) anchor.setAttribute('aria-current', 'page');
+      else anchor.removeAttribute('aria-current');
     }
     armsNode.replaceChildren();
     modeButtons.clear();
-    deck.classList.remove('rt-compare');
     timelineTitle.textContent = 'Timeline';
     timeline.list.hidden = logPane.hidden = false;
     split.hidden = true;
@@ -548,29 +624,38 @@ function mount(host) {
         records.set(kind, data);
       }
       arms = readArms(data);
-      label.title = [data.label, data.provenance].filter(Boolean).join(' · ');
       if (arms.length > 1) {
         for (const [mode, name] of [[arms[0], 'Tuned'], [arms[1], 'Stock'], ['compare', 'Stock vs tuned']]) {
           const button = make('button', 'rt-chip', name);
           button.type = 'button';
           if (mode !== 'compare') button.title = mode.name;
           button.addEventListener('click', () => {
-            if (button.getAttribute('aria-pressed') !== 'true') chooseMode(mode, index, playing || autoPending);
+            if (button.getAttribute('aria-pressed') !== 'true') chooseMode(mode, index);
           });
           modeButtons.set(mode, button);
           armsNode.append(button);
         }
       } else armsNode.append(make('span', 'rt-chip', arms[0].name));
       if (screenPeer.has(kind)) armsNode.append(replayLink(screenPeer.get(kind), 'rt-chip', kind === 'comparison' ? 'Historical stock' : 'TRAIN pair'));
+      shell.classList.remove('rt-unavailable');
+      if (fallback) fallback.hidden = true;
+      shell.hidden = false;
+      const selectedTab = navLinks.get(kind);
+      if (selectedTab.offsetLeft < nav.scrollLeft || selectedTab.offsetLeft + selectedTab.offsetWidth > nav.scrollLeft + nav.clientWidth) {
+        nav.scrollLeft = selectedTab.offsetLeft - 8;
+      }
       deck.hidden = false;
       openReplay(kind);
       statePane.style.visibility = '';
-      if (fallback) fallback.hidden = true;
     } catch (error) {
       if (error.name === 'AbortError' || kind !== key || (controller && currentLoad !== controller)) return;
       deck.hidden = true;
+      deck.classList.remove('rt-compare');
+      shell.hidden = false;
+      shell.classList.add('rt-unavailable');
       label.textContent = 'Replay unavailable';
-      status.textContent = `${suite.name} · Replay unavailable. Open a recording below.`;
+      watch.textContent = 'The player could not load this recording. The static PPMS example and archive links below still work.';
+      status.textContent = `${suite.name} · Replay unavailable. See the static evidence below.`;
       if (fallback) fallback.hidden = false;
     }
     currentLoad = null;
@@ -588,8 +673,7 @@ function mount(host) {
   }
   function togglePlay() {
     if (!total || motion.matches) return;
-    if (playing) { pause(); return; }
-    autoPending = false;
+    if (playing) { pause(); settle(); return; }
     playing = true;
     if (duration === 0) showStep(finished ? 1 : index, true, false);
     finished = false;
@@ -619,6 +703,9 @@ function mount(host) {
   shell.addEventListener('toggle', (event) => {
     if (event.target.matches('.rt-details details') && event.target.open) pause();
   }, true);
+  shell.addEventListener('focusin', (event) => {
+    if (playing && event.target.matches('.rt-follow')) { pause(); settle(); }
+  });
   motion.addEventListener('change', () => { pause(); settle(); });
   document.addEventListener('visibilitychange', syncRaf);
   window.addEventListener('hashchange', route);
