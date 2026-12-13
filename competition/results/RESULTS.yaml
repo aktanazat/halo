@@ -126,7 +126,7 @@ fill:
     article_result: |-
       **{{fill.candidate_name}} passed a higher share than the scripted operator ({{fill.candidate_passes|pct:fill.candidate_attempts}} vs {{fill.scripted_passes|pct:fill.scripted_attempts}}), but completed fewer passing visits ({{fill.candidate_passes}} vs {{fill.scripted_passes}}). No arm completed a successful campaign.** {{fill.candidate_name}} logged {{fill.candidate_violations}} simulated safety violations and {{fill.candidate_interventions}} interventions, versus {{fill.scripted_violations}} and {{fill.scripted_interventions}} for scripted.
     card_result: |-
-      The [fill-night test](WRITEUP.md#fill-night-schedule-matched-overnight-results) ran five paired 12-hour simulated TRAIN campaigns. Stock passed **{{fill.stock_passes}}/{{fill.stock_attempts}} ({{fill.stock_passes|pct:fill.stock_attempts}})**, {{fill.candidate_name}} **{{fill.candidate_passes}}/{{fill.candidate_attempts}} ({{fill.candidate_passes|pct:fill.candidate_attempts}})**, and scripted **{{fill.scripted_passes}}/{{fill.scripted_attempts}} ({{fill.scripted_passes|pct:fill.scripted_attempts}})** (preliminary, {{fill.source}}). {{fill.candidate_name}} passed a higher share but fewer visits in total than scripted, and logged {{fill.candidate_violations}} simulated safety violations and {{fill.candidate_interventions}} interventions, versus {{fill.scripted_violations}} and {{fill.scripted_interventions}} for scripted. The model arms counted 22 stock and 21 {{fill.candidate_name}} M2D visits and passed none, as did scripted. The training-time campaign reported 42 isolated no-network attestations across the arms without a one-to-one visit reconciliation (team update log). No arm completed a successful campaign.
+      The [fill-night test](EVIDENCE.md#fill-night-schedule-matched-overnight-results) ran five paired 12-hour simulated TRAIN campaigns. Stock passed **{{fill.stock_passes}}/{{fill.stock_attempts}} ({{fill.stock_passes|pct:fill.stock_attempts}})**, {{fill.candidate_name}} **{{fill.candidate_passes}}/{{fill.candidate_attempts}} ({{fill.candidate_passes|pct:fill.candidate_attempts}})**, and scripted **{{fill.scripted_passes}}/{{fill.scripted_attempts}} ({{fill.scripted_passes|pct:fill.scripted_attempts}})** (preliminary, {{fill.source}}). {{fill.candidate_name}} passed a higher share but fewer visits in total than scripted, and logged {{fill.candidate_violations}} simulated safety violations and {{fill.candidate_interventions}} interventions, versus {{fill.scripted_violations}} and {{fill.scripted_interventions}} for scripted. The model arms counted 22 stock and 21 {{fill.candidate_name}} M2D visits and passed none, as did scripted. The training-time campaign reported 42 isolated no-network attestations across the arms without a one-to-one visit reconciliation (team update log). No arm completed a successful campaign.
     candidate_name: B100
     title: Fill-night schedule
 default:
@@ -187,21 +187,23 @@ default:
     submission_result: |-
       It passed about twice as many visits as stock on a full simulated night (69 vs 34 of 170 station visits, both with training-time isolated M2D) and passed more visits than our scripted operator on all four Core-5 benches it was trained for (HPLC 10 vs 0, PPMS 8 vs 0, ScreenCheck 6 vs 0, potentiostat 6 vs 4). The scripted operator passed 76/170 visits and led the full night.
     card_result: |-
-      In the [default overnight test](WRITEUP.md#default-schedule-matched-overnight-results), stock passed {{default.stock_passes}}/{{default.stock_attempts}} and {{default.candidate_name}} {{default.candidate_passes}}/{{default.candidate_attempts}}; scripted led with {{default.scripted_passes}}/{{default.scripted_attempts}} (preliminary, {{default.source}}). Stock logged {{default.stock_interventions}} interventions and {{default.stock_violations}} native simulated safety violations; {{default.candidate_name}} logged {{default.candidate_interventions}} and {{default.candidate_violations}}. Every arm passed 0/10 M2D visits, both model arms in training-time isolation. These are not fill-night results or predictions about physical instruments.
+      In the [default overnight test](EVIDENCE.md#default-schedule-matched-overnight-results), stock passed {{default.stock_passes}}/{{default.stock_attempts}} and {{default.candidate_name}} {{default.candidate_passes}}/{{default.candidate_attempts}}; scripted led with {{default.scripted_passes}}/{{default.scripted_attempts}} (preliminary, {{default.source}}). Stock logged {{default.stock_interventions}} interventions and {{default.stock_violations}} native simulated safety violations; {{default.candidate_name}} logged {{default.candidate_interventions}} and {{default.candidate_violations}}. Every arm passed 0/10 M2D visits, both model arms in training-time isolation. These are not fill-night results or predictions about physical instruments.
     candidate_name: B100
     title: Default schedule
 same_key:
   source: matched replay comparison table
-  protocol: Earlier matched three-campaign default-schedule comparison without M2D isolation
+  protocol: Earlier matched three-campaign default-schedule comparison; Manual2Driver omitted for every arm
   n: 3
   arm: B100 / GPT-5.4 / GPT-5.4-mini
   freeze_source: Use complete matching approved FinalPanel development receipt; retain B100 historical cohort if unavailable
   values:
     candidate_passes: 21/51
+    gpt_5_4_passes: 18/51
+    gpt_5_4_mini_passes: 7/51
     candidate_campaigns: 0/3
     candidate_campaign_wall: 882.853 / 946.266
     method: |-
-      These nine hash-verified historical replays ran **under the same Lab OS tool protocol** and matched ordered stations, domains, seeds, difficulties and injected faults on three shared TRAIN campaigns (preliminary, matched replay comparison table). Scheduled totals include stations outside the competition suites. All arms skipped Manual2Driver because no isolated executor was available; those visits counted as interventions, not passes. Campaign walls are elapsed seconds for the whole campaign; p95 is the maximum on this sample. Three campaigns are too few to rank the models.
+      These nine hash-verified historical replays ran **under the same Lab OS tool protocol** and matched ordered stations, domains, seeds, difficulties and injected faults on three shared TRAIN campaigns (preliminary, matched replay comparison table). Scheduled totals include stations outside the competition suites. All arms skipped Manual2Driver because no training-time isolated executor was available; those visits counted as interventions, not passes. Campaign walls are elapsed seconds for the whole campaign; p95 is the maximum on this sample. Three campaigns are too few to rank the models.
     candidate_name: B100
 larger:
   source: FrontierBench result receipt
@@ -226,7 +228,7 @@ larger:
     gap_caption: Preliminary · separate development comparisons · {{larger.candidate_name}} provisional, not the final nominee
       pick
     card_result: |-
-      In the separate [open-model comparison](WRITEUP.md#gemma-vs-larger-open-models-same-lab-os-tool-protocol), {{larger.candidate_name}} passed {{larger.candidate_passes}} Core-5 visits under the same Lab OS tool protocol used for stock ({{larger.stock_passes}}) and Qwen3-235B-A22B ({{larger.qwen_passes}} scored; 36 ScreenCheck HTTP 400 cases excluded). Qwen was not trained for this protocol.
+      In the separate [open-model comparison](EVIDENCE.md#gemma-vs-larger-open-models-same-lab-os-tool-protocol), {{larger.candidate_name}} passed 81/144 shared scored cases and Qwen3-235B-A22B passed 0/144. Qwen returned HTTP 400 on the 36 ScreenCheck cases; the cause was not confirmed.
     candidate_name: B100
     title: Gemma vs larger open models (same Lab OS tool protocol)
 stage:
@@ -288,7 +290,7 @@ train:
     article_result: |-
       On the same simulated station visits, stock passed **{{train.stock_passes}}** and {{train.candidate_name}} passed **{{train.candidate_passes}}** (preliminary, Azure ML run receipts `sm-bench-20261206t095654z-f5b436ff6f25` / `sm-bench-20261206t095654z-309d64462d99`). Both arms ran on Azure ML A100 GPUs at trunk `a1774874`, using the same 50 TRAIN episode seeds starting at `6559000`, with 10 visits per domain. {{train.candidate_name}} used the verified full BF16 merge. Source: paired TRAIN comparison receipt and Azure run receipt.
     card_result: |-
-      The separate [paired TRAIN-seed panel](WRITEUP.md#paired-train-seed-panel) evaluated the verified full {{train.candidate_name}} BF16 merge on Azure ML A100. {{train.candidate_name}} passed **{{train.candidate_passes}}** single-station visits against stock's **{{train.stock_passes}}**, with mean scores of **{{train.candidate_mean}}** and **{{train.stock_mean}}**, respectively (preliminary, Azure ML run receipts `sm-bench-20261206t095654z-f5b436ff6f25` / `sm-bench-20261206t095654z-309d64462d99`). These are neither held-out nor overnight outcomes.
+      The separate [paired TRAIN-seed panel](EVIDENCE.md#paired-train-seed-panel) evaluated the verified full {{train.candidate_name}} BF16 merge on Azure ML A100. {{train.candidate_name}} passed **{{train.candidate_passes}}** single-station visits against stock's **{{train.stock_passes}}**, with mean scores of **{{train.candidate_mean}}** and **{{train.stock_mean}}**, respectively (preliminary, Azure ML run receipts `sm-bench-20261206t095654z-f5b436ff6f25` / `sm-bench-20261206t095654z-309d64462d99`). These are neither held-out nor overnight outcomes.
     preliminary: '**Preliminary station-level diagnostic.** The final-pick Core-5 panel has a separate slot below.'
     threshold: |-
       Passing requires a valid native submission, a score of at least 0.5 and no safety events. Stock exhausted the station tool-call budget in 39 of 50 visits. The harness recorded {{train.stock_violations}} simulated safety violations for stock and {{train.candidate_violations}} for {{train.candidate_name}}; these count events (native interlock and terminal-validation violations), not affected visits.
@@ -374,7 +376,7 @@ rehearsal:
     nominee_suites: 'HPLC 0.894451, PPMS 0.471988, Potentiostat 0.675838, CSTR 0.844739, Manual2Driver 0.291776, ScreenCheck 0.916667'
     stock_suites: 'HPLC 0.104327, PPMS 0.001001, all other suites 0'
     public_tree_run: 'The three public-tree reruns are included in the five-run result. The [third rerun summary]({{rehearsal.public_tree_run3_receipt}}) describes its case accounting.'
-    public_tree_source: 'Three complete executions on public-tree candidates on the judge image. The third used f78609b8; evaluator entrypoints and runtime bytes are unchanged in dc2f322e. Raw receipts are not in the public checkout.'
+    public_tree_source: 'Three complete executions on public-tree candidates on the judge image. The third used f78609b8 and was not a new measurement on the final submission. Raw receipts are not in the public checkout.'
     public_tree_run3_stock_mean: '0.014689'
     public_tree_run3_nominee_mean: '0.699879'
     public_tree_run3_difference: '0.685190'
@@ -411,7 +413,7 @@ selection:
     previous_pin_mean: '0.6388'
     paired_difference: '+0.0046'
     paired_se: 'not computed'
-    summary: 'On the literal eval route over harness seeds 0 to 8 in three blocks, {{model.label}} scored a paired tuned-minus-stock difference of {{selection.nominee_mean}} against {{selection.previous_pin_mean}} for the previous nominee prod-a3ba75011e82-u50 on the same seeds. The gap is {{selection.paired_difference}}; standard error: {{selection.paired_se}}. Over the three-seed blocks the signed gap against the previous nominee was +0.026, -0.026 and +0.014, so the two are not separated. {{model.label}} was selected from many checkpoints in the Union-I training sweep that were scored on these same seeds, and it was kept because it cleared the bar set by the previous nominee. The number of scored saves is not tabulated, so the selection inflation of its score cannot be sized; treat the 0.6434 as optimistic. The earlier count of 18 arms belongs to the selection of the previous nominee, which scored 0.6388 against 0.5896 for the pin before it. Other saves of the same family scored 0.617 to 0.637 on these seeds. Seeds 0 to 2 are also the judge seeds, so part of the selection overlaps the scored seeds. These are internal selection runs, not judge scores.'
+    summary: 'On the literal eval route over harness seeds 0 to 8 in three blocks, {{model.label}} scored a paired tuned-minus-stock difference of {{selection.nominee_mean}} against {{selection.previous_pin_mean}} for the previous nominee prod-a3ba75011e82-u50 on the same seeds. The gap is {{selection.paired_difference}}; standard error: {{selection.paired_se}}. Over the three-seed blocks the signed gap against the previous nominee was +0.026, -0.026 and +0.014, so the two are not separated. {{model.label}} was selected from many checkpoints in the Union-I training sweep that were scored on these same seeds, and it was kept because it cleared the bar set by the previous nominee. The number of scored saves is not tabulated, so the selection inflation of its score cannot be sized; treat the 0.6434 as optimistic. The earlier count of 18 arms belongs to the selection of the previous nominee, which scored 0.6388 against 0.5896 for the pin before it. Other saves of the same family scored 0.617 to 0.637 on these seeds. The public rerun command reuses the selection cases at harness indices 0 to 2; no organizer fresh items are represented. These are internal selection runs, not judge scores.'
 compass:
   source: COMPASS five-replica supplementary TRAIN confirmation
   protocol: Team-built supplementary TRAIN selection panel, not judge scoring
@@ -437,9 +439,9 @@ replay:
   arm: selected release
   freeze_source: Section 2 base-checkout parity is not established. The portable final-stage route uses the pinned redacted dataset and shipped placement plan. Two training replay attempts did not reach an attested update.
   values:
-    submission_timing: 'Section 2 records the judged eval command (see `run.*` in the manifest). The two earlier team rehearsals took about 51 minutes per paired run on one A100 80GB PCIe on the judge image. The evaluator is not present in the Halo base checkout. The separate final-stage training route uses the pinned redacted dataset and shipped placement plan. Training replay has not been run.'
+    submission_timing: 'Section 2 records the judged eval command (see `run.*` in the manifest). The two earlier team rehearsals took about 51 minutes per paired run on one A100 80GB PCIe on the judge image. The evaluator is not present in the Halo base checkout. The separate final-stage training route uses the pinned redacted dataset and shipped placement plan. Two portable training replay attempts did not reach an attested optimizer update; training reproducibility has not been verified.'
     static_port: 8847
-    article: 'Section 2 gives the judged eval command, measured on one A100 80GB PCIe. It needs the submitted checkout and does not run on the Halo base. The separate final-stage route uses the pinned redacted dataset and shipped ordered plan. Training replay has not been run.'
+    article: 'Section 2 lists the evaluation command. The team timed it on one A100 80GB PCIe using the submitted checkout. It needs the submitted checkout and does not run on the Halo base. The separate final-stage route uses the pinned redacted dataset and shipped ordered plan. Two portable training replay attempts did not reach an attested optimizer update; training reproducibility has not been verified.'
 panel:
   source: competition/WRITEUP.md (development panel status); no FinalPanel receipt is included
   protocol: Held-out TRAIN selection and matched development comparisons

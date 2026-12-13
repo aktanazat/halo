@@ -52,3 +52,10 @@
 .writeup thead th{font:400 11.5px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);vertical-align:bottom;border-bottom-color:var(--line-2)}
 .writeup td{color:var(--ink-2)}
 .writeup tbody th{font-weight:400;color:var(--ink)}
+@media (max-width:480px){
+  .writeup .suite-scores table{table-layout:fixed}
+  .writeup .suite-scores th,.writeup .suite-scores td{padding-left:6px}
+  .writeup .suite-scores tr>:nth-child(1){padding-left:0}
+  .writeup .suite-scores tr>:nth-child(-n+2){overflow-wrap:anywhere}
+  .writeup .suite-scores thead th:nth-last-child(-n+2){width:72px}
+}

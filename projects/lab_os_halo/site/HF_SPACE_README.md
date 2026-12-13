@@ -16,7 +16,7 @@ All instruments, data and replays are simulated. No real hardware was used.
 
 White Circle Halo Competition, `ft-gemma` track. Team lead: @aktanazat
 
-The [submission site](https://labos-halo-lab-os.static.hf.space/) is built from the Vite project in [`web/`](https://github.com/aktanazat/halo/tree/lab-os-ft-gemma/projects/lab_os_halo/site/web). From that directory, run `npm ci` and `npm run build`. The legacy benchmark page remains at [`index.html`](https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/projects/lab_os_halo/site/index.html).
+The [submission site](https://labos-halo-lab-os.static.hf.space/) is built from the Vite project in [`web/`](https://github.com/aktanazat/halo/tree/lab-os-ft-gemma/projects/lab_os_halo/site/web). From that directory, run `npm ci` and `npm run build`.
 
 ## Nominee and evaluation status
 
@@ -52,9 +52,7 @@ Without ScreenCheck the same five runs scored 0.635758 tuned against 0.021066 st
 
 ## What to explore in the app
 
-Open the **App** tab to explore recorded simulated TRAIN replays. B100, the prior interim nominee, and the scripted operator remain in the historical archive. In the operations floor, choose a station and step through recorded actions and readbacks. **Compare** aligns the arms by simulated time, not by completed visits. **Morning** separately shows historical development comparisons; **Boundary** shows the optional LabShield guard separately from the model. The exhibit is a static replay. It does not execute a model or control an instrument.
-
-The Overnight Console shows recorded simulated TRAIN visits (not judge scores). All instruments, data and replays are simulated. No real hardware was used.
+Open the **App** tab and choose **Demos** for interactive potentiostat and reactor simulations, recorded development comparisons and protocol transcripts. Choose **Live** for the separate public work log and step-by-step simulated TRAIN replays. The replays do not execute the model and are not judge scores. All instruments, data and replays are simulated. No real hardware was used.
 
 ## What did not work
 

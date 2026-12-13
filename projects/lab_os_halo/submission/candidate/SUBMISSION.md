@@ -4,4 +4,4 @@ The current entry is [competition/SUBMISSION.md](../../../../competition/SUBMISS
 
 All instruments, data and replays are simulated. No real hardware was used.
 
-For B100, CSTR episodes were excluded from the audited training datasets. Later CSTR work uses separate TRAIN cases. See the [competition writeup](../../../../competition/WRITEUP.md) for the two Manual2Driver grading-path incidents and the limits of the matched comparison.
+For B100, CSTR episodes were excluded from the audited training datasets. Later CSTR work uses separate TRAIN cases. See the [competition dataset card](../../../../competition/DATASET_CARD.md#integrity-record-and-open-limits) for the Manual2Driver exposure incidents and the [evidence appendix](../../../../competition/EVIDENCE.md) for the limits of the matched comparison.

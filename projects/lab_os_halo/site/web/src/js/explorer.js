@@ -53,9 +53,10 @@
 
   function paint() {
     var meanView = state.view === 'mean';
+    var showPrev = meanView && state.prev;
     box.setAttribute('data-view', state.view);
     box.setAttribute('data-show-stock', state.stock ? '1' : '0');
-    box.setAttribute('data-show-prev', state.prev && meanView ? '1' : '0');
+    box.setAttribute('data-show-prev', showPrev ? '1' : '0');
     rows.forEach(function (r) {
       var el = rowEls[r.id];
       var result = score(r);
@@ -71,7 +72,7 @@
       rg.style.setProperty('--b', Math.max.apply(null, r.runs.map(function (x) { return x.tuned; })));
       el.querySelector('.val').textContent = f3(nom);
       var lab = ', nominee ' + f6(nom) + ', ' + stockKind() + ' ' + f6(st);
-      if (meanView && r.prev !== undefined) lab += ', previous nominee ' + f6(r.prev);
+      if (showPrev && r.prev !== undefined) lab += ', previous nominee, separate cohort, ' + f6(r.prev);
       el.querySelector('.sr').textContent = lab + '. ' + viewLabel() + '.';
     });
     var r = rows.filter(function (x) { return x.id === state.sel; })[0];
@@ -90,19 +91,18 @@
       '<dt>Nominee, mean of five</dt><dd>' + f6(r.mean) + '</dd>' +
       '<dt>' + gainLabel + '</dt><dd' + (gain >= 0 ? ' class="pos"' : '') + '>' + signedGain + '</dd>' +
       '<dt>Five-run spread</dt><dd>' + f6(spread) + '</dd>';
-    if (r.prev !== undefined) {
-      d2 += '<dt>Previous nominee, mean of 3</dt><dd>' + f6(r.prev) + '</dd>' +
-        '<dt>Nominee mean minus previous</dt><dd>' + (r.mean - r.prev >= 0 ? '+' : '') + f6(r.mean - r.prev) + '</dd>';
+    if (showPrev && r.prev !== undefined) {
+      d2 += '<dt>Previous nominee, separate three-run cohort</dt><dd>' + f6(r.prev) + '</dd>';
     }
     dl.innerHTML = d2;
     if (note) {
       note.textContent = meanView
-        ? 'The five runs reuse the public evaluation cases at the same three harness indices as checkpoint selection. The previous nominee uses a separate three-run cohort and is shown only on the All row. Range marks show the low and high tuned scores.'
+        ? 'The five runs reuse the public evaluation cases at the same three harness indices as checkpoint selection. The previous nominee is from a separate three-run cohort and appears only on the All row when enabled. Range marks show the low and high tuned scores.'
         : 'Both arms show the selected paired run. The previous nominee has only a three-run mean and is hidden here.';
     }
     chips.forEach(function (c) {
       var k = c.getAttribute('data-toggle');
-      var on = k === 'stock' ? state.stock : state.prev;
+      var on = k === 'stock' ? state.stock : showPrev;
       c.setAttribute('aria-pressed', on ? 'true' : 'false');
       if (k === 'prev') { c.disabled = !meanView; c.setAttribute('title', meanView ? '' : 'The previous nominee has only a 3-run mean'); }
     });

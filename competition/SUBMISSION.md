@@ -2,7 +2,7 @@
 
 All instruments, data and replays are simulated. No real hardware was used.
 
-**Result: 0.017555 stock → 0.682576 tuned (+0.665022).** Five complete team executions of the judge-route command, each reusing the same three public harness seeds used in checkpoint selection, give this equal-weight mean across six simulated suites. This is not an official judge score. Without ScreenCheck the same runs give 0.021066 stock → 0.635758 tuned (+0.614693) across the other five suites. An ancestor corpus included ScreenCheck behavior informed by a reserved grader; exact per-save exposure is unknown. All five runs reuse the same public cases at harness indices 0 to 2 that we used for checkpoint selection. They measure repeatability on those cases, not performance on fresh judge cases.
+**Result: 0.017555 stock → 0.682576 tuned (+0.665022).** This six-suite mean comes from five paired runs on the same three sets of cases used for checkpoint selection, not fresh-case or official judge scoring. Without ScreenCheck the mean goes from 0.021066 to 0.635758 (+0.614693) across the other five suites. A reserved grader informed changes to ScreenCheck examples in an ancestor corpus; we do not know which reached the inherited save.
 
 ## What we submitted
 
@@ -11,7 +11,7 @@ All instruments, data and replays are simulated. No real hardware was used.
 - Base: `google/gemma-4-26B-A4B-it@4d7ae4984b7db7de8f8457170b3f1a419ee76d52`.
 - Merged nominee: `labos-halo/gemma-4-26b-a4b-lab-os-merged@c49843852322be6d949a8776e828b69ac75f7274`.
 - Adapter: `labos-halo/gemma-4-26b-a4b-lab-os-lora@d39aa73cbc79a4db6cd145a8fca583fa86cdec0c`.
-- Training data: `labos-halo/lab-os-train@e7150ff672e5524162f986b6e2c86b0b5232818f`. See the [dataset card](DATASET_CARD.md#pinned-dataset-and-access) for access and rights.
+- Final-stage training mix: `labos-halo/lab-os-train@e7150ff672e5524162f986b6e2c86b0b5232818f` (602 rows). The [dataset card](DATASET_CARD.md#pinned-dataset-and-access) gives access details; its [reproduction and rights notes](DATASET_CARD.md#reproduction-and-rights) explain why this is not a complete release of the inherited data and generators.
 
 Lab OS teaches one model to check simulated instrument state and limits, act through tools and verify the readback. The final training stage continued a pinned LoRA with solver demonstrations and replayed trajectories. We merged the save at update 10, out of 50 completed updates. See the [writeup](WRITEUP.md) for per-suite scores and the [evidence appendix](EVIDENCE.md) for individual runs, hashes and earlier development results.
 
