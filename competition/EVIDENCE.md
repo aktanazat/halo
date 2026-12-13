@@ -17,10 +17,29 @@ The [manifest](submission.yaml) reports five complete executions of the literal 
 | Public-tree rerun 2 | 0.020622 | 0.676096 | +0.655473 | `feb11aea943b322843f9b3719ccfb2549337caa57f3aa1ecfd5e4e0e48e8116f` |
 | Public-tree rerun 3 | 0.014689 | 0.699879 | +0.685190 | `076d344bb64b593c72c687612b79f5d2dca42dc493c37fe95d44beea09f8adc4` |
 | **Headline: all five** | **0.017555** | **0.682576** | **+0.665022** | |
+| Cold rerun (sixth team run, separate) | 0.019602 | 0.683172 | +0.663570 | `9a52e38a262d18542de2a4e9789b542bf0e4e31cdf8bb1dfd333c8c307daa6bc` |
+
+A cold rerun of the judge command from a fresh clone gave **0.683172 tuned vs 0.019602 stock**. [Sixth team run](#cold-judge-command-rerun), same selection indices 0 to 2; not an organizer result. The five-run mean and ranges exclude this rerun.
 
 All five runs used the same case identities in both arms: four cases per suite at each of harness indices 0 to 2. Checkpoint selection used these public cases, so the reruns measure repeatability, not fresh-case performance. We average cases within suites, then weight seeds, suites and runs equally. Means and differences are rounded after calculation. Removing ScreenCheck leaves **0.021066 stock, 0.635758 tuned, +0.614693** across the other five equally weighted suites.
 
 The two earlier rehearsals took 3,073 s and 3,033 s for the full paired commands; judge-hardware timing was not measured. The [third public-tree summary](results/PUBLIC-TREE-RERUN-3.json) records 144 outcomes, including six stock model failures scored zero, from code at `f78609b8`. It is a team run at that commit, not a new run on the final submission. None of the five runs was scored by judges.
+
+### Cold judge command rerun
+
+The team cloned the public fork at [`9775e646`](https://github.com/aktanazat/halo/tree/9775e64664e24b4934e477bb51e379c79459f7fd) and ran `python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3` in the [digest-pinned judge image](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases) on one A100. The literal command took 40m 50s including anonymous downloads. Scored paths were byte-identical at `58d038c7` and the submitted `03e03fd8`; neither checkout was measured separately. This timing does not establish a cold setup limit.
+
+The rerun scored 24 stock and 24 tuned outcomes at each of indices 0, 1 and 2, with four cases per suite per arm per index (144 numeric outcomes). The arms used matched cases. The [public receipt](results/COLD-JUDGE-RERUN.json) includes the route, aggregate scores and SHA-256 of the underlying team receipt, not per-case records.
+
+| Suite | Stock | Tuned |
+|---|---:|---:|
+| HPLC | 0.117611 | 0.894484 |
+| PPMS | 0.000000 | 0.471077 |
+| Potentiostat | 0.000000 | 0.685011 |
+| CSTR | 0.000000 | 0.850441 |
+| Manual2Driver | 0.000000 | 0.281352 |
+| ScreenCheck | 0.000000 | 0.916667 |
+| **Equal-weight mean** | **0.019602** | **0.683172** |
 
 ## General capability check
 

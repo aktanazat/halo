@@ -1,7 +1,8 @@
 /* All instruments, data and replays are simulated. No real hardware was used. */
 import '../css/terminal-cast.css';
 
-const CAST_PATH = './evidence/lab-console.cast';
+const ARCHIVE_PATH = './evidence/lab-console.cast';
+const LIVE_PATH = './evidence/live-lab-night.json';
 const MAX_BYTES = 512 * 1024;
 const MAX_RECORDS = 4096;
 const MAX_RECORD_LENGTH = 16 * 1024;
@@ -11,11 +12,11 @@ const MAX_LINES = 1500;
 const MAX_LINE_LENGTH = 1024;
 const FETCH_TIMEOUT_MS = 12000;
 
-async function readCast() {
+async function readCast(path) {
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), FETCH_TIMEOUT_MS);
   try {
-    const url = new URL(CAST_PATH, window.location.href);
+    const url = new URL(path, window.location.href);
     const response = await fetch(url, { mode: 'same-origin', redirect: 'error', signal: abort.signal });
     if (!response.ok || !response.body) throw new Error('Recording unavailable.');
 
@@ -95,10 +96,12 @@ function plainOutput() {
   };
 }
 
-function parseCast(source) {
+function parseCast(source, frames) {
   const filter = plainOutput();
   const steps = [];
   const parts = [];
+  const maxTextLength = frames ? 192 * 1024 : MAX_TEXT_LENGTH;
+  const maxLines = frames ? 3000 : MAX_LINES;
   let offset = 0;
   let recordCount = 0;
   let previousTime = 0;
@@ -130,17 +133,22 @@ function parseCast(source) {
     previousTime = time;
     const plain = filter(output);
     if (!plain) continue;
+    if (frames) {
+      if (!output.startsWith('\u001b[2J\u001b[H')) throw new Error('Expected a full console frame.');
+      lineLength = 0;
+    }
+    const start = textLength;
     textLength += plain.length;
-    if (textLength > MAX_TEXT_LENGTH) throw new Error('Recording exceeds the transcript limit.');
+    if (textLength > maxTextLength) throw new Error('Recording exceeds the transcript limit.');
     for (let i = 0; i < plain.length; i++) {
       if (plain.charCodeAt(i) === 10) {
         lineLength = 0;
-        if (++lineCount > MAX_LINES) throw new Error('Recording has too many lines.');
+        if (++lineCount > maxLines) throw new Error('Recording has too many lines.');
       } else if (++lineLength > MAX_LINE_LENGTH) {
         throw new Error('Recording line is too long.');
       }
     }
-    steps.push({ at: time * 1000, end: textLength });
+    steps.push({ at: time * 1000, start, end: textLength });
     parts.push(plain);
   }
   const text = parts.join('');
@@ -155,15 +163,16 @@ function element(tag, className, text) {
   return node;
 }
 
-export async function mountTerminalCast(root) {
-  const { steps, text } = parseCast(await readCast());
+async function mountTerminalCast(root) {
+  const frames = root.dataset.terminalCast === 'live';
+  const { steps, text } = parseCast(await readCast(frames ? LIVE_PATH : ARCHIVE_PATH), frames);
   const frame = element('div', 'terminal-cast__frame');
   const bar = element('div', 'terminal-cast__bar');
   const status = element('p', 'terminal-cast__status');
   status.setAttribute('role', 'status');
-  bar.append(element('p', 'terminal-cast__label', 'Recorded output'), status);
+  bar.append(element('p', 'terminal-cast__label', frames ? 'Live session recording' : 'Recorded output'), status);
   const output = element('pre', 'terminal-cast__output');
-  output.id = 'terminal-cast-output';
+  output.id = `${root.id}-output`;
   output.tabIndex = 0;
   output.setAttribute('role', 'region');
   output.setAttribute('aria-label', 'Recording output');
@@ -189,7 +198,7 @@ export async function mountTerminalCast(root) {
   transcriptText.tabIndex = 0;
   transcriptText.setAttribute('role', 'region');
   transcriptText.setAttribute('aria-label', 'Plain recording transcript');
-  transcript.append(element('summary', '', 'Read the plain transcript'),
+  transcript.append(element('summary', '', frames ? 'Read all captured frames' : 'Read the plain transcript'),
     element('p', 'terminal-cast__status', 'Output only. Terminal formatting and cursor movement are not reproduced.'), transcriptText);
 
   let next = 0;
@@ -208,15 +217,27 @@ export async function mountTerminalCast(root) {
 
   function reveal(end) {
     if (end === next) return;
-    const from = next === 0 ? 0 : steps[next - 1].end;
-    output.append(new Text(text.slice(from, steps[end - 1].end)));
-    output.scrollTop = output.scrollHeight;
+    const last = steps[end - 1];
+    if (frames) {
+      output.textContent = text.slice(last.start, last.end);
+      output.scrollTop = 0;
+    } else {
+      output.append(new Text(text.slice(steps[next].start, last.end)));
+      output.scrollTop = output.scrollHeight;
+    }
     next = end;
   }
 
   function stop() {
     clearTimeout(timer);
     playing = false;
+  }
+
+  function pause() {
+    if (!playing) return;
+    elapsed = performance.now() - startedAt;
+    stop();
+    showState(`Paused at output ${next} of ${steps.length}.`);
   }
 
   function reset() {
@@ -241,9 +262,7 @@ export async function mountTerminalCast(root) {
 
   play.addEventListener('click', () => {
     if (playing) {
-      elapsed = performance.now() - startedAt;
-      stop();
-      showState(`Paused at output ${next} of ${steps.length}.`);
+      pause();
       return;
     }
     if (next === steps.length) reset();
@@ -268,4 +287,63 @@ export async function mountTerminalCast(root) {
   // Every visitor starts still. Only the Play button starts the clock.
   showState(ready);
   root.append(frame, transcript);
+  return pause;
+}
+
+export function mountConsole(root) {
+  const list = root.querySelector('[role="tablist"]');
+  const views = [...list.querySelectorAll('[role="tab"]')].map(tab => {
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    const cast = panel.querySelector('[data-terminal-cast]');
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tab.id);
+    cast.id = `${panel.id}-cast`;
+    return { tab, panel, cast };
+  });
+
+  function select(index) {
+    views.forEach((view, i) => {
+      const active = i === index;
+      view.tab.setAttribute('aria-selected', String(active));
+      view.tab.tabIndex = active ? 0 : -1;
+      view.panel.hidden = !active;
+      if (!active) view.pause?.();
+    });
+    const view = views[index];
+    if (view.loaded) return;
+    view.loaded = true;
+    mountTerminalCast(view.cast).then(pause => { view.pause = pause; }).catch(() => {
+      view.cast.textContent = 'Playback is unavailable. The download link above still works.';
+    });
+  }
+
+  views.forEach(({ tab }, index) => {
+    tab.addEventListener('click', () => select(index));
+    tab.addEventListener('keydown', event => {
+      let target;
+      switch (event.key) {
+        case 'ArrowLeft': target = (index + views.length - 1) % views.length; break;
+        case 'ArrowRight': target = (index + 1) % views.length; break;
+        case 'Home': target = 0; break;
+        case 'End': target = views.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      select(target);
+      views[target].tab.focus();
+    });
+  });
+
+  function selectFromHash() {
+    const index = views.findIndex(({ panel }) => `#${panel.id}` === location.hash);
+    if (index < 0) return false;
+    select(index);
+    return true;
+  }
+  if (!selectFromHash()) select(0);
+  root.closest('main')?.querySelectorAll('a[href="#console-live"]').forEach(link => {
+    link.addEventListener('click', () => select(0));
+  });
+  window.addEventListener('hashchange', selectFromHash);
+  list.hidden = false;
 }

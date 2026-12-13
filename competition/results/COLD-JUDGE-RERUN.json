@@ -1,0 +1,32 @@
+{
+  "schema": "halo.cold-judge-rerun.v1",
+  "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+  "result_type": "Sixth team run, not an organizer result; excluded from the five-run headline.",
+  "case_scope": "Same public checkpoint-selection cases at harness indices 0 to 2.",
+  "fresh_clone": "https://github.com/aktanazat/halo",
+  "measured_commit": "9775e64664e24b4934e477bb51e379c79459f7fd",
+  "byte_identical_scored_paths_only": [
+    "58d038c7f54ca5a1a5eee99e95bd28d9abfe1d20",
+    "03e03fd852ba6d39749d88ff8004712e675b843a"
+  ],
+  "command": "python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3",
+  "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+  "compute": "One A100",
+  "literal_command_seconds_including_anonymous_downloads": 2449.890,
+  "stock_pin": "google/gemma-4-26B-A4B-it@4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "tuned_pin": "labos-halo/gemma-4-26b-a4b-lab-os-merged@c49843852322be6d949a8776e828b69ac75f7274",
+  "indices": [0, 1, 2],
+  "stock_numeric_outcomes_per_index": [24, 24, 24],
+  "tuned_numeric_outcomes_per_index": [24, 24, 24],
+  "total_numeric_outcomes": 144,
+  "suite_means": {
+    "hplc": {"stock": 0.117611, "tuned": 0.894484},
+    "ppms": {"stock": 0.000000, "tuned": 0.471077},
+    "potentiostat": {"stock": 0.000000, "tuned": 0.685011},
+    "cstr": {"stock": 0.000000, "tuned": 0.850441},
+    "manual2driver": {"stock": 0.000000, "tuned": 0.281352},
+    "screencheck": {"stock": 0.000000, "tuned": 0.916667}
+  },
+  "six_suite_mean": {"stock": 0.019602, "tuned": 0.683172, "tuned_minus_stock": 0.663570},
+  "source_receipt_sha256": "9a52e38a262d18542de2a4e9789b542bf0e4e31cdf8bb1dfd333c8c307daa6bc"
+}

@@ -5,9 +5,11 @@ import '../css/design.css';
 import '../js/site.js';
 import '../js/all-stage.js';
 
-const consoleReplay = document.querySelector('[data-terminal-cast]');
-if (consoleReplay) {
-  import('../js/terminal-cast.js').then(({ mountTerminalCast }) => mountTerminalCast(consoleReplay)).catch(() => {
-    consoleReplay.textContent = 'Playback is unavailable. The recording and replay command above are still available.';
+const consolePanel = document.querySelector('[data-console]');
+if (consolePanel) {
+  import('../js/terminal-cast.js').then(({ mountConsole }) => mountConsole(consolePanel)).catch(() => {
+    const notice = document.createElement('p');
+    notice.textContent = 'Playback is unavailable. The recording downloads are below.';
+    consolePanel.prepend(notice);
   });
 }

@@ -6,6 +6,8 @@ Imagine you're the night-shift scientist with one reading left to log. In a [rec
 
 **0.017555 stock → 0.682576 tuned (+0.665022).** These are simulated task scores from 0 to 1, not pass rates. Five paired team runs (two rehearsals and three public-tree reruns) reused the same 72 public selection cases per arm (indices 0 to 2) across six equally weighted suites. We don't have a score on independently chosen cases. Manual2Driver was weakest (0.291776 tuned).
 
+A cold rerun of the judge command from a fresh clone gave **0.683172 tuned vs 0.019602 stock**. [Sixth team run](EVIDENCE.md#cold-judge-command-rerun), same selection indices 0 to 2; not an organizer result.
+
 Without ScreenCheck: **0.021066 → 0.635758**. A reserved grader informed revisions used to build examples in an ancestor corpus. [We don't know which examples the model saw or where the final replay rows came from.](EVIDENCE.md#selection-training-and-integrity) Omitting ScreenCheck doesn't establish independence.
 
 In [earlier development campaigns](WRITEUP.md#what-the-result-does-not-establish), a script passed more visits than an earlier adapter. No arm finished either campaign, neither of which tested the nominee. Task scores are not safety clearance.

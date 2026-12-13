@@ -1,4 +1,33 @@
 /* All instruments, data and replays are simulated. No real hardware was used. */
+.console-tabs:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.console-tabs button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: var(--bg-2);
+  cursor: pointer;
+}
+
+.console-tabs button[aria-selected="true"] {
+  border-color: var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.console-scorecard {
+  width: 100%;
+  margin-top: 16px;
+}
+
+[data-console] h3 { margin: 0 0 8px; }
+
 .terminal-cast .terminal-cast__frame {
   min-width: 0;
   border: 1px solid var(--line-2);

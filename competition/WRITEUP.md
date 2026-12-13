@@ -10,9 +10,11 @@ Goal: one model running a lab from a small bench-side computer. For Halo, we pos
 
 **0.017555 stock → 0.682576 tuned (+0.665022).** Five paired team runs reused all 72 public selection cases per arm (indices 0 to 2), six equally weighted suites. No fresh-case score. [Without ScreenCheck](#screencheck-exposure): **0.021066 → 0.635758 (+0.614693)**. Task scores aren't pass rates or safety clearance. In [earlier campaigns](#what-the-result-does-not-establish), a script passed more visits and no arm finished. Neither tested the nominee.
 
+A cold rerun of the judge command from a fresh clone gave **0.683172 tuned vs 0.019602 stock**. [Sixth team run](EVIDENCE.md#cold-judge-command-rerun), same selection indices 0 to 2; not an organizer result.
+
 ## What was on the bench
 
-Six jobs, not one shift. Four paired replays show an earlier checkpoint on TRAIN cases; reactor and driver replays show stock only. None uses the submitted model.
+Four paired TRAIN replays use an earlier checkpoint; reactor and driver replays show stock. Only the [live console recording](https://labos-halo-lab-os.static.hf.space/reproduce.html#console-live) shows the nominee on TRAIN cases.
 
 - [PPMS](https://labos-halo-lab-os.static.hf.space/demos.html#demo-ppms): measure at the intended sample temperature.
 - [Potentiostat](https://labos-halo-lab-os.static.hf.space/demos.html#demo-potentiostat): check the reference before trusting an impedance reading.
@@ -59,25 +61,25 @@ Across [ten simulated development nights](EVIDENCE.md#default-schedule-matched-o
 
 ## Inspect the evidence or rerun the benchmark
 
-**No GPU needed:** inspect the [five paired summaries](EVIDENCE.md#matched-run-evidence) and the [third rerun summary](results/PUBLIC-TREE-RERUN-3.json): aggregates over 144 scored outcomes at `f78609b8`, not the final checkout. No individual scores or raw tool records.
+**No GPU needed:** inspect the [five paired summaries](EVIDENCE.md#matched-run-evidence). The [third rerun](results/PUBLIC-TREE-RERUN-3.json) aggregates 144 outcomes at `f78609b8`, not the final checkout. No per-case scores or raw tool records.
 
 Use a disposable environment without sensitive mounts or credentials. Bubblewrap checks the host only; scored drivers run without per-case filesystem or network confinement. Require 24 scores per arm and index (0 to 2), four per suite. Keep scored model errors; reject missing cases, infrastructure failures, `jail_unavailable` or `jail_unavailable.txt`, even at exit 0.
 
-The [route](JUDGE_ROUTE.md#host-requirements) needs the submitted checkout, one 80 GB GPU and a hash-locked SciPy wheel, outside Section 2's clean-base, no-install contract. Cold setup within 30 minutes is unverified. From the checkout root inside the [digest-pinned Halo image](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases):
+The [route](JUDGE_ROUTE.md#host-requirements) needs the submitted checkout, one 80 GB GPU and a hash-locked SciPy wheel, outside Section 2's clean-base, no-install contract. A 30-minute cold setup remains unverified. Run from the checkout root in the [digest-pinned Halo image](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases):
 
 ```sh
 python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
 ```
 
-Two Azure ML paired rehearsals took about 51 minutes each on one A100 80 GB PCIe. That was evaluation time, not setup time.
+Two Azure ML rehearsals took about 51 minutes each on one A100 80 GB PCIe, excluding setup.
 
-[Training command](../projects/lab_os_halo/train/halo/README.md#single-node-command) · [Pinned parent LoRA](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-lora/tree/03ea7f82321f90e8842d47a9ad45165334eebe92) · [Model card](MODEL_CARD.md) · [Manifest](submission.yaml). CPU audit: 700 placements matched, no attested optimizer update. For review, sample 100 rows uniformly without replacement from the 602 rows or the 135 distinct rows seen by update 10.
+[Training command](../projects/lab_os_halo/train/halo/README.md#single-node-command) · [Pinned parent LoRA](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-lora/tree/03ea7f82321f90e8842d47a9ad45165334eebe92) · [Model card](MODEL_CARD.md) · [Manifest](submission.yaml). CPU audit: 700 placements matched; no attested optimizer update. Sample 100 rows uniformly without replacement from all 602 rows or the 135 distinct rows seen by update 10.
 
 The [pinned coding-agent archive](https://huggingface.co/datasets/labos-halo/lab-os-agent-trajectories/tree/9f8df8ab186bb7932dcc85657eef9ef035a796c5) has 67 session segments, 3,943 call/result pairs and 38 dialogue excerpts. Results retain status and sometimes paths, not output text. [Trace two edits.](https://labos-halo-lab-os.static.hf.space/team.html#agent-trail)
 
 ### Fresh-case check
 
-We discarded a separate-index attempt: preflight skipped Manual2Driver. Selection used indices 0 to 8. To test fresh cases, choose items independently, check for shared cases and templates, then score both arms. New IDs alone don't establish independence.
+We discarded a separate-index attempt: preflight skipped Manual2Driver. Selection used indices 0 to 8. Choose independent items; check shared cases and templates before scoring both arms. New IDs don't establish independence.
 
 ## Third-party materials
 
