@@ -38,7 +38,7 @@ description: >-
   All instruments, data and replays are simulated. No real hardware was used.
   Lab OS asks one open Gemma model to do more than send a tool call: read simulated instrument state, check limits, act and use the reply to decide the next step. We continued a Gemma 4 26B-A4B-it LoRA on solver demonstrations and fixed replays, then merged the selected weights.
   Across five complete team runs of the literal judge-route command, the six-suite mean rose from 0.017555 stock to 0.682576 tuned (mean paired difference 0.665022). The runs repeat the public cases at harness indices 0 to 2 already used for checkpoint selection. They measure repeatability, not performance on fresh cases or official judge scores.
-  Without ScreenCheck the same runs score 0.021066 stock and 0.635758 tuned, a gain of 0.614693. Review of a reserved ScreenCheck grader informed changes to source episodes; derived examples entered an ancestor corpus. Exact per-save exposure is unknown. Omitting the suite does not establish independence elsewhere.
+  Without ScreenCheck the same runs score 0.021066 stock and 0.635758 tuned, a gain of 0.614693. A weight ancestor’s training corpus included ScreenCheck examples changed after we reviewed how a reserved fault was scored. We do not know which changed examples the inherited save consumed. Omitting the suite does not establish independence elsewhere.
   See competition/WRITEUP.md for suite scores and the inspection route, and competition/EVIDENCE.md for the paired summaries and integrity record.
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
@@ -122,7 +122,7 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  # Approved merged Hub model; extra.merged_revision pins the weights.
+  # Submitted merged Hub model; extra.merged_revision pins the weights.
   checkpoint: "labos-halo/gemma-4-26b-a4b-lab-os-merged"
   # Byte-pinned Halo config used by the final continuation. The neighboring recipe.json records overrides and inputs.
   recipe: "projects/lab_os_halo/train/halo/union_i/kit/r1.yaml"
@@ -133,7 +133,7 @@ finetune:
   dataset: "labos-halo/lab-os-train@e7150ff672e5524162f986b6e2c86b0b5232818f"
   dataset_code: "projects/lab_os_halo/train/halo/union_i/datagen/" # Solver and selector for the 345 new rows; see competition/DATASET_CARD.md#generation-code-and-generating-models for inherited generators.
   generated_with: ["local: google/gemma-4-26B-A4B-it revision 4d7ae4984b7db7de8f8457170b3f1a419ee76d52 with earlier team LoRA adapters", "code teachers: deterministic simulated Potentiostat and PPMS solvers, with earlier scripted and heuristic replay sources"] # See the dataset card for scope.
-  # Use the approved public merged model ID and full revision, not the adapter archive.
+  # Use the pinned public merged model ID and full revision, not the adapter archive.
   # The wrapper's --seeds value is a count from zero, not a seed list. Timeout is per model-and-seed invocation.
   # The notes bind five matched team runs; see JUDGE_ROUTE.md for separate cold qualification.
   eval_command: >-
@@ -180,6 +180,7 @@ final_review: true # Final version handed in.
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
+# Coding-agent session trajectories are not attached to this submission; a redacted export is under owner review.
 builds_on:
   - "https://github.com/whitecircle/halo"
   - "https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52"

@@ -4,9 +4,11 @@ All instruments, data and replays are simulated. No real hardware was used.
 
 ## What we built and why
 
-The simulator said the sample hadn’t settled. On a [recorded materials measurement task](https://labos-halo-lab-os.static.hf.space/demos.html#demo-ppms), an earlier Lab OS checkpoint asked the simulator to stabilize, checked again, and only then took a reading. It passed that development case. Stock Gemma ran out of tool calls without a valid submission. This is a PPMS TRAIN replay, not a run of the submitted model.
+On a [recorded PPMS development task](https://labos-halo-lab-os.static.hf.space/demos.html#demo-ppms), the simulator reported that the sample hadn’t settled after a temperature change. An earlier Lab OS checkpoint requested stabilization, checked the status again, and took another reading once the simulator reported that the sample had settled. It passed that development case. Stock Gemma ran out of tool calls without a valid submission. This is a PPMS TRAIN replay, not a run of the submitted model.
 
 **{{rehearsal.stock_mean}} stock → {{rehearsal.nominee_mean}} tuned (+{{rehearsal.delta}}).** Five runs each scored 144 outcomes on the same 72 public cases per arm, with six suites weighted equally. Those cases were used for checkpoint selection. The 720 outcomes show repeatability, not fresh-case performance or official judge scores.
+
+**Start here:** [Watch the PPMS readback (tuned actions 26 to 29)](https://labos-halo-lab-os.static.hf.space/demos.html#demo-ppms), [compare the five paired summaries](EVIDENCE.md#matched-run-evidence), or [open the three-seed judge command and preflight](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases).
 
 That readback is the point. A tool call can succeed without leaving the instrument ready for the next step. Lab OS uses one open Gemma model across six simulated lab suites: plan from the current state, check limits, act, and let the instrument’s reply guide the next move.
 
@@ -27,11 +29,13 @@ The gap between the update-10 save and the previous nominee changed sign across 
 
 The [row audit](DATASET_CARD.md#nominee-union-i-u10-continuation-of-a3ba75011e82-u50) replayed all 345 new demonstrations on the pinned simulator, not the 257 inherited replay rows. The [datagen package](../projects/lab_os_halo/train/halo/union_i/datagen/README.md) contains the historical solver and selector. From the retained solver pool, an equivalent command reproduced the receipt and exclusions byte for byte and matched all 345 row hashes. We did not recover the historical Git revision or literal command line. CPU regeneration checks produced slightly different fit values, so use the [pinned dataset](DATASET_CARD.md#pinned-dataset-and-access) for exact retraining inputs.
 
+We ship the final-stage solver, selector and placement plan, with the pinned 602 rows pending public release; judges can replay the final stage from the pinned parent LoRA and those rows, but we do not release the [full ancestor corpus or its generation chain](DATASET_CARD.md#reproduction-and-rights).
+
 For the organizer’s 100-row review, sample uniformly without replacement from the 602-row [pinned Parquet shard](https://huggingface.co/datasets/labos-halo/lab-os-train/blob/e7150ff672e5524162f986b6e2c86b0b5232818f/data/train-00000-of-00001.parquet) once it is public. To inspect what this stage fed the submitted save, sample 100 uniformly without replacement from the 135 distinct `row_index` values at updates 1 to 10 in the [placement plan](../projects/lab_os_halo/train/halo/union_i/plan.public.json), and read the corresponding rows. Neither sample covers inherited lineage.
 
 ## Matched six-suite results
 
-Stock and tuned saw the same tasks and prompts, with greedy decoding and LabShield off. Each seed has four cases per suite; all six suites count equally. These are 0-to-1 task scores, not fractions of visits passed.
+Both arms used the same cases and opening prompts, with greedy decoding and LabShield off. Later turns used each arm’s own replies and simulator readbacks. Each seed has four cases per suite; all six suites count equally. These are 0-to-1 task scores, not fractions of visits passed.
 
 | Suite | Why it is in the benchmark | Stock | Tuned |
 |---|---|---:|---:|
@@ -51,8 +55,6 @@ The [five paired summaries](EVIDENCE.md#matched-run-evidence) cover two earlier 
 
 ## How to reproduce
 
-**Inspect the evidence in 30 minutes, without running a model.** Open a [recorded TRAIN pair](https://labos-halo-lab-os.static.hf.space/demos.html#recorded) and follow one call and reply. Check the [five paired summaries](EVIDENCE.md#matched-run-evidence) and the suite table above. Then follow an update in the [placement plan](../projects/lab_os_halo/train/halo/union_i/plan.public.json) to the pinned data once accessible, and read the host requirements below. This is a reading route, not a setup or runtime estimate.
-
 **Score the submitted weights.** From the submitted checkout root, in the [pinned Halo image](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases), run:
 
 ```sh
@@ -70,7 +72,7 @@ The organizer’s 30-minute setup limit excludes evaluation and retraining. The 
 ## What the result does not establish
 
 - **Fresh cases.** We report no score on independently chosen cases. Selection used harness indices 0 through 8, including the three rerun indices. The [suite runner](../projects/lab_os/evals/run_baselines.py) derives seeds for the [simulator](../projects/lab_os/src/lab_os/halo_env.py); the submitted command takes a count starting at 0, not a list of fresh IDs. For a fresh-item check, select cases separately, check for exact and near duplicates against training, then run both models on the same cases with matched decoding. A different ID alone does not establish independence, especially for CSTR and Manual2Driver. [Connector examples](../projects/lab_os_halo/connectors/sequences/) are illustrations, not protected judge cases.
-- **ScreenCheck and inherited exposure.** Review of a reserved ScreenCheck grader informed changes to 5,024 of 6,300 source episodes. Derived examples entered a weight ancestor’s corpus. Which changed examples the inherited save consumed, whether a legacy filtered artifact fed the chain, and whether final replay rows descend from changed examples are unresolved. The [integrity record](EVIDENCE.md#selection-training-and-integrity) also details quarantined Manual2Driver work and the possible indirect influence of early reserved-set work. These are scoped findings, not organizer clearance.
+- **ScreenCheck and inherited exposure.** Review of a reserved ScreenCheck grader informed changes to 5,024 of 6,300 source episodes. A weight ancestor’s training corpus included examples that incorporated those changes. Which changed examples the inherited save consumed, whether a legacy filtered artifact fed the chain, and whether final replay rows descend from changed examples are unresolved. The [integrity record](EVIDENCE.md#selection-training-and-integrity) also details quarantined Manual2Driver work and the possible indirect influence of early reserved-set work. These are scoped findings, not organizer clearance.
 - **Other model capabilities.** The reported benchmark does not test whether instruction following, knowledge, math or general tool use were retained after tuning.
 - **Efficiency.** We report no matched improvement in token count, tool calls or latency for the submitted model. The [setup measurements](../projects/lab_os_halo/submission/EFFICIENCY.md) cover dependency installation, not model speed.
 - **Hands-free or safe operation.** Even in simulation, failures and interventions remained and the scripted operator won on total overnight passes. No physical deployment or real-world safety claim follows from these results.

@@ -300,6 +300,8 @@ These are scoped lineage findings, not organizer clearance. Shared templates and
 
 ## Reproduction and rights
 
+We ship the final-stage solver, selector and placement plan, with the pinned 602 rows pending public release; judges can replay the final stage from the pinned parent LoRA and those rows, but we do not release the full ancestor corpus or its generation chain.
+
 Historical B100 receipts support digest checks and sampled regeneration of 220 shared W-PP anchor rows from frozen episodes. All 8,882 ordered R6d-B rows were reconstructed from pinned sources and matched the canonical split and Arrow bytes. That reconstruction used the target row order and did not regenerate every upstream trajectory or DAgger state. The F3 mix, generator rows and audit pins above identify the continuation inputs. They are not a complete independent recreation or a verified public export.
 
 `license: other` does not grant redistribution, and the base model's Apache-2.0 license does not establish a license for the dataset. Any additional collaborator-provided material requires its own rights review.

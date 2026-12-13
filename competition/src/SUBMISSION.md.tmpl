@@ -4,7 +4,7 @@ All instruments, data and replays are simulated. No real hardware was used.
 
 A tool call is not the job. Lab OS fine-tunes one open Gemma model to read simulated instrument state, check limits, act, and use the reply to decide what to do next.
 
-**{{rehearsal.stock_mean}} stock → {{rehearsal.nominee_mean}} tuned (+{{rehearsal.delta}}).** Five team runs on six equally weighted suites used the same public cases used for checkpoint selection. This is repeatability, not fresh-case or official judge scoring. Without ScreenCheck the mean was **{{rehearsal.without_screen_stock}} → {{rehearsal.without_screen_tuned}} (+{{rehearsal.without_screen_delta}})** across the other five suites. A reserved grader informed changes to ScreenCheck source episodes; derived examples entered an ancestor corpus, and we do not know which changed examples reached the inherited save. This cut does not establish independence.
+**{{rehearsal.stock_mean}} stock → {{rehearsal.nominee_mean}} tuned (+{{rehearsal.delta}}).** Five team runs on six equally weighted suites used the same public cases used for checkpoint selection. This is repeatability, not fresh-case or official judge scoring. Without ScreenCheck the mean was **{{rehearsal.without_screen_stock}} → {{rehearsal.without_screen_tuned}} (+{{rehearsal.without_screen_delta}})** across the other five suites. A weight ancestor’s training corpus included ScreenCheck examples changed after we reviewed how a reserved fault was scored. We do not know which changed examples the inherited save consumed. This cut does not establish independence.
 
 ## What we submitted
 
@@ -32,5 +32,7 @@ For the training command, recipe and placement plan, see [the final-stage route]
 ## Acknowledgment
 
 Davis Rens acknowledges and approves agent-authored changes to this repository for the ft-gemma submission.
+
+Coding-agent session trajectories are not attached to this submission; a redacted export is under owner review.
 
 - Rules read and accepted by: @aktanazat, 2026-12-01

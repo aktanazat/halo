@@ -38,6 +38,9 @@
 .writeup code{padding:.06em .32em;border:1px solid var(--line);border-radius:4px;background:var(--bg-2);color:var(--ink)}
 .writeup pre{margin:0 0 1.2em;padding:18px 20px;border:1px solid var(--line);background:var(--bg-2);overflow-x:auto}
 .writeup pre code{padding:0;border:0;background:none;white-space:pre}
+@media (max-width:700px){
+  .writeup .judge-command code{white-space:pre-wrap;overflow-wrap:anywhere}
+}
 .writeup blockquote{margin:0 0 1.2em;padding-left:18px;border-left:2px solid var(--line-2)}
 .writeup hr{border:0;border-top:1px solid var(--line);margin:2.4em 0}
 .anchor{display:none}
