@@ -131,7 +131,7 @@ finetune:
   # Private pending release, scheduled public 2026-12-13. Only the source field of 50 CSTR rows was replaced with <internal>; all 602 rows are retained.
   # A CPU audit found token-identical rendering at all 700 placements under pinned preprocessing. The original input bytes are pinned separately in recipe.json.
   dataset: "labos-halo/lab-os-train@e7150ff672e5524162f986b6e2c86b0b5232818f"
-  dataset_code: "projects/lab_os_halo/train/sft/" # Historical generators only; see competition/DATASET_CARD.md#generation-code-and-generating-models for the remaining provenance.
+  dataset_code: "projects/lab_os_halo/train/halo/union_i/datagen/" # Solver and selector for the 345 new rows; see competition/DATASET_CARD.md#generation-code-and-generating-models for inherited generators.
   generated_with: ["local: google/gemma-4-26B-A4B-it revision 4d7ae4984b7db7de8f8457170b3f1a419ee76d52 with earlier team LoRA adapters", "code teachers: deterministic simulated Potentiostat and PPMS solvers, with earlier scripted and heuristic replay sources"] # See the dataset card for scope.
   # Use the approved public merged model ID and full revision, not the adapter archive.
   # The wrapper's --seeds value is a count from zero, not a seed list. Timeout is per model-and-seed invocation.

@@ -50,6 +50,8 @@ Post-trained with Halo (https://github.com/whitecircle/halo) for the White Circl
 
 Hashes and launch records for the nominee, its parent (the previous nominee `prod-a3ba75011e82-u50`) and the earlier u100 adapter are tabulated in the [dataset card](DATASET_CARD.md#nominee-union-i-u10-continuation-of-a3ba75011e82-u50); sizes and storage versions are in the [custody record](CUSTODY.md). The 602 training rows are pinned at [`labos-halo/lab-os-train`](https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f), revision `e7150ff672e5524162f986b6e2c86b0b5232818f`. The model revisions are pinned above.
 
+The [Union-I datagen package](../projects/lab_os_halo/train/halo/union_i/datagen/README.md) contains the historical solver and selector for the 345 new simulator rows. Selection from the retained solver pool matched all 345 row hashes; CPU regeneration checks did not match the raw row hashes. Use the pinned 602-row dataset for exact retraining inputs. This does not establish reproduction of the weights.
+
 ## Train/eval overlap audit
 
 Separation is checked, not proven. The [dataset card](DATASET_CARD.md#train-and-evaluation-split) holds the audit tables and counts; this section says what each audit covered and what it left open.

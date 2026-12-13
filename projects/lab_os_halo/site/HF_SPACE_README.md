@@ -24,6 +24,8 @@ prod-unioni-lr4e6-b23b4596aa-u10 is the ft-gemma nominee, the u10 save from Unio
 
 The training mix is the sealed union-I mix: 602 distinct rows in 700 slots, 345 new Potentiostat and PPMS rows from deterministic-solver chunks and 257 replay rows from the earlier `full507` bundle. The overlap check was structural. The audit replayed all 345 new rows on the pinned simulator; it did not replay the 257 inherited rows or rerun the historical rendering proof.
 
+The [datagen package](https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/projects/lab_os_halo/train/halo/union_i/datagen/README.md) includes the historical solver and selector. Selection from the retained solver pool matched all 345 row hashes. CPU regeneration checks differed in fitted values, so use the pinned dataset for exact retraining inputs.
+
 Across five complete team executions of the literal judge-route command (two team rehearsals and three public-tree reruns), tuned scored 0.682576 against 0.017555 stock, mean paired difference +0.665022 across six equally weighted simulated suites. All five runs reuse the same public cases at harness indices 0 to 2 that we used for checkpoint selection. They measure repeatability on those cases, not performance on fresh judge cases. These are not official judge scores.
 
 Without ScreenCheck the same five runs scored 0.635758 tuned against 0.021066 stock (+0.614693). An ancestor corpus included ScreenCheck behavior informed by a reserved grader; exact per-save exposure is unknown. See the [evidence appendix](https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/EVIDENCE.md).
