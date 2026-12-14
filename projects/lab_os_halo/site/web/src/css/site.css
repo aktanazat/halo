@@ -110,6 +110,7 @@ body.menu-open .menu-panel{opacity:1;visibility:visible;transition:opacity .3s v
 .menu-panel ol{list-style:none;margin:0;padding:0}
 .menu-panel a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:clamp(28px,7vw,44px);font-weight:600;line-height:1.1;letter-spacing:-.03em;color:var(--ink);opacity:0;transform:translateY(14px);transition:opacity .45s var(--ease),transform .45s var(--ease);transition-delay:calc(var(--i,0) * 35ms)}
 body.menu-open .menu-panel a{opacity:1;transform:none}
+.menu-panel a:focus-visible{opacity:1;transform:none;transition:none;outline:2px solid var(--sig);outline-offset:-2px}
 .menu-panel a small{font:400 12px/1 var(--mono);color:var(--ink-3);letter-spacing:.06em}
 .menu-panel a[aria-current="page"]{color:var(--ink-3)}
 @media (max-width:1319.98px){.nav-links a{padding-inline:9px}}
@@ -132,6 +133,7 @@ body.menu-open .menu-panel a{opacity:1;transform:none}
 .res h3{margin:0 0 8px;font-size:20px;line-height:1.25;letter-spacing:-.015em}
 .res-prose{max-width:66ch;color:var(--ink-2)}
 .res-prose p+p,.res-prose p+ul,.res-prose ul+p,.res-prose p+ol,.res-prose ol+p,.res-prose h3+p{margin-top:1em}
+.sim-context,.res-prose .sim-context{margin:12px 0 0;color:var(--ink-2);font:400 13px/1.45 var(--f);max-width:60ch}
 .res-prose *+h3{margin-top:1.6em}
 .res-prose ul,.res-prose ol{margin:0;padding-left:1.15em}
 .res-prose li+li{margin-top:.45em}
@@ -144,6 +146,11 @@ body.menu-open .menu-panel a{opacity:1;transform:none}
 .hero-copy{display:contents}
 .hero .kicker{margin-bottom:22px}
 .hero .page-lede{margin-top:28px}
+@media (max-width:999px){
+  body:is([data-page="method"],[data-page="m2d"],[data-page="reproduce"]) .hero{min-height:0;align-content:start;padding-block:calc(var(--nav-h) + 48px) 40px}
+  body:is([data-page="method"],[data-page="m2d"],[data-page="reproduce"]) .hero .kicker{margin-bottom:14px}
+  body:is([data-page="method"],[data-page="m2d"],[data-page="reproduce"]) .hero .page-lede{margin-top:18px}
+}
 @media (min-width:1000px){
   .hero{grid-template-columns:var(--margin) minmax(0,1fr);column-gap:var(--gut)}
   .hero .kicker{grid-column:1;grid-row:1;margin:0;padding-top:16px}

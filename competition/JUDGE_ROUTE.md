@@ -43,7 +43,9 @@ Timing from an earlier rehearsal, not the nominee: the u100 adapter on one NVIDI
 
 The host needs Bubblewrap (`bwrap`), util-linux (`unshare`), uidmap (`newuidmap`, `newgidmap`) and a root process with subordinate UID and GID ranges of at least two IDs in `/etc/subuid` and `/etc/subgid`. The container must allow the needed namespaces, an unmasked procfs source for a private `/proc`, and a writable local temporary filesystem that permits ownership changes. The wrapper checks all of this in a preflight (`jail_preflight` in `eval_command.sh`). It installs no sandbox tools and escalates nothing, and a failed preflight does not stop the run.
 
-Use a disposable environment without sensitive mounts or credentials. The 40m 50s run timed the scoring command, with anonymous downloads, from a fresh clone at 9775e646. Later checkouts were checked for byte-identical scored paths, not separately timed. The [anonymous cold run](EVIDENCE.md#cold-judge-command-rerun) returned 144 numeric outcomes on one A100; setup was not timed separately.
+Use a disposable environment without sensitive mounts or credentials. The 40m 50s run timed the scoring command, with anonymous downloads, from a fresh clone at 9775e646. That [anonymous cold run](EVIDENCE.md#cold-judge-command-rerun) returned 144 numeric outcomes on one A100; its setup was not timed separately.
+
+A second timed cold run from fork checkout 861c7d46, whose scored paths are byte-identical to those in the submitted commit, scored 0.680139 tuned vs 0.015453 stock (+0.664686), with 144/144 outcomes. The literal command took 43m 7s including cold downloads. Setup to the initial scored call took between 8m 22s and 16m 55s; these are bounds from job and phase clocks, not one measured interval. SciPy 1.17.1 was installed once into a temporary import directory; apt supplied the host packages Bubblewrap, uidmap and util-linux. See the [second team cold-run receipt](results/COLD-JUDGE-RERUN-861c7d46.json).
 
 <a id="manual2driver-and-the-jail-read-the-preflight-line"></a>
 

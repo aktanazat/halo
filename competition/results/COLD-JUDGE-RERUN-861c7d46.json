@@ -1,0 +1,307 @@
+{
+  "schema": "labos.team-cold-rerun.public-aggregate.v1",
+  "generated_utc": "2026-12-14T00:30:52Z",
+  "label": "Team cold rerun, not an organizer result",
+  "disclosure": "All instruments, data and replays are simulated. No real hardware was used.",
+  "public_fork": "https://github.com/aktanazat/halo",
+  "commit": "861c7d46a6fa21cfcff1a4e5808dddeb1a2ff238",
+  "tree": "cbaac32d0319a30c4f675fa0d42f19f266002b6f",
+  "argv": [
+    "python3",
+    "-B",
+    "projects/lab_os_halo/submission/eval_command.py",
+    "--seeds",
+    "3"
+  ],
+  "image": "public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db",
+  "stock_pin": "google/gemma-4-26B-A4B-it@4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "tuned_pin": "labos-halo/gemma-4-26b-a4b-lab-os-merged@c49843852322be6d949a8776e828b69ac75f7274",
+  "harness_indices": [
+    0,
+    1,
+    2
+  ],
+  "manual2driver": {
+    "host_preflight": "passed in all six arm/index launches",
+    "per_case_confinement_verified": false
+  },
+  "eligible_for_section_3": false,
+  "counts": {
+    "stock": [
+      24,
+      24,
+      24
+    ],
+    "tuned": [
+      24,
+      24,
+      24
+    ]
+  },
+  "suite_means": {
+    "hplc": {
+      "stock": 0.09271848416505407,
+      "tuned": 0.8969667955836417,
+      "delta": 0.8042483114185877
+    },
+    "ppms": {
+      "stock": 0,
+      "tuned": 0.4766243096527171,
+      "delta": 0.4766243096527171
+    },
+    "potentiostat": {
+      "stock": 0,
+      "tuned": 0.6695720008429165,
+      "delta": 0.6695720008429165
+    },
+    "cstr": {
+      "stock": 0,
+      "tuned": 0.836842310579681,
+      "delta": 0.836842310579681
+    },
+    "manual2driver": {
+      "stock": 0,
+      "tuned": 0.2841616831850178,
+      "delta": 0.2841616831850178
+    },
+    "screencheck": {
+      "stock": 0,
+      "tuned": 0.9166666666666666,
+      "delta": 0.9166666666666666
+    }
+  },
+  "six_suite_mean": {
+    "stock": 0.015453080694175678,
+    "tuned": 0.6801389610851069,
+    "delta": 0.6646858803909311
+  },
+  "total_outcomes": {
+    "base": {
+      "scored": 66,
+      "model_failure": 6
+    },
+    "tuned": {
+      "scored": 72
+    }
+  },
+  "historical_five_team_run_headline": {
+    "tuned": 0.682576,
+    "stock": 0.017555,
+    "delta": 0.665022
+  },
+  "historical_delta_basis": "Published paired gain; subtracting the rounded arm means gives 0.665021.",
+  "rerun_minus_historical": {
+    "tuned": -0.002437038914893108,
+    "stock": -0.002101919305824323,
+    "delta": -0.0003361196090688745
+  },
+  "historical_proximity_is_acceptance_gate": false,
+  "scored_path_equivalence": {
+    "observed_utc": "2026-12-13T23:33:01Z",
+    "public_fork": "https://github.com/aktanazat/halo",
+    "run_commit": "861c7d46a6fa21cfcff1a4e5808dddeb1a2ff238",
+    "run_tree": "cbaac32d0319a30c4f675fa0d42f19f266002b6f",
+    "comparison_commit": "9775e64664e24b4934e477bb51e379c79459f7fd",
+    "diff_check": {
+      "command": "git diff --quiet 9775e646 861c7d46 -- projects/lab_os_halo/submission projects/lab_os_halo/eval projects/lab_os_halo/evals src projects/lab_os",
+      "exit_code": 0,
+      "scope": "Only the listed scored paths; this check is not a measurement."
+    },
+    "judge_route_sha256": "961b1d1aa4e5f94d512fecd9b1284d98177f02db034d243366b3a80ac154f64f",
+    "second_comparison": {
+      "comparison_commit": "717871eb87ae525bf840259e3ed83d2752d88382",
+      "diff_check": {
+        "command": "git diff --quiet 861c7d46 717871eb -- projects/lab_os_halo/submission projects/lab_os_halo/eval projects/lab_os_halo/evals src projects/lab_os",
+        "exit_code": 0,
+        "scope": "Same listed scored paths only."
+      }
+    }
+  },
+  "per_index": [
+    {
+      "harness_index": 0,
+      "arms": {
+        "base": {
+          "outcomes": {
+            "scored": 23,
+            "model_failure": 1
+          },
+          "elapsed_seconds": 511.81307658,
+          "suite_means": {
+            "hplc": 0.11979719066258905,
+            "ppms": 0,
+            "potentiostat": 0,
+            "cstr": 0,
+            "manual2driver": 0,
+            "screencheck": 0
+          },
+          "mean": 0.019966198443764842
+        },
+        "tuned": {
+          "outcomes": {
+            "scored": 24
+          },
+          "elapsed_seconds": 420.166862885,
+          "suite_means": {
+            "hplc": 0.938806563932312,
+            "ppms": 0.3811710749264672,
+            "potentiostat": 0.5935606736965098,
+            "cstr": 0.8024460758296132,
+            "manual2driver": 0.13758030203727611,
+            "screencheck": 1
+          },
+          "mean": 0.6422607817370297
+        }
+      },
+      "delta": 0.6222945832932649
+    },
+    {
+      "harness_index": 1,
+      "arms": {
+        "base": {
+          "outcomes": {
+            "scored": 22,
+            "model_failure": 2
+          },
+          "elapsed_seconds": 416.475237079,
+          "suite_means": {
+            "hplc": 0.09214793522602256,
+            "ppms": 0,
+            "potentiostat": 0,
+            "cstr": 0,
+            "manual2driver": 0,
+            "screencheck": 0
+          },
+          "mean": 0.015357989204337093
+        },
+        "tuned": {
+          "outcomes": {
+            "scored": 24
+          },
+          "elapsed_seconds": 354.761279636,
+          "suite_means": {
+            "hplc": 0.8089508753360484,
+            "ppms": 0.504658931628248,
+            "potentiostat": 0.743066724651153,
+            "cstr": 0.8788000281930152,
+            "manual2driver": 0.28617856063833297,
+            "screencheck": 1
+          },
+          "mean": 0.7036091867411329
+        }
+      },
+      "delta": 0.6882511975367959
+    },
+    {
+      "harness_index": 2,
+      "arms": {
+        "base": {
+          "outcomes": {
+            "scored": 21,
+            "model_failure": 3
+          },
+          "elapsed_seconds": 476.918079316,
+          "suite_means": {
+            "hplc": 0.06621032660655059,
+            "ppms": 0,
+            "potentiostat": 0,
+            "cstr": 0,
+            "manual2driver": 0,
+            "screencheck": 0
+          },
+          "mean": 0.011035054434425097
+        },
+        "tuned": {
+          "outcomes": {
+            "scored": 24
+          },
+          "elapsed_seconds": 406.667542099,
+          "suite_means": {
+            "hplc": 0.9431429474825649,
+            "ppms": 0.544042922403436,
+            "potentiostat": 0.6720886041810864,
+            "cstr": 0.8292808277164142,
+            "manual2driver": 0.4287261868794443,
+            "screencheck": 0.75
+          },
+          "mean": 0.6945469147771576
+        }
+      },
+      "delta": 0.6835118603427325
+    }
+  ],
+  "timing": {
+    "clone_seconds": 2.925915,
+    "host_setup_seconds": 17.218685,
+    "literal_cold_seconds_including_anonymous_downloads": 2587.047546,
+    "guest_seconds": 2621.448717,
+    "provider_created_to_end_seconds": 3111.5771,
+    "provider_created_to_guest_start_seconds_includes_queue_and_image_preparation": 482.187148,
+    "guest_start_to_literal_start_seconds": 20.155037,
+    "initial_scored_call_utc_bounds": [
+      "2026-12-13T23:42:52.011628+00:00",
+      "2026-12-13T23:51:25.059174+00:00"
+    ],
+    "setup_provider_creation_to_initial_scored_call_seconds_bounds": [
+      502.342185,
+      1015.389731
+    ],
+    "evaluation_initial_scored_call_to_final_aggregate_seconds_bounds": [
+      2074,
+      2587.047546
+    ],
+    "final_aggregate_written_by_utc": "2026-12-14T00:25:59.059174+00:00",
+    "basis": "Provider job creation time, guest command start/end phase clocks, and per-arm elapsed durations. Initial call is after literal start and before the five later launches. Their elapsed time (rounded down) bounds evaluation below; the wrapper returned only after writing the final aggregate, bounding evaluation above.",
+    "limitations": "Initial request and individual pull/download/install timestamps were not retained. The tuned download and later model startups occur after the initial stock call; the evaluation bound is not pure inference.",
+    "source": "projects/lab_os_halo/submission/eval_command.py:125-135,145-165,309-325 (sequential arm timers and aggregate write); host preparation helper phase clocks.",
+    "arm_elapsed_seconds_in_order": [
+      511.81307658,
+      420.166862885,
+      416.475237079,
+      354.761279636,
+      476.918079316,
+      406.667542099
+    ]
+  },
+  "runtime": {
+    "accelerator": "NVIDIA A100 80 GB",
+    "vllm": "0.32.0",
+    "anonymous_hub": true,
+    "terminal_status": "Completed"
+  },
+  "route_setup": {
+    "python_packages": {
+      "scipy": {
+        "version": "1.17.1",
+        "wheel_source": "https://pypi.org/simple",
+        "allowed_wheel_sha256": [
+          "02ae3b274fde71c5e92ac4d54bc06c42d80e399fec704383dcd99b301df37458",
+          "cc90d2e9c7e5c7f1a482c9875007c095c3194b1cfedca3c2f3291cdc2bc7c086"
+        ],
+        "install": "Runtime python3 -m pip --isolated install --require-hashes --only-binary=:all: --no-deps --no-cache-dir --target <private temp directory>; binary wheel only, no transitive dependencies.",
+        "inside_pinned_judge_container": true,
+        "scope": "Once in the initial stock launch; the temporary PYTHONPATH directory is reused by all six launches, then removed. No change to the image digest or Python site-packages. Which allowed wheel hash pip selected is not separately logged.",
+        "source": "projects/lab_os_halo/submission/eval_command.sh:26-36,69-85; projects/lab_os_halo/submission/eval_command.py:309-316"
+      },
+      "vllm": "0.32.0 is checked at guest startup, not installed by this route."
+    },
+    "sandbox_tools": {
+      "condition": "Only if bwrap, unshare, newuidmap or newgidmap is missing",
+      "requested_packages": [
+        "bubblewrap",
+        "uidmap",
+        "util-linux"
+      ],
+      "installer": "apt-get update; apt-get install --no-install-recommends using the container's configured repositories before the literal command. No changes to base image layers; resolved apt package versions and transitive packages are not retained.",
+      "source": "Host preparation helper, outside the submitted scorer",
+      "recorded_guest_actions": [
+        "Host package installation completed with exit code 0."
+      ]
+    },
+    "data": "The stock and tuned HF model snapshots supply model files anonymously; cases are selected/generated by the checked-out simulation harness. No separate remote evaluation dataset fetch is specified by the literal route. The initial tuned snapshot fetch follows the initial stock launch.",
+    "data_source": "projects/lab_os_halo/submission/eval_command.sh:92-108; projects/lab_os/evals/serve_eval.py:210-229; projects/lab_os/evals/run_baselines.py:54-72,268-291"
+  },
+  "scope": "Aggregate-only team evidence on the same selection cases. Excluded from the five-run result. No per-case outputs; no organizer measurement.",
+  "source_receipt_sha256": "a29a09df1dec5b2266ecf047dabf40fa66d55f77018d9685f3f1eee26dee1414",
+  "outcome_count": 144
+}

@@ -1,5 +1,4 @@
 /* All instruments, data and replays are simulated. No real hardware was used. */
-import '../css/terminal-cast.css';
 
 const ARCHIVE_PATH = './evidence/lab-console.cast';
 const LIVE_PATH = './evidence/live-lab-night.json';
@@ -165,7 +164,8 @@ function element(tag, className, text) {
 
 async function mountTerminalCast(root) {
   const frames = root.dataset.terminalCast === 'live';
-  const { steps, text } = parseCast(await readCast(frames ? LIVE_PATH : ARCHIVE_PATH), frames);
+  let steps;
+  let text;
   const frame = element('div', 'terminal-cast__frame');
   const bar = element('div', 'terminal-cast__bar');
   const status = element('p', 'terminal-cast__status');
@@ -185,6 +185,7 @@ async function mountTerminalCast(root) {
     control.type = 'button';
     control.setAttribute('aria-label', label);
     control.setAttribute('aria-controls', output.id);
+    control.disabled = true;
     buttons.append(control);
     return control;
   };
@@ -194,12 +195,24 @@ async function mountTerminalCast(root) {
   frame.append(bar, output, buttons);
 
   const transcript = element('details', 'terminal-cast__transcript');
-  const transcriptText = element('pre', 'terminal-cast__text', text);
+  const transcriptText = element('pre', 'terminal-cast__text');
   transcriptText.tabIndex = 0;
   transcriptText.setAttribute('role', 'region');
   transcriptText.setAttribute('aria-label', 'Plain recording transcript');
   transcript.append(element('summary', '', frames ? 'Read all captured frames' : 'Read the plain transcript'),
     element('p', 'terminal-cast__status', 'Output only. Terminal formatting and cursor movement are not reproduced.'), transcriptText);
+  root.append(frame, transcript);
+  status.textContent = 'Loading recording.';
+  try {
+    ({ steps, text } = parseCast(await readCast(frames ? LIVE_PATH : ARCHIVE_PATH), frames));
+    transcriptText.textContent = text;
+  } catch {
+    status.textContent = 'Playback is unavailable. The download link above still works.';
+    return () => {};
+  }
+  play.disabled = false;
+  restart.disabled = false;
+  step.disabled = false;
 
   let next = 0;
   let elapsed = 0;
@@ -286,7 +299,6 @@ async function mountTerminalCast(root) {
 
   // Every visitor starts still. Only the Play button starts the clock.
   showState(ready);
-  root.append(frame, transcript);
   return pause;
 }
 
@@ -313,7 +325,8 @@ export function mountConsole(root) {
     if (view.loaded) return;
     view.loaded = true;
     mountTerminalCast(view.cast).then(pause => { view.pause = pause; }).catch(() => {
-      view.cast.textContent = 'Playback is unavailable. The download link above still works.';
+      const status = view.cast.querySelector('.terminal-cast__bar .terminal-cast__status');
+      if (status) status.textContent = 'Playback is unavailable. The download link above still works.';
     });
   }
 
@@ -341,9 +354,10 @@ export function mountConsole(root) {
     return true;
   }
   if (!selectFromHash()) select(0);
+  root.dataset.consoleMounted = '';
+  list.removeAttribute('inert');
   root.closest('main')?.querySelectorAll('a[href="#console-live"]').forEach(link => {
     link.addEventListener('click', () => select(0));
   });
   window.addEventListener('hashchange', selectFromHash);
-  list.hidden = false;
 }

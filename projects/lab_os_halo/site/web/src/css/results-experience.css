@@ -1,5 +1,5 @@
 /* Lab OS paired scores. All instruments, data and replays are simulated. No real hardware was used. */
-.cold-proof { margin: 10px 0 0; max-width: 50ch; color: var(--ink-2); font-size: 14px; }
+.cold-proof { margin: 12px 0 0; max-width: 50ch; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
 .cold-proof strong { color: var(--ink); }
 .cold-legend { margin: 8px 0 0; color: var(--ink-2); font-size: 12px; }
 .race-lane .race-track { position: relative; }
@@ -8,6 +8,16 @@
 .cold-point { position: absolute; left: calc(100% * var(--cold-score)); top: 50%; transform: translate(-50%, -50%) rotate(45deg); }
 .cold-key { display: inline-block; vertical-align: .1em; margin-inline: 2px .55em; transform: rotate(45deg); }
 .score-view[data-view="cold"] .res-foot { margin: 0 0 12px; }
+#run-scroll-hint { display: none; }
+@media (max-width: 640px) {
+  #run-scroll-hint { display: block; margin: 4px 0 8px; color: var(--ink-2); font-size: 12px; }
+  #seeds .scroll-x .tbl { border-collapse: separate; border-spacing: 0; }
+  #seeds .scroll-x .tbl :is([scope="row"], thead th:nth-child(1)) {
+    position: sticky; left: 0; z-index: 1; background: var(--bg-2);
+    width: 96px; min-width: 96px; max-width: 96px; padding: 10px 8px 10px 6px;
+    white-space: normal; box-shadow: 1px 0 var(--line-2);
+  }
+}
 
 .score-explorer,
 .score-figure {

@@ -217,7 +217,7 @@
 .race-heading{margin:0;font-size:clamp(39px,6.05vw,90px);font-weight:575;line-height:.97;letter-spacing:-.08em;font-variant-numeric:tabular-nums}
 .race-heading span{font-size:.54em;font-weight:450;letter-spacing:-.025em}
 .race-exact{margin:13px 0 0;font:400 clamp(13px,1.12vw,16px)/1.5 var(--mono);color:var(--ink-2)}
-.race-hero .page-lede{margin-top:20px}
+.hero.race-hero .page-lede{margin-top:16px;max-width:48ch}
 .race-panel{min-width:0;margin:0;padding:clamp(18px,3.1vw,42px);border:1px solid var(--line-2);border-radius:var(--r-panel);background:var(--pane);box-shadow:var(--shadow),var(--glint)}
 .race-panel figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:13px;font:400 11px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
 .race-panel figcaption span:nth-child(1){color:var(--ink)}
@@ -242,13 +242,14 @@
 .feature-photo.team-photo{width:100%;margin:24px 0 0}
 .photo-frame{overflow:hidden;background:var(--raise);aspect-ratio:3.35}
 .feature-photo img,.photo-grid .photo-frame img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% var(--photo-focus,50%);filter:grayscale(1);transform-origin:48% 52%}
+.photo-band .photo-grid figure{border-radius:16px}
+.photo-band .photo-grid img{filter:saturate(.58) contrast(.98) brightness(.91)}
 .photo-grid .photo-frame{aspect-ratio:16/10}
 .feature-photo figcaption{padding:11px clamp(14px,2.3vw,24px);color:var(--ink-2);font-size:12.5px;line-height:1.45}
 .feature-photo a{text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:.18em}
 .feature-photo a:hover,.feature-photo a:focus-visible{ text-decoration-color:currentColor }
 
 .nav::before{backdrop-filter:blur(22px) saturate(.8);mask-image:linear-gradient(#000 0 66%,transparent)}
-.story-stage::after,.race-hero::after{content:"";position:absolute;inset:-6px 0 0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(0deg,transparent 0 3px,var(--line) 3px 4px);opacity:.24;mask-image:radial-gradient(ellipse at 82% 35%,#0008,transparent 68%)}
 .story-actions .pill{position:relative;isolation:isolate}
 .story-actions .pill::before,.team-maker-links a::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(ellipse at var(--glow-x,50%) 0,currentColor,transparent 68%);transition:opacity .35s var(--ease)}
 .team-maker-links a{position:relative}
@@ -258,16 +259,11 @@
 .js:not(.rm) [data-r]:focus-within{opacity:1;transform:none}
 
 @media (prefers-reduced-motion:no-preference){
-  .js:not(.rm) .race-panel.in .race-track i{animation:lo-race 980ms var(--ease) both}
-  .js:not(.rm) .race-panel.in .race-stock i{animation-delay:70ms}
   .js:not(.rm) [data-photo].in img{animation:lo-lens 4.8s var(--ease) both}
-  .js:not(.rm) .story-stage::after,.js:not(.rm) .race-hero::after{animation:lo-scan 4s ease-out both}
   ::view-transition-old(lo-nav),::view-transition-new(lo-nav){animation:none}
   ::view-transition-new(root){animation:.34s ease-out both lo-page-in}
 }
-@keyframes lo-race{from{transform:scaleX(0)}}
 @keyframes lo-lens{from{transform:scale(1.045)}}
-@keyframes lo-scan{from{transform:translateY(-5px);opacity:.08}}
 @keyframes lo-page-in{from{opacity:0}}
 @media (max-width:760px){
   .hero.race-hero,.race-details{grid-template-columns:minmax(0,1fr)}

@@ -73,7 +73,9 @@ Use the submitted checkout, one 80 GB GPU and the [pinned image](JUDGE_ROUTE.md#
 python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
 ```
 
-The 40m 50s run timed the scoring command, with anonymous downloads, from a fresh clone at 9775e646. Later checkouts were checked for byte-identical scored paths, not separately timed. [144 outcomes on one A100](JUDGE_ROUTE.md#host-requirements).
+The 40m 50s run timed the scoring command, with anonymous downloads, from a fresh clone at 9775e646. [144 outcomes on one A100](JUDGE_ROUTE.md#host-requirements).
+
+A second timed cold run from fork checkout 861c7d46, whose scored paths are byte-identical to those in the submitted commit, scored 0.680139 tuned vs 0.015453 stock (+0.664686), with 144/144 outcomes. The literal command took 43m 7s including cold downloads. Setup to the initial scored call took between 8m 22s and 16m 55s; these are bounds from job and phase clocks, not one measured interval. SciPy 1.17.1 was installed once into a temporary import directory; apt supplied the host packages Bubblewrap, uidmap and util-linux. Both cold runs are separate team results, excluded from the five-run headline.
 
 The [public data](DATASET_CARD.md#pinned-dataset-and-access) cover the 602-row continuation. We can inspect the 135 distinct rows drawn by update 10, but this does not cover [inherited training](DATASET_CARD.md#reproduction-and-rights). Some predecessor rows lack seed records, and the placement audit did not reproduce the weights. CPU audit: 700 placements matched. Sample 100 rows uniformly without replacement from either set.
 

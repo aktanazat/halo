@@ -46,3 +46,10 @@ html:has([data-page="demos"] :target){scroll-behavior:auto}
 .evidence-card summary{cursor:pointer;color:var(--ink);min-height:24px}
 .evidence-card pre{margin:8px 0 0;padding:12px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg);white-space:pre-wrap;overflow-wrap:anywhere;font:400 .8125rem/1.45 var(--mono)}
 .evidence-card img{display:block;width:100%;height:auto;border-radius:8px;object-fit:contain;background:#fff}
+#validation .evidence-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+#validation .evidence-card{padding:14px}
+#validation .evidence-card>a{display:block}
+@media (min-width:900px){
+  #validation .evidence-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #validation .evidence-card{padding:18px}
+}

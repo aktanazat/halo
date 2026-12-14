@@ -718,15 +718,7 @@
     var st = $('live-state');
     if (initial) {
       st.textContent = 'Live. Feed built ' + when(d.generated_utc) + '.';
-      if (location.hash === '#replay') {
-        var replay = $('replay'), rect = replay.getBoundingClientRect();
-        S.trajWanted = true;
-        var inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
-          + parseFloat(getComputedStyle(replay).scrollMarginTop);
-        if (rect.top > inset + 1 || rect.bottom <= inset) {
-          replay.scrollIntoView({ block: 'start', behavior: 'instant' });
-        }
-      }
+      if (location.hash === '#replay') S.trajWanted = true;
     } else {
       st.textContent = 'Updated without reload at ' + clock(new Date()) + (changed.length ? ': ' + changed.join(', ') + '.' : '.');
       changed.forEach(function (k) { flash($(k)); });

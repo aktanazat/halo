@@ -45,7 +45,18 @@
     });
     panel.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
     d.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && d.body.classList.contains('menu-open')) { menu(false); menuBtn.focus(); }
+      if (!d.body.classList.contains('menu-open')) return;
+      if (e.key === 'Escape') { menu(false); menuBtn.focus(); return; }
+      if (e.key !== 'Tab') return;
+      var tabbable = $$('.nav a[href], .nav button, #menu-panel a[href]').filter(function (el) {
+        return !el.disabled && el.tabIndex >= 0 && el.getClientRects().length && getComputedStyle(el).visibility === 'visible';
+      });
+      if (!tabbable.length) return;
+      var active = tabbable.indexOf(d.activeElement), end = tabbable.length - 1;
+      if (active < 0 || (e.shiftKey ? active === 0 : active === end)) {
+        e.preventDefault();
+        tabbable[e.shiftKey ? end : 0].focus();
+      }
     });
     window.addEventListener('resize', function () { if (d.body.classList.contains('menu-open') && !menuBtn.getClientRects().length) menu(false); });
   }

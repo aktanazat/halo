@@ -41,7 +41,9 @@ From the submitted checkout root, inside the digest-pinned [Halo image](JUDGE_RO
 python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
 ```
 
-The 40m 50s run timed the scoring command, with anonymous downloads, from a fresh clone at 9775e646. Later checkouts were checked for byte-identical scored paths, not separately timed. The command returned 144 numeric outcomes on one A100; setup was not timed separately.
+The 40m 50s run timed the scoring command, with anonymous downloads, from a fresh clone at 9775e646. That run returned 144 numeric outcomes on one A100; its setup was not timed separately.
+
+A second timed cold run from fork checkout 861c7d46, whose scored paths are byte-identical to those in the submitted commit, scored 0.680139 tuned vs 0.015453 stock (+0.664686), with 144/144 outcomes. The literal command took 43m 7s including cold downloads. Setup to the initial scored call took between 8m 22s and 16m 55s; these are bounds from job and phase clocks, not one measured interval. SciPy 1.17.1 was installed once into a temporary import directory; apt supplied the host packages Bubblewrap, uidmap and util-linux. Both cold runs are separate team results, excluded from the five-run headline.
 
 [Training command and placement plan](JUDGE_ROUTE.md#final-training-stage) · [Model card](MODEL_CARD.md) · [Manifest](submission.yaml). Placement match is not training reproduction. Watch the [submitted-model recording](https://labos-halo-lab-os.static.hf.space/reproduce.html#console-live) of one TRAIN session or the [earlier replays](https://labos-halo-lab-os.static.hf.space/demos.html#recorded).
 

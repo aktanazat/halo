@@ -29,11 +29,13 @@ The two earlier rehearsals took 3,073 s and 3,033 s for the full paired commands
 
 ### Cold judge command rerun
 
-The 40m 50s run timed the scoring command, with anonymous downloads, from a fresh clone at 9775e646. Later checkouts were checked for byte-identical scored paths, not separately timed. The team used one A100 and the [digest-pinned judge image](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases). The Halo image has no SciPy, and the simulated instruments need it, so the command downloads one hash-locked SciPy wheel from PyPI into a temporary import directory. It changes no image package, pyproject.toml or uv.lock. Use a disposable environment with no sensitive mounts or credentials.
+The 40m 50s run timed the scoring command, with anonymous downloads, from a fresh clone at 9775e646. The team used one A100 and the [digest-pinned judge image](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases). The Halo image has no SciPy, and the simulated instruments need it, so the command downloads one hash-locked SciPy wheel from PyPI into a temporary import directory. It changes no image package, pyproject.toml or uv.lock. Use a disposable environment with no sensitive mounts or credentials.
 
 The command returned 144 numeric outcomes, including scored model failures. Both arms scored the same four cases per suite at each of indices 0, 1 and 2. The [aggregate-only JSON](results/COLD-JUDGE-RERUN.json) contains the route, counts, summary scores and underlying team receipt hash, not case-level outputs.
 
 See the [timed source checkout](https://github.com/aktanazat/halo/tree/9775e64664e24b4934e477bb51e379c79459f7fd) and the [scoring command](https://labos-halo-lab-os.static.hf.space/reproduce.html#command).
+
+A second timed cold run from fork checkout 861c7d46, whose scored paths are byte-identical to those in the submitted commit, scored 0.680139 tuned vs 0.015453 stock (+0.664686), with 144/144 outcomes. The literal command took 43m 7s including cold downloads. Setup to the initial scored call took between 8m 22s and 16m 55s; these are bounds from job and phase clocks, not one measured interval. SciPy 1.17.1 was installed once into a temporary import directory; apt supplied the host packages Bubblewrap, uidmap and util-linux. The [second aggregate-only receipt](results/COLD-JUDGE-RERUN-861c7d46.json) is a separate team run on the same selection cases; it is excluded from both the five-run mean and the suite table below, which reports the 9775e646 run.
 
 | Suite | Stock | Tuned |
 |---|---:|---:|
