@@ -20,7 +20,6 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
   const announce = get('announce');
   const enabled = root.querySelectorAll('[data-sl-enable]');
   const sweep = root.querySelectorAll('[data-sl-sweep] input');
-  const coil = get('coil'), frost = get('frost');
   const watch = get('watch'), next = get('next');
   const challenge = get('challenge'), count = get('count'), proof = get('proof');
   const target = get('challenge-k'), hold = get('challenge-hold');
@@ -35,6 +34,7 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
   let run = startTrace();
   let mode = 'idle', state = run.points[0], time = 0, index = 0;
   let frame = 0, previous = 0, motion = null, visible = false;
+  let previewPending = true;
   let playing = false, step = 0, lastSettled = null;
   let calls = 0, proved = false;
 
@@ -48,9 +48,6 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
   function draw() {
     temperature.draw(time, state);
     magnet.draw(time, state);
-    coil.style.opacity = clamp(Math.abs(state.field) / limits.field[1]);
-    frost.style.opacity = 0.45 * clamp((limits.temperature[1] - state.sample) /
-      (limits.temperature[1] - limits.temperature[0]));
   }
 
   function status(label, verified = false, transition = false) {
@@ -138,7 +135,7 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
 
   function syncControls() {
     const watching = mode === 'watch' && (step < total || Boolean(motion));
-    watch.textContent = !watching ? 'Watch the model drive' : reduced.matches ? 'Restart replay' :
+    watch.textContent = !watching ? 'Play replay' : reduced.matches ? 'Restart replay' :
       playing ? 'Pause replay' : 'Resume replay';
     next.disabled = !watching;
     challenge.disabled = mode !== 'challenge';
@@ -148,6 +145,7 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
   }
 
   function begin(nextMode, sim) {
+    previewPending = false;
     pause();
     motion = null;
     playing = false;
@@ -305,8 +303,7 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
     if (mode === 'challenge' && !motion && !proved) call(tool, args);
   }
 
-  function submit(event) {
-    event.preventDefault();
+  function runSequence(preview = false) {
     begin('sweep');
     const values = form.elements;
     run = plan({ mode: values.mode.value, targetK: values.targetK.valueAsNumber,
@@ -318,6 +315,7 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
     syncControls();
     move(run.time, run.time ? Math.min(10000, Math.max(2200, run.time * 18)) : 0, () => {
       status(run.error ?? state.phase, run.verified);
+      if (preview) return;
       announce.textContent = run.verified
         ? `Readback verified. Sample ${state.sample.toFixed(3)} K. Field ${state.field.toFixed(3)} T.`
         : (run.error ?? 'Readback not verified.');
@@ -326,6 +324,7 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
 
   function visibility() {
     if (document.hidden || !visible) pause();
+    else if (previewPending) runSequence(true);
     else schedule();
   }
 
@@ -336,7 +335,11 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
   observer.observe(root);
   const resize = new ResizeObserver(charts);
   resize.observe(root);
-  form.addEventListener('submit', submit, opts);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    runSequence();
+  }, opts);
+  form.addEventListener('input', () => { previewPending = false; }, opts);
   form.elements.mode.addEventListener('change', syncMode, opts);
   get('reset').addEventListener('click', reset, opts);
   watch.addEventListener('click', watchToggle, opts);
@@ -368,7 +371,8 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
   get('archive-count').textContent = total;
   syncControls();
   root.setAttribute('data-sl-live', '');
-  charts();
+  if (reduced.matches) runSequence(true);
+  else charts();
 
   function destroy() {
     reset();

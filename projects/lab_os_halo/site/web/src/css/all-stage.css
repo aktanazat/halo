@@ -1,10 +1,15 @@
-/* Lab OS stage layer styles. All instruments, data and replays are simulated. No real hardware was used. */
+/*! All instruments, data and replays are simulated. No real hardware was used. */
 
-/* Recorded displays and their own labels carry the visual detail. */
-.field,.sec-ind{display:none}
+/* The exhibits and their captions carry the visual detail. */
+.field, .sec-ind { display: none; }
 
-/* demo sections: same rhythm as result sections */
-[data-demo]{color:var(--fg);font-family:var(--font-sans)}
-.js [data-demo]:not([data-mounted]):not([data-failed]){min-height:46rem}
-[data-demo] .demo-fallback{padding:20px 0;color:var(--muted);font-size:14.5px;max-width:60ch}
-@media (max-width:700px){.js [data-demo]:not([data-mounted]):not([data-failed]){min-height:34rem}}
+.js [data-demo]:not([data-mounted], [data-failed]) { min-block-size: 46rem; }
+[data-demo] .demo-fallback {
+  padding-block: var(--space-5);
+  color: var(--muted);
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+}
+@media (max-width: 700px) {
+  .js [data-demo]:not([data-mounted], [data-failed]) { min-block-size: 34rem; }
+}

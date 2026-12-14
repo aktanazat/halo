@@ -1,0 +1,84 @@
+/* All instruments, data and replays are simulated. No real hardware was used. */
+.home-photo-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-block-size: 100svh;
+  background: var(--bg);
+  color: var(--fg);
+  text-align: start;
+}
+.home-photo-hero-image,
+.home-photo-hero::before {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.home-photo-hero-image {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 64% 40%;
+  filter: grayscale(1);
+}
+.home-photo-hero::before {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--bg) 38%, transparent), transparent 24%, color-mix(in srgb, var(--bg) 40%, transparent) 53%, var(--bg) 100%),
+    linear-gradient(to right, color-mix(in srgb, var(--bg) 55%, transparent), transparent 78%);
+}
+.home-photo-hero-content {
+  inline-size: 100%;
+  padding-block: calc(var(--nav-h) + var(--space-5)) max(min(var(--space-5), 5vw), env(safe-area-inset-bottom));
+}
+.home-photo-hero-eyebrow {
+  margin-block-end: var(--space-4);
+}
+.home-photo-hero .display {
+  margin: 0;
+  color: inherit;
+}
+.home-photo-hero .display span {
+  display: block;
+}
+.home-photo-hero-deck {
+  max-inline-size: 35rem;
+  min-block-size: 2lh;
+  margin-block-start: min(var(--space-5), 5vw);
+}
+.home-photo-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: min(var(--space-5), 5vw);
+}
+.home-photo-hero-notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--space-2) var(--gap);
+  margin-block-start: clamp(24px, 4vh, 56px);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--line);
+}
+.home-photo-hero-notes .small:last-child {
+  justify-self: end;
+}
+@media (max-width: 900px) {
+  .home-photo-hero-notes { grid-template-columns: minmax(0, 1fr); }
+  .home-photo-hero-notes .small:last-child { justify-self: start; }
+}
+@media (max-width: 540px) {
+  .home-photo-hero-deck { min-block-size: 3lh; }
+}
+@media (max-width: 425px) {
+  .home-photo-hero .display { font-size: var(--t-h1); }
+}
+.home-photo-hero-notes strong {
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+.home-photo-hero-notes span {
+  display: inline-block;
+}

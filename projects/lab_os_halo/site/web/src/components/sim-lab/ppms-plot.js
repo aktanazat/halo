@@ -1,9 +1,6 @@
 // All instruments, data and replays are simulated. No real hardware was used.
 import { limits } from './ppms-core.js';
 
-const BONE = '#eceae4';
-const GRAY = '#b0b0b4';
-
 function domain(values, step) {
   const min = Math.min(...values);
   const max = Math.max(...values);
@@ -18,6 +15,14 @@ export function plot(canvas, kind) {
   const base = document.createElement('canvas');
   const ink = traces.getContext('2d');
   const grid = base.getContext('2d');
+  const style = getComputedStyle(canvas);
+  const token = name => style.getPropertyValue(name).trim();
+  const tuned = token('--tuned');
+  const stock = token('--stock');
+  const lineColor = token('--line');
+  const muted = token('--muted');
+  const bg = token('--bg');
+  const labelFont = `600 ${token('--t-label')} ${token('--font-sans')}`;
   let x, y, a, b, top, bottom, width, height, dpr;
   let overlay = [];
   let path;
@@ -33,10 +38,10 @@ export function plot(canvas, kind) {
       node.height = Math.round(height * dpr);
     }
     for (const layer of [ctx, ink, grid]) layer.setTransform(dpr, 0, 0, dpr, 0, 0);
-    a = 37;
-    b = width - 16;
+    a = 44;
+    b = width - 20;
     top = 12;
-    bottom = height - 22;
+    bottom = height - 24;
     if (b <= a || bottom <= top) return;
     path = run.points;
     overlay = replay;
@@ -50,10 +55,10 @@ export function plot(canvas, kind) {
     const tMax = Math.ceil(end / tick) * tick;
     x = t => a + (b - a) * t / tMax;
     y = v => bottom - (bottom - top) * (v - low) / (high - low);
-    grid.font = `10px ${getComputedStyle(canvas).fontFamily}`;
+    grid.font = labelFont;
     grid.lineWidth = 1;
-    grid.strokeStyle = '#27292e';
-    grid.fillStyle = GRAY;
+    grid.strokeStyle = lineColor;
+    grid.fillStyle = muted;
     grid.textAlign = 'right';
     grid.textBaseline = 'middle';
     const dy = (high - low) / 4;
@@ -73,20 +78,19 @@ export function plot(canvas, kind) {
       }
     }
     if (temp) {
-      ink.fillStyle = '#b9bac427';
+      ink.fillStyle = lineColor;
       band('target', limits.chamberBand);
-      ink.fillStyle = '#8c929327';
       band('chamber', limits.sampleBand);
-      line('target', '#a2a5ad', 1, [4, 5]);
-      line('chamber', '#838891', 1.25);
+      line('target', muted, 1, [4, 5]);
+      line('chamber', stock, 1.25);
     }
-    line(kind, BONE, 2);
+    line(kind, tuned, 2);
     if (temp && run.overshoot) {
       const p = run.overshoot;
       const px = x(p.time);
       const py = y(p.sample);
-      ink.fillStyle = '#111216';
-      ink.strokeStyle = BONE;
+      ink.fillStyle = bg;
+      ink.strokeStyle = tuned;
       ink.lineWidth = 1;
       ink.beginPath(); ink.arc(px, py, 3.5, 0, 2 * Math.PI); ink.fill(); ink.stroke();
     }
@@ -117,17 +121,17 @@ export function plot(canvas, kind) {
     const drawnPx = Math.min(traces.width, Math.ceil((cursor + 1) * dpr));
     if (drawnPx > 0) ctx.drawImage(traces, 0, 0, drawnPx, traces.height, 0, 0, drawnPx / dpr, height);
     if (overlay.length) {
-      ctx.strokeStyle = '#a2a5ad';
-      ctx.fillStyle = '#0d0e10';
+      ctx.strokeStyle = muted;
+      ctx.fillStyle = bg;
       ctx.lineWidth = 1.25;
       for (const point of overlay) {
         ctx.beginPath(); ctx.arc(x(point.time), y(point[kind]), 3, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
       }
     }
     const py = y(state[kind]);
-    ctx.strokeStyle = '#eceae45c'; ctx.lineWidth = 1;
+    ctx.strokeStyle = muted; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(cursor, top); ctx.lineTo(cursor, bottom); ctx.stroke();
-    ctx.fillStyle = BONE;
+    ctx.fillStyle = tuned;
     ctx.beginPath(); ctx.arc(cursor, py, 2.8, 0, 2 * Math.PI); ctx.fill();
   }
 

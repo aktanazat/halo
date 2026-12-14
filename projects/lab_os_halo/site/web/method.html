@@ -7,8 +7,8 @@
 <meta name="description" content="How the Lab OS adapter was built: simulated data, audit, training, judge-route selection runs and five judge-route command runs.">
 <meta name="robots" content="noindex">
 
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#07080a">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050505">
 <link rel="canonical" href="https://labos-halo-lab-os.static.hf.space/method.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lab OS">
@@ -26,96 +26,182 @@
 <meta name="twitter:description" content="How the Lab OS adapter was built: simulated data, audit, training, judge-route selection runs and five judge-route command runs.">
 <meta name="twitter:image" content="https://labos-halo-lab-os.static.hf.space/og.jpg">
 <meta name="twitter:image:alt" content="Lab OS wordmark. All instruments, data and replays are simulated. No real hardware was used.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2307080A%22%2F%3E%3Cg%20transform%3D%22translate%2812%2012%29%20scale%28.4167%29%22%3E%3Cpath%20fill%3D%22%23ECEAE4%22%20fill-rule%3D%22evenodd%22%20d%3D%22M48%205a43%2043%200%201%200%200%2086%2043%2043%200%200%200%200-86Zm0%208a35%2035%200%201%201%200%2070%2035%2035%200%200%201%200-70ZM65%2048a17%2017%200%201%200-34%200%2017%2017%200%200%200%2034%200Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" type="image/svg+xml">
-<script>(function(){var d=document.documentElement,t='dark';try{if(localStorage.getItem('lo-theme')==='light')t='light'}catch(e){}d.setAttribute('data-theme',t);d.classList.replace('no-js','js');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#F2F0E9':'#07080a')})();</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23050505%22%2F%3E%3Cg%20transform%3D%22translate%2812%2012%29%20scale%28.4167%29%22%3E%3Cpath%20fill%3D%22%23F4F4F2%22%20fill-rule%3D%22evenodd%22%20d%3D%22M48%205a43%2043%200%201%200%200%2086%2043%2043%200%200%200%200-86Zm0%208a35%2035%200%201%201%200%2070%2035%2035%200%200%201%200-70ZM65%2048a17%2017%200%201%200-34%200%2017%2017%200%200%200%2034%200Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" type="image/svg+xml">
+<link rel="preload" href="/src/fonts/InterTight-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/src/fonts/InterTight-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body data-page="method">
 <span class="sr" id="lo-announce" role="status" aria-live="polite"></span>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><div class="nav-in">
-<a class="brand pill" href="./index.html"><svg viewBox="0 0 96 96" aria-hidden="true"><path fill-rule="evenodd" d="M48 5a43 43 0 1 0 0 86 43 43 0 0 0 0-86Zm0 8a35 35 0 1 1 0 70 35 35 0 0 1 0-70ZM65 48a17 17 0 1 0-34 0 17 17 0 0 0 34 0Z"/></svg><span>Lab OS</span><small>Halo ft-gemma</small></a>
-<nav class="nav-links pill" aria-label="Primary"><ul><li><a href="./index.html">Overview</a></li><li><a href="./method.html" aria-current="page">Method</a></li><li><a href="./results.html">Results</a></li><li><a href="./demos.html">Demos</a></li><li><a href="./live.html">Live</a></li><li><a href="./writeup.html">Writeup</a></li><li><a href="./m2d.html">Manual2Driver</a></li><li><a href="./reproduce.html">Reproduce</a></li><li><a href="./team.html">Team</a></li></ul></nav>
-<div class="tools">
-<button class="icon-btn pill theme-btn" type="button" aria-label="Switch to light theme"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></g><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
-<button class="icon-btn pill menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-panel"><i></i><i></i></button>
-</div>
-</div></header>
-<nav class="menu-panel" id="menu-panel" aria-label="Menu" inert><ol><li><a href="./index.html" style="--i:0"><span>Overview</span><small>01</small></a></li><li><a href="./method.html" style="--i:1" aria-current="page"><span>Method</span><small>02</small></a></li><li><a href="./results.html" style="--i:2"><span>Results</span><small>03</small></a></li><li><a href="./demos.html" style="--i:3"><span>Demos</span><small>04</small></a></li><li><a href="./live.html" style="--i:4"><span>Live</span><small>05</small></a></li><li><a href="./writeup.html" style="--i:5"><span>Writeup</span><small>06</small></a></li><li><a href="./m2d.html" style="--i:6"><span>Manual2Driver</span><small>07</small></a></li><li><a href="./reproduce.html" style="--i:7"><span>Reproduce</span><small>08</small></a></li><li><a href="./team.html" style="--i:8"><span>Team</span><small>09</small></a></li></ol></nav>
-<main id="main" class="method-page" tabindex="-1">
-<header class="page-intro section-shell">
-  <p class="kicker">Method / 02</p>
-  <h1>Why we submitted update 10</h1>
-  <p class="page-lede">The selection margin was small and changed sign between seed blocks.</p>
-  <p class="sim-context">All instruments, data and replays are simulated. No real hardware was used.</p>
+<header class="nav">
+  <div class="nav-in container">
+    <a class="brand" href="./index.html">
+      <svg viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M48 5a43 43 0 1 0 0 86 43 43 0 0 0 0-86Zm0 8a35 35 0 1 1 0 70 35 35 0 0 1 0-70ZM65 48a17 17 0 1 0-34 0 17 17 0 0 0 34 0Z"/></svg>
+      <span>Lab OS</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel">Menu</button>
+    <nav class="nav-links" id="menu-panel" aria-label="Primary">
+      <ul>
+        <li><a href="./index.html">Overview</a></li>
+        <li><a href="./method.html" aria-current="page">Method</a></li>
+        <li><a href="./results.html">Results</a></li>
+        <li><a href="./demos.html">Demos</a></li>
+        <li><a href="./live.html">Live</a></li>
+        <li><a href="./writeup.html">Writeup</a></li>
+        <li><a href="./m2d.html">Manual2Driver</a></li>
+        <li><a href="./reproduce.html">Reproduce</a></li>
+        <li><a href="./team.html">Team</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
-<section class="method-section section-shell" id="flow" aria-labelledby="method-flow-title">
-  <div class="section-head">
-    <h2 id="method-flow-title">How we chose the checkpoint</h2>
-  </div>
-  <div class="res-prose">
-    <p>We continued supervised fine-tuning from the previous adapter for 50 updates and submitted the checkpoint from update 10. Its gain over stock was 0.0046 higher than the previous checkpoint's on the selection panel. The gap changed sign across three seed blocks.</p>
-    <p>The submitted save came after 10 updates: 140 training placements drawn from 135 distinct rows. The full continuation mix held 602 rows: 207 potentiostat simulator demonstrations, 138 PPMS simulator demonstrations and 257 inherited replays.</p>
-    <p>The submitted checkpoint averaged <span class="mono">0.682576</span> against stock Gemma’s <span class="mono">0.017555</span> over five paired team runs (<span class="mono">+0.665022</span>).</p>
-    <h3><a class="text-link" href="./reproduce.html#command">Run the submitted scoring command</a></h3>
-  </div>
-  <div class="action-row">
-    <a class="action action-primary" href="./results.html">Review all results</a>
-    <a class="action" href="./m2d.html#what">Manual2Driver case study</a>
-  </div>
-</section>
-<section class="method-section section-shell" id="audit" aria-labelledby="audit-title">
-  <div class="section-head">
-    <p class="kicker">02 / Training data</p>
-    <h2 id="audit-title">What the audit can support</h2>
-    <p>All 345 new rows matched in simulator replay. The check did not cover the 257 inherited rows.</p>
-  </div>
-  <details class="instrument-panel method-disclosure">
-    <summary class="instrument-bar">Training-data audit: 602 rows / 648 items</summary>
-    <div class="method-disclosure-body">
-      <h3>How we built the 602-row continuation</h3>
-      <p><strong>345 new demonstrations.</strong> The data producer attributes 207 Potentiostat and 138 PPMS rows to deterministic simulator solvers rather than model rollouts. All 345 matched in simulator replay; the replay does not establish authorship.</p>
-      <p><strong>257 inherited demonstrations.</strong> We kept 107 successful Manual2Driver runs from Gemma with team adapters after removing near-duplicates. The reactor contributed 47 completed Gemma runs with no simulated violations plus three scripted examples. HPLC and ScreenCheck contributed 50 each from earlier scripted, heuristic and recovery sources. Simulator outcomes helped select or check examples, not train the model with rewards.</p>
-      <h3>What the checks cover</h3>
-      <p>The update-10 checkpoint used 140 placements from 135 distinct rows. After redacting the <code>source</code> field on 50 reactor rows, all 700 scheduled placements still yielded the same tokens under pinned preprocessing. That check did not rerun training.</p>
-      <p>The simulator replay covered the 345 new rows only and assumes the same deterministic simulator version and initial conditions. Some predecessor rows lack seed records; an earlier audit left 4 of 1,101 rows unresolved. The release does not include the full corpus used to train the parent adapter. We have not reproduced the weights or scores by retraining.</p>
-      <p><a class="text-link" href="./writeup.html#sample-100-training-rows">Draw a 100-row sample</a> · <a class="text-link" href="https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f" target="_blank" rel="noopener noreferrer">Inspect the pinned data</a></p>
-      <h3>Overlap checks</h3>
-      <p>Row audit compared 602 continuation rows with 648 regenerated items at indices 0 to 8. Scans found 0 masked 13-gram, seed or hidden-parameter matches; the shared-trunk check found 0 item-specific prompt matches. Five suites reuse seed-independent prompt templates; 34 overlapping ScreenCheck 13-grams were classified as template phrases, not proof of seed independence.</p>
-      <p>A reserved ScreenCheck grader informed an ancestor corpus; this audit cannot establish which examples the model saw.</p>
-      <h3>Selection limits</h3>
-      <p>Selection used seeds 0 to 8 in three blocks. Nominee and previous nominee tuned-minus-stock differences were 0.6434 and 0.6388; block differences: +0.026, -0.026, +0.014. No standard error was computed. Reused seeds leave selection optimism unquantified; scored runs also recur on seeds 0 to 2.</p>
-      <p>Sources: <a class="text-link" href="./writeup.html#training-data-audit">published training-data audit</a> and <a class="text-link" href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/DATASET_CARD.md#integrity-record-and-open-limits" target="_blank" rel="noopener noreferrer">lineage inventory</a>.</p>
+<main id="main" class="method-page" tabindex="-1">
+<header class="method-intro">
+  <div class="container grid-12">
+    <div class="method-intro-copy">
+      <p class="label">Method / 02</p>
+      <h1>Benchmark method</h1>
+      <p class="method-lede">How we trained the adapter, chose update 10 and evaluated it against stock Gemma 4 26B-A4B.</p>
+      <p class="sim-context">All instruments, data and replays are simulated. No real hardware was used.</p>
     </div>
-  </details>
-</section>
-<section class="method-section section-shell" id="kinds" aria-labelledby="routes-title">
-  <div class="section-head">
-    <p class="kicker">03 / Evaluation routes</p>
-    <h2 id="routes-title">Keep the routes apart</h2>
-    <p>Both routes use simulated cases. These are team results, not organizer scores.</p>
+    <nav class="method-index" aria-label="On this page">
+      <a href="#flow">Checkpoint selection</a>
+      <a href="#audit">Training-data audit</a>
+      <a href="#kinds">Evaluation routes</a>
+    </nav>
   </div>
-  <div class="route-grid">
-    <article class="instrument-panel">
-      <p class="mono">Route A</p>
+</header>
+<section class="section method-section" id="flow" aria-labelledby="method-flow-title">
+  <div class="container grid-12">
+    <div class="method-head">
+      <p class="label">01 / Training</p>
+      <h2 id="method-flow-title">Checkpoint selection</h2>
+      <p>We continued supervised fine-tuning from the previous adapter for 50 updates and submitted update 10. Its selection-panel gain over stock was 0.0046 higher than the previous checkpoint’s, with the margin changing sign across three seed blocks.</p>
+    </div>
+    <div class="method-evidence">
+      <table class="method-table">
+        <thead><tr><th scope="col">Selection panel</th><th scope="col">Tuned minus stock</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Submitted checkpoint</th><td>0.6434</td></tr>
+          <tr><th scope="row">Previous checkpoint</th><td>0.6388</td></tr>
+        </tbody>
+      </table>
+      <p class="method-note">Seeds 0 to 8 in three blocks. The margins over the previous checkpoint by block were +0.026, -0.026 and +0.014.</p>
+      <p class="method-note">No standard error was computed. Reused seeds leave selection optimism unquantified; the scored runs reused seeds 0 to 2.</p>
+    </div>
+  </div>
+</section>
+<section class="section method-section" id="audit" aria-labelledby="audit-title">
+  <div class="container grid-12">
+    <div class="method-head">
+      <p class="label">02 / Training data</p>
+      <h2 id="audit-title">What the audit covers</h2>
+      <p>All 345 new rows matched in simulator replay; the 257 inherited rows were outside that check. The submitted checkpoint used 140 placements from 135 distinct rows.</p>
+    </div>
+    <div class="method-evidence">
+      <table class="method-table">
+        <thead><tr><th scope="col">Continuation mix</th><th scope="col">Rows</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Potentiostat simulator demonstrations</th><td>207</td></tr>
+          <tr><th scope="row">PPMS simulator demonstrations</th><td>138</td></tr>
+          <tr><th scope="row">Inherited replays</th><td>257</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td>602</td></tr></tfoot>
+      </table>
+      <div class="method-links">
+        <a class="text-link" href="./writeup.html#sample-100-training-rows">Draw a 100-row sample</a>
+        <a class="text-link" href="https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f" target="_blank" rel="noopener noreferrer">Inspect the pinned data</a>
+      </div>
+    </div>
+    <details class="method-reference">
+      <summary>Training-data audit: 602 rows / 648 items</summary>
+      <div class="method-reference-body grid-12">
+        <div>
+          <h3>Demonstration lineage</h3>
+          <p>The data producer attributes the 207 Potentiostat and 138 PPMS rows to deterministic simulator solvers rather than model rollouts. The matching replays do not establish authorship.</p>
+          <p>Inherited rows include 107 successful Manual2Driver runs from Gemma with team adapters after removing near-duplicates, 47 completed Gemma reactor runs with no simulated violations and three scripted reactor examples. HPLC and ScreenCheck contributed 50 each from earlier scripted, heuristic and recovery sources.</p>
+          <p>Simulator outcomes helped select or check examples. The optimizer did not use them as rewards.</p>
+        </div>
+        <div>
+          <h3>Replay and preprocessing limits</h3>
+          <p>Redacting <code>source</code> on 50 reactor rows left the tokens identical at all 700 scheduled placements under pinned preprocessing. The check did not rerun training.</p>
+          <p>Replay of the 345 new rows assumes the same deterministic simulator version and initial conditions. Some predecessor rows lack seed records; an earlier audit left 4 of 1,101 rows unresolved.</p>
+          <p>The release does not include the full corpus used to train the parent adapter. We have not reproduced the weights or scores by retraining.</p>
+        </div>
+        <div>
+          <h3>Overlap checks</h3>
+          <p>The audit compared 602 continuation rows with 648 regenerated items at indices 0 to 8. Scans found 0 masked 13-gram, seed or hidden-parameter matches; the shared-trunk check found 0 item-specific prompt matches.</p>
+          <p>Five suites reuse seed-independent prompt templates. The audit classified 34 overlapping ScreenCheck 13-grams as template phrases, which does not establish seed independence.</p>
+          <p>A reserved ScreenCheck grader informed an ancestor corpus. The audit cannot establish which examples the model saw.</p>
+        </div>
+        <div>
+          <h3>Audit references</h3>
+          <div class="method-links">
+            <a class="text-link" href="./writeup.html#training-data-audit">Published training-data audit</a>
+            <a class="text-link" href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/DATASET_CARD.md#integrity-record-and-open-limits" target="_blank" rel="noopener noreferrer">Lineage inventory</a>
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+<section class="section method-section" id="kinds" aria-labelledby="routes-title">
+  <div class="container grid-12">
+    <div class="method-head">
+      <p class="label">03 / Evaluation routes</p>
+      <h2 id="routes-title">Two evaluation routes</h2>
+      <p>Both routes use simulated cases. Five paired runs at fixed indices produced the team scores below; the organizers did not score those runs.</p>
+    </div>
+    <div class="method-evidence">
+      <table class="method-table">
+        <thead><tr><th scope="col">Fixed comparison</th><th scope="col">Mean score</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Submitted checkpoint</th><td>0.682576</td></tr>
+          <tr><th scope="row">Stock Gemma</th><td>0.017555</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Tuned minus stock</th><td>+0.665022</td></tr></tfoot>
+      </table>
+      <div class="method-links">
+        <a class="text-link" href="./results.html">Review all results</a>
+        <a class="text-link" href="./m2d.html#what">Manual2Driver case study</a>
+      </div>
+    </div>
+    <article class="method-route">
+      <p class="label">Route A</p>
       <h3>Repeat the reported comparison</h3>
-      <p>Use a disposable environment, the pinned judge image and one 80 GB GPU. <a class="text-link" href="./reproduce.html#command">Run the fixed command</a> and require 24 scores per arm at each of indices 0, 1 and 2.</p>
-      <p>Keep scored model failures. Reject missing cases, infrastructure failures or a failed Manual2Driver preflight, even if the command exits 0. The preflight is a host check, not per-case isolation.</p>
+      <p>In a disposable environment, use the pinned judge image and one 80 GB GPU to run the fixed command; require 24 scores per arm at each of indices 0, 1 and 2.</p>
+      <p>Keep scored model failures. Reject missing cases, infrastructure failures or a failed Manual2Driver preflight even at exit 0; the preflight checks the host and does not isolate individual cases.</p>
+      <div class="method-links"><a class="text-link" href="./reproduce.html#command">Run the submitted scoring command</a></div>
     </article>
-    <article class="instrument-panel">
-      <p class="mono">Route B</p>
+    <article class="method-route">
+      <p class="label">Route B</p>
       <h3>Choose a simulation seed</h3>
-      <p>Run the <a class="text-link" href="https://github.com/aktanazat/halo/blob/55831f7e53e51f568f87f0bdba3d6770c530b8ea/projects/lab_os_halo/newseed/README.md#L22-L51" target="_blank" rel="noopener noreferrer">roster preflight</a> without a GPU in an environment with the harness dependencies. It checks that stock and tuned have the same 24 cases and that the replay layout matches; it runs no model.</p>
-      <p>For scores, use the pinned image and GPU and omit <code>--preflight</code>. Look for a <code>matched</code> receipt. A different seed changes the simulated world, not necessarily the prompt, and does not replace the fixed comparison.</p>
+      <p>Run the roster preflight with the harness dependencies and no GPU; it checks replay layout and the same 24 cases for stock and tuned without running either model.</p>
+      <p>To score, use the pinned image and GPU, omit <code>--preflight</code> and look for a <code>matched</code> receipt. A different seed changes the simulated world and may reuse the prompt; it does not replace the fixed comparison.</p>
+      <div class="method-links"><a class="text-link" href="https://github.com/aktanazat/halo/blob/55831f7e53e51f568f87f0bdba3d6770c530b8ea/projects/lab_os_halo/newseed/README.md#L22-L51" target="_blank" rel="noopener noreferrer">Run the roster preflight</a></div>
     </article>
   </div>
 </section>
 </main>
 <footer class="site-foot">
-<p class="fine foot-credit">Lab OS team: <a href="./team.html">Davis Rens (lead) and Aktan Azat</a>.</p>
-<p class="sim">All instruments, data and replays are simulated. No real hardware was used.</p>
-<p class="fine">Submission repository: <a href="https://github.com/aktanazat/halo/tree/lab-os-ft-gemma" target="_blank" rel="noopener noreferrer">aktanazat/halo, branch lab-os-ft-gemma</a>.</p>
-<nav aria-label="Footer"><ul><li><a href="./index.html">Overview</a></li><li><a href="./method.html">Method</a></li><li><a href="./results.html">Results</a></li><li><a href="./demos.html">Demos</a></li><li><a href="./live.html">Live</a></li><li><a href="./writeup.html">Writeup</a></li><li><a href="./m2d.html">Manual2Driver</a></li><li><a href="./reproduce.html">Reproduce</a></li><li><a href="./team.html">Team</a></li></ul></nav>
-<p class="fine">Built on the open <a href="https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52" target="_blank" rel="noopener noreferrer">google/gemma-4-26B-A4B-it</a> model (licence: Apache-2.0), scored with the <a href="https://github.com/whitecircle/halo" target="_blank" rel="noopener noreferrer">White Circle Halo</a> harness. Live data: <a href="https://huggingface.co/datasets/labos-halo/lab-os-live" target="_blank" rel="noopener noreferrer">labos-halo/lab-os-live</a>. These are team-run scores on simulated suites.</p>
+  <div class="foot-in container">
+    <p class="sim">All instruments, data and replays are simulated. No real hardware was used.</p>
+    <p class="foot-credit">Lab OS team: <a href="./team.html">Davis Rens (lead) and Aktan Azat</a>.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="./index.html">Overview</a></li>
+        <li><a href="./method.html">Method</a></li>
+        <li><a href="./results.html">Results</a></li>
+        <li><a href="./demos.html">Demos</a></li>
+        <li><a href="./live.html">Live</a></li>
+        <li><a href="./writeup.html">Writeup</a></li>
+        <li><a href="./m2d.html">Manual2Driver</a></li>
+        <li><a href="./reproduce.html">Reproduce</a></li>
+        <li><a href="./team.html">Team</a></li>
+      </ul>
+    </nav>
+    <p class="fine"><a href="https://github.com/aktanazat/halo/tree/lab-os-ft-gemma" target="_blank" rel="noopener noreferrer">Submission repository</a> · <a href="https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52" target="_blank" rel="noopener noreferrer">Gemma 4 (Apache-2.0)</a> · <a href="https://github.com/whitecircle/halo" target="_blank" rel="noopener noreferrer">White Circle Halo</a> · <a href="https://huggingface.co/datasets/labos-halo/lab-os-live" target="_blank" rel="noopener noreferrer">Simulated live data</a></p>
+  </div>
 </footer>
 <script type="module" src="/src/entries/method.js"></script>
 </body>

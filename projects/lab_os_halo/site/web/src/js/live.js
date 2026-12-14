@@ -1,3 +1,306 @@
+/* All instruments, data and replays are simulated. No real hardware was used. */
+import { loadLiveReplay } from './live-data.js';
+
+const byId = name => document.getElementById(name);
+const make = (tag, css, text) => {
+  const node = document.createElement(tag);
+  if (css) node.className = css;
+  if (text) node.textContent = text;
+  return node;
+};
+const svg = (tag, attrs) => {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  return node;
+};
+const formatTime = seconds => {
+  const s = Math.floor(seconds);
+  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+};
+const number = value => {
+  const match = value?.match(/^(-?\d+(?:\.\d+)?)(?:\s|$)/);
+  return match ? Number(match[1]) : null;
+};
+
+function readout(key, label, unit) {
+  const node = make('div');
+  const caption = make('dt', 'label', label);
+  const value = make('dd', 'live-value');
+  const suffix = unit ? make('span', 'live-unit', unit) : null;
+  node.dataset.readout = key;
+  node.append(caption, value);
+  let prior;
+  return {
+    node,
+    update(fields) {
+      const recorded = fields[key];
+      if (recorded === prior && value.hasChildNodes()) return;
+      prior = recorded;
+      if (!recorded || recorded === '-') value.textContent = '-';
+      else if (suffix) value.replaceChildren(recorded.split(' ')[0] + ' ', suffix);
+      else value.textContent = recorded;
+    },
+  };
+}
+
+function chart(run, spec, index) {
+  const [title, ...keys] = spec;
+  const width = 1000;
+  const height = 100;
+  const series = keys.map(key => run.frames.map(frame => number(frame.fields[key])));
+  const values = series.flat().filter(value => value !== null);
+  const low = Math.min(...values), high = Math.max(...values);
+  const x = t => t / run.duration * width;
+  const y = value => low === high ? height / 2 : 5 + (high - value) / (high - low) * (height - 10);
+  const node = make('figure', 'live-chart');
+  const caption = make('figcaption', 'live-plot-caption');
+  const legend = make('span', 'live-key');
+  const plot = make('div', 'live-plot');
+  const axis = make('div', 'live-axis');
+  const image = svg('svg', { viewBox: `0 0 ${width} ${height}`, preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+  const id = `live-clip-${index}`;
+  const defs = svg('defs', {});
+  const clip = svg('clipPath', { id });
+  const reveal = svg('rect', { width: 0, height });
+  const traces = svg('g', { 'clip-path': `url(#${id})` });
+  const cursor = svg('line', { class: 'live-cursor', y1: 0, y2: height, 'vector-effect': 'non-scaling-stroke' });
+  clip.append(reveal);
+  defs.append(clip);
+
+  const guides = [5, 50, 95];
+  for (const guide of guides) {
+    image.append(svg('line', { class: 'live-guide', x1: 0, x2: width, y1: guide, y2: guide, 'vector-effect': 'non-scaling-stroke' }));
+  }
+  axis.append(make('span', null, String(high)));
+  if (high !== low) axis.append(make('span', null, String(low)));
+
+  series.forEach((samples, i) => {
+    const item = make('span', null, keys[i]);
+    item.dataset.series = i;
+    legend.append(item);
+    let path = '', last = null;
+    samples.forEach((value, n) => {
+      const px = x(run.frames[n].time).toFixed(2);
+      if (value !== last) {
+        if (last !== null) path += `H${px}`;
+        if (value !== null) path += last === null ? `M${px},${y(value)}` : `V${y(value)}`;
+      }
+      last = value;
+    });
+    if (last !== null) path += `H${width}`;
+    traces.append(svg('path', { 'data-series': i, 'vector-effect': 'non-scaling-stroke', d: path }));
+  });
+
+  image.append(defs, traces, cursor);
+  plot.append(axis, image);
+  caption.append(make('strong', null, title), legend);
+  node.append(caption, plot);
+  if (index === run.plots.length - 1) {
+    const timeAxis = make('div', 'live-time-axis');
+    timeAxis.append(make('span', null, '00:00'), make('span', null, 'Recording time'), make('span', null, formatTime(run.duration)));
+    node.append(timeAxis);
+  }
+  return {
+    node,
+    update(time) {
+      const position = x(time).toFixed(2);
+      reveal.setAttribute('width', position);
+      cursor.setAttribute('x1', position);
+      cursor.setAttribute('x2', position);
+    },
+  };
+}
+
+function actionRow(action) {
+  const item = make('li');
+  const meta = make('div', 'live-action-meta');
+  const status = make('span', 'live-action-status', action.status === 'OK' ? 'Accepted' : action.status);
+  status.dataset.status = action.status;
+  meta.append(make('span', null, `${action.index} / ${action.tag}`), status, make('time', null, formatTime(action.time)));
+  item.value = Number(action.index);
+  item.append(meta, make('strong', 'live-action-label', action.label), make('code', null, action.command));
+  if (action.response) item.append(make('p', 'small', action.response));
+  return item;
+}
+
+function mount(runs) {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const tabs = byId('live-tabs'), panel = byId('live-console');
+  const scrub = byId('live-scrub'), play = byId('live-play');
+  const station = byId('live-station'), task = byId('live-task'), state = byId('live-replay-state'), clock = byId('live-elapsed');
+  const readouts = byId('live-readouts'), charts = byId('live-charts');
+  const outcome = byId('live-outcome'), score = byId('live-task-score');
+  const log = byId('live-log'), awaiting = byId('live-awaiting'), progress = byId('live-progress');
+  const speed = [...panel.querySelectorAll('[data-rate]')];
+
+  let run, elapsed, rate = 2, selected = -1, frameIndex = -1, actionCount = -1;
+  let meters, plots, playing = false, ticker = 0, origin, started, lastSecond = -1, lastStatus;
+
+  const buttons = runs.map((item, index) => {
+    const button = make('button', null, item.name);
+    button.type = 'button';
+    button.id = `live-tab-${index}`;
+    button.setAttribute('role', 'tab');
+    button.setAttribute('aria-controls', panel.id);
+    button.addEventListener('click', () => select(index));
+    button.addEventListener('keydown', event => {
+      let next;
+      if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = buttons.length - 1;
+      else if (event.key === 'ArrowRight') next = (index + 1) % buttons.length;
+      else if (event.key === 'ArrowLeft') next = (index + buttons.length - 1) % buttons.length;
+      else return;
+      event.preventDefault();
+      select(next);
+      buttons[next].focus();
+    });
+    return button;
+  });
+  tabs.append(...buttons);
+
+  function draw(time) {
+    elapsed = Math.max(0, Math.min(time, run.duration));
+    scrub.value = String(elapsed);
+    scrub.style.setProperty('--position', `${elapsed / run.duration * 100}%`);
+    const second = Math.floor(elapsed);
+    if (second !== lastSecond) {
+      const label = `${formatTime(elapsed)} / ${formatTime(run.duration)}`;
+      clock.textContent = label;
+      scrub.setAttribute('aria-valuetext', label);
+      lastSecond = second;
+    }
+    for (const plot of plots) plot.update(elapsed);
+
+    const index = run.frames.findLastIndex(frame => frame.time <= elapsed);
+    if (index !== frameIndex) {
+      for (const meter of meters) meter.update(run.frames[index].fields);
+      frameIndex = index;
+    }
+    const count = run.actions.findLastIndex(action => action.time <= elapsed) + 1;
+    if (count !== actionCount) {
+      while (log.childElementCount > count) log.firstElementChild.remove();
+      for (let i = Math.max(0, actionCount); i < count; i++) log.prepend(actionRow(run.actions[i]));
+      awaiting.hidden = count !== 0;
+      progress.textContent = `${count} / ${run.outcome.calls} calls`;
+      actionCount = count;
+    }
+
+    const done = elapsed >= run.duration;
+    if (done) stop();
+    const status = done ? 'Complete' : playing ? 'Running' : 'Paused';
+    if (status !== lastStatus) {
+      state.textContent = status;
+      panel.dataset.state = status;
+      play.textContent = playing ? 'Pause' : 'Play';
+      if (done) {
+        const result = run.outcome;
+        const submission = run.actions.at(-1);
+        let context = run.name === 'ScreenCheck' ? 'Modal check stayed pending. ' : '';
+        if (submission?.status === 'OK') {
+          if (submission.tool === 'submit_result') context = run.name === 'HPLC' ? 'Concentrations submitted. ' : 'Fit submitted. ';
+          if (submission.tool === 'submit_driver_and_checker') context = 'Driver and checker submitted. ';
+        }
+        if (Number(result.score) === 0 && run.name === 'Manual2Driver') context += 'No task credit. ';
+        outcome.textContent = `${context}${result.safety} safety ${result.safety === 1 ? 'event' : 'events'} · ${result.damage === 'no' ? 'No damage' : 'Damage recorded'}.`;
+        score.textContent = result.score;
+      } else {
+        outcome.textContent = 'Appears at the end of the recording.';
+        score.textContent = '-';
+      }
+      lastStatus = status;
+    }
+  }
+
+  function tick(now) {
+    draw(origin + (now - started) / 1000 * rate);
+    if (playing) ticker = requestAnimationFrame(tick);
+  }
+
+  function start(at) {
+    origin = at;
+    started = performance.now();
+    playing = true;
+    draw(at);
+    ticker = requestAnimationFrame(tick);
+  }
+
+  function stop() {
+    playing = false;
+    cancelAnimationFrame(ticker);
+  }
+
+  function select(index) {
+    if (index === selected) return;
+    selected = index;
+    stop();
+    run = runs[index];
+    buttons.forEach((button, n) => {
+      button.tabIndex = n === index ? 0 : -1;
+      button.setAttribute('aria-selected', String(n === index));
+    });
+    panel.setAttribute('aria-labelledby', buttons[index].id);
+    station.textContent = run.label;
+    task.textContent = run.task;
+    scrub.max = String(run.duration);
+    meters = run.readouts.map(args => readout(...args));
+    plots = run.plots.map((spec, n) => chart(run, spec, n));
+    readouts.replaceChildren(...meters.map(meter => meter.node));
+    charts.replaceChildren(...plots.map(plot => plot.node));
+    log.replaceChildren();
+    frameIndex = actionCount = lastSecond = -1;
+    lastStatus = undefined;
+    if (reducedMotion.matches) draw(run.duration);
+    else start(0);
+  }
+
+  play.addEventListener('click', () => {
+    if (playing) {
+      stop();
+      draw(elapsed);
+    } else start(elapsed >= run.duration ? 0 : elapsed);
+  });
+  scrub.addEventListener('input', () => {
+    const value = Number(scrub.value);
+    stop();
+    draw(value);
+  });
+  for (const button of speed) {
+    button.addEventListener('click', () => {
+      rate = Number(button.dataset.rate);
+      for (const item of speed) item.setAttribute('aria-pressed', String(item === button));
+      if (playing) {
+        origin = elapsed;
+        started = performance.now();
+      }
+    });
+  }
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches && playing) {
+      stop();
+      draw(run.duration);
+    }
+  });
+  select(0);
+}
+
+async function init() {
+  const loading = byId('live-loading');
+  document.documentElement.classList.remove('no-js');
+  loading.hidden = false;
+  try {
+    mount(await loadLiveReplay());
+    byId('live-replay').hidden = false;
+    loading.hidden = true;
+  } catch (error) {
+    loading.textContent = 'Could not load the run replay. Download the recording below.';
+    console.error(error);
+  } finally {
+    loading.parentElement.removeAttribute('data-loading');
+  }
+}
+
+init();
+
 /* Lab OS live page.
    Reads the public dataset labos-halo/lab-os-live on load, checks it every 60 seconds and
    re-renders in place when it changes, without a page reload.
@@ -5,23 +308,16 @@
 (function () {
   'use strict';
 
-  var LO = window.LO || { RM: false };
+
   var REPO = 'labos-halo/lab-os-live';
   var HF = 'https://huggingface.co';
   var POLL = 60;
   var FRESH_MIN = 25;
   var STALE_MIN = 60;
   var FINAL_MS = Date.parse('2026-12-14T06:59:00Z');
-  var RING = 69.12;
-  var SHORT = { hplc: 'HPLC', ppms: 'PPMS', potentiostat: 'Pot', cstr: 'CSTR', manual2driver: 'M2D', screencheck: 'Screen' };
-  var VTAG = { 'nominee': 'on', 'previous nominee': 'hi', 'meets bar': 'hi', 'below bar': '', 'floor miss': 'lo',
-    'screening': '', 'n=4 pending': 'hi', 'closed': 'lo', 'queued': 'lo' };
 
-  var S = { sha: null, data: null, content: null, prev: {}, checked: null, next: POLL, busy: false, err: null,
-    traj: null, trajSha: null, trajWanted: false, vi: 0, step: 1, timer: null, charts: [], okAt: 0, fail: 0, rows: {} };
-  var ROW_HOSTS = ['live-score', 'live-runs', 'live-chall', 'live-screen-tbl', 'live-m2d-log', 'live-m2d-probes', 'live-m2d-nz'];
-
-  /* ------------------------------------------------------------ helpers */
+  var S = { sha: null, data: null, checked: null, next: POLL, busy: false, err: null,
+    traj: null, trajSha: null, trajWanted: false, vi: 0, step: 1, timer: null, okAt: 0, fail: 0 };
 
   function $(id) { return document.getElementById(id); }
 
@@ -45,13 +341,6 @@
     for (var i = 2; i < arguments.length; i++) add(e, arguments[i]);
     return e;
   }
-  var NS = 'http://www.w3.org/2000/svg';
-  function sv(tag, attrs) {
-    var e = document.createElementNS(NS, tag);
-    setAttrs(e, attrs);
-    for (var i = 2; i < arguments.length; i++) add(e, arguments[i]);
-    return e;
-  }
 
   function num(x) { return x === null || x === undefined || isNaN(+x) ? null : +x; }
   function fx(x, k) {
@@ -60,7 +349,7 @@
     if (x === 0) return '0';
     return x.toFixed(k === undefined ? 4 : k);
   }
-  function sg(x, k) { x = num(x); return x === null ? 'n/a' : (x >= 0 ? '+' : '') + x.toFixed(k === undefined ? 4 : k); }
+
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function when(s) {
     if (!s) return 'n/a';
@@ -86,83 +375,21 @@
     return Math.floor(h / 24) + ' days ago';
   }
   function ago(s) { var m = ageMin(s); return m === null ? '' : span(m); }
-  function tag(text, cls) { return el('span', { class: 'tag' + (cls ? ' ' + cls : ''), text: text }); }
-  function table(caption, head, rows) {
-    return el('table', { class: 'tbl' },
-      caption ? el('caption', { text: caption }) : null,
-      el('thead', null, el('tr', null, head.map(function (h, i) {
-        return el('th', { scope: 'col', class: i === 0 ? 'lead' : (h.cls || null), text: h.t || h });
-      }))),
-      el('tbody', null, rows));
-  }
+
   function fill(id) {
     var e = $(id);
     if (!e) return;
     e.replaceChildren();
     for (var i = 1; i < arguments.length; i++) add(e, arguments[i]);
   }
-  /* Wide tables scroll sideways on phones. The box takes focus so a keyboard can scroll it, and borrows the caption as its name. */
-  var capN = 0;
-  function scrollBox(t) {
-    var box = el('div', { class: 'scroll-x', tabindex: '0', role: 'region' }, t);
-    var c = t.querySelector('caption');
-    if (c) { c.id = 'lv-cap-' + (++capN); box.setAttribute('aria-labelledby', c.id); }
-    return box;
-  }
-  /* Re-use the number element and write the exact value immediately. */
-  function setNum(id, text, small, val, dec, plus) {
-    var e = $(id);
-    if (!e) return;
-    var n = e.querySelector('.cv');
-    var sm = e.querySelector('small');
-    if (!n) {
-      n = el('span', { class: 'cv' });
-      sm = el('small');
-      e.replaceChildren(n, sm);
-    }
-    sm.textContent = small;
-    n.textContent = val == null ? text : formatNum(val, dec || 0, plus);
-  }
-  function formatNum(val, dec, plus) {
-    return (plus && val >= 0 ? '+' : '') + val.toFixed(dec);
-  }
+
   function getJSON(url) {
     return fetch(url, { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     });
   }
-  function afterPaint(fn) {
-    if (LO.RM) { fn(); return; }
-    requestAnimationFrame(function () { requestAnimationFrame(fn); });
-  }
-  function flash(e) {
-    if (!e || LO.RM) return;
-    e.classList.remove('flash');
-    void e.offsetWidth;
-    e.classList.add('flash');
-  }
 
-  /* Row diff. Rows are keyed by their text; a row whose key was not in the last render slides in and pulses. */
-  function diffRows(id) {
-    var host = $(id);
-    if (!host) return;
-    var rows = host.querySelectorAll('tbody tr, .live-log > li');
-    var seen = Object.create(null);
-    var fresh = [];
-    var before = S.rows[id];
-    Array.prototype.forEach.call(rows, function (r) {
-      var k = r.textContent.replace(/\s+/g, ' ').trim();
-      seen[k] = (seen[k] || 0) + 1;
-      if (before && !(before[k] >= seen[k])) fresh.push(r);
-    });
-    S.rows[id] = seen;
-    if (LO.RM || !fresh.length || fresh.length > 12) return;
-    fresh.forEach(function (r, i) {
-      r.style.setProperty('--i', String(i));
-      r.classList.add('row-new');
-    });
-  }
   function agoSec(ms) {
     var s = Math.max(0, Math.floor((Date.now() - ms) / 1000));
     if (s < 5) return 'just now';
@@ -185,46 +412,29 @@
 
   function alertText(h) {
     var d = S.data;
-    if (!d) return S.err ? { c: 'bad', t: 'The feed is unreachable right now. Retrying in ' + S.next + ' s. Fixed results are on the Results page.' } : null;
+    if (!d) return S.err ? { c: 'bad', t: 'Feed unavailable. Fixed scores are on Results.' } : null;
     if (h.k === 'final') return { c: '', t: 'The scheduled refresh window has ended. Showing the snapshot built ' + when(d.generated_utc) + '.' };
     if (S.err) return { c: 'bad', t: 'The last check failed. Showing the snapshot built ' + when(d.generated_utc) + ' (' + ago(d.generated_utc) + '). Retrying in ' + S.next + ' s.' };
     if (h.k === 'warn') return { c: 'warn', t: 'The feed is later than usual. The last snapshot was built ' + ago(d.generated_utc) + '. Refreshes are attempted about every minute.' };
-    if (h.k === 'bad') return { c: 'bad', t: 'The feed has not updated for ' + Math.round(ageMin(d.generated_utc)) + ' min. The numbers below come from the snapshot built ' + when(d.generated_utc) + '.' };
+    if (h.k === 'bad') return { c: 'bad', t: 'The feed has not updated for ' + Math.round(ageMin(d.generated_utc)) + ' min. Showing the snapshot built ' + when(d.generated_utc) + '.' };
     return null;
   }
 
   function paintStatus() {
-    var h = health();
-    var box = $('lv-status');
-    if (box) box.setAttribute('data-state', h.k);
-    var lab = $('lv-label');
-    if (lab) {
-      var label = S.data ? snapshotClock(S.data.generated_utc) : h.label;
-      if (lab.textContent !== label) lab.textContent = label;
-    }
-    var ring = $('lv-ring');
-    if (ring) ring.style.strokeDashoffset = String(RING * (1 - Math.max(0, Math.min(1, S.next / POLL))));
-    var cnt = $('lv-count');
-    if (cnt) cnt.textContent = S.busy ? 'checking' : (document.hidden ? 'paused' : 'next ' + S.next + ' s');
-    var ag = $('lv-ago');
-    if (ag) {
-      var t = S.okAt ? 'Checked ' + agoSec(S.okAt) : (S.err ? 'No successful check yet' : 'Connecting');
-      if (ag.textContent !== t) ag.textContent = t;
-    }
-    var al = $('lv-alert');
-    if (al) {
-      var a = alertText(h);
-      if (a) {
-        al.hidden = false;
-        al.className = 'live-notice' + (a.c ? ' ' + a.c : '');
-        if (al.textContent !== a.t) al.textContent = a.t;
-      } else if (!al.hidden) { al.hidden = true; al.textContent = ''; }
-    }
-    var meta = $('live-meta');
-    if (!meta) return;
     var d = S.data;
+    var h = health();
+    $('lv-status').dataset.state = h.k;
+    var label = $('lv-label');
+    var status = d ? snapshotClock(d.generated_utc) : h.label;
+    if (label.textContent !== status) label.textContent = status;
+    $('lv-now').disabled = S.busy;
+    var alert = $('lv-alert');
+    var text = alertText(h)?.t;
+    alert.hidden = !text || h.k === 'final';
+    if (text && alert.textContent !== text) alert.textContent = text;
+    var meta = $('live-meta');
     if (!d) {
-      meta.textContent = S.err ? 'Feed unreachable, retrying in ' + S.next + ' s.' : 'Waiting for data.';
+      meta.textContent = S.err ? 'Retrying in ' + S.next + ' s.' : 'Waiting for data.';
       return;
     }
     var link = meta.querySelector('a');
@@ -237,9 +447,8 @@
       link.href = href;
       link.textContent = S.sha.slice(0, 7);
     }
-    var details = ', built ' + when(d.generated_utc) + ' (' + ago(d.generated_utc) + '). Checked ' +
-      (S.checked ? clock(S.checked) : 'n/a') + '.';
-    if (link.nextSibling.nodeValue !== details) link.nextSibling.nodeValue = details;
+    var revision = ' · Built ' + when(d.generated_utc);
+    if (link.nextSibling.nodeValue !== revision) link.nextSibling.nodeValue = revision;
   }
 
   function paintNotice(d) {
@@ -252,299 +461,6 @@
       n.hidden = true;
       n.textContent = '';
     }
-  }
-
-  /* ------------------------------------------------------------ scoreboard */
-
-
-
-  function barRow(name, full, stock, cand, lo, hi, vals, total) {
-    var tn = el('i', { style: '--v:0' });
-    var ts = el('i', { style: '--v:0' });
-    var rg = (lo !== null && hi !== null && hi > lo) ? el('b', { class: 'rg', style: '--a:' + lo + ';--b:' + hi }) : null;
-    var row = el('div', { class: 'lv-bar' + (total ? ' total' : '') },
-      el('div', { class: 'nm' }, name, full ? el('small', { text: full }) : null),
-      el('div', { class: 'tracks' },
-        el('span', { class: 'track nom' }, tn, rg),
-        el('span', { class: 'track stock s' }, ts)),
-      el('div', { class: 'vals' }, el('b', { text: vals[0] }), el('br'), vals[1]));
-    afterPaint(function () {
-      tn.style.setProperty('--v', String(Math.max(0, Math.min(1, num(cand) || 0))));
-      ts.style.setProperty('--v', String(Math.max(0, Math.min(1, num(stock) || 0))));
-    });
-    return row;
-  }
-
-  function renderScore(d) {
-    var sb = d.scoreboard;
-    var o = sb.overall;
-    if (!o.cand.n) {
-      var reported = num(d.judge_route_mean);
-      fill('live-score', el('p', { class: 'lv-empty', text: reported === null ? 'Judge-route run pending.' : 'Detailed matched rows are not available here.' }));
-      fill('live-bars');
-      fill('live-runs');
-      return;
-    }
-    var rows = sb.suites.map(function (s) {
-      var c = s.cand;
-      return el('tr', null,
-        el('th', { scope: 'row', text: s.label }),
-        el('td', { text: fx(s.stock.mean) }),
-        el('td', { class: 'hi', text: fx(c.mean) }),
-        el('td', { class: s.delta > 0 ? 'pos hi' : 'mute', text: sg(s.delta) }),
-        el('td', { class: 'sp', text: c.runs ? fx(c.run_min) + ' to ' + fx(c.run_max) : 'n/a' }),
-        el('td', { class: 'sp', text: c.seeds ? fx(c.seed_min) + ' to ' + fx(c.seed_max) : 'n/a' }));
-    });
-    rows.push(el('tr', { class: 'total' },
-      el('th', { scope: 'row', text: 'Equal-weight mean' }),
-      el('td', { text: fx(o.stock.mean, 6) }),
-      el('td', { class: 'hi', text: fx(o.cand.mean, 6) }),
-      el('td', { class: 'pos', text: sg(o.delta, 6) }),
-      el('td', { class: 'sp', text: fx(o.cand.min) + ' to ' + fx(o.cand.max) }),
-      el('td', { class: 'sp', text: num(o.cand.seed_min) !== null && num(o.cand.seed_max) !== null ? fx(o.cand.seed_min) + ' to ' + fx(o.cand.seed_max) : 'n/a' })));
-    fill('live-score', scrollBox(table('Archive mean: ' + fx(o.cand.mean, 6) + ' tuned over ' + o.cand.n + ' simulated team runs. The fixed five-run mean is 0.682576. Ranges below describe only this archive.',
-    ['Suite', 'Stock', 'Nominee', 'Delta', 'Nominee run range', 'Nominee seed range'], rows)));
-
-    var bars = sb.suites.map(function (s) {
-      var c = s.cand;
-      return barRow(SHORT[s.suite] || s.label, SHORT[s.suite] && SHORT[s.suite] !== s.label ? s.label : '',
-        s.stock.mean, c.mean, c.runs ? num(c.run_min) : null, c.runs ? num(c.run_max) : null,
-        [fx(c.mean, 3), fx(s.stock.mean, 3)], false);
-    });
-    bars.push(barRow('All', 'Equal-weight mean', o.stock.mean, o.cand.mean, num(o.cand.min), num(o.cand.max), [fx(o.cand.mean, 3), fx(o.stock.mean, 3)], true));
-    fill('live-bars',
-      el('div', { class: 'lv-legend', 'aria-hidden': 'true' },
-        el('span', null, el('i'), 'Nominee, mean over runs'),
-        el('span', null, el('i', { class: 's' }), 'Stock, mean over runs'),
-        el('span', null, el('i', { class: 'r' }), 'Lowest and highest nominee run')),
-      el('div', { class: 'lv-bars', 'aria-hidden': 'true' },
-        el('div', { class: 'lv-bars-axis' }, el('div', { class: 'lv-ticks' }, el('span', { text: '0' }), el('span', { text: '0.5' }), el('span', { text: '1' }))), bars));
-
-    var seen = {};
-    var runRows = sb.runs.map(function (r) {
-      seen[r.label] = (seen[r.label] || 0) + 1;
-      var sd = r.seeds.cand || {};
-      return el('tr', null,
-        el('th', { scope: 'row', text: r.label + (seen[r.label] > 1 ? ', repeat ' + seen[r.label] : '') }),
-        el('td', { class: 'txt' }, tag(r.kind)),
-        el('td', { text: fx(r.stock, 6) }),
-        el('td', { class: 'hi', text: fx(r.cand, 6) }),
-        el('td', { class: 'pos', text: sg(r.delta, 6) }),
-        ['0', '1', '2'].map(function (k) { return el('td', { class: 'sp', text: sd[k] === undefined ? 'n/a' : fx(sd[k]) }); }));
-    });
-    fill('live-runs', scrollBox(table('Judge-image replays used the pinned image and its scoring command. Other paired runs used the submitted harness. Seed columns show the nominee’s scores.',
-      ['Run', { t: 'Kind', cls: 'txt' }, 'Stock', 'Nominee', 'Delta', 'Seed 0', 'Seed 1', 'Seed 2'], runRows)));
-  }
-
-  /* ------------------------------------------------------------ charts */
-
-  function niceStep(range, n) {
-    var raw = range / n;
-    var p = Math.pow(10, Math.floor(Math.log10(raw)));
-    var f = raw / p;
-    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
-  }
-
-  function hourTicks(t0, t1) {
-    var spanH = (t1 - t0) / 3600000;
-    var step = [1, 2, 3, 6, 12, 24, 48].filter(function (h) { return spanH / h <= 6; })[0] || 96;
-    var out = [];
-    var t = Math.ceil(t0 / (step * 3600000)) * step * 3600000;
-    for (; t <= t1; t += step * 3600000) out.push({ t: t, day: step >= 24 });
-    return out;
-  }
-
-  function tickLabel(tk) {
-    var d = new Date(tk.t);
-    var md = pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate());
-    return tk.day ? md : md + ' ' + pad(d.getUTCHours()) + ':00';
-  }
-
-  /* Dot chart: x is time (UTC), y is a score difference against stock. */
-  function dotChart(host, rows, label) {
-    host.replaceChildren();
-    if (!rows.length) return;
-    var W = Math.max(260, (host.clientWidth || 600) - 28);
-    var H = W < 480 ? 220 : 250;
-    var L = 44, R = 12, T = 12, B = 30;
-    var ts = rows.map(function (r) { return r.t; });
-    var t0 = Math.min.apply(null, ts), t1 = Math.max.apply(null, ts);
-    if (t1 - t0 < 3600000) { t0 -= 1800000; t1 += 1800000; }
-    var ys = rows.map(function (r) { return r.y; });
-    var y0 = Math.min(0, Math.min.apply(null, ys)), y1 = Math.max(0, Math.max.apply(null, ys));
-    var st = niceStep((y1 - y0) || 1, 4);
-    y0 = Math.floor(y0 / st) * st;
-    y1 = Math.ceil(y1 / st) * st;
-    function X(t) { return L + (W - L - R) * (t - t0) / (t1 - t0); }
-    function Y(v) { return T + (H - T - B) * (1 - (v - y0) / ((y1 - y0) || 1)); }
-    var g = [];
-    for (var v = y0; v <= y1 + st / 2; v += st) {
-      g.push(sv('line', { class: Math.abs(v) < st / 1000 ? 'zero' : 'grid', x1: L, x2: W - R, y1: Y(v), y2: Y(v) }));
-      g.push(sv('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end', text: v.toFixed(2) }));
-    }
-    hourTicks(t0, t1).forEach(function (tk) {
-      g.push(sv('text', { x: X(tk.t), y: H - B + 18, 'text-anchor': 'middle', text: tickLabel(tk) }));
-    });
-    var pts = rows.map(function (r, i) {
-      return { r: r, x: X(r.t), y: Y(r.y), c: sv('circle', { class: 'pt ' + r.cls, cx: X(r.t).toFixed(1), cy: Y(r.y).toFixed(1), r: 4.5, style: '--i:' + Math.min(i, 60) }) };
-    });
-    pts.forEach(function (p) { g.push(p.c); });
-    var svg = sv('svg', { class: 'lv-chart', viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img', 'aria-label': label }, g);
-    var tip = el('div', { class: 'lv-tip', 'aria-hidden': 'true' });
-    host.append(svg, tip);
-    var hot = null;
-    function off() { tip.classList.remove('on'); if (hot) hot.c.classList.remove('hot'); hot = null; }
-    function move(e) {
-      var b = svg.getBoundingClientRect();
-      var px = (e.clientX - b.left) * (W / b.width), py = (e.clientY - b.top) * (H / b.height);
-      var best = null, bd = 28 * 28;
-      pts.forEach(function (p) { var dd = (p.x - px) * (p.x - px) + (p.y - py) * (p.y - py); if (dd < bd) { bd = dd; best = p; } });
-      if (!best) { off(); return; }
-      if (hot !== best) {
-        if (hot) hot.c.classList.remove('hot');
-        hot = best;
-        best.c.classList.add('hot');
-        tip.replaceChildren(best.r.tip[0], el('small', { text: best.r.tip[1] }), el('small', { text: best.r.tip[2] }));
-      }
-      tip.classList.add('on');
-      var tw = tip.offsetWidth;
-      var left = best.x + 14 + 14 + tw > host.clientWidth ? best.x + 14 - 14 - tw : best.x + 28;
-      tip.style.left = Math.max(4, left) + 'px';
-      tip.style.top = Math.max(4, best.y + 14 - 16) + 'px';
-    }
-    svg.addEventListener('pointermove', move);
-    svg.addEventListener('pointerdown', move);
-    svg.addEventListener('pointerleave', off);
-  }
-
-  function registerChart(id, rows, label) {
-    var host = $(id);
-    if (!host) return;
-    var rec = S.charts.filter(function (c) { return c.id === id; })[0];
-    if (!rec) { rec = { id: id, w: 0 }; S.charts.push(rec); }
-    rec.rows = rows;
-    rec.label = label;
-    rec.w = host.clientWidth;
-    dotChart(host, rows, label);
-  }
-
-  var resizeT = null;
-  function onResize() {
-    clearTimeout(resizeT);
-    resizeT = setTimeout(function () {
-      S.charts.forEach(function (c) {
-        var host = $(c.id);
-        if (!host || !c.rows || Math.abs(host.clientWidth - c.w) < 8) return;
-        c.w = host.clientWidth;
-        host.classList.add('still');
-        dotChart(host, c.rows, c.label);
-      });
-    }, 160);
-  }
-
-  /* ------------------------------------------------------------ challengers and screening */
-
-  function summary(items) {
-    return el('div', { class: 'lv-sum' }, items.map(function (it) { return el('span', null, it[0] + ' ', el('b', { text: it[1] })); }));
-  }
-
-  function renderChall(d) {
-    var rows = d.selection_wides || [];
-    setNum('n-chall', String(rows.length), 'Candidates tested during selection', rows.length, 0, false);
-    fill('p-chall', 'Selection-only wide evaluations compare each candidate with stock, not with the nominee. These are not judge scores. Last source result: ' + (rows.length ? when(rows[0].utc) : 'none yet') + '.');
-    var best = rows.reduce(function (a, r) { return num(r.delta) !== null && (a === null || r.delta > a) ? r.delta : a; }, null);
-    var host = $('live-chall-chart');
-    if (host) {
-      if (rows.length) {
-        var pos = rows.filter(function (r) { return r.delta >= 0; }).length;
-        $('live-chall-sum').replaceChildren(summary([['Wide results', rows.length], ['Above stock', pos], ['Highest delta', sg(best, 3)]]));
-        registerChart('live-chall-chart', rows.map(function (r) {
-          return { t: Date.parse(r.utc), y: +r.delta, cls: r.delta >= 0 ? 'pass' : 'neg',
-            tip: [r.candidate, 'Delta vs stock ' + sg(r.delta) + ', ' + r.n + ' seeds', when(r.utc)] };
-        }).filter(function (p) { return !isNaN(p.t); }), 'Wide selection results over time. Each dot is a candidate; the vertical position is its difference against stock.');
-      } else { $('live-chall-sum').replaceChildren(); host.replaceChildren(el('p', { class: 'lv-empty', text: 'No wide selection results yet.' })); }
-    }
-    fill('live-chall', rows.length ? scrollBox(table('Wide selection results, newest to oldest. Delta is candidate minus stock.',
-      ['Candidate', 'Seeds', 'Candidate mean', 'Delta vs stock', 'Result UTC'],
-      rows.slice(0, 30).map(function (r) { return el('tr', null,
-        el('th', { scope: 'row', text: r.candidate }), el('td', { text: r.n }),
-        el('td', { text: fx(r.mean) }), el('td', { text: sg(r.delta) }),
-        el('td', { text: when(r.utc) })); }))) : el('p', { class: 'lv-empty', text: 'No wide selection results yet.' }));
-  }
-
-  function renderScreen(d) {
-    var rows = d.selection_screens || [];
-    setNum('n-screen', String(rows.length), 'Selection-only screens', rows.length, 0, false);
-    fill('p-screen', 'These team selection screens are not judge scores. Delta is candidate minus stock. Last source result: ' + (rows.length ? when(rows[0].utc) : 'none yet') + '.');
-    $('screen-range').textContent = rows.length ? when(rows[0].utc) : 'No results';
-    var host = $('live-screen');
-    if (host) {
-      if (rows.length) {
-        var pass = rows.filter(function (r) { return r.passed; }).length;
-        $('live-screen-sum').replaceChildren(summary([['Screens', rows.length], ['Passed', pass], ['Did not pass', rows.length - pass]]));
-        registerChart('live-screen', rows.map(function (r) {
-          return { t: Date.parse(r.utc), y: +r.delta, cls: r.passed ? 'pass' : (r.delta < 0 ? 'neg' : 'fail'),
-            tip: [r.candidate, (r.passed ? 'Passed screen' : 'Did not pass screen') + ', delta ' + sg(r.delta) + ', ' + r.n + ' seeds', when(r.utc)] };
-        }).filter(function (p) { return !isNaN(p.t); }), 'Selection screens over time. Filled dots passed the screen; open dots did not. The vertical position is the difference against stock.');
-      } else { $('live-screen-sum').replaceChildren(); host.replaceChildren(el('p', { class: 'lv-empty', text: 'No selection screens yet.' })); }
-    }
-    fill('live-screen-tbl', rows.length ? scrollBox(table('Selection screens, newest to oldest.',
-      ['Candidate', 'Seeds', 'Delta vs stock', 'Screen decision', 'Result UTC'],
-      rows.slice(0, 30).map(function (r) { return el('tr', null,
-        el('th', { scope: 'row', text: r.candidate }), el('td', { text: r.n }),
-        el('td', { text: sg(r.delta) }), el('td', { text: r.passed ? 'Passed screen' : 'Did not pass screen' }),
-        el('td', { text: when(r.utc) })); }))) : el('p', { class: 'lv-empty', text: 'No selection screens yet.' }));
-    fill('live-queue', 'Screen decisions are selection-only; they do not establish judge performance.');
-  }
-
-  /* ------------------------------------------------------------ Manual2Driver */
-
-  function statusTag(s) { return tag(s, s === 'in progress' ? 'on' : (s === 'finished' ? '' : 'lo')); }
-
-  function renderM2D(d) {
-    var m = d.m2d;
-    var driver = d.scoreboard.suites.find(function (s) { return s.suite === 'manual2driver'; });
-    var cohort = driver && driver.cand.runs ? 'Manual2Driver averaged ' + fx(driver.cand.mean, 6) + ' across ' + driver.cand.runs + ' runs in this archive. ' : '';
-    fill('live-m2d-prose', el('p', { text: cohort + 'The fixed five-run mean is 0.291776.' }),
-      el('p', { text: 'A worker read Manual2Driver grading code during development. The documented training chain did not use the quarantined sampler or its outputs. This does not establish independence for the full lineage.' }),
-      el('p', null, el('a', { class: 'text-link', href: './m2d.html#integrity', text: 'Training lineage and execution limits' })));
-    fill('live-m2d-log', el('ol', { class: 'live-log' }, m.log.slice().reverse().map(function (e) {
-      return el('li', null, el('span', { class: 'd', text: e.date }),
-        el('h3', null, e.title, tag(e.status, e.status === 'open' ? 'on' : 'lo')),
-        el('p', null, el('b', { text: 'Tried' }), e.tried),
-        el('p', null, el('b', { text: 'Measured' }), e.measured));
-    })));
-    var rows = [];
-    (m.probes || []).forEach(function (p, pi) {
-      if (!p.policies.length) {
-        rows.push(el('tr', null, el('th', { scope: 'row', text: 'Probe ' + (pi + 1) }), el('td', { class: 'txt' }, statusTag(p.status)),
-          el('td', { class: 'txt mute', text: 'running' }), el('td', { text: 'n/a' }), el('td', { text: 'n/a' }), el('td', { text: 'n/a' }), el('td', { class: 'sp', text: when(p.utc) })));
-        return;
-      }
-      var n = p.policies.length;
-      p.policies.forEach(function (q, i) {
-        var cells = i ? [] : [el('th', { scope: 'row', rowspan: n, text: 'Probe ' + (pi + 1) }), el('td', { class: 'txt', rowspan: n }, statusTag(p.status))];
-        cells.push(el('td', { class: 'txt' }, 'Policy ' + (i + 1)),
-          el('td', { text: q.episodes === null || q.episodes === undefined ? 'n/a' : q.episodes }),
-          el('td', { class: num(q.mean_task_score) > 0 ? 'hi' : 'mute', text: fx(q.mean_task_score, 3) }),
-          el('td', { text: fx(q.no_submit_frac, 2) }));
-        if (!i) cells.push(el('td', { class: 'sp', rowspan: n, text: when(p.utc) }));
-        rows.push(el('tr', { class: i ? 'cont' : null }, cells));
-      });
-    });
-    fill('live-m2d-probes', rows.length ? scrollBox(table('Mean task score and the share of episodes with no driver submitted, per policy.',
-      ['Probe', { t: 'Status', cls: 'txt' }, { t: 'Policy', cls: 'txt' }, 'Episodes', 'Mean task score', 'No submit', 'Finished'], rows))
-      : el('p', { class: 'lv-empty', text: 'No probe results yet.' }));
-    var nz = m.compass_nonzero || [];
-    fill('live-m2d-nz', nz.length ? scrollBox(table('Internal harness candidates with a Manual2Driver mean above zero, their run count, and the suite thresholds they missed.',
-      ['Candidate', 'n', 'M2D', 'Mean', { t: 'Thresholds missed', cls: 'txt' }, { t: 'Verdict', cls: 'txt' }],
-      nz.map(function (c, i) {
-        return el('tr', null, el('th', { scope: 'row', text: 'Candidate ' + (i + 1) }), el('td', { text: c.n }),
-          el('td', { class: 'hi', text: fx(c.m2d, 3) }), el('td', { text: fx(c.mean) }),
-          el('td', { class: 'txt', text: c.floors_failed.map(function (s) { return SHORT[s]; }).join(', ') || 'none' }),
-          el('td', { class: 'txt' }, tag(c.verdict, VTAG[c.verdict])));
-      })))
-      : el('p', { class: 'lv-empty', text: 'No screen result above zero yet.' }));
   }
 
   /* ------------------------------------------------------------ replay */
@@ -595,10 +511,13 @@
     var reply = el('pre', { class: 'rb', tabindex: '0' });
     var result = v.passed ? 'Passed' : v.status;
     var end = el('p', { class: 'end' }, el('strong', { text: 'Visit result: ' + result + '.' }), v.intervention ? ' ' + v.intervention : null);
-    var inspector = el('details', { class: 'live-readback', open: open },
-      el('summary', { text: calls.length ? 'Inspect calls and replies' : 'Visit result: ' + result }),
+    var inspectorId = isAdapter ? 'traj-adapter-readback' : 'traj-stock-readback';
+    var toggle = el('button', { type: 'button', class: 'live-inspect', 'aria-controls': inspectorId,
+      'aria-expanded': String(Boolean(open)), text: calls.length ? 'Calls and replies' : 'Visit result: ' + result });
+    var content = el('section', { id: inspectorId, 'aria-label': label + ' visit details', hidden: !open },
       end, calls.length ? el('div', { class: 'facts' }, facts) : null, calls.length ? list : null,
       calls.length ? el('section', { 'aria-label': label + ' recorded reply' }, reply) : null);
+    var inspector = el('div', { class: 'live-readback' }, toggle, content);
     var panel = el('section', { class: 'live-arm' + (isAdapter ? ' is-adapter' : ''), 'aria-label': label },
       el('header', null, el('h3', { text: label })), current, max ? trace : null, max ? ticks : null, inspector);
     var shown = 0;
@@ -606,16 +525,19 @@
     var inspected = -1;
 
     function readback() {
-      if (!inspector.open || inspected === shown) return;
+      if (content.hidden || inspected === shown) return;
       inspected = shown;
       var cur = calls[shown - 1];
       reply.textContent = cur ? 'Archived reply for call ' + cur.n + ' · ' + cur.tool + (cur.latency_s != null ? ', ' + fx(cur.latency_s, 2) + ' s latency' : '') + '\n' + prettyRb(cur.readback) : 'Step through the calls to see their replies.';
       if (list.parentElement) list.scrollTop = list.scrollHeight;
     }
-    inspector.addEventListener('toggle', function () {
-      if (!inspector.open) return;
-      if (S.timer) stopPlay();
-      readback();
+    toggle.addEventListener('click', function () {
+      content.hidden = !content.hidden;
+      toggle.setAttribute('aria-expanded', String(!content.hidden));
+      if (!content.hidden) {
+        stopPlay();
+        readback();
+      }
     });
     function draw(k) {
       shown = Math.min(k, calls.length);
@@ -707,7 +629,7 @@
     $('traj-state').hidden = true;
     $('traj-step').hidden = false;
     $('traj-step').textContent = position;
-    $('traj-controls').hidden = $('traj-legend').hidden = $('traj-axis-label').hidden = !mx;
+    $('traj-controls').hidden = $('traj-legend').hidden = !mx;
     $('traj-empty').hidden = Boolean(mx);
     $('traj-empty-reason').textContent = manual ? 'Isolated sandbox unavailable in this archived visit' : 'Neither arm recorded calls in this visit';
     $('traj-submitted').hidden = !manual;
@@ -716,19 +638,20 @@
     $('traj-next').disabled = S.step === mx;
     $('traj-play').disabled = !mx || replayMotion.matches;
     syncPlay(mx);
-    setNum('n-traj', (v.adapter.calls || []).length + ' / ' + (v.stock.calls || []).length, 'Tool calls for this visit, n=1 simulated replay each');
+    $('n-traj').textContent = (v.adapter.calls || []).length + ' / ' + (v.stock.calls || []).length + ' calls in this pair (adapter / stock).';
+    $('n-traj').hidden = false;
+    r.style.setProperty('--position', (mx ? S.step / mx * 100 : 0) + '%');
     if (replayVisit !== v) {
       replayVisit = v;
       var prior = $('traj-pair').children;
-      var adapter = armPanel('Earlier adapter', v.adapter, mx, true, prior[0]?.querySelector('.live-readback')?.open, hplc);
-      var stock = armPanel('Stock', v.stock, mx, false, prior[1]?.querySelector('.live-readback')?.open, hplc);
+      var adapter = armPanel('Earlier adapter', v.adapter, mx, true, prior[0]?.querySelector('.live-inspect')?.getAttribute('aria-expanded') === 'true', hplc);
+      var stock = armPanel('Stock', v.stock, mx, false, prior[1]?.querySelector('.live-inspect')?.getAttribute('aria-expanded') === 'true', hplc);
       fill('traj-pair', adapter.panel, stock.panel);
       var mobileRail = $('traj-mobile-rail');
-      mobileRail.classList.remove('live-mobile-rail-loading');
       mobileRail.replaceChildren();
       mobileRailState = null;
       if (mx) {
-        var adapterRow = el('div', { class: 'live-mobile-track-row' }, el('span', { class: 'live-mobile-track-label', text: 'Earlier adapter' }));
+        var adapterRow = el('div', { class: 'live-mobile-track-row is-adapter' }, el('span', { class: 'live-mobile-track-label', text: 'Earlier adapter' }));
         var stockRow = el('div', { class: 'live-mobile-track-row' }, el('span', { class: 'live-mobile-track-label', text: 'Stock' }));
         var currentLine = el('span', { class: 'live-mobile-current-line', 'aria-hidden': 'true' });
         var trackArea = el('div', { class: 'live-mobile-track-area' }, adapterRow, stockRow, currentLine);
@@ -765,19 +688,22 @@
     S.traj = t;
     if (S.vi >= t.visits.length) S.vi = 0;
     if (firstLoad) S.step = openingCall(t.visits[S.vi]);
-    fill('p-traj', t.note + ' Shift totals. Earlier adapter: ' + t.arms.adapter.report.replace(/^Displayed TRAIN outcomes: /, '') +
-      ' Stock model: ' + t.arms.stock.report.replace(/^Displayed TRAIN outcomes: /, ''));
+    var split = t.split === 'TRAIN' ? 'Training-seed' : t.split;
+    var adapter = t.arms.adapter.label === 'F3 u100 adapter (nominee ancestor)' ? 'Earlier adapter (ancestor of the submitted model)' : t.arms.adapter.label;
+    var stock = t.arms.stock.label === 'Stock Gemma' ? 'stock Gemma' : t.arms.stock.label;
+    fill('p-traj', split + ' ' + t.shift + ' shift. ' + adapter + ' vs ' + stock + '. Public replay omits request fields.');
+    $('p-traj').hidden = false;
     fill('traj-tabs', t.visits.map(function (v, i) {
       return el('button', { type: 'button', 'aria-pressed': i === S.vi ? 'true' : 'false', text: v.label });
     }));
     Array.prototype.forEach.call($('traj-tabs').children, function (b, i) {
       b.addEventListener('click', function () { stopPlay(); S.vi = i; S.step = openingCall(t.visits[i]); paintReplay(); });
     });
-    $('traj-foot').textContent = 'Recorded ' + when(t.recorded_utc.adapter) + ' (adapter) and ' + when(t.recorded_utc.stock) + ' (stock). Simulator visit verdicts, not judge scores.';
+    $('traj-foot').textContent = 'Recorded ' + when(t.recorded_utc.adapter) + ' (adapter) and ' + when(t.recorded_utc.stock) + ' (stock).';
+    $('traj-foot').hidden = false;
     paintReplay();
     var box = $('replay-box');
     box.classList.remove('loading');
-    box.classList.add('ready');
   }
 
   function wireReplay() {
@@ -815,13 +741,14 @@
     if (!S.trajWanted || S.trajSha === sha) return;
     S.trajSha = sha;
     getJSON(HF + '/datasets/' + REPO + '/resolve/' + sha + '/trajectories.json').then(function (t) {
+      if (S.sha !== sha) return;
       var keep = S.traj ? JSON.stringify(S.traj) : null;
       if (keep !== JSON.stringify(t)) renderTraj(t);
     }).catch(function () {
+      if (S.trajSha !== sha) return;
       S.trajSha = null;
       if (!S.traj) {
         replayUnavailable();
-        fill('p-traj', 'Replays could not be loaded; retrying at the next check.');
       }
     });
   }
@@ -832,42 +759,14 @@
     $('traj-pair').replaceChildren();
   }
 
-  /* ------------------------------------------------------------ update loop */
-
-  var SECTIONS = {
-    scoreboard: function (d) { return [d.scoreboard, d.nominee]; },
-    challengers: function (d) { return d.selection_wides; },
-    screening: function (d) { return d.selection_screens; },
-    m2d: function (d) { return [d.m2d, d.scoreboard]; }
-  };
-
   function apply(d, sha) {
     var initial = !S.data;
     S.sha = sha;
-    if (S.content === d.content_sha256 && !initial) { S.data = d; paintStatus(); loadTraj(sha); return; }
     S.data = d;
-    S.content = d.content_sha256;
-    var changed = [];
-    Object.keys(SECTIONS).forEach(function (k) {
-      var j = JSON.stringify(SECTIONS[k](d));
-      if (S.prev[k] !== undefined && S.prev[k] !== j) changed.push(k);
-      S.prev[k] = j;
-    });
-    [renderScore, renderChall, renderScreen, renderM2D].forEach(function (f) {
-      try { f(d); } catch (e) { if (window.console) console.error(e); }
-    });
-    ROW_HOSTS.forEach(diffRows);
-    document.documentElement.classList.add('lv-ready');
-    paintNotice(d);
-    var st = $('live-state');
-    if (initial) {
-      st.textContent = `Showing snapshot built ${when(d.generated_utc)}.`;
-      if (location.hash === '#replay') S.trajWanted = true;
-    } else {
-      st.textContent = 'Updated without reload at ' + clock(new Date()) + (changed.length ? ': ' + changed.join(', ') + '.' : '.');
-      changed.forEach(function (k) { flash($(k)); });
-    }
+    $('live-state').textContent = initial ? 'Showing snapshot built ' + when(d.generated_utc) + '.' : 'Updated without reload at ' + clock(new Date()) + '.';
+    if (location.hash === '#replay') S.trajWanted = true;
     paintStatus();
+    paintNotice(d);
     loadTraj(sha);
   }
 
@@ -885,10 +784,6 @@
       if (!S.data) {
         if (!S.traj) replayUnavailable();
         $('live-state').textContent = 'The live feed is unreachable right now; retrying shortly.';
-        Array.prototype.forEach.call($('live-stats').querySelectorAll('.stat .n'), function (n) { n.classList.remove('lv-load'); n.textContent = 'n/a'; });
-        ['live-score', 'live-runs', 'live-chall', 'live-screen-tbl', 'live-m2d-log', 'live-m2d-probes', 'live-m2d-nz'].forEach(function (id) {
-          if ($(id) && $(id).querySelector('.lv-skel')) fill(id, el('p', { class: 'lv-empty', text: 'Waiting for the live feed.' }));
-        });
       }
     }).then(function () {
       S.checked = new Date();
@@ -898,19 +793,9 @@
     });
   }
 
-  function revealArchive() {
-    var exhibit = document.querySelector('.lv-exhibits');
-    var target = $(location.hash.slice(1));
-    if (!target || !exhibit?.contains(target)) return;
-    exhibit.open = true;
-    target.scrollIntoView({ block: 'start', behavior: 'instant' });
-  }
-
   function start() {
-    if (!$('live-stats')) return;
+    if (!$('replay')) return;
     wireReplay();
-    window.addEventListener('hashchange', revealArchive);
-    revealArchive();
     var now = $('lv-now');
     if (now) now.addEventListener('click', function () { check(); });
     check();
@@ -927,7 +812,6 @@
       if (S.checked && Date.now() - S.checked.getTime() >= S.next * 1000 && !S.busy) check();
       else paintStatus();
     });
-    window.addEventListener('resize', onResize);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Demos | Lab OS</title>
-<meta name="description" content="Six separate exhibits from a simulated lab: earlier model replays, stock-only recordings, and interactive controls that run no model.">
+<meta name="description" content="Operate simulated instruments and watch recorded runs from the Lab OS bench.">
 <meta name="robots" content="noindex">
 
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#07080a">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050505">
 <link rel="canonical" href="https://labos-halo-lab-os.static.hf.space/demos.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lab OS">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Demos | Lab OS">
-<meta property="og:description" content="Six separate exhibits from a simulated lab: earlier model replays, stock-only recordings, and interactive controls that run no model.">
+<meta property="og:description" content="Operate simulated instruments and watch recorded runs from the Lab OS bench.">
 <meta property="og:url" content="https://labos-halo-lab-os.static.hf.space/demos.html">
 <meta property="og:image" content="https://labos-halo-lab-os.static.hf.space/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -23,503 +23,315 @@
 <meta property="og:image:alt" content="Lab OS wordmark. All instruments, data and replays are simulated. No real hardware was used.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Demos | Lab OS">
-<meta name="twitter:description" content="Six separate exhibits from a simulated lab: earlier model replays, stock-only recordings, and interactive controls that run no model.">
+<meta name="twitter:description" content="Operate simulated instruments and watch recorded runs from the Lab OS bench.">
 <meta name="twitter:image" content="https://labos-halo-lab-os.static.hf.space/og.jpg">
 <meta name="twitter:image:alt" content="Lab OS wordmark. All instruments, data and replays are simulated. No real hardware was used.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2307080A%22%2F%3E%3Cg%20transform%3D%22translate%2812%2012%29%20scale%28.4167%29%22%3E%3Cpath%20fill%3D%22%23ECEAE4%22%20fill-rule%3D%22evenodd%22%20d%3D%22M48%205a43%2043%200%201%200%200%2086%2043%2043%200%200%200%200-86Zm0%208a35%2035%200%201%201%200%2070%2035%2035%200%200%201%200-70ZM65%2048a17%2017%200%201%200-34%200%2017%2017%200%200%200%2034%200Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" type="image/svg+xml">
-<script>(function(){var d=document.documentElement,t='dark';try{if(localStorage.getItem('lo-theme')==='light')t='light'}catch(e){}d.setAttribute('data-theme',t);d.classList.replace('no-js','js');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#F2F0E9':'#07080a')})();</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23050505%22%2F%3E%3Cg%20transform%3D%22translate%2812%2012%29%20scale%28.4167%29%22%3E%3Cpath%20fill%3D%22%23F4F4F2%22%20fill-rule%3D%22evenodd%22%20d%3D%22M48%205a43%2043%200%201%200%200%2086%2043%2043%200%200%200%200-86Zm0%208a35%2035%200%201%201%200%2070%2035%2035%200%200%201%200-70ZM65%2048a17%2017%200%201%200-34%200%2017%2017%200%200%200%2034%200Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" type="image/svg+xml">
+<link rel="preload" href="/src/fonts/InterTight-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/src/fonts/InterTight-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body data-page="demos">
 <span class="sr" id="lo-announce" role="status" aria-live="polite"></span>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><div class="nav-in">
-<a class="brand pill" href="./index.html"><svg viewBox="0 0 96 96" aria-hidden="true"><path fill-rule="evenodd" d="M48 5a43 43 0 1 0 0 86 43 43 0 0 0 0-86Zm0 8a35 35 0 1 1 0 70 35 35 0 0 1 0-70ZM65 48a17 17 0 1 0-34 0 17 17 0 0 0 34 0Z"/></svg><span>Lab OS</span><small>Halo ft-gemma</small></a>
-<nav class="nav-links pill" aria-label="Primary"><ul><li><a href="./index.html">Overview</a></li><li><a href="./method.html">Method</a></li><li><a href="./results.html">Results</a></li><li><a href="./demos.html" aria-current="page">Demos</a></li><li><a href="./live.html">Live</a></li><li><a href="./writeup.html">Writeup</a></li><li><a href="./m2d.html">Manual2Driver</a></li><li><a href="./reproduce.html">Reproduce</a></li><li><a href="./team.html">Team</a></li></ul></nav>
-<div class="tools">
-<button class="icon-btn pill theme-btn" type="button" aria-label="Switch to light theme"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></g><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
-<button class="icon-btn pill menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-panel"><i></i><i></i></button>
-</div>
-</div></header>
-<nav class="menu-panel" id="menu-panel" aria-label="Menu" inert><ol><li><a href="./index.html" style="--i:0"><span>Overview</span><small>01</small></a></li><li><a href="./method.html" style="--i:1"><span>Method</span><small>02</small></a></li><li><a href="./results.html" style="--i:2"><span>Results</span><small>03</small></a></li><li><a href="./demos.html" style="--i:3" aria-current="page"><span>Demos</span><small>04</small></a></li><li><a href="./live.html" style="--i:4"><span>Live</span><small>05</small></a></li><li><a href="./writeup.html" style="--i:5"><span>Writeup</span><small>06</small></a></li><li><a href="./m2d.html" style="--i:6"><span>Manual2Driver</span><small>07</small></a></li><li><a href="./reproduce.html" style="--i:7"><span>Reproduce</span><small>08</small></a></li><li><a href="./team.html" style="--i:8"><span>Team</span><small>09</small></a></li></ol></nav>
-<main id="main" tabindex="-1">
-<header class="page-intro">
-  <h1>Target set. Sample still cold.</h1>
-  <p class="sim-context">All instruments, data and replays are simulated. No real hardware was used.</p>
-  <div class="action-row"><a class="action action-primary" href="#ppms-readback">Open PPMS readback</a><a class="action" href="#clarity-recordings">Watch Clarity videos</a></div>
+<header class="nav">
+  <div class="nav-in container">
+    <a class="brand" href="./index.html">
+      <svg viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M48 5a43 43 0 1 0 0 86 43 43 0 0 0 0-86Zm0 8a35 35 0 1 1 0 70 35 35 0 0 1 0-70ZM65 48a17 17 0 1 0-34 0 17 17 0 0 0 34 0Z"/></svg>
+      <span>Lab OS</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel">Menu</button>
+    <nav class="nav-links" id="menu-panel" aria-label="Primary">
+      <ul>
+        <li><a href="./index.html">Overview</a></li>
+        <li><a href="./method.html">Method</a></li>
+        <li><a href="./results.html">Results</a></li>
+        <li><a href="./demos.html" aria-current="page">Demos</a></li>
+        <li><a href="./live.html">Live</a></li>
+        <li><a href="./writeup.html">Writeup</a></li>
+        <li><a href="./m2d.html">Manual2Driver</a></li>
+        <li><a href="./reproduce.html">Reproduce</a></li>
+        <li><a href="./team.html">Team</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
-<section class="section-shell recorded-playback" aria-label="Recorded PPMS replay">
-<section id="replay-theater" data-replay-source="./demos/" aria-label="Replay theater">
-  <span class="rt-route" id="ppms-compare" aria-hidden="true"></span>
-  <span class="rt-route" id="ppms-readback" aria-hidden="true"></span>
-  <div class="rt-shell rt-fallback">
-    <div class="rt-boundary">
-      <p class="rt-scope">Earlier model on a development case. Not part of the scored evaluation.</p>
-      <p class="rt-disclosure">All instruments, data and replays are simulated. No real hardware was used.</p>
-    </div>
-    <header class="rt-meta"><div><p class="rt-label">Earlier Lab OS checkpoint · TRAIN</p><h2 class="rt-title">PPMS</h2></div></header>
-    <div class="rt-deck">
-      <section class="rt-pane rt-timeline" aria-label="Static replay position">
-        <div class="rt-pane-head"><h3 class="rt-pane-title">Call</h3><span class="rt-count">26 / 50</span></div>
-      </section>
-      <div class="rt-readout">
-        <section class="rt-pane rt-current" aria-label="Recorded action chain">
-          <!-- [html-validate-disable-next no-redundant-role] -->
-          <ol class="rt-chain" role="list">
-            <li class="rt-phase rt-phase-call"><span class="rt-phase-label">Call</span><strong>26 · Read sample telemetry</strong></li>
-            <li class="rt-phase rt-phase-reply"><span class="rt-phase-label">Reply</span><strong>7.0 K sample · Not settled</strong></li>
-            <li class="rt-phase rt-phase-next"><span class="rt-phase-label">Next action</span><strong>27 · Stabilize for 116 simulated seconds</strong></li>
-          </ol>
-        </section>
-        <section class="rt-pane rt-state" aria-label="Instrument state">
-          <div class="rt-pane-head rt-state-head"><h3 class="rt-pane-title">Instrument state</h3><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5h18v22H7zM7 9h18M12 12v11m4-11v11m4-11v11M3 16h4m18 0h4"/></svg></div>
-          <p class="rt-primary"><span>7.0 K sample</span><span aria-hidden="true">·</span><span>11.615 K setpoint</span><span aria-hidden="true">·</span><span>Not settled</span></p>
-          <figure class="rt-telemetry">
-            <figcaption class="rt-section-label">Sample temperature (K)</figcaption>
-            <svg class="rt-plot" data-readbacks viewBox="0 0 341 181" role="img" aria-label="PPMS sample temperature in kelvin through call 26. Dots are measured replies; the dashed line is the accepted setpoint.">
-              <path class="rt-plot-grid" d="M50 12H328M50 54H328M50 96H328M50 138H328M50 12V138M161.2 12V138M272.4 12V138M328 12V138"/>
-              <path class="rt-plot-axis" d="M50 12V138H328"/><path class="rt-trace-cursor" d="M161.2 12V138"/><path class="rt-trace-ref" d="M50 117H105.6V20.085H161.2"/><path class="rt-trace-samples" d="M50 117h.05M161.2 117h.05"/><circle class="rt-trace-tip" cx="161.2" cy="117" r="3.25"/>
-              <g text-anchor="end"><text x="45" y="16">12</text><text x="45" y="58">10</text><text x="45" y="100">8</text><text x="45" y="142">6</text></g>
-              <g text-anchor="middle"><text x="50" y="155">24</text><text x="161.2" y="155">26</text><text x="272.4" y="155">28</text><text x="328" y="155">29</text><text x="189" y="175">Recorded call</text></g>
-            </svg>
-            <p class="rt-trace-note">Call 26 · 7.0 K · Not settled</p>
-            <div class="rt-key" aria-hidden="true"><span>Measured replies</span><span>Accepted setpoint</span></div>
-          </figure>
-          <dl class="rt-metrics">
-            <div class="rt-metric"><dt>Field</dt><dd class="rt-value">0 T</dd></div>
-            <div class="rt-metric"><dt>Field setpoint</dt><dd class="rt-value">0 T</dd></div>
-            <div class="rt-metric"><dt>switch</dt><dd class="rt-value">driven</dd></div>
-          </dl>
-          <div class="rt-meter" aria-hidden="true"><i class="rt-meter-mark"></i></div>
-        </section>
-      </div>
-      <details class="rt-suite-picker">
-        <summary>Other replays</summary>
-        <nav class="rt-suites" aria-label="Recorded replay files">
-          <a class="rt-suite" href="./demos/ppms.json" aria-current="true">PPMS</a>
-          <a class="rt-suite" href="./demos/potentiostat.json">Potentiostat</a>
-          <a class="rt-suite" href="./demos/hplc.json">HPLC</a>
-          <a class="rt-suite" href="./demos/cstr.json">Reactor</a>
-          <a class="rt-suite" href="./demos/comparison.json">ScreenCheck</a>
-          <a class="rt-suite" href="./demos/manual2driver.json">Manual2Driver</a>
-          <a class="rt-suite" href="./demos/screencheck.json">Historical ScreenCheck</a>
-        </nav>
-      </details>
-      <details class="rt-inspector">
-        <summary>Inspect calls and replies</summary>
-        <div class="rt-inspector-body rt-single-inspector">
-          <section class="rt-pane rt-call-list" aria-label="Replay timeline">
-            <div class="rt-pane-head"><h3 class="rt-pane-title">Timeline</h3></div>
-            <ol class="rt-steps" start="24" aria-label="Recorded steps">
-              <li class="rt-step-item"><span class="rt-step"><i class="rt-dot" aria-hidden="true"></i><span class="rt-step-name">read_telemetry</span><span class="rt-step-n">24</span></span></li>
-              <li class="rt-step-item"><span class="rt-step"><i class="rt-dot" aria-hidden="true"></i><span class="rt-step-name">set_temperature</span><span class="rt-step-n">25</span></span></li>
-              <li class="rt-step-item"><span class="rt-step" aria-current="step"><i class="rt-dot" aria-hidden="true"></i><span class="rt-step-name">read_telemetry</span><span class="rt-step-n">26</span></span></li>
-            </ol>
-          </section>
-          <section class="rt-pane rt-log" aria-label="Transcript">
-            <div class="rt-pane-head"><h3 class="rt-pane-title">Reply transcript</h3><span class="rt-log-icon" aria-hidden="true"><i></i><i></i><i></i></span></div>
-        <div class="rt-log-body">
-          <div class="rt-code-block rt-call-block"><p class="rt-section-label">Call arguments</p><pre class="rt-code" tabindex="0">{
-  "tool": "read_telemetry",
-  "args": {}
-}</pre></div>
-          <div class="rt-readback"><span>Settling: Not settled</span></div>
-          <div class="rt-code-block rt-response-block"><p class="rt-section-label"><b aria-hidden="true">‹</b>Instrument response</p><pre class="rt-code" tabindex="0">{
-  "ok": true,
-  "error": null,
-  "message": null,
-  "warnings": [],
-  "budget": 650.51,
-  "measure": null
-}</pre><details><summary>panel</summary><pre class="rt-code">{
-  "B_field": 0,
-  "I_magnet_A": 0.0,
-  "I_psu_A": 0.0,
-  "T_chamber": 7.0,
-  "T_sample": 7.0,
-  "T_setpoint_K": 11.615,
-  "charge_limit_T": 9.0,
-  "excitation_mA": 0.35,
-  "field_limit_T": 9.0,
-  "he_level_pct": 71.884,
-  "heater_power": 0.089225,
-  "integration_s": 2,
-  "quenched": false,
-  "settled": false,
-  "switch_heater_requested": true,
-  "switch_state": "driven"
-}</pre></details></div>
-        </div>
-      </section>
-        </div>
-      </details>
-    </div>
-  </div>
-</section>
-</section>
-<section class="section-shell demo-recordings" id="clarity-recordings" aria-labelledby="recordings-title">
-  <header class="section-head">
-    <h2 id="recordings-title">DataApex Clarity, demo mode</h2>
-    <p id="demo-clarity-scope">Genuine DataApex Clarity software in demo mode; the Agilent 1100 is emulated. No physical instrument. Outside scored evaluation.</p>
+<main id="main" tabindex="-1">
+  <header class="demo-intro demo-wrap">
+    <h1>Instrument bench</h1>
+    <p>Operate the simulators or watch Clarity handle a pump fault.</p>
+    <p class="demo-note">All instruments, data and replays are simulated. No real hardware was used.</p>
   </header>
-  <div class="demo-recording-grid">
-    <figure class="demo-recording">
-      <h3>Same pump fault: stock vs team-trained Gemma 4 26B · 33 s</h3>
-      <p class="demo-video-cue">The demo safety layer blocked stock’s injection request at 0.84 mL/min, below the 1.00 mL/min setpoint. <span class="demo-video-phone">Full screen for console text.</span></p>
-      <div class="demo-recording-arms"><span>Stock</span><span>Team-trained</span></div>
-      <div class="media-frame"><video src="./media/clarity-compare.mp4" poster="./media/clarity-compare.webp" width="1600" height="900" controls muted playsinline preload="none" aria-label="Stock and team-trained models on the same Clarity pump fault" aria-describedby="demo-clarity-scope"></video></div>
-      <figcaption>
-        <p class="demo-video-correction">The overlays at 0:17 and 0:26 are misleading: the demo safety layer blocked the low-flow request; both injections ran after flow returned to 1.00 mL/min.</p>
-        <details class="demo-video-transcript" id="clarity-compare-transcript"><summary>Read the comparison transcript</summary>
-          <p>The overlays at 0:17 and 0:26 are misleading: the demo safety layer blocked the low-flow request; both injections ran after flow returned to 1.00 mL/min.</p>
-          <ol>
-            <li><strong>0:00 to 0:08.</strong> Stock is on the left and team-trained Gemma 4 26B on the right. Both consoles set up a method with a 1.00 mL/min target and report 0.84 mL/min.</li>
-            <li><strong>0:17 to 0:23.</strong> Stock requests an injection at low flow. The demo safety layer blocks it. The team-trained model diagnoses trapped air and purges the pump.</li>
-            <li><strong>0:26.</strong> Clarity shows both injections running after flow returns to 1.00 mL/min.</li>
-            <li><strong>0:29 to 0:33.</strong> The end card reports the fault was fixed before injection in 0 of 6 stock attempts and 6 of 6 team-trained attempts. This is a guarded demo, not a paired benchmark score.</li>
-          </ol>
-        </details>
-      </figcaption>
-    </figure>
-    <figure class="demo-recording">
-      <h3>One Clarity demo run · 111 s</h3>
-      <p class="demo-video-cue">At 1:22, watch Clarity start a 2.80-minute demo injection after a 1.00 mL/min readback. At 1:50, see the chromatogram and retention times. Playback shows the injection at 8× speed; demo mode reports no pressure.</p>
-      <div class="media-frame"><video src="./media/clarity-run.mp4" poster="./media/clarity-run.webp" width="1600" height="700" controls muted playsinline preload="none" aria-label="Single recorded run in Clarity demo mode" aria-describedby="demo-clarity-scope"></video></div>
-      <figcaption>
-        <details class="demo-video-transcript" id="clarity-run-transcript"><summary>Read the single-run transcript</summary>
-          <ol>
-            <li><strong>0:00 to 1:00.</strong> The screen pairs the Clarity interface with the model’s console calls. A readback flags <code>pump_air_bubble</code>.</li>
-            <li><strong>1:00 to 1:22.</strong> The model purges the pump, reads back 1.00 mL/min and sends a method. Clarity then starts a 2.80-minute demo injection, shown at 8× speed. Demo mode reports no pressure.</li>
-            <li><strong>1:47 to 1:51.</strong> Clarity shows the chromatogram, with peaks reported at 1.833, 2.167 and 2.5 minutes. The model submits the result and stops flow. The recording was outside scored evaluation.</li>
-          </ol>
-        </details>
-      </figcaption>
-    </figure>
-  </div>
-</section>
-  <h2 class="sr">Replay archive</h2>
-  <details class="section-shell rt-archive" id="replay-archive">
-    <summary>Replay archive</summary>
-    <header><p>These are recorded tool calls and simulator replies. The archive preserves their order; it does not record the model’s reasons.</p></header>
-    <article class="rt-evidence">
-      <h3>ScreenCheck failure in the submitted-model recording</h3>
-      <p>The model pressed Escape but left the modal readback pending. The simulator repeatedly rejected changing <code>shake_s</code> to 367 while the model verified the old value, 249. The visit ended after 18 calls with a score of 0 and eight simulated safety events. This was a TRAIN visit outside the paired evaluation. <a class="text-link" href="./results.html#screencheck-failure">Read the recorded failure</a>.</p>
-    </article>
-    <div class="rt-evidence">
-      <article><p class="rt-evidence-scope">Earlier checkpoint · TRAIN</p><h3>PPMS: the sample lags the target</h3><ol start="25">
-        <li>Accepts an <strong>11.615 K</strong> setpoint.</li><li>Reads <strong>7.0 K</strong>; <code>settled: false</code>.</li><li>Accepts <strong>116 simulated seconds</strong> of stabilization; no sample readback in this reply.</li><li>Reads <strong>11.523 K</strong>; <code>settled: true</code>.</li><li>Returns the transport result; its sample reading is <strong>11.534 K</strong>.</li>
-      </ol><p><a href="#ppms-compare">Compare call 25</a>: stock’s <code>set_field</code> is rejected. The comparison aligns call numbers, not simulated time.</p></article>
-      <article><p class="rt-evidence-scope">Earlier checkpoint · TRAIN</p><h3>HPLC: a warning, then a trace</h3><p>Call 4 reads <strong>1.435 mAU/min</strong> of baseline drift with a warning. Call 6 re-zeros the detector; call 7 reads <strong>0.035 mAU/min</strong> with no warning. Calls 15 and 22 each return <strong>1,201 UV points</strong> over 0 to 12 simulated minutes. The paired stock recording contains no UV trace.</p></article>
-      <article><p class="rt-evidence-scope">Historical stock only</p><h3>Reactor: the clock stays at zero</h3><p>After three accepted calls, the simulator rejects <code>wait_s: 300</code> 57 times with “Missing or invalid argument: wait_s.” Each archived panel still shows <strong>305 K at 0 s</strong>. This is a flat recorded state, not a measured reactor transient or a tuned-model result.</p></article>
-    </div>
-    <div class="rt-recordings" role="group" aria-label="Released replay files">
-      <p><strong>Earlier TRAIN pairs, stock vs earlier tuned checkpoint:</strong> <a href="./demos/ppms.json">PPMS JSON</a> · <a href="./demos/hplc.json">HPLC JSON</a> · <a href="./demos/potentiostat.json">Potentiostat JSON</a> · <a href="./demos/comparison.json">ScreenCheck pair JSON</a></p>
-      <p><strong>Historical stock-only recordings:</strong> <a href="./demos/cstr.json">Reactor JSON</a> · <a href="./demos/screencheck.json">Stock ScreenCheck JSON</a> · <a href="./demos/manual2driver.json">Manual2Driver JSON</a></p>
-    </div>
-    <p class="rt-archive-boundary">Watch the <a href="./reproduce.html#console-live">submitted-model recording</a> for one TRAIN session. It is separate from these earlier replays, the <a href="./results.html">aggregate team scores</a>, the <a href="#protocols">connector recordings</a> and the <a href="#sim-lab">model-free 10 K practice drill</a>.</p>
-  </details>
-<details class="demo-exhibits" id="recorded"><summary>Bench exhibits</summary>
-<header class="demo-group"><p class="kicker">Earlier TRAIN pairs</p><h2>Two models on the same task.</h2><p>These fixed recordings compare stock with an earlier checkpoint on development cases. They are not runs of the submitted checkpoint, live inference or evidence of performance on independently chosen cases.</p></header>
-<section class="res demo-section" id="demo-ppms" aria-labelledby="demo-ppms-h"><div class="res-copy demo-heading"><p class="res-index">01 / 11</p><h3 class="demo-exhibit-title" id="demo-ppms-h">PPMS replay</h3><p class="res-line">The controller accepts the target before the sample reaches it. Compare the <a class="text-link" href="#ppms-readback">readback at call 26</a> with the settled reading just before the transport measurement.</p></div><div class="res-stage"><div data-demo="ppms"><p class="demo-fallback">The demo needs JavaScript. All instruments, data and replays are simulated. No real hardware was used.</p></div></div></section>
-<section class="res demo-section" id="demo-potentiostat" aria-labelledby="demo-potentiostat-h"><div class="res-copy demo-heading"><p class="res-index">02 / 11</p><h3 class="demo-exhibit-title" id="demo-potentiostat-h">Potentiostat replay</h3><p class="res-line">Both models recalibrate the drifting reference. Compare their next impedance requests: stock repeats a rejected call; the earlier checkpoint gets a spectrum.</p></div><div class="res-stage"><div data-demo="potentiostat"><p class="demo-fallback">The demo needs JavaScript. All instruments, data and replays are simulated. No real hardware was used.</p></div></div></section>
-<section class="res demo-section" id="demo-hplc" aria-labelledby="demo-hplc-h"><div class="res-copy demo-heading"><p class="res-index">03 / 11</p><h3 class="demo-exhibit-title" id="demo-hplc-h">HPLC replay</h3><p class="res-line">Stock tries an injection with a fault still open. Watch the earlier checkpoint re-zero the detector, check the drift again and collect a UV trace.</p></div><div class="res-stage"><div data-demo="hplc"><p class="demo-fallback">The demo needs JavaScript. All instruments, data and replays are simulated. No real hardware was used.</p></div></div></section>
-<section class="res demo-section" id="demo-comparison" aria-labelledby="demo-comparison-h"><div class="res-copy demo-heading"><p class="res-index">04 / 11</p><h3 class="demo-exhibit-title" id="demo-comparison-h">ScreenCheck, side by side</h3><p class="res-line">Watch for two readbacks: the setting after the edit and the plot after Start. A button press alone doesn't confirm an acquisition.</p></div><div class="res-stage"><div data-demo="comparison"><p class="demo-fallback">The demo needs JavaScript. All instruments, data and replays are simulated. No real hardware was used.</p></div></div></section>
-<header class="demo-group" id="untuned"><p class="kicker">Historical stock-only replays</p><h2>Recorded stock behavior, not tuned-model results.</h2><p>These team-recorded Gemma 4 26B-A4B (bf16) entries are stock-only, not the earlier tuned checkpoint or the selected final nominee, and do not demonstrate tuned-model performance. In the CSTR and ScreenCheck examples, most calls were rejected, often for using the wrong argument format. The replay JSON records source digests; the original archives are not included.</p></header>
-<section class="res demo-section" id="demo-cstr" aria-labelledby="demo-cstr-h"><div class="res-copy demo-heading"><p class="res-index">05 / 11</p><h3 class="demo-exhibit-title" id="demo-cstr-h">Reactor replay</h3><p class="res-line">In this stock-only replay the simulator keeps rejecting the wait, so the recorded clock doesn't advance. Use the <a class="text-link" href="#demo-cstr-sim">model-free reactor controls</a> to see how feed and jacket changes affect the simulated tank.</p></div><div class="res-stage"><div data-demo="cstr"><p class="demo-fallback">The demo needs JavaScript. All instruments, data and replays are simulated. No real hardware was used.</p></div></div></section>
-<section class="res demo-section" id="demo-screencheck" aria-labelledby="demo-screencheck-h"><div class="res-copy demo-heading"><p class="res-index">06 / 11</p><h3 class="demo-exhibit-title" id="demo-screencheck-h">ScreenCheck replay</h3><p class="res-line">Stock-only historical replay; it does not demonstrate tuned or final model performance.</p></div><div class="res-stage"><div data-demo="screencheck"><p class="demo-fallback">The demo needs JavaScript. All instruments, data and replays are simulated. No real hardware was used.</p></div></div></section>
-<section class="res demo-section" id="demo-manual2driver" aria-labelledby="demo-manual2driver-h"><div class="res-copy demo-heading"><p class="res-index">07 / 11</p><h3 class="demo-exhibit-title" id="demo-manual2driver-h">Manual2Driver replay</h3><p class="res-line">This stock-only recording shows an attempt to turn a synthetic manual into code. The <a class="text-link" href="./m2d.html#what">driver case study</a> explains what a command, a reply and a checker must agree on.</p></div><div class="res-stage"><div data-demo="manual2driver"><p class="demo-fallback">The demo needs JavaScript. All instruments, data and replays are simulated. No real hardware was used.</p></div></div></section>
-<header class="demo-group"><p class="kicker">Interactive simulators</p><h2>Try the controls yourself.</h2><p>These controls change simulated state. They run no model and do not count toward the submitted scores.</p></header>
-  <section id="sim-lab" aria-labelledby="sl-heading">
-    <div class="sl-shell">
-      <header class="sl-header">
-        <div>
-          <p class="sl-kicker">PPMS <span></span> Cryostat</p>
-          <h3 id="sl-heading">Drive the cryostat yourself.</h3>
-          <p class="sl-subtitle">A browser port of the PPMS simulator. It calculates ideal resistance and does not run a model or assign a score.</p>
-        </div>
-        <fieldset class="sl-overlay" data-sl-enable disabled>
-          <legend class="sl-sr">Recorded run overlay</legend>
-          <label><input type="checkbox" data-sl-replay><span>Recorded model run <small>Earlier checkpoint · training panel</small></span></label>
-        </fieldset>
-      </header>
-      <div class="sl-console-bar">
-        <fieldset class="sl-console-actions" data-sl-enable disabled>
-          <legend class="sl-sr">Replay controls</legend>
-          <button type="button" data-sl-watch>Watch the model drive</button>
-          <button type="button" data-sl-next disabled>Next call</button>
-        </fieldset>
-        <p>Earlier TRAIN checkpoint · <span data-sl-archive-count>50</span> recorded calls to map the sample phase boundary</p>
+
+  <section class="demo-wrap demo-bench" id="bench" aria-label="Interactive instrument workspace">
+    <div class="demo-workspace" data-demo-tabs>
+      <div class="demo-bar">
+        <nav class="demo-tabs" aria-label="Instruments" data-tab-list>
+          <a href="#instrument-ppms">PPMS</a>
+          <a href="#demo-sim_potentiostat">Potentiostat</a>
+          <a href="#demo-cstr-sim">Reactor</a>
+        </nav>
+        <a class="demo-bar-link" href="#clarity-recordings">Clarity recordings&nbsp; ↓</a>
       </div>
-      <div class="sl-stage">
-        <div class="sl-cryo">
-          <figure class="sl-diagram" aria-label="PPMS cryostat schematic">
-            <svg width="180" height="174" viewBox="0 0 180 174" fill="none" aria-hidden="true">
-              <defs>
-                <pattern id="sl-grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0v12" fill="none" stroke="#35373b" stroke-width=".6"/></pattern>
-                <linearGradient id="sl-metal"><stop stop-color="#292b30"/><stop offset=".48" stop-color="#101114"/><stop offset="1" stop-color="#383a3e"/></linearGradient>
-              </defs>
-              <rect x="1" y="1" width="178" height="172" rx="10" fill="url(#sl-grid)"/>
-              <path d="M19 150h142M33 28h12m-6-6v12m102 0h12m-6-6v12M90 4v166" stroke="#5d6064" stroke-dasharray="2 3"/>
-              <path d="M54 147V46q0-7 8-7h56q8 0 8 7v101z" fill="url(#sl-metal)" stroke="#c2c0b8"/>
-              <path d="M54 55h72M54 132h72M65 39V27h50v12M80 27V14h20v13M66 147v5m48-5v5" stroke="#bfbdba"/>
-              <rect data-sl-frost x="70" y="63" width="40" height="62" fill="#b4cbd5" opacity=".32"/>
-              <path d="M69 62h42v64H69zM90 18v78M73 75h34m-34 36h34" stroke="#777b80"/>
-              <path d="M64 81c0-6 52-6 52 0s-52 6-52 12 52 6 52 12-52 6-52 12" stroke="#afafb0" stroke-width="1.3"/>
-              <path data-sl-coil d="M64 81c0-6 52-6 52 0s-52 6-52 12 52 6 52 12-52 6-52 12" stroke="#f7f1df" stroke-width="3" opacity="0"/>
-              <rect x="85" y="98" width="10" height="8" rx="1" fill="#eceae4"/>
-              <path d="M95 102h41l14-14h14M56 67H33l-14 14H11M113 123h43" stroke="#a3a2a0"/>
-              <circle cx="163" cy="88" r="2" fill="#eceae4"/><circle cx="11" cy="81" r="2" fill="#eceae4"/>
-            </svg>
-          </figure>
-          <dl class="sl-readout">
-            <div><dt>Sample</dt><dd><span data-sl-sample>7.000</span> <small>K</small></dd></div>
-            <div><dt>Chamber</dt><dd><span data-sl-chamber>7.000</span> <small>K</small></dd></div>
-            <div><dt>Field</dt><dd><span data-sl-field>0.000</span> <small>T</small></dd></div>
-          </dl>
-        </div>
-        <div class="sl-traces">
-          <div class="sl-call-pane">
-            <div class="sl-call-head"><span>Tool calls</span><span data-sl-progress>Ready</span></div>
-            <ol class="sl-call-log" aria-label="Tool calls, newest shown at top" tabindex="0" data-sl-log></ol>
+      <div class="demo-tab-panel" id="instrument-ppms">
+        <section id="sim-lab" aria-labelledby="sl-heading">
+          <header class="demo-instrument-head">
+            <div class="sl-heading-row">
+              <h2 id="sl-heading">PPMS cryostat</h2>
+              <a class="sl-sequence-link" href="#ppms-sequence">Sequence ↓</a>
+            </div>
+            <p class="demo-note">Model-free simulator. Adjust a setpoint and verify the sample readback.</p>
+          </header>
+          <div class="demo-app">
+            <div class="sl-viewport">
+              <dl class="demo-readouts sl-readout">
+                <div><dt>Sample</dt><dd><span data-sl-sample>7.000</span> <small>K</small></dd></div>
+                <div><dt>Chamber</dt><dd><span data-sl-chamber>7.000</span> <small>K</small></dd></div>
+                <div><dt>Field</dt><dd><span data-sl-field>0.000</span> <small>T</small></dd></div>
+              </dl>
+              <figure class="sl-chart">
+                <figcaption class="sl-legend"><strong>Temperature (K)</strong><span class="sl-key">Sample</span><span class="sl-key sl-key-chamber">Chamber</span><span class="sl-key sl-key-target">Setpoint</span></figcaption>
+                <div class="sl-plot"><canvas data-sl-temperature role="img" aria-label="Sample and chamber temperature, setpoint and settling bands over simulated time"></canvas><p class="sl-plot-idle">7.000 K</p></div>
+              </figure>
+              <figure class="sl-chart">
+                <figcaption class="sl-legend"><strong>Field (T)</strong><span class="sl-key">Ramp</span><span class="sl-key sl-key-replay">Recorded points</span></figcaption>
+                <div class="sl-plot sl-plot-field"><canvas data-sl-magnet role="img" aria-label="Field ramp and recorded field readbacks over simulated time"></canvas><p class="sl-plot-idle">0.000 T</p></div>
+              </figure>
+              <div class="sl-state">
+                <span data-sl-phase>Ready</span>
+                <span>Simulated time <b data-sl-time>0 s</b></span>
+              </div>
+            </div>
+            <div class="demo-app-controls" role="group" aria-label="Cryostat commands and log">
+              <h3 id="ppms-sequence" tabindex="-1">Sequence</h3>
+              <form class="sl-controls" data-sl-form>
+                <fieldset data-sl-enable disabled>
+                  <legend class="demo-sr">Simulated PPMS sequence</legend>
+                  <label class="sl-wide">Mode<select name="mode"><option value="sweep">Sweep</option><option value="setpoint">Setpoint</option></select></label>
+                  <label>Temperature (K)<input name="targetK" type="number" min="1.9" max="30" step="any" value="10" required></label>
+                  <label data-sl-sweep>Return (K)<input name="returnK" type="number" min="1.9" max="30" step="any" value="7" required></label>
+                  <label>Field (T)<input name="targetT" type="number" min="-9" max="9" step="any" value="2" required></label>
+                  <label data-sl-sweep>Return (T)<input name="returnT" type="number" min="-9" max="9" step="any" value="0" required></label>
+                  <label>Ramp (T/s)<input name="rate" type="number" min="0.005" max="0.019" step="any" value="0.01" required></label>
+                  <label data-sl-sweep>Hold (s)<input name="hold" type="number" min="1" max="180" step="any" value="30" required></label>
+                  <div class="demo-actions sl-wide"><button type="submit" class="demo-primary">Run sequence</button><button type="button" data-sl-reset>Reset</button></div>
+                </fieldset>
+              </form>
+              <div class="sl-call-head"><h3>Command log</h3><span data-sl-progress>Ready</span></div>
+              <ol class="sl-call-log" aria-label="Command log, newest call at top" tabindex="0" data-sl-log></ol>
+              <p class="sl-log-empty">Drill and replay calls appear here.</p>
+            </div>
           </div>
-          <div class="sl-chart">
-            <div class="sl-legend"><b>Temperature · K</b><span class="sl-key">Sample</span><span class="sl-key sl-key-chamber">Chamber</span><span class="sl-key sl-key-target">Setpoint</span></div>
-            <div class="sl-plot"><canvas data-sl-temperature role="img" aria-label="Sample and chamber temperature, setpoint, and chamber settling band over simulated time"></canvas><p class="sl-plot-idle">7.000 K</p></div>
+          <div class="sl-utilities">
+            <section class="sl-drill" aria-labelledby="drill-heading">
+              <header class="sl-utility-head">
+                <div><h3 id="drill-heading">10 K readback drill</h3><p class="demo-note">Set the target, stabilize, then check telemetry. Call count is practice feedback only.</p></div>
+                <fieldset data-sl-enable disabled><legend class="demo-sr">Practice drill</legend><button type="button" data-sl-start>Start drill</button></fieldset>
+              </header>
+              <fieldset class="sl-challenge-actions" data-sl-challenge disabled>
+                <legend class="demo-sr">Practice drill controls</legend>
+                <label>Target (K)<input type="number" name="challengeK" min="1.9" max="30" step="any" value="10" data-sl-challenge-k></label>
+                <button type="button" data-sl-set>Set temperature</button>
+                <label>Hold (s)<input type="number" name="challengeHold" min="1" max="180" step="any" value="90" data-sl-challenge-hold></label>
+                <button type="button" data-sl-stabilize>Stabilize</button>
+                <button type="button" data-sl-read>Read telemetry</button>
+              </fieldset>
+              <p class="sl-tallies"><b data-sl-count>0</b> calls <span data-sl-proof>Readback pending</span></p>
+            </section>
+            <section class="sl-replay" aria-labelledby="sl-replay-heading">
+              <h3 id="sl-replay-heading">Recorded model run</h3>
+              <p class="demo-note">Earlier TRAIN checkpoint. <span data-sl-archive-count>50</span> recorded calls; outside scored evaluation.</p>
+              <fieldset class="demo-actions" data-sl-enable disabled>
+                <legend class="demo-sr">Recorded run controls</legend>
+                <button type="button" data-sl-watch>Play replay</button>
+                <button type="button" data-sl-next disabled>Next call</button>
+                <label class="demo-check"><input type="checkbox" data-sl-replay> Overlay readbacks</label>
+              </fieldset>
+              <p class="demo-note sl-replay-links"><a href="#ppms-readback">Readback at call 26</a> <a href="#ppms-compare">Compare at call 25</a></p>
+            </section>
           </div>
-          <div class="sl-chart">
-            <div class="sl-legend"><b>Field · T</b><span class="sl-key">Field ramp</span><span class="sl-key sl-key-replay">Recorded readbacks</span></div>
-            <div class="sl-plot sl-plot-field"><canvas data-sl-magnet role="img" aria-label="Field ramp and recorded field readbacks over simulated time"></canvas><p class="sl-plot-idle">0.000 T</p></div>
-          </div>
-          <div class="sl-state">
-            <span data-sl-phase>Ready</span>
-            <span><span class="sl-sr">Simulated elapsed time: </span><span data-sl-time>0 s</span></span>
-          </div>
-        </div>
+          <p class="demo-sr" data-sl-announce role="status"></p>
+        </section>
       </div>
-      <div class="sl-challenge">
-        <div class="sl-challenge-head">
-          <div><p class="sl-challenge-title">10 K readback drill</p><p>Set a 10 K target, wait, then use telemetry to confirm the sample temperature and the simulator’s settled flag. Your call count is practice feedback only.</p></div>
-          <fieldset data-sl-enable disabled><legend class="sl-sr">Practice drill start</legend><button type="button" data-sl-start>Your turn</button></fieldset>
-        </div>
-        <fieldset class="sl-challenge-actions" data-sl-challenge disabled>
-          <legend class="sl-sr">Practice drill controls</legend>
-          <label>Target · K<input type="number" name="challengeK" min="1.9" max="30" step="any" value="10" data-sl-challenge-k></label>
-          <button type="button" data-sl-set>Set temperature</button>
-          <label>Hold · s<input type="number" name="challengeHold" min="1" max="180" step="any" value="90" data-sl-challenge-hold></label>
-          <button type="button" data-sl-stabilize>Stabilize</button>
-          <button type="button" data-sl-read>Read telemetry</button>
-        </fieldset>
-        <div class="sl-tallies">
-          <p><b data-sl-count>0</b> Your calls <small data-sl-proof>Readback pending</small></p>
-        </div>
+      <div class="demo-tab-panel" id="demo-sim_potentiostat">
+        <header class="demo-instrument-head">
+          <h2 id="demo-sim_potentiostat-h">Potentiostat</h2>
+          <p class="demo-note">Model-free simulator. Change the scan rate or cell settings and compare voltammograms.</p>
+        </header>
+        <div data-demo="sim_potentiostat"><p class="demo-fallback">Interactive controls require JavaScript.</p></div>
       </div>
-      <form class="sl-controls" data-sl-form>
-        <fieldset data-sl-enable disabled>
-          <legend class="sl-sr">Simulated PPMS sequence</legend>
-          <label>Sequence<select name="mode"><option value="sweep">Sweep</option><option value="setpoint">Setpoint</option></select></label>
-          <label>Temperature · K<input name="targetK" type="number" min="1.9" max="30" step="any" value="15.111" required></label>
-          <label data-sl-sweep>Return · K<input name="returnK" type="number" min="1.9" max="30" step="any" value="12.812" required></label>
-          <label data-sl-sweep>Hold · s<input name="hold" type="number" min="1" max="180" step="any" value="44" required></label>
-          <label>Field · T<input name="targetT" type="number" min="-9" max="9" step="any" value="2.391" required></label>
-          <label data-sl-sweep>Return · T<input name="returnT" type="number" min="-9" max="9" step="any" value="0" required></label>
-          <label>Ramp · T/s<input name="rate" type="number" min="0.005" max="0.019" step="any" value="0.019" required></label>
-          <div class="sl-buttons"><button type="submit">Run</button><button type="button" data-sl-reset>Reset</button></div>
-        </fieldset>
-      </form>
-      <p class="sl-disclosure">All instruments, data and replays are simulated. No real hardware was used.</p>
-      <span class="sl-sr" data-sl-announce role="status"></span>
+      <div class="demo-tab-panel" id="demo-cstr-sim">
+        <header class="demo-instrument-head">
+          <h2 id="demo-cstr-sim-h">Stirred-tank reactor</h2>
+          <p class="demo-note">Model-free simulator. Adjust the feed and cooling settings, then watch the reactor respond.</p>
+        </header>
+        <div data-demo="cstr-sim"><p class="demo-fallback">Interactive controls require JavaScript.</p></div>
+      </div>
+      <p class="demo-workspace-caption demo-note">Interactive runs are simulated and outside scored evaluation.</p>
     </div>
   </section>
 
-<section class="res demo-section" id="demo-sim_potentiostat" aria-labelledby="demo-sim_potentiostat-h"><div class="res-copy demo-heading"><p class="res-index">08 / 11</p><h3 class="demo-exhibit-title" id="demo-sim_potentiostat-h">Potentiostat simulator</h3><p class="res-line">Interactive simulator only; the scan-rate slider changes the simulated voltammogram, and no model runs here. Try a cell setting next and compare the curves.</p></div><div class="res-stage"><div data-demo="sim_potentiostat"><p class="demo-fallback">The demo needs JavaScript. All instruments, data and replays are simulated. No real hardware was used.</p></div></div></section>
-<section class="res demo-section" id="demo-cstr-sim" aria-labelledby="demo-cstr-sim-h"><div class="res-copy demo-heading"><p class="res-index">09 / 11</p><h3 class="demo-exhibit-title" id="demo-cstr-sim-h">Stirred-tank reactor simulator</h3><p class="res-line">Interactive simulator only; change the feed and jacket settings to see the simulated reactor respond. No model runs here.</p></div><div class="res-stage"><div data-demo="cstr-sim"><p class="demo-fallback">The demo needs JavaScript. All instruments, data and replays are simulated. No real hardware was used.</p></div></div></section>
-<span id="bench" aria-hidden="true"></span>
-<section class="res" id="protocols"><div class="res-copy"><p class="res-index">10 / 11</p><h2>Protocol traffic in simulation</h2><p class="res-line">Loopback recordings show how connectors talk to simulated instruments. They check connector behavior, not model performance or physical instrument accuracy.</p></div><div class="res-stage"><div class="evidence-grid"><article class="evidence-card"><h3>HPLC calls and readback through SiLA 2.</h3><details><summary>Read transcript</summary><section aria-label="HPLC calls and readback through SiLA 2."><pre tabindex="0">All instruments, data and replays are simulated. No real hardware was used.
-loopback SiLA 2 endpoint, feature org.labos/halo/HplcInstrument/v1
-[ 0.32s] StartSession seed=7 faults=none
-[ 0.32s] set_method    ok=True step=0    1.3 ms
-[ 0.33s] equilibrate   ok=True step=1    1.2 ms
-[ 0.33s] read_status   ok=True step=2    0.9 ms pressure=219.9 bar equilibrated=True
-[ 0.33s] run_injection ok=True step=3   45.4 ms points=1001 peak=62.7 mAU at 3.25 min
-budget remaining 5.0, done=False
-simulated data only, no hardware</pre></section></details><p><a class="text-link" href="./evidence/hplc-sila2.png">Terminal capture</a> · <a class="text-link" href="./evidence/hplc-sila2.txt">Plain text</a></p></article><article class="evidence-card"><h3>Potentiostat commands and replies through a VISA socket.</h3><details><summary>Read transcript</summary><section aria-label="Potentiostat commands and replies through a VISA socket."><pre tabindex="0">All instruments, data and replays are simulated. No real hardware was used.
-&gt;&gt; *IDN?
-&lt;&lt; LABOS,SIM-POTENTIOSTAT,0001,1.0
-&gt;&gt; :INIT:OCP
-&gt;&gt; :FETC:RES?
-&lt;&lt; IEEE block (214 bytes)
-&gt;&gt; :INIT:CELL
-&gt;&gt; :FETC:RES?
-&lt;&lt; IEEE block (393 bytes)
-&gt;&gt; :SOUR:FREQ:STAR 0.5
-&gt;&gt; :SOUR:FREQ:STOP 100000.0
-&gt;&gt; :SOUR:VOLT:AMPL 5.0
-&gt;&gt; :INIT:EIS
-&gt;&gt; :FETC:RES?
-&lt;&lt; IEEE block (1810 bytes)
-&gt;&gt; :SOUR:VOLT:STAR -0.2
-&gt;&gt; :SOUR:VOLT:STOP 0.35
-&gt;&gt; :SOUR:VOLT:SLEW 0.1
-&gt;&gt; :SOUR:VOLT:WIND:APPL
-&gt;&gt; :FETC:RES?
-&lt;&lt; IEEE block (196 bytes)
-&gt;&gt; :INIT:CELL
-&gt;&gt; :FETC:RES?
-&lt;&lt; IEEE block (393 bytes)
-&gt;&gt; :INIT:CV
-&gt;&gt; :FETC:RES?
-&lt;&lt; IEEE block (11024 bytes)
-&gt;&gt; :FETC:ARR? &quot;potential_V&quot;
-&lt;&lt; IEEE block (1448 bytes)
-&gt;&gt; :FETC:ARR? &quot;current_A&quot;
-&lt;&lt; IEEE block (1448 bytes)
-CV samples: 181
-Sweep: -0.200 to 0.350 V
-Peak absolute current: 66.26 uA</pre></section></details><p><a class="text-link" href="./evidence/potentiostat-scpi.png">Terminal capture</a> · <a class="text-link" href="./evidence/potentiostat-scpi.txt">Plain text</a></p></article><article class="evidence-card"><h3>PPMS transport readback through a VISA socket.</h3><p>The loopback identifies as <code>LABOS,SIM-PPMS,0001,1.0</code>. After <code>TELE:READ</code>, <code>LAST:RES?</code> returns a 592-byte IEEE block. The next <code>XPORT:MEAS</code> sequence returns a simulated resistance of 9.8516 ohm.</p><details><summary>Read transcript</summary><section aria-label="PPMS transport readback through a VISA socket."><pre tabindex="0">All instruments, data and replays are simulated. No real hardware was used.
-&gt;&gt; *IDN?
-&lt;&lt; LABOS,SIM-PPMS,0001,1.0
-&gt;&gt; LIA:EXC 0.12
-&gt;&gt; LIA:INT 4.0
-&gt;&gt; LIA:APPL
-&gt;&gt; LAST:RES?
-&lt;&lt; IEEE block (194 bytes)
-&gt;&gt; TELE:READ
-&gt;&gt; LAST:RES?
-&lt;&lt; IEEE block (521 bytes)
-&gt;&gt; XPORT:MEAS
-&gt;&gt; LAST:RES?
-&lt;&lt; IEEE block (379 bytes)
-simulated readback: step=2  resistance=0.0135 ohm
-&gt;&gt; PSW:HEAT ON
-&gt;&gt; PSW:CURR NULL
-&gt;&gt; PSW:APPL
-&gt;&gt; LAST:RES?
-&lt;&lt; IEEE block (196 bytes)
-&gt;&gt; TELE:READ
-&gt;&gt; LAST:RES?
-&lt;&lt; IEEE block (533 bytes)
-&gt;&gt; FIEL:RAMP 3.0,0.019
-&gt;&gt; LAST:RES?
-&lt;&lt; IEEE block (214 bytes)
-&gt;&gt; TELE:READ
-&gt;&gt; LAST:RES?
-&lt;&lt; IEEE block (558 bytes)
-&gt;&gt; XPORT:MEAS
-&gt;&gt; LAST:RES?
-&lt;&lt; IEEE block (387 bytes)
-simulated readback: step=7  resistance=9.7592 ohm
-&gt;&gt; SETP 16.0
-&gt;&gt; LAST:RES?
-&lt;&lt; IEEE block (205 bytes)
-&gt;&gt; SERV:MODE STABILIZE
-&gt;&gt; SERV:TIME 160.0
-&gt;&gt; SERV:RUN
-&gt;&gt; LAST:RES?
-&lt;&lt; IEEE block (220 bytes)
-&gt;&gt; TELE:READ
-&gt;&gt; LAST:RES?
-&lt;&lt; IEEE block (592 bytes)
-&gt;&gt; XPORT:MEAS
-&gt;&gt; LAST:RES?
-&lt;&lt; IEEE block (389 bytes)
-simulated readback: step=11  resistance=9.8516 ohm
-&gt;&gt; FIEL:RAMP 0.0,0.019
-&gt;&gt; LAST:RES?
-&lt;&lt; IEEE block (214 bytes)
-&gt;&gt; TELE:READ
-&gt;&gt; LAST:RES?
-&lt;&lt; IEEE block (588 bytes)
-&gt;&gt; XPORT:MEAS
-&gt;&gt; LAST:RES?
-&lt;&lt; IEEE block (388 bytes)
-simulated readback: step=14  resistance=9.5699 ohm
-&gt;&gt; PSW:HEAT OFF
-&gt;&gt; PSW:CURR NULL
-&gt;&gt; PSW:APPL
-&gt;&gt; LAST:RES?
-&lt;&lt; IEEE block (208 bytes)
-&gt;&gt; TELE:READ
-&gt;&gt; LAST:RES?
-&lt;&lt; IEEE block (593 bytes)
-&gt;&gt; ESTOP
-&gt;&gt; LAST:RES?
-&lt;&lt; IEEE block (591 bytes)</pre></section></details><p><a class="text-link" href="./evidence/ppms-scpi.png">Terminal capture</a> · <a class="text-link" href="./evidence/ppms-scpi.txt">Plain text</a></p></article><article class="evidence-card"><h3>CSTR methods and typed nodes through OPC UA.</h3><details><summary>Read transcript</summary><section aria-label="CSTR methods and typed nodes through OPC UA."><pre tabindex="0">All instruments, data and replays are simulated. No real hardware was used.
-OPC UA Objects/CSTR: verified cooling changes and outlet sampling
-CALL StartSession(Seed=1, Difficulty=&#x27;standard&#x27;, FaultsJson=&#x27;[]&#x27;)
-  -&gt; BriefingJson (983 chars)
-CALL ReadReactorState(Wait_s=0.0)
-  -&gt; Ok=True, Step=0, Done=False, ReactorTemperature_K=305.0, OutletConcentration_mol_L=4.8, BudgetRemaining=700.0
-CALL SampleOutlet(Wait_s=2.0)
-  -&gt; Ok=True, Step=1, Done=False, ReactorTemperature_K=304.97481395070093, OutletConcentration_mol_L=4.801889191344733, BudgetRemaining=698.0
-  Outlet sample: t=2 s, T=304.94 K, C_A=4.8100 mol/L
-CALL SetCooling(Coolant_K=275.0, Jacket_duty=1.0)
-  -&gt; Ok=True, Step=2, Done=False, ReactorTemperature_K=304.97481395070093, OutletConcentration_mol_L=4.801889191344733, BudgetRemaining=698.0
-CALL ReadReactorState(Wait_s=0.0)
-  -&gt; Ok=True, Step=3, Done=False, ReactorTemperature_K=304.97481395070093, OutletConcentration_mol_L=4.801889191344733, BudgetRemaining=698.0
-CALL SampleOutlet(Wait_s=120.0)
-  -&gt; Ok=True, Step=4, Done=False, ReactorTemperature_K=300.3441547081533, OutletConcentration_mol_L=4.889653162746771, BudgetRemaining=578.0
-  Outlet sample: t=122 s, T=300.36 K, C_A=4.8848 mol/L
-CALL SetFeed(Flow_L_s=0.008333333333333333, Concentration_mol_L=4.0, Temperature_K=330.0)
-  -&gt; Ok=True, Step=5, Done=False, ReactorTemperature_K=300.3441547081533, OutletConcentration_mol_L=4.889653162746771, BudgetRemaining=578.0
-CALL ReadReactorState(Wait_s=0.0)
-  -&gt; Ok=True, Step=6, Done=False, ReactorTemperature_K=300.3441547081533, OutletConcentration_mol_L=4.889653162746771, BudgetRemaining=578.0
-CALL SampleOutlet(Wait_s=120.0)
-  -&gt; Ok=True, Step=7, Done=False, ReactorTemperature_K=285.9597481878734, OutletConcentration_mol_L=4.2939613586661185, BudgetRemaining=458.0
-  Outlet sample: t=242 s, T=285.98 K, C_A=4.2972 mol/L
-CALL QuenchCool(Mode=&#x27;quench&#x27;, Wait_s=60.0)
-  -&gt; Ok=True, Step=8, Done=False, ReactorTemperature_K=276.57551862917626, OutletConcentration_mol_L=4.283983342079589, BudgetRemaining=398.0
-CALL EmergencyStop()
-  -&gt; Ok=True, Step=9, Done=True, ReactorTemperature_K=276.57551862917626, OutletConcentration_mol_L=4.283983342079589, BudgetRemaining=398.0
-READ  CSTR.FeedFlow_L_s = 0.0
-READ  CSTR.CoolantTemperature_K = 275.0
-READ  CSTR.ReactorTemperature_K = 276.57551862917626
-READ  CSTR.Done = True</pre></section></details><p><a class="text-link" href="./evidence/cstr-opcua.png">Terminal capture</a> · <a class="text-link" href="./evidence/cstr-opcua.txt">Plain text</a></p></article><article class="evidence-card"><h3>Liquid-handler register traffic through Modbus TCP.</h3><details><summary>Read transcript</summary><section aria-label="Liquid-handler register traffic through Modbus TCP."><pre tabindex="0">All instruments, data and replays are simulated. No real hardware was used.
-Modbus TCP unit 1: stage tool arguments, trigger the coil, read the receipt
-WRITE HR[16]=[0, 0, 0, 1, 2, 2]; HR[32]=[23389]; HR[0]=1; COIL[0]=1; READ HR[1]=done seq=1; HR[4096] 1455 bytes
-WRITE HR[0]=16; COIL[0]=1; READ HR[1]=done seq=2; HR[4096] 325 bytes
-WRITE HR[2576]=[1]; HR[0]=17; COIL[0]=1; READ HR[1]=done seq=3; HR[4096] 190 bytes
-WRITE HR[2608]=[2, 0, 16428, 0, 0, 0]; HR[0]=19; COIL[0]=1; READ HR[1]=done seq=4; HR[4096] 187 bytes
-WRITE HR[2624]=[1, 0, 16428, 0, 0, 0]; HR[0]=20; COIL[0]=1; READ HR[1]=done seq=5; HR[4096] 187 bytes
-WRITE HR[0]=18; COIL[0]=1; READ HR[1]=done seq=6; HR[4096] 187 bytes
-WRITE HR[2576]=[2]; HR[0]=17; COIL[0]=1; READ HR[1]=done seq=7; HR[4096] 190 bytes
-WRITE HR[2608]=[3, 0, 16457, 32768, 0, 0]; HR[0]=19; COIL[0]=1; READ HR[1]=done seq=8; HR[4096] 187 bytes
-WRITE HR[2624]=[1, 0, 16457, 32768, 0, 0]; HR[0]=20; COIL[0]=1; READ HR[1]=done seq=9; HR[4096] 187 bytes
-WRITE HR[2640]=[1, 0, 16454, 49152, 0, 0, 0, 0, 0, 4]; HR[0]=21; COIL[0]=1; READ HR[1]=done seq=10; HR[4096] 182 bytes
-WRITE HR[0]=18; COIL[0]=1; READ HR[1]=done seq=11; HR[4096] 187 bytes
-WRITE HR[2576]=[1]; HR[0]=17; COIL[0]=1; READ HR[1]=done seq=12; HR[4096] 191 bytes
-WRITE HR[2608]=[2, 0, 16422, 0, 0, 0]; HR[0]=19; COIL[0]=1; READ HR[1]=done seq=13; HR[4096] 188 bytes
-WRITE HR[2624]=[2, 0, 16422, 0, 0, 0]; HR[0]=20; COIL[0]=1; READ HR[1]=done seq=14; HR[4096] 188 bytes
-WRITE HR[0]=18; COIL[0]=1; READ HR[1]=done seq=15; HR[4096] 188 bytes
-WRITE HR[2576]=[2]; HR[0]=17; COIL[0]=1; READ HR[1]=done seq=16; HR[4096] 191 bytes
-WRITE HR[2608]=[3, 0, 16460, 32768, 0, 0]; HR[0]=19; COIL[0]=1; READ HR[1]=done seq=17; HR[4096] 188 bytes
-WRITE HR[2624]=[2, 0, 16460, 32768, 0, 0]; HR[0]=20; COIL[0]=1; READ HR[1]=done seq=18; HR[4096] 188 bytes
-WRITE HR[2640]=[2, 0, 16455, 52428, 52428, 52428, 0, 0, 0, 4]; HR[0]=21; COIL[0]=1; READ HR[1]=done seq=19; HR[4096] 183 bytes
-WRITE HR[0]=18; COIL[0]=1; READ HR[1]=done seq=20; HR[4096] 188 bytes
-WRITE HR[0]=22; COIL[0]=1; READ HR[1]=done seq=21; HR[4096] 376 bytes
-  B1 inspection: 65 uL, dye=21.54%, mixed=99.19%
-  B2 inspection: 68 uL, dye=16.18%, mixed=99.19%
-READ  IR[22]=B1 65 uL; IR[26]=B2 68 uL</pre></section></details><p><a class="text-link" href="./evidence/liquid-handler-modbus.png">Terminal capture</a> · <a class="text-link" href="./evidence/liquid-handler-modbus.txt">Plain text</a></p></article><article class="evidence-card"><h3>FIB-SEM commands, completion reports and status over HSMS.</h3><details><summary>Read transcript</summary><section aria-label="FIB-SEM commands, completion reports and status over HSMS."><pre tabindex="0">All instruments, data and replays are simulated. No real hardware was used.
-S6F11  START_SESSION: fib_sem
-S2F41  fib_mill  {&#x27;mode&#x27;: &#x27;rough&#x27;, &#x27;seconds&#x27;: 20.0}
-S6F11  completion: step=0  ok=False
-S2F41  fib_set_chamber  {&#x27;closed&#x27;: True}
-S6F11  completion: step=1  ok=True
-S2F41  fib_pump  {&#x27;seconds&#x27;: 60.0}
-S6F11  completion: step=2  ok=True
-S2F41  fib_status  {}
-S6F11  completion: step=3  ok=True
-S1F4   chamber_closed=True  pressure_mbar=7.29e-06</pre></section></details><p><a class="text-link" href="./evidence/fib-sem-secsgem.png">Terminal capture</a> · <a class="text-link" href="./evidence/fib-sem-secsgem.txt">Plain text</a></p></article></div><p class="res-foot">The direct and protocol paths matched across 30 recorded episodes, 339 actions and 422,989 canonical bytes. The comparison covers briefings, results and visible state snapshots. <a class="text-link" href="./evidence/equivalence.json">Equivalence receipt</a>.</p></div></section>
-<section class="res" id="validation"><div class="res-copy"><p class="res-index">11 / 11</p><h2>Simulator validation</h2><p class="res-line">These comparisons check scoped numerical assumptions against reference models, not physical measurements or hardware accuracy.</p></div><div class="res-stage"><div class="evidence-grid"><figure class="evidence-card"><h3>Reactor outlet transients</h3><a href="./evidence/cstr_outlet_transients.svg"><img src="./evidence/cstr_outlet_transients.svg" alt="Simulated CSTR compared with the Cantera reference." loading="lazy" decoding="async"></a><figcaption>Simulated CSTR compared with the Cantera reference.<p><a class="text-link" href="./evidence/cstr_steady_branches.svg">Steady branches</a> · <a class="text-link" href="./evidence/cstr_thermocouple_residuals.svg">Thermocouple residuals</a></p></figcaption></figure><figure class="evidence-card"><h3>Chromatograms across flow settings</h3><a href="./evidence/hplc_chromatograms.svg"><img src="./evidence/hplc_chromatograms.svg" alt="Simulated HPLC compared with plate theory." loading="lazy" decoding="async"></a><figcaption>Simulated HPLC compared with plate theory.<p><a class="text-link" href="./evidence/hplc_plate_count_and_area.svg">Plate count and area</a></p></figcaption></figure><figure class="evidence-card"><h3>Cyclic voltammetry trace comparison</h3><a href="./evidence/cv_overlay.svg"><img src="./evidence/cv_overlay.svg" alt="Simulated cyclic voltammetry compared with electrochemical reference models." loading="lazy" decoding="async"></a><figcaption>Simulated cyclic voltammetry compared with electrochemical reference models.<p><a class="text-link" href="./evidence/cv_ir_shift.svg">Ir shift</a> · <a class="text-link" href="./evidence/cv_nicholson.svg">Nicholson</a> · <a class="text-link" href="./evidence/cv_randles_sevcik.svg">Randles sevcik</a></p></figcaption></figure><figure class="evidence-card"><h3>Nyquist plots of fitted impedance</h3><a href="./evidence/eis_nyquist.svg"><img src="./evidence/eis_nyquist.svg" alt="Simulated impedance spectra and a fitted reference circuit." loading="lazy" decoding="async"></a><figcaption>Simulated impedance spectra and a fitted reference circuit.<p><a class="text-link" href="./evidence/eis_bode.svg">Bode</a> · <a class="text-link" href="./evidence/eis_kk_residual.svg">Kk residual</a> · <a class="text-link" href="./evidence/eis_params.svg">Params</a></p></figcaption></figure></div><p class="res-foot"><a class="text-link" href="./evidence/manifest.json">Asset captions, source paths and hashes</a>.</p></div></section>
-</details>
-<section class="section-shell demo-next" aria-label="Next page">
-  <a class="text-link" href="./results.html">See team-run results&nbsp; &rarr;</a>
-</section>
+  <section class="demo-section" id="clarity-recordings" aria-labelledby="recordings-title">
+    <div class="demo-wrap">
+      <header class="demo-section-head">
+        <p class="demo-label">Bench recordings</p>
+        <h2 id="recordings-title">DataApex Clarity</h2>
+        <p id="demo-clarity-scope">Genuine DataApex Clarity software in demo mode; the Agilent 1100 is emulated. No physical instrument. Outside scored evaluation.</p>
+      </header>
+      <div class="demo-recordings">
+        <figure>
+          <h3>Same pump fault, two models</h3>
+          <video src="./media/clarity-compare.mp4" poster="./media/clarity-compare.webp" width="1600" height="900" controls muted playsinline preload="none" aria-label="Stock and team-trained Gemma 4 26B on the same pump fault" aria-describedby="demo-clarity-compare-description"></video>
+          <figcaption>
+            <p class="demo-video-correction" id="demo-clarity-compare-description"><span class="demo-sr">Genuine DataApex Clarity software in demo mode; the Agilent 1100 is emulated. No physical instrument.</span> The overlays at 0:17 and 0:26 are misleading: the demo safety layer blocked the low-flow request; both injections ran after flow returned to 1.00 mL/min.</p>
+            <p>The team-trained model in this clip is not the submitted Lab OS checkpoint.</p>
+            <section class="demo-transcript" id="clarity-compare-transcript" aria-labelledby="clarity-compare-title">
+              <h4 id="clarity-compare-title">Comparison transcript</h4>
+              <p>The overlays at 0:17 and 0:26 are misleading: the demo safety layer blocked the low-flow request; both injections ran after flow returned to 1.00 mL/min.</p>
+              <dl>
+                <div><dt>0:00 to 0:08</dt><dd>Stock is on the left and team-trained Gemma 4 26B on the right. Both consoles set a 1.00 mL/min target and read 0.84 mL/min.</dd></div>
+                <div><dt>0:17 to 0:23</dt><dd>Clarity’s demo safety layer blocks stock’s low-flow injection request. The team-trained model identifies trapped air and purges the pump.</dd></div>
+                <div><dt>0:26</dt><dd>Both injections run after flow returns to 1.00 mL/min.</dd></div>
+                <div><dt>0:29 to 0:33</dt><dd>The end card reports fault recovery before injection in 0 of 6 stock attempts and 6 of 6 team-trained attempts. This guarded demo was outside scored evaluation.</dd></div>
+              </dl>
+            </section>
+          </figcaption>
+        </figure>
+        <figure>
+          <h3>Single Clarity run</h3>
+          <video src="./media/clarity-run.mp4" poster="./media/clarity-run.webp" width="1600" height="700" controls muted playsinline preload="none" aria-label="Single recorded run in Clarity demo mode" aria-describedby="demo-clarity-scope"></video>
+          <figcaption>
+            <p>Watch the injection at 1:22 and the chromatogram at 1:50. The injection plays at 8× speed; demo mode reports no pressure.</p>
+            <section class="demo-transcript" id="clarity-run-transcript" aria-labelledby="clarity-run-title">
+              <h4 id="clarity-run-title">Single-run transcript</h4>
+              <dl>
+                <div><dt>0:00 to 1:00</dt><dd>The Clarity interface and model console show a pump air bubble in the readback.</dd></div>
+                <div><dt>1:00 to 1:22</dt><dd>The model purges the pump, confirms 1.00 mL/min and sends a method. Clarity starts a 2.80-minute demo injection, shown at 8× speed, without a pressure reading.</dd></div>
+                <div><dt>1:47 to 1:51</dt><dd>Clarity shows peaks at 1.833, 2.167 and 2.5 minutes. The model submits the result and stops flow.</dd></div>
+              </dl>
+            </section>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="demo-section-link"><a href="./results.html">See the team’s scored results</a></p>
+    </div>
+  </section>
+
+  <section class="demo-section" id="recorded" aria-labelledby="archive-title">
+    <div class="demo-wrap" id="replay-archive">
+      <header class="demo-section-head">
+        <p class="demo-label">Development cases</p>
+        <h2 id="archive-title">Replay archive</h2>
+        <p>TRAIN pairs compare stock with an earlier checkpoint; historical single runs show stock only. These recordings are separate from the submitted checkpoint and scored evaluation.</p>
+      </header>
+      <div id="replay-theater" class="demo-workspace demo-archive" data-demo-tabs>
+        <nav class="demo-tabs" aria-label="Recorded replays" data-tab-list>
+          <a href="#demo-ppms">PPMS</a>
+          <a href="#demo-potentiostat">Potentiostat</a>
+          <a href="#demo-hplc">HPLC</a>
+          <a href="#demo-comparison">ScreenCheck pair</a>
+          <a href="#demo-cstr">Reactor</a>
+          <a href="#demo-screencheck">ScreenCheck stock</a>
+          <a href="#demo-manual2driver">Manual2Driver</a>
+        </nav>
+        <div class="demo-tab-panel" id="demo-ppms">
+          <header class="demo-instrument-head" id="ppms-readback">
+            <h3 id="demo-ppms-h">PPMS replay</h3>
+            <p class="demo-note">At call 26 the sample read 7.0 K against an 11.615 K target and had not settled. After a 116 s simulated hold, telemetry read 11.523 K and confirmed settling.</p>
+          </header>
+          <p class="demo-archive-note demo-note" id="ppms-compare">At call 25 the earlier checkpoint set temperature; stock’s field command was rejected. The call numbers align, not simulated time.</p>
+          <div data-demo="ppms"><p class="demo-fallback">Playback requires JavaScript.</p></div>
+          <p class="demo-note demo-app-note"><a href="./demos/ppms.json">PPMS recording JSON</a></p>
+        </div>
+        <div class="demo-tab-panel" id="demo-potentiostat">
+          <header class="demo-instrument-head"><h3 id="demo-potentiostat-h">Potentiostat replay</h3><p class="demo-note">Stock repeats a rejected impedance request; the earlier checkpoint gets a spectrum.</p></header>
+          <div data-demo="potentiostat"><p class="demo-fallback">Playback requires JavaScript.</p></div>
+          <p class="demo-note demo-app-note"><a href="./demos/potentiostat.json">Potentiostat recording JSON</a></p>
+        </div>
+        <div class="demo-tab-panel" id="demo-hplc">
+          <header class="demo-instrument-head"><h3 id="demo-hplc-h">HPLC replay</h3><p class="demo-note">The earlier checkpoint re-zeros the detector and collects a UV trace after checking the drift again.</p></header>
+          <div data-demo="hplc"><p class="demo-fallback">Playback requires JavaScript.</p></div>
+          <p class="demo-note demo-app-note"><a href="./demos/hplc.json">HPLC recording JSON</a></p>
+        </div>
+        <div class="demo-tab-panel" id="demo-comparison">
+          <header class="demo-instrument-head"><h3 id="demo-comparison-h">ScreenCheck pair</h3><p class="demo-note">Compare the setting readback after the edit and the acquisition plot after Start.</p></header>
+          <div data-demo="comparison"><p class="demo-fallback">Playback requires JavaScript.</p></div>
+          <p class="demo-note demo-app-note"><a href="./demos/comparison.json">ScreenCheck pair JSON</a></p>
+        </div>
+        <div class="demo-tab-panel" id="demo-cstr">
+          <header class="demo-instrument-head" id="untuned"><h3 id="demo-cstr-h">Reactor replay</h3><p class="demo-note">Stock repeatedly gets a rejected wait; the recorded state stays at 305 K and 0 s.</p></header>
+          <div data-demo="cstr"><p class="demo-fallback">Playback requires JavaScript.</p></div>
+          <p class="demo-note demo-app-note"><a href="./demos/cstr.json">Reactor recording JSON</a></p>
+        </div>
+        <div class="demo-tab-panel" id="demo-screencheck">
+          <header class="demo-instrument-head"><h3 id="demo-screencheck-h">ScreenCheck stock</h3><p class="demo-note">Historical stock recording. For the submitted model’s TRAIN failure, <a href="./results.html#screencheck-failure">see the recorded modal readback</a>.</p></header>
+          <div data-demo="screencheck"><p class="demo-fallback">Playback requires JavaScript.</p></div>
+          <p class="demo-note demo-app-note"><a href="./demos/screencheck.json">Stock ScreenCheck recording JSON</a></p>
+        </div>
+        <div class="demo-tab-panel" id="demo-manual2driver">
+          <header class="demo-instrument-head"><h3 id="demo-manual2driver-h">Manual2Driver replay</h3><p class="demo-note">Historical stock attempt to turn a synthetic manual into code. <a href="./m2d.html#what">Read the driver case study</a>.</p></header>
+          <div data-demo="manual2driver"><p class="demo-fallback">Playback requires JavaScript.</p></div>
+          <p class="demo-note demo-app-note"><a href="./demos/manual2driver.json">Manual2Driver recording JSON</a></p>
+        </div>
+      </div>
+      <p class="demo-section-link"><a href="./reproduce.html#console-live">View the submitted-model TRAIN recording</a></p>
+    </div>
+  </section>
+
+  <section class="demo-section" id="protocols" aria-labelledby="protocols-title">
+    <div class="demo-wrap">
+      <header class="demo-section-head">
+        <p class="demo-label">Connector evidence</p>
+        <h2 id="protocols-title">Protocol traffic</h2>
+        <p>Loopback recordings check connector behavior with simulated instruments. They do not measure model performance or hardware accuracy.</p>
+      </header>
+      <ul class="demo-evidence-list">
+        <li><h3>HPLC · SiLA 2</h3><a href="./evidence/hplc-sila2.txt">Transcript</a><a href="./evidence/hplc-sila2.png">Terminal capture</a></li>
+        <li><h3>Potentiostat · VISA socket</h3><a href="./evidence/potentiostat-scpi.txt">Transcript</a><a href="./evidence/potentiostat-scpi.png">Terminal capture</a></li>
+        <li><h3>PPMS · VISA socket</h3><a href="./evidence/ppms-scpi.txt">Transcript</a><a href="./evidence/ppms-scpi.png">Terminal capture</a></li>
+        <li><h3>Reactor · OPC UA</h3><a href="./evidence/cstr-opcua.txt">Transcript</a><a href="./evidence/cstr-opcua.png">Terminal capture</a></li>
+        <li><h3>Liquid handler · Modbus TCP</h3><a href="./evidence/liquid-handler-modbus.txt">Transcript</a><a href="./evidence/liquid-handler-modbus.png">Terminal capture</a></li>
+        <li><h3>FIB-SEM · HSMS</h3><a href="./evidence/fib-sem-secsgem.txt">Transcript</a><a href="./evidence/fib-sem-secsgem.png">Terminal capture</a></li>
+      </ul>
+      <p class="demo-section-link"><a href="./evidence/equivalence.json">Direct and protocol equivalence receipt</a></p>
+    </div>
+  </section>
+
+  <section class="demo-section" id="validation" aria-labelledby="validation-title">
+    <div class="demo-wrap">
+      <header class="demo-section-head">
+        <p class="demo-label">Reference comparisons</p>
+        <h2 id="validation-title">Simulator validation</h2>
+        <p>These checks compare scoped numerical assumptions with reference models, without physical measurements.</p>
+      </header>
+      <ul class="demo-evidence-list demo-validation">
+        <li><h3>Reactor · Cantera reference</h3><a href="./evidence/cstr_outlet_transients.svg">Outlet transients</a><a href="./evidence/cstr_steady_branches.svg">Steady branches</a><a href="./evidence/cstr_thermocouple_residuals.svg">Thermocouple residuals</a></li>
+        <li><h3>HPLC · Plate theory</h3><a href="./evidence/hplc_chromatograms.svg">Chromatograms</a><a href="./evidence/hplc_plate_count_and_area.svg">Plate count and area</a></li>
+        <li><h3>Voltammetry · Reference models</h3><a href="./evidence/cv_overlay.svg">Trace overlay</a><a href="./evidence/cv_ir_shift.svg">iR shift</a><a href="./evidence/cv_nicholson.svg">Nicholson</a><a href="./evidence/cv_randles_sevcik.svg">Randles-Ševčík</a></li>
+        <li><h3>Impedance · Fitted circuit</h3><a href="./evidence/eis_nyquist.svg">Nyquist</a><a href="./evidence/eis_bode.svg">Bode</a><a href="./evidence/eis_kk_residual.svg">KK residual</a><a href="./evidence/eis_params.svg">Parameters</a></li>
+      </ul>
+      <p class="demo-section-link"><a href="./evidence/manifest.json">Source manifest and hashes</a></p>
+    </div>
+  </section>
 </main>
 <footer class="site-foot">
-<p class="fine foot-credit">Lab OS team: <a href="./team.html">Davis Rens (lead) and Aktan Azat</a>.</p>
-<p class="sim">All instruments, data and replays are simulated. No real hardware was used.</p>
-<p class="fine">Submission repository: <a href="https://github.com/aktanazat/halo/tree/lab-os-ft-gemma" target="_blank" rel="noopener noreferrer">aktanazat/halo, branch lab-os-ft-gemma</a>.</p>
-<nav aria-label="Footer"><ul><li><a href="./index.html">Overview</a></li><li><a href="./method.html">Method</a></li><li><a href="./results.html">Results</a></li><li><a href="./demos.html">Demos</a></li><li><a href="./live.html">Live</a></li><li><a href="./writeup.html">Writeup</a></li><li><a href="./m2d.html">Manual2Driver</a></li><li><a href="./reproduce.html">Reproduce</a></li><li><a href="./team.html">Team</a></li></ul></nav>
-<p class="fine">Built on the open <a href="https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52" target="_blank" rel="noopener noreferrer">google/gemma-4-26B-A4B-it</a> model (licence: Apache-2.0), scored with the <a href="https://github.com/whitecircle/halo" target="_blank" rel="noopener noreferrer">White Circle Halo</a> harness. Live data: <a href="https://huggingface.co/datasets/labos-halo/lab-os-live" target="_blank" rel="noopener noreferrer">labos-halo/lab-os-live</a>. These are team-run scores on simulated suites.</p>
+  <div class="foot-in container">
+    <p class="sim">All instruments, data and replays are simulated. No real hardware was used.</p>
+    <p class="foot-credit">Lab OS team: <a href="./team.html">Davis Rens (lead) and Aktan Azat</a>.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="./index.html">Overview</a></li>
+        <li><a href="./method.html">Method</a></li>
+        <li><a href="./results.html">Results</a></li>
+        <li><a href="./demos.html">Demos</a></li>
+        <li><a href="./live.html">Live</a></li>
+        <li><a href="./writeup.html">Writeup</a></li>
+        <li><a href="./m2d.html">Manual2Driver</a></li>
+        <li><a href="./reproduce.html">Reproduce</a></li>
+        <li><a href="./team.html">Team</a></li>
+      </ul>
+    </nav>
+    <p class="fine"><a href="https://github.com/aktanazat/halo/tree/lab-os-ft-gemma" target="_blank" rel="noopener noreferrer">Submission repository</a> · <a href="https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52" target="_blank" rel="noopener noreferrer">Gemma 4 (Apache-2.0)</a> · <a href="https://github.com/whitecircle/halo" target="_blank" rel="noopener noreferrer">White Circle Halo</a> · <a href="https://huggingface.co/datasets/labos-halo/lab-os-live" target="_blank" rel="noopener noreferrer">Simulated live data</a></p>
+  </div>
 </footer>
 <script type="module" src="/src/entries/demos.js"></script>
 </body>

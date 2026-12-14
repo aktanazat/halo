@@ -1,0 +1,72 @@
+/* Lab OS Team. All instruments, data and replays are simulated. No real hardware was used. */
+.team-page{
+  padding-block-start:calc(var(--nav-h) + clamp(48px,6vw,96px));
+  border-block-start:0;
+}
+.team-disclosure{
+  margin-block-start:var(--space-3);
+  margin-block-end:clamp(24px,3.5vw,48px);
+}
+.people-profile,.team-split > *{grid-column:span 12;min-inline-size:0}
+.people-profile{
+  display:grid;
+  align-content:start;
+  row-gap:var(--gap);
+}
+.people-profile + .people-profile{
+  margin-block-start:clamp(24px,4vw,56px);
+  padding-block-start:clamp(32px,5vw,72px);
+  border-block-start:1px solid var(--line);
+}
+.people-photo{
+  display:block;
+  inline-size:100%;
+  block-size:auto;
+  aspect-ratio:4/3;
+  object-fit:cover;
+}
+.portrait-davis{object-position:50% 43%}
+.portrait-aktan{object-position:50% 38%}
+.people-heading .h3{
+  color:var(--muted);
+  font-weight:400;
+}
+.people-heading .label{margin-block-start:var(--space-3)}
+.team-split .label{margin-block-end:var(--space-4)}
+.people-bio{
+  display:grid;
+  align-content:start;
+  gap:var(--space-4);
+  color:var(--muted);
+}
+.people-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:0 var(--space-5);
+}
+.people-links a{display:inline-flex;align-items:center;min-block-size:var(--control-h)}
+.team-section a{
+  color:var(--fg);
+  text-decoration:underline;
+  text-decoration-color:var(--muted);
+  text-underline-offset:.22em;
+}
+.team-section a:is(:hover,:focus-visible){text-decoration-color:var(--fg)}
+.people-credits{
+  margin:0;
+  padding:0;
+  list-style:none;
+  overflow-wrap:anywhere;
+}
+.people-credits li{padding-block:var(--space-3);border-block-end:1px solid var(--line)}
+.people-credits li:nth-child(1){padding-block-start:0}
+@media(min-width:760px){
+  .people-profile{
+    grid-column:span 6;
+    grid-row:span 4;
+    grid-template-rows:subgrid;
+  }
+  .people-profile + .people-profile{margin-block-start:0;padding-block-start:0;border:0}
+  .team-split > :nth-child(1){grid-column:span 5}
+  .team-split > :nth-child(2){grid-column:7 / -1}
+}

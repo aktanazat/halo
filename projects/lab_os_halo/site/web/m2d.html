@@ -7,8 +7,10 @@
 <meta name="description" content="Manual2Driver measures simulated instrument driver generation. Judge-route scores are reported per run and as a mean.">
 <meta name="robots" content="noindex">
 
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#07080a">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050505">
+<link rel="preload" href="/src/fonts/InterTight-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/src/fonts/InterTight-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://labos-halo-lab-os.static.hf.space/m2d.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lab OS">
@@ -26,98 +28,212 @@
 <meta name="twitter:description" content="Manual2Driver measures simulated instrument driver generation. Judge-route scores are reported per run and as a mean.">
 <meta name="twitter:image" content="https://labos-halo-lab-os.static.hf.space/og.jpg">
 <meta name="twitter:image:alt" content="Lab OS wordmark. All instruments, data and replays are simulated. No real hardware was used.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2307080A%22%2F%3E%3Cg%20transform%3D%22translate%2812%2012%29%20scale%28.4167%29%22%3E%3Cpath%20fill%3D%22%23ECEAE4%22%20fill-rule%3D%22evenodd%22%20d%3D%22M48%205a43%2043%200%201%200%200%2086%2043%2043%200%200%200%200-86Zm0%208a35%2035%200%201%201%200%2070%2035%2035%200%200%201%200-70ZM65%2048a17%2017%200%201%200-34%200%2017%2017%200%200%200%2034%200Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" type="image/svg+xml">
-<script>(function(){var d=document.documentElement,t='dark';try{if(localStorage.getItem('lo-theme')==='light')t='light'}catch(e){}d.setAttribute('data-theme',t);d.classList.replace('no-js','js');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#F2F0E9':'#07080a')})();</script>
-<link rel="stylesheet" href="/src/css/results-experience.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23050505%22%2F%3E%3Cg%20transform%3D%22translate%2812%2012%29%20scale%28.4167%29%22%3E%3Cpath%20fill%3D%22%23F4F4F2%22%20fill-rule%3D%22evenodd%22%20d%3D%22M48%205a43%2043%200%201%200%200%2086%2043%2043%200%200%200%200-86Zm0%208a35%2035%200%201%201%200%2070%2035%2035%200%200%201%200-70ZM65%2048a17%2017%200%201%200-34%200%2017%2017%200%200%200%2034%200Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" type="image/svg+xml">
+<style>
+  .m2d-intro { padding-block: var(--section-pad); }
+  .m2d-intro .grid-12 { align-items: start; }
+  .m2d-title { grid-column: span 7; }
+  .m2d-context { grid-column: span 5; }
+  .m2d-heading { grid-column: span 4; }
+  .m2d-evidence { grid-column: 6 / -1; min-inline-size: 0; align-self: start; }
+  .m2d-title h1, .m2d-heading h2 { margin-block-start: var(--space-3); }
+  .m2d-heading p:not(.label), .m2d-context p + p { margin-block-start: var(--space-4); }
+  .m2d-page .m2d-link { text-decoration: underline; text-underline-offset: .25em; }
+  .m2d-panel { padding: clamp(var(--space-4), 2.1vw, var(--space-6)); }
+
+  .m2d-means { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-4) var(--space-6); margin: 0; }
+  .m2d-means dt { margin-block-end: var(--space-2); }
+  .m2d-means dd { margin: 0; }
+  .m2d-secondary { font-size: var(--t-h3); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); font-weight: 600; }
+  .m2d-range { margin-block-start: var(--space-3); }
+
+  .m2d-table { inline-size: 100%; border-collapse: collapse; margin-block-start: var(--space-5); font-variant-numeric: tabular-nums; }
+  .m2d-table caption { text-align: start; padding-block-end: var(--space-2); }
+  .m2d-table :is(th, td) { border-block-start: 1px solid var(--line); padding: var(--space-3) var(--space-2); }
+  .m2d-table th[scope="row"] {
+    color: var(--fg);
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+  .m2d-table :is(th, td):nth-child(1) { padding-inline-start: 0; }
+  .m2d-table :is(th, td):last-child { padding-inline-end: 0; }
+  .m2d-table :is(th, td):not(:nth-child(1)) { text-align: end; }
+  .m2d-table .m2d-nominee { inline-size: 40%; }
+  .m2d-table tfoot :is(th[scope="row"], td) { font-weight: 600; }
+  .m2d-table tfoot :is(th, td) { padding-block-end: 0; }
+  .m2d-trace { display: block; block-size: 2px; margin-block-start: var(--space-1); background: var(--line); }
+  .m2d-trace::before {
+    content: "";
+    display: block;
+    block-size: 100%;
+    inline-size: calc(100% * var(--score) / .399956);
+    background: var(--tuned);
+  }
+
+  .m2d-record { margin: 0; }
+  .m2d-record > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-4); align-items: baseline; }
+  .m2d-record > div + div { border-block-start: 1px solid var(--line); margin-block-start: var(--space-3); padding-block-start: var(--space-3); }
+  .m2d-record dd { margin: 0; overflow-wrap: anywhere; }
+  .m2d-reference { border-block: 1px solid var(--line); }
+  .m2d-reference summary { padding-block: var(--space-3); }
+  .m2d-notes { display: grid; gap: var(--space-4); padding: var(--space-3) 0 var(--space-5); }
+
+  @media (max-width: 900px) {
+    .m2d-title, .m2d-context, .m2d-heading, .m2d-evidence { grid-column: 1 / -1; }
+  }
+  @media (max-width: 480px) {
+    .m2d-record > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  }
+</style>
 </head>
 <body data-page="m2d">
 <span class="sr" id="lo-announce" role="status" aria-live="polite"></span>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><div class="nav-in">
-<a class="brand pill" href="./index.html"><svg viewBox="0 0 96 96" aria-hidden="true"><path fill-rule="evenodd" d="M48 5a43 43 0 1 0 0 86 43 43 0 0 0 0-86Zm0 8a35 35 0 1 1 0 70 35 35 0 0 1 0-70ZM65 48a17 17 0 1 0-34 0 17 17 0 0 0 34 0Z"/></svg><span>Lab OS</span><small>Halo ft-gemma</small></a>
-<nav class="nav-links pill" aria-label="Primary"><ul><li><a href="./index.html">Overview</a></li><li><a href="./method.html">Method</a></li><li><a href="./results.html">Results</a></li><li><a href="./demos.html">Demos</a></li><li><a href="./live.html">Live</a></li><li><a href="./writeup.html">Writeup</a></li><li><a href="./m2d.html" aria-current="page">Manual2Driver</a></li><li><a href="./reproduce.html">Reproduce</a></li><li><a href="./team.html">Team</a></li></ul></nav>
-<div class="tools">
-<button class="icon-btn pill theme-btn" type="button" aria-label="Switch to light theme"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></g><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
-<button class="icon-btn pill menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-panel"><i></i><i></i></button>
-</div>
-</div></header>
-<nav class="menu-panel" id="menu-panel" aria-label="Menu" inert><ol><li><a href="./index.html" style="--i:0"><span>Overview</span><small>01</small></a></li><li><a href="./method.html" style="--i:1"><span>Method</span><small>02</small></a></li><li><a href="./results.html" style="--i:2"><span>Results</span><small>03</small></a></li><li><a href="./demos.html" style="--i:3"><span>Demos</span><small>04</small></a></li><li><a href="./live.html" style="--i:4"><span>Live</span><small>05</small></a></li><li><a href="./writeup.html" style="--i:5"><span>Writeup</span><small>06</small></a></li><li><a href="./m2d.html" style="--i:6" aria-current="page"><span>Manual2Driver</span><small>07</small></a></li><li><a href="./reproduce.html" style="--i:7"><span>Reproduce</span><small>08</small></a></li><li><a href="./team.html" style="--i:8"><span>Team</span><small>09</small></a></li></ol></nav>
-<main id="main" class="driver-page" tabindex="-1">
-<header class="page-intro section-shell">
-  <p class="kicker">Suite / 07 / Manual2Driver</p>
-  <h1>From a manual to a driver and checker.</h1>
-  <p class="page-lede">A model reads a synthetic instrument manual, inspects the simulator, then submits a driver and checker for harness evaluation.</p>
-  <p class="sim-context">All instruments, data and replays are simulated. No real hardware was used.</p>
+<header class="nav">
+  <div class="nav-in container">
+    <a class="brand" href="./index.html">
+      <svg viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M48 5a43 43 0 1 0 0 86 43 43 0 0 0 0-86Zm0 8a35 35 0 1 1 0 70 35 35 0 0 1 0-70ZM65 48a17 17 0 1 0-34 0 17 17 0 0 0 34 0Z"/></svg>
+      <span>Lab OS</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel">Menu</button>
+    <nav class="nav-links" id="menu-panel" aria-label="Primary">
+      <ul>
+        <li><a href="./index.html">Overview</a></li>
+        <li><a href="./method.html">Method</a></li>
+        <li><a href="./results.html">Results</a></li>
+        <li><a href="./demos.html">Demos</a></li>
+        <li><a href="./live.html">Live</a></li>
+        <li><a href="./writeup.html">Writeup</a></li>
+        <li><a href="./m2d.html" aria-current="page">Manual2Driver</a></li>
+        <li><a href="./reproduce.html">Reproduce</a></li>
+        <li><a href="./team.html">Team</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
-<section class="driver-section section-shell" id="what" aria-labelledby="driver-results-title">
-  <div class="section-head">
-    <p class="kicker">01 / Results</p>
-    <h2 id="driver-results-title">Five runs; uneven outcomes.</h2>
-    <p>Stock scored zero in each paired run.</p>
-  </div>
-  <div class="instrument-panel driver-score-panel">
-    <div class="instrument-bar"><span>Judge-route results</span><span class="mono">Five paired team runs / simulation</span></div>
-    <dl class="driver-readouts">
-      <div class="readout"><dt>Nominee mean</dt><dd class="readout-value">0.291776</dd></div>
-      <div class="readout"><dt>Stock mean</dt><dd class="readout-value">0.000000</dd></div>
-      <div class="readout driver-range"><dt>Nominee range</dt><dd class="readout-value">0.209941 to 0.399956</dd></div>
-    </dl>
-    <p class="fine">The five runs reuse public cases used for checkpoint selection. These are team measurements, not organizer scores or evidence of physical instrument control.</p>
-    <details class="driver-disclosure">
-      <summary class="instrument-bar">Five paired scores</summary>
-    <div class="chart-frame">
-      <table class="driver-score-table">
-        <caption class="sr">Manual2Driver nominee and stock scores in five paired team runs.</caption>
-        <thead><tr><th scope="col">Run</th><th scope="col">Nominee</th><th scope="col">Stock</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Team 1</th><td>0.272236</td><td>0.000000</td></tr>
-          <tr><th scope="row">Team 2</th><td>0.354987</td><td>0.000000</td></tr>
-          <tr><th scope="row">Public-tree 1</th><td>0.209941</td><td>0.000000</td></tr>
-          <tr><th scope="row">Public-tree 2</th><td>0.221761</td><td>0.000000</td></tr>
-          <tr><th scope="row">Public-tree 3</th><td>0.399956</td><td>0.000000</td></tr>
-          <tr><th scope="row">Mean of five runs</th><td>0.291776</td><td>0.000000</td></tr>
-        </tbody>
-      </table>
+<main id="main" class="m2d-page" tabindex="-1">
+  <header class="m2d-intro">
+    <div class="container grid-12">
+      <div class="m2d-title">
+        <p class="label">Suite / 07 / Manual2Driver</p>
+        <h1>Manual to driver</h1>
+      </div>
+      <div class="m2d-context">
+        <p>A model reads a synthetic instrument manual and inspects the simulator. The harness evaluates its submitted driver and checker.</p>
+        <p class="small">All instruments, data and replays are simulated. No real hardware was used.</p>
+      </div>
     </div>
-    </details>
-  </div>
-</section>
-<section class="driver-section section-shell" id="new-seed" aria-labelledby="new-seed-title">
-  <div class="section-head">
-    <h2 id="new-seed-title">Different simulation seeds</h2>
-    <p>On 12 Manual2Driver pairs, the tuned score was 0.196344 and stock scored 0.000000. The simulation worlds changed; all 12 cases reused exact initial user text from checkpoint selection. This run is separate from the five paired runs.</p>
-  </div>
-  <p><a class="text-link" href="./results.html#new-seed">Results and case overlap</a></p>
-</section>
-<section class="driver-section section-shell" id="recording" aria-labelledby="recording-title">
-  <div class="section-head">
-    <h2 id="recording-title">One submitted-model TRAIN recording</h2>
-    <p>On TRAIN seed 4999, the console accepted <code>submit_driver_and_checker</code> at call 28 after a 172.13-second model round trip. The station took 212.81 seconds wall time on one A100 and scored 0. It recorded one simulated safety event, no damage, and no identified trigger. This was outside the benchmark and did not establish safety.</p>
-  </div>
-  <p><a class="text-link" href="./reproduce.html#console-live">Read the submitted-model transcript</a></p>
-</section>
-<section class="driver-section section-shell" id="integrity" aria-labelledby="integrity-title">
-  <div class="section-head">
-    <p class="kicker">04 / Limits</p>
-    <h2 id="integrity-title">Training lineage and execution limits</h2>
-  </div>
-  <details class="instrument-panel driver-disclosure">
-    <summary class="instrument-bar">Lineage and code-execution notes</summary>
-    <div class="method-disclosure-body">
-      <p>During development, a sampling worker read Manual2Driver grading code; that sampler was quarantined. The documented training chain did not use the sampler or its outputs. Later Manual2Driver training used black-box simulator access. This training-time boundary does not establish independence for the full lineage.</p>
-      <p>Bubblewrap checks the host setup only, and a failed preflight can skip the suite. During scoring, model-written drivers run as subprocesses inside the judge container without per-case filesystem or network confinement. Use a disposable environment when running generated code.</p>
-      <p>The internal simulation screen was a development check for earlier checkpoints. Its five-repeat check was not run on the submitted checkpoint.</p>
-      <p>See the <a class="text-link" href="./method.html#audit">training-data audit</a> and <a class="text-link" href="./reproduce.html#command">reproduction requirements</a>.</p>
+  </header>
+
+  <section class="section" id="what" aria-labelledby="driver-results-title">
+    <div class="container grid-12">
+      <div class="m2d-heading">
+        <p class="label">01 / Judge-route results</p>
+        <h2 id="driver-results-title">Five paired runs</h2>
+        <p>These team runs reused public checkpoint-selection cases. They neither count as organizer scores nor establish physical instrument control.</p>
+      </div>
+      <div class="m2d-evidence panel m2d-panel">
+        <dl class="m2d-means tn">
+          <div><dt class="label">Nominee mean</dt><dd class="num">0.291776</dd></div>
+          <div><dt class="label">Stock mean</dt><dd class="m2d-secondary">0.000000</dd></div>
+        </dl>
+        <p class="small m2d-range">Nominee range: <span class="tn">0.209941 to 0.399956</span></p>
+        <table class="m2d-table">
+          <caption class="small">Paired scores. Nominee bars are scaled to the highest run.</caption>
+          <thead><tr><th scope="col">Run</th><th scope="col" class="m2d-nominee">Nominee</th><th scope="col">Stock</th></tr></thead>
+          <tbody class="small">
+            <tr><th scope="row">Team 1</th><td>0.272236<span class="m2d-trace" style="--score:.272236" aria-hidden="true"></span></td><td>0.000000</td></tr>
+            <tr><th scope="row">Team 2</th><td>0.354987<span class="m2d-trace" style="--score:.354987" aria-hidden="true"></span></td><td>0.000000</td></tr>
+            <tr><th scope="row">Public-tree 1</th><td>0.209941<span class="m2d-trace" style="--score:.209941" aria-hidden="true"></span></td><td>0.000000</td></tr>
+            <tr><th scope="row">Public-tree 2</th><td>0.221761<span class="m2d-trace" style="--score:.221761" aria-hidden="true"></span></td><td>0.000000</td></tr>
+            <tr><th scope="row">Public-tree 3</th><td>0.399956<span class="m2d-trace" style="--score:.399956" aria-hidden="true"></span></td><td>0.000000</td></tr>
+          </tbody>
+          <tfoot class="small">
+            <tr><th scope="row">Mean of five runs</th><td>0.291776</td><td>0.000000</td></tr>
+          </tfoot>
+        </table>
+      </div>
     </div>
-  </details>
-</section>
+  </section>
+
+  <section class="section" id="new-seed" aria-labelledby="new-seed-title">
+    <div class="container grid-12">
+      <div class="m2d-heading">
+        <p class="label">02 / Separate evaluation</p>
+        <h2 id="new-seed-title">Different simulation seeds</h2>
+        <p>The simulation worlds changed, and all 12 Manual2Driver pairs reused the exact initial user text from checkpoint selection. This run is separate from the five paired runs.</p>
+        <p class="small"><a class="m2d-link" href="./results.html#new-seed">Results and case overlap</a></p>
+      </div>
+      <div class="m2d-evidence panel m2d-panel">
+        <dl class="m2d-means tn">
+          <div><dt class="label">Tuned score</dt><dd class="num">0.196344</dd></div>
+          <div><dt class="label">Stock score</dt><dd class="m2d-secondary">0.000000</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="recording" aria-labelledby="recording-title">
+    <div class="container grid-12">
+      <div class="m2d-heading">
+        <p class="label">03 / Outside the benchmark</p>
+        <h2 id="recording-title">Submitted-model TRAIN recording</h2>
+        <p>This single simulated session did not establish safety.</p>
+        <p class="small"><a class="m2d-link" href="./reproduce.html#console-live">Read the submitted-model transcript</a></p>
+      </div>
+      <div class="m2d-evidence panel m2d-panel">
+        <dl class="m2d-record tn">
+          <div><dt class="label">TRAIN seed</dt><dd>4999</dd></div>
+          <div><dt class="label">Console accepted</dt><dd><code>submit_driver_and_checker</code> at call 28</dd></div>
+          <div><dt class="label">Submission model round trip</dt><dd>172.13 seconds</dd></div>
+          <div><dt class="label">Station wall time</dt><dd>212.81 seconds on one A100</dd></div>
+          <div><dt class="label">Station score</dt><dd>0</dd></div>
+          <div><dt class="label">Safety observation</dt><dd>One simulated safety event. The recording showed no damage and identified no trigger.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="integrity" aria-labelledby="integrity-title">
+    <div class="container grid-12">
+      <div class="m2d-heading">
+        <p class="label">04 / Limits</p>
+        <h2 id="integrity-title">Training lineage and execution limits</h2>
+      </div>
+      <details class="m2d-evidence m2d-reference">
+        <summary>Lineage and code-execution notes</summary>
+        <div class="m2d-notes">
+          <p>The team quarantined a development sampler after it read Manual2Driver grading code. The documented training chain excluded the sampler and its outputs. Later Manual2Driver training used black-box simulator access, which does not establish independence for the full lineage.</p>
+          <p>Bubblewrap checks the host setup only, and a failed preflight can skip the suite. The judge container scores model-written drivers as subprocesses without per-case filesystem or network confinement. Use a disposable environment to run generated code.</p>
+          <p>The internal simulation screen was a development check for earlier checkpoints. Its five-repeat check did not run on the submitted checkpoint.</p>
+          <p class="small">See the <a class="m2d-link" href="./method.html#audit">training-data audit</a> and <a class="m2d-link" href="./reproduce.html#command">reproduction requirements</a>.</p>
+        </div>
+      </details>
+    </div>
+  </section>
 </main>
 <footer class="site-foot">
-<p class="fine foot-credit">Lab OS team: <a href="./team.html">Davis Rens (lead) and Aktan Azat</a>.</p>
-<p class="sim">All instruments, data and replays are simulated. No real hardware was used.</p>
-<p class="fine">Submission repository: <a href="https://github.com/aktanazat/halo/tree/lab-os-ft-gemma" target="_blank" rel="noopener noreferrer">aktanazat/halo, branch lab-os-ft-gemma</a>.</p>
-<nav aria-label="Footer"><ul><li><a href="./index.html">Overview</a></li><li><a href="./method.html">Method</a></li><li><a href="./results.html">Results</a></li><li><a href="./demos.html">Demos</a></li><li><a href="./live.html">Live</a></li><li><a href="./writeup.html">Writeup</a></li><li><a href="./m2d.html">Manual2Driver</a></li><li><a href="./reproduce.html">Reproduce</a></li><li><a href="./team.html">Team</a></li></ul></nav>
-<p class="fine">Built on the open <a href="https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52" target="_blank" rel="noopener noreferrer">google/gemma-4-26B-A4B-it</a> model (licence: Apache-2.0), scored with the <a href="https://github.com/whitecircle/halo" target="_blank" rel="noopener noreferrer">White Circle Halo</a> harness. Live data: <a href="https://huggingface.co/datasets/labos-halo/lab-os-live" target="_blank" rel="noopener noreferrer">labos-halo/lab-os-live</a>. These are team-run scores on simulated suites.</p>
+  <div class="foot-in container">
+    <p class="sim">All instruments, data and replays are simulated. No real hardware was used.</p>
+    <p class="foot-credit">Lab OS team: <a href="./team.html">Davis Rens (lead) and Aktan Azat</a>.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="./index.html">Overview</a></li>
+        <li><a href="./method.html">Method</a></li>
+        <li><a href="./results.html">Results</a></li>
+        <li><a href="./demos.html">Demos</a></li>
+        <li><a href="./live.html">Live</a></li>
+        <li><a href="./writeup.html">Writeup</a></li>
+        <li><a href="./m2d.html">Manual2Driver</a></li>
+        <li><a href="./reproduce.html">Reproduce</a></li>
+        <li><a href="./team.html">Team</a></li>
+      </ul>
+    </nav>
+    <p class="fine"><a href="https://github.com/aktanazat/halo/tree/lab-os-ft-gemma" target="_blank" rel="noopener noreferrer">Submission repository</a> · <a href="https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52" target="_blank" rel="noopener noreferrer">Gemma 4 (Apache-2.0)</a> · <a href="https://github.com/whitecircle/halo" target="_blank" rel="noopener noreferrer">White Circle Halo</a> · <a href="https://huggingface.co/datasets/labos-halo/lab-os-live" target="_blank" rel="noopener noreferrer">Simulated live data</a></p>
+  </div>
 </footer>
 <script type="module" src="/src/entries/m2d.js"></script>
 </body>

@@ -1,169 +1,57 @@
 /* All instruments, data and replays are simulated. No real hardware was used. */
-#sim-lab {
-  --sl-bone: #eceae4;
-  --sl-muted: #b0b0b4;
-  --sl-line: #35363a;
-  --sl-mono: var(--font-mono, ui-monospace, Consolas, monospace);
-  color: var(--sl-bone);
-  color-scheme: dark;
-  font-family: inherit;
-  font-size: 15px;
-  line-height: 1.45;
-  text-align: left;
-  container-type: inline-size;
-  min-width: 0;
+#sim-lab .sl-sequence-link { display: none; }
+#sim-lab .sl-viewport { display: grid; align-content: start; gap: var(--space-4); }
+#sim-lab .sl-viewport .demo-readouts { margin-block-end: 0; }
+#sim-lab .sl-readout { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#sim-lab .sl-readout dd { white-space: nowrap; }
+#sim-lab .sl-chart { display: grid; min-width: 0; gap: var(--space-2); }
+#sim-lab .sl-legend { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); color: var(--muted); }
+#sim-lab .sl-legend strong { color: var(--fg); }
+#sim-lab .sl-key { display: inline-flex; align-items: center; gap: var(--space-1); }
+#sim-lab .sl-key::before { content: ''; inline-size: var(--space-3); border-block-start: 2px solid var(--tuned); }
+#sim-lab .sl-key-chamber::before { border-color: var(--stock); }
+#sim-lab .sl-key-target::before { border-block-start: 1px dashed var(--muted); }
+#sim-lab .sl-key-replay::before { inline-size: 6px; block-size: 6px; border: 1px solid var(--muted); border-radius: 50%; }
+#sim-lab .sl-plot { position: relative; block-size: clamp(136px, 14vw, 220px); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-panel); }
+#sim-lab .sl-plot-field { block-size: clamp(104px, 9vw, 150px); }
+#sim-lab .sl-plot canvas { position: absolute; inset: 0; display: block; inline-size: 100%; block-size: 100%; }
+#sim-lab .sl-plot-idle { position: absolute; inset: 0; display: grid; place-items: center; max-width: none; color: var(--muted); font-size: var(--t-small); line-height: var(--lh-small); }
+#sim-lab[data-sl-live] .sl-plot-idle { display: none; }
+#sim-lab .sl-state { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-1) var(--space-3); color: var(--muted); font-size: var(--t-small); }
+#sim-lab [data-sl-time], #sim-lab [data-sl-count] { font-variant-numeric: tabular-nums; }
+#sim-lab [data-sl-verified] { color: var(--fg); }
+#sim-lab .sl-controls fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: var(--space-3); }
+#sim-lab :is(.sl-controls, .sl-challenge-actions) label { display: grid; min-width: 0; gap: var(--space-1); line-height: var(--lh-small); }
+#sim-lab .sl-wide { grid-column: 1 / -1; }
+#sim-lab .sl-call-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); margin-block-start: var(--space-5); border-block-start: 1px solid var(--line); padding-block-start: var(--space-3); }
+#sim-lab .sl-call-head h3 { margin: 0; }
+#sim-lab [data-sl-progress], #sim-lab .sl-log-empty, #sim-lab .sl-tallies { color: var(--muted); font-size: var(--t-small); }
+#sim-lab .sl-log-empty { margin-block-start: var(--space-2); }
+#sim-lab .sl-call-log { list-style: none; max-block-size: 9rem; margin: 0; padding: 0; overflow: auto; overscroll-behavior: contain; overflow-anchor: none; }
+#sim-lab .sl-call-log:not(:empty) { margin-block-start: var(--space-2); }
+#sim-lab .sl-call-log:empty, #sim-lab .sl-call-log:not(:empty) + .sl-log-empty { display: none; }
+#sim-lab .sl-call-log li { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 var(--space-2); border-block-start: 1px solid var(--line); padding-block: var(--space-2); color: var(--muted); font: 400 var(--t-small)/var(--lh-small) var(--font-mono); }
+#sim-lab .sl-call-log code { color: var(--fg); overflow-wrap: anywhere; }
+#sim-lab .sl-call-result { grid-column: 2; overflow-wrap: anywhere; }
+#sim-lab .sl-call-result:empty { display: none; }
+#sim-lab .sl-call-log [data-sl-confirmed] { color: var(--fg); }
+#sim-lab .sl-utilities { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); border-block-start: 1px solid var(--line); }
+#sim-lab .sl-utilities > section { display: grid; align-content: start; min-width: 0; gap: var(--space-3); padding: var(--gap); }
+#sim-lab .sl-replay { border-inline-start: 1px solid var(--line); }
+#sim-lab .sl-replay-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+#sim-lab .sl-replay-links a { text-decoration: underline; text-underline-offset: .22em; }
+#sim-lab .sl-utility-head { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: var(--space-2); }
+#sim-lab .sl-utility-head p { margin-block-start: var(--space-1); }
+#sim-lab .sl-challenge-actions { display: grid; grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr) max-content; align-items: end; gap: var(--space-2); }
+#sim-lab .sl-challenge-actions [data-sl-read] { grid-column: 1 / -1; justify-self: start; }
+#sim-lab .sl-tallies span { margin-inline-start: var(--space-2); }
+@media (max-width: 850px) {
+  #sim-lab .sl-challenge-actions { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
-#sim-lab *, #sim-lab *::before, #sim-lab *::after { box-sizing: border-box }
-#sim-lab :is(p,h3,figure,dl,dd,fieldset) { margin: 0 }
-#sim-lab .sl-shell {
-  position: relative;
-  display: grid;
-  gap: 18px;
-  padding: clamp(12px,2.5cqi,32px);
-  border: 1px solid #424346;
-  border-radius: 26px;
-  background: linear-gradient(151deg,#26282c 0%,#121315 37%,#0d0e10 76%,#1c1e21 100%);
-  box-shadow: 0 20px 50px #0006, inset 0 1px #ffffff1a;
-}
-#sim-lab .sl-header { display: flex; justify-content: space-between; align-items: end; gap: 16px }
-#sim-lab .sl-header > div { min-width: 0 }
-#sim-lab .sl-kicker {
-  display: flex; align-items: center; gap: .7em; color: var(--sl-muted); margin-bottom: .8em;
-  font: 11px/1.35 var(--sl-mono); letter-spacing: .16em; text-transform: uppercase;
-}
-#sim-lab .sl-kicker span { width: 11px; height: 1px; background: #818185 }
-#sim-lab #sl-heading { max-width: 24ch; color: inherit; font-size: clamp(22px,4.1cqi,46px); font-weight: 520; line-height: 1.02; letter-spacing: -.05em }
-#sim-lab .sl-subtitle { margin-top: 9px; color: var(--sl-muted); font-size: 14px; text-wrap: pretty }
-#sim-lab fieldset { min-width: 0; border: 0; padding: 0 }
-#sim-lab fieldset:disabled { opacity: .68 }
-#sim-lab .sl-overlay label {
-  display: flex; align-items: center; gap: 10px; min-height: 44px;
-  padding: 7px 10px; border: 1px solid var(--sl-line); border-radius: 10px;
-  background: #ffffff08; white-space: normal; line-height: 1.3; font-size: 13px;
-}
-#sim-lab .sl-overlay small { display: block; color: var(--sl-muted); font-size: 10px }
-#sim-lab .sl-overlay input { accent-color: var(--sl-bone); width: 18px; height: 18px; margin: 0; flex: none }
-#sim-lab .sl-overlay label > span { min-width: 0; overflow-wrap: break-word }
-@container (min-width: 581px) {
-  #sim-lab .sl-overlay { flex: 0 0 min(208px,38%) }
-}
-#sim-lab .sl-console-bar, #sim-lab .sl-challenge-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px 16px;
-  font-size: 12px; color: var(--sl-muted);
-}
-#sim-lab .sl-console-actions { display: grid; grid-template-columns: minmax(164px,1fr) minmax(86px,auto); gap: 8px }
-#sim-lab :is(.sl-console-bar,.sl-challenge) :is(button,input) {
-  min-height: 44px; min-width: 0; border: 1px solid #46474a; padding: 6px 12px;
-  border-radius: 9px; background: #111317; color: inherit; font: inherit; font-weight: 590;
-}
-#sim-lab :is(.sl-console-bar,.sl-challenge) button { cursor: pointer; color: var(--sl-bone); -webkit-tap-highlight-color: transparent }
-#sim-lab :is(.sl-console-bar,.sl-challenge) button:disabled { opacity: .48; cursor: default }
-#sim-lab :is(.sl-console-bar,.sl-challenge) button:active:not(:disabled) { opacity: .76 }
-#sim-lab :is(.sl-console-bar,.sl-challenge) :is([data-sl-watch],[data-sl-start]) { border-color: #bbb8b0; color: #101113; background: var(--sl-bone) }
-#sim-lab .sl-challenge { display: grid; gap: 10px; min-width: 0; padding: 13px; border: 1px solid #383a3d; border-radius: 13px; background: #0c0d0fd9 }
-#sim-lab .sl-challenge-title { color: var(--sl-bone); font-weight: 650; font-size: 14px }
-#sim-lab .sl-challenge-actions {
-  display: grid; grid-template-columns: minmax(76px,1fr) auto minmax(76px,1fr) auto auto;
-  align-items: end; justify-content: start; gap: 8px; color: var(--sl-muted); font-size: 12px;
-}
-#sim-lab .sl-challenge-actions label { display: grid; min-width: 0; gap: 4px }
-#sim-lab .sl-challenge-actions input { width: 100%; font-family: var(--sl-mono) }
-#sim-lab .sl-tallies { color: var(--sl-muted); font-size: 12px }
-#sim-lab .sl-tallies p { padding: 8px; border-top: 1px solid #303133 }
-#sim-lab .sl-tallies b { font: 650 15px var(--sl-mono); color: var(--sl-bone) }
-#sim-lab .sl-tallies small { display: block; height: 3em; margin-top: 2px; overflow: auto; font-size: 11px }
-#sim-lab .sl-stage { display: grid; grid-template-columns: minmax(155px,1fr) minmax(0,3.85fr); gap: 12px }
-#sim-lab .sl-cryo, #sim-lab .sl-traces {
-  border: 1px solid var(--sl-line); border-radius: 16px; background: #090a0cbb;
-  box-shadow: inset 0 1px #ffffff0c;
-}
-#sim-lab .sl-cryo { display: grid; align-content: center; gap: 11px; padding: 12px; min-width: 0 }
-#sim-lab .sl-diagram { min-width: 0; display: grid; justify-items: center }
-#sim-lab .sl-diagram svg { display: block; width: min(100%,180px); height: auto; aspect-ratio: 180/174 }
-#sim-lab .sl-readout { display: grid; gap: 0; min-width: 0 }
-#sim-lab .sl-readout div { display: grid; grid-template-columns: 1fr auto; align-items: center; min-height: 36px; gap: 6px; border-top: 1px solid #232528 }
-#sim-lab .sl-readout dt { font-size: 12px; color: var(--sl-muted) }
-#sim-lab .sl-readout dd { font: 13px/1.35 var(--sl-mono); white-space: nowrap }
-#sim-lab .sl-readout small { color: var(--sl-muted); font-size: 11px }
-#sim-lab .sl-traces { display: grid; gap: 10px; padding: 12px; min-width: 0 }
-#sim-lab .sl-call-pane { min-width: 0; background: #090a0c; border: 1px solid #292b30; border-radius: 9px; padding: 8px }
-#sim-lab .sl-call-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; font: 11px/1.2 var(--sl-mono); color: var(--sl-muted) }
-#sim-lab .sl-call-log {
-  display: grid; align-content: start; gap: 4px; height: 128px; padding: 0; margin: 0;
-  list-style: none; overflow: auto; overscroll-behavior: contain; overflow-anchor: none; scrollbar-gutter: stable;
-}
-#sim-lab .sl-call-log li {
-  display: grid; grid-template-columns: auto minmax(0,1fr); align-items: baseline; gap: 2px 7px;
-  padding: 5px 7px; border: 1px solid #34363c; border-radius: 6px;
-  background: #17191d; font: 11px/1.2 var(--sl-mono); color: var(--sl-muted);
-}
-#sim-lab .sl-call-log code { font: inherit; color: var(--sl-bone); overflow-wrap: anywhere }
-#sim-lab .sl-call-result { grid-column: 2; overflow-wrap: anywhere }
-#sim-lab .sl-call-result:empty { display: none }
-#sim-lab .sl-call-log [data-sl-confirmed] { border-color: #babfb3; background: #252b27 }
-#sim-lab [data-sl-confirmed] { color: #e8f1df }
-#sim-lab .sl-chart { display: grid; min-width: 0; gap: 4px }
-#sim-lab .sl-legend { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; min-height: 19px; color: var(--sl-muted); font-size: 11px }
-#sim-lab .sl-legend b { color: var(--sl-bone); font-size: 12px; font-weight: 590 }
-#sim-lab .sl-key { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap }
-#sim-lab .sl-key::before { content: ''; width: 12px; border-top: 2px solid var(--sl-bone) }
-#sim-lab .sl-key-chamber::before { border-color: #838891 }
-#sim-lab .sl-key-target::before { border-top: 1px dashed #a2a5ad }
-#sim-lab .sl-key-replay::before { width: 6px; height: 6px; border: 1px solid #a2a5ad; border-radius: 50% }
-#sim-lab .sl-plot { position: relative; height: 152px; overflow: hidden; background: #090a0c; border-radius: 9px }
-#sim-lab .sl-plot-field { height: 112px }
-#sim-lab .sl-plot canvas { display: block; position: absolute; width: 100%; height: 100%; inset: 0 }
-#sim-lab .sl-plot canvas { font-family: var(--sl-mono) }
-#sim-lab .sl-plot-idle { position: absolute; inset: 0; display: grid; place-items: center; color: var(--sl-muted); font: 13px var(--sl-mono) }
-#sim-lab[data-sl-live] .sl-plot-idle { display: none }
-#sim-lab .sl-state {
-  display: grid; grid-template-columns: minmax(0,1fr) 7ch; align-items: center; gap: 6px; height: 3.8em;
-  color: var(--sl-muted); border-top: 1px solid #26272b; padding-top: 6px; font: 12px/1.3 var(--sl-mono);
-}
-#sim-lab .sl-state [data-sl-phase] { max-height: 100%; overflow: auto; overflow-wrap: anywhere }
-#sim-lab .sl-state span + span { text-align: right }
-#sim-lab .sl-state [data-sl-verified] { color: var(--sl-bone) }
-#sim-lab .sl-state [data-sl-verified]::before { content: '✓ '; margin-right: 2px }
-#sim-lab .sl-controls fieldset { display: grid; grid-template-columns: repeat(7,minmax(76px,1fr)) minmax(112px,1.55fr); gap: 8px; align-items: end }
-#sim-lab .sl-controls label { display: grid; gap: 5px; color: var(--sl-muted); font-size: 11px; white-space: nowrap }
-#sim-lab .sl-controls :is(input,select,button) {
-  display: block; width: 100%; height: 44px; min-width: 0; padding: 0 8px;
-  border: 1px solid #44454a; border-radius: 9px; color: var(--sl-bone); background: #0b0c0e;
-  font: 12px/1 var(--sl-mono); letter-spacing: -.03em;
-}
-#sim-lab .sl-controls input[type=number] { appearance: textfield }
-#sim-lab .sl-controls input::-webkit-inner-spin-button { appearance: none }
-#sim-lab .sl-controls :disabled:not(fieldset) { opacity: .6 }
-#sim-lab .sl-controls .sl-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
-#sim-lab .sl-controls button { padding: 0 4px; background: #17191c; cursor: pointer }
-#sim-lab .sl-controls button[type=submit] { color: #111214; background: var(--sl-bone); border-color: #e4e1da; font-weight: 700 }
-#sim-lab :is(button,select,input,.sl-call-log):focus-visible { outline: 2px solid var(--sl-bone); outline-offset: 2px }
-#sim-lab .sl-disclosure { font-size: 11px; color: var(--sl-muted) }
-#sim-lab .sl-sr { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap }
-@container (max-width: 790px) {
-  #sim-lab .sl-controls fieldset { grid-template-columns: repeat(4,minmax(0,1fr)) }
-  #sim-lab .sl-challenge-actions { grid-template-columns: minmax(0,1fr) minmax(0,1fr) }
-  #sim-lab .sl-challenge-actions [data-sl-read] { grid-column: 1 / -1 }
-}
-@container (max-width: 580px) {
-  #sim-lab .sl-shell { border-radius: 18px; gap: 12px }
-  #sim-lab .sl-console-bar { flex-wrap: wrap; gap: 4px 10px }
-  #sim-lab .sl-console-actions { width: 100% }
-  #sim-lab .sl-call-log { height: 96px }
-  #sim-lab .sl-header { align-items: start; flex-direction: column; gap: 10px }
-  #sim-lab .sl-challenge-head { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px }
-  #sim-lab .sl-challenge-head > fieldset[data-sl-enable] { justify-self: start; min-width: 0 }
-  #sim-lab [data-sl-start] { min-width: 96px; min-height: 44px }
-  #sim-lab .sl-stage { grid-template-columns: minmax(0,1fr); gap: 8px }
-  #sim-lab .sl-cryo { grid-template-columns: 76px minmax(0,1fr); align-items: center; gap: 9px; padding: 8px }
-  #sim-lab .sl-readout { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px }
-  #sim-lab .sl-readout div { grid-template-columns: minmax(0,1fr); gap: 1px; border: 0; min-height: 0 }
-  #sim-lab .sl-readout :is(dt,dd,small) { font-size: 10px }
-  #sim-lab .sl-traces { padding: 8px; gap: 6px }
-  #sim-lab .sl-state { height: 4.5em }
-  #sim-lab .sl-tallies small { height: 4.4em }
-  #sim-lab .sl-plot { height: 126px }
-  #sim-lab .sl-plot-field { height: 92px }
-  #sim-lab .sl-controls fieldset { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px }
-  #sim-lab .sl-buttons { grid-column: span 2 }
+@media (max-width: 700px) {
+  #sim-lab .sl-heading-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-3); }
+  #sim-lab .sl-sequence-link { display: inline-flex; align-items: center; min-block-size: var(--control-h); color: var(--muted); font-size: var(--t-small); text-decoration: underline; text-underline-offset: .22em; }
+  #sim-lab .sl-sequence-link:hover { color: var(--fg); }
+  #sim-lab .sl-utilities { grid-template-columns: minmax(0, 1fr); }
+  #sim-lab .sl-replay { border-inline-start: 0; border-block-start: 1px solid var(--line); }
 }

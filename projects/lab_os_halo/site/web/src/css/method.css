@@ -1,69 +1,119 @@
-/* Lab OS method and Manual2Driver pages. All instruments, data and replays are simulated. No real hardware was used. */
-.method-page{padding-block-end:clamp(32px,5vw,72px)}
-.driver-page{padding-bottom:clamp(58px,8vw,112px)}
-.driver-page .page-intro{padding-block:calc(var(--nav-h) + clamp(54px,8vw,112px)) clamp(40px,7vw,92px)}
-.driver-page .page-intro h1{max-width:17ch;margin:12px 0 18px;font-size:clamp(44px,7.8vw,104px);line-height:.97;letter-spacing:-.075em;text-wrap:balance}
-.driver-page .page-lede{max-width:57ch;color:var(--ink-2);font-size:clamp(17px,1.8vw,21px);line-height:1.48}
-.method-section,.driver-section{scroll-margin-top:calc(var(--nav-h) + 20px)}
-.method-section{padding-block:clamp(24px,3.5vw,48px)}
-.method-section+.method-section,.driver-section{border-top:1px solid var(--line)}
-.driver-section{padding-block:clamp(32px,6vw,76px)}
-.route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3);margin:0;padding:0;list-style:none}
-.route-grid>article{min-width:0;padding:clamp(16px,2.2vw,28px);border:1px solid var(--line);border-radius:var(--r-panel);background:var(--pane)}
-.route-grid h3{margin:var(--space-2) 0;font-size:clamp(20px,2.2vw,28px);line-height:1.12;letter-spacing:-.035em}
-.route-grid p:not(.mono){max-width:62ch;color:var(--ink-2);font-size:15px;line-height:1.55}
-.route-grid .mono{font-variant-numeric:tabular-nums}
-.route-grid p.mono{font-size:var(--type-label);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
-.route-grid .text-link{display:inline-flex;align-items:center;min-block-size:44px;min-inline-size:44px;margin-top:var(--space-2)}
-.driver-readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;padding:0}
-.driver-readouts .readout{min-width:0;padding:18px 20px;border-bottom:1px solid var(--line)}
-.driver-readouts .readout+.readout{border-left:1px solid var(--line)}
-.driver-readouts dt{color:var(--ink-3);font:400 11px/1.45 var(--mono);letter-spacing:.07em;text-transform:uppercase}
-.driver-readouts .readout-value{margin:8px 0 0;font:500 clamp(23px,3vw,38px)/1.12 var(--mono);letter-spacing:-.065em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.driver-readouts .readout-note{margin:5px 0 0;color:var(--ink-2);font-size:13px;line-height:1.45}
-.driver-score-panel>.fine,.driver-section>.instrument-panel>.fine{margin:14px 20px 18px;color:var(--ink-2);font-size:13px;line-height:1.5}
-.driver-score-table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
-.driver-score-table th,.driver-score-table td{padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
-.driver-score-table :is(th,td):nth-child(n+2){text-align:right}
-.driver-score-table thead th{color:var(--ink-3);font:400 11px/1.45 var(--mono);letter-spacing:.07em;text-transform:uppercase}
-.driver-score-table tbody th{font-weight:500;color:var(--ink-2)}
-.driver-score-table td{font-family:var(--mono);white-space:nowrap}
-.driver-score-table tbody tr:last-child th,.driver-score-table tbody tr:last-child td{border-bottom:0;font-weight:650;color:var(--ink)}
-.method-disclosure,.driver-disclosure{overflow:hidden}
-.method-disclosure>summary,.driver-disclosure>summary{display:list-item;min-block-size:44px;align-content:center;cursor:pointer;list-style-type:disclosure-closed}
-.method-disclosure[open]>summary,.driver-disclosure[open]>summary{list-style-type:disclosure-open;border-bottom:1px solid var(--line)}
-.method-disclosure{padding:0}
-.method-disclosure-body{display:grid;gap:var(--space-3);padding:clamp(16px,2.4vw,28px);color:var(--ink-2);font-size:clamp(15px,1.15vw,17px);line-height:1.6}
-.method-disclosure-body p{max-inline-size:68ch}
-.method-disclosure-body h3{margin:0;color:var(--ink);font-size:1.1em;line-height:1.3}
-.method-disclosure-body h3:not(:nth-child(1)){margin-block-start:var(--space-3)}
-.method-disclosure-body .text-link{color:var(--ink)}
-.method-disclosure>summary{min-block-size:44px;align-content:center;padding:var(--space-3) clamp(16px,2.4vw,28px);color:var(--ink);font:600 clamp(14px,1.4vw,17px)/1.4 var(--f);letter-spacing:normal;text-transform:none}
-.method-disclosure>summary:focus-visible,.driver-score-panel .driver-disclosure>summary:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
-@media(max-width:760px){.route-grid{grid-template-columns:minmax(0,1fr)}.driver-readouts{grid-template-columns:minmax(0,1fr)}.driver-readouts .readout+.readout{border-left:0}.driver-score-table th,.driver-score-table td{padding:9px 7px;font-size:12px}}
-
-.driver-page :is(#what,#new-seed) .driver-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}
-.driver-page :is(#what,#new-seed) .driver-readouts .readout:nth-child(2){border-inline-start:1px solid var(--line)}
-.driver-page :is(#what,#new-seed) .driver-readouts dd{text-align:start}
-.driver-page #what .driver-readouts .readout:nth-child(3){grid-column:1 / -1;border-inline-start:0}
-.driver-page #what .driver-readouts .readout:nth-child(3) .readout-value{font-size:clamp(16px,2vw,20px);overflow-wrap:normal}
-@media(max-width:599px){
-  .driver-page .page-intro{padding-block:calc(var(--nav-h) + 24px) 24px}
-  .driver-page #what{padding-block-start:24px}
-  .driver-page :is(#what,#new-seed) .driver-readouts .readout{padding:12px}
-  .driver-page :is(#what,#new-seed) .driver-readouts .readout:nth-child(-n+2) .readout-value{font-size:clamp(17px,5.6vw,23px);white-space:nowrap}
+/* Lab OS Method page. All instruments, data and replays are simulated. No real hardware was used. */
+.method-intro {
+  padding-block: calc(var(--nav-h) + var(--section-pad)) var(--section-pad);
 }
-@media (min-width:760px){
-  .driver-page .page-intro{padding-block:calc(var(--nav-h) + clamp(24px,2.5vw,36px)) 24px;border-block-end:0}
-  .driver-page #what{padding-block-start:26px}
-  .driver-page #what .driver-readouts{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(15rem,1.15fr)}
-  .driver-page #what .driver-readouts .readout:nth-child(3){grid-column:auto;border-inline-start:1px solid var(--line)}
-  #flow .section-head,#method-flow-title{max-width:none}
+.method-intro-copy { grid-column: span 8; }
+.method-intro-copy h1 {
+  margin-block-start: var(--space-3);
+  font-size: var(--t-h1);
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
 }
-@media(max-width:599px){
-  .driver-page #recording .driver-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .driver-page #recording .driver-readouts>.readout{padding:12px}
-  .driver-page #recording .driver-readouts>.readout:nth-child(2){border-inline-start:1px solid var(--line)}
-  .driver-page #recording .driver-readouts>.readout:last-child{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-  .driver-page #recording .driver-readouts>.readout:last-child dd{margin:0}
+.method-lede {
+  margin-block-start: var(--space-4);
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.method-index {
+  grid-column: 10 / -1;
+  align-self: end;
+  display: grid;
+  border-block-start: 1px solid var(--line);
+}
+.method-index a {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--control-h);
+  padding-block: var(--space-2);
+  border-block-end: 1px solid var(--line);
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+}
+.method-index a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.method-section { scroll-margin-block-start: var(--nav-h); }
+.method-head { grid-column: span 5; }
+.method-evidence { grid-column: 7 / -1; }
+.method-head h2, .method-route h3 { margin-block-start: var(--space-3); }
+.method-head h2 + p, .method-route h3 + p { margin-block-start: var(--space-4); }
+.method-head > p:not(.label), .method-route > p:not(.label), .method-reference-body p {
+  color: var(--muted);
+}
+.method-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  border-block-start: 1px solid var(--line);
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  font-variant-numeric: tabular-nums;
+}
+.method-table tr { border-block-end: 1px solid var(--line); }
+.method-table :is(th, td) { padding-block: var(--space-3); }
+.method-table th:first-child { padding-inline-end: var(--space-4); }
+.method-table :is(th, td):last-child { text-align: end; }
+.method-table thead th { padding-block: var(--space-4); }
+.method-table td { white-space: nowrap; }
+.method-table tbody th, .method-table tfoot th {
+  color: var(--fg);
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.method-table tfoot :is(th, td) { font-weight: 600; }
+.method-note {
+  margin-block-start: var(--space-3);
+  color: var(--muted);
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+  font-variant-numeric: tabular-nums;
+}
+.method-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-5);
+  margin-block-start: var(--space-2);
+}
+.method-links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--control-h);
+  padding-block: var(--space-2);
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+}
+.method-reference {
+  grid-column: 1 / -1;
+  border-block: 1px solid var(--line);
+}
+.method-reference > summary {
+  padding-block: var(--space-3);
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  font-weight: 600;
+}
+.method-reference-body {
+  row-gap: var(--space-6);
+  padding-block: var(--space-5);
+  border-block-start: 1px solid var(--line);
+}
+.method-reference-body > div, .method-route { grid-column: span 6; }
+.method-reference-body p, .method-route p + p { margin-block-start: var(--space-3); }
+.method-route {
+  margin-block-start: var(--space-5);
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid var(--line);
+}
+.method-page code { font-weight: 600; white-space: nowrap; }
+.method-page :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+@media (max-width: 720px) {
+  .method-intro-copy, .method-index, .method-head, .method-evidence,
+  .method-reference-body > div, .method-route { grid-column: 1 / -1; }
+  .method-intro .grid-12 { row-gap: var(--space-5); }
+  .method-index { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .method-index a { padding-inline-end: var(--space-2); }
+  .method-index a + a {
+    padding-inline-start: var(--space-2);
+    border-inline-start: 1px solid var(--line);
+  }
 }
