@@ -8,7 +8,7 @@
 .sec-ind.on{opacity:1;transform:none}
 .sec-ind b{width:4em;text-align:center;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .sec-ind span{width:15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media (max-width:640px){.sec-ind{display:none}}
+@media (max-width:999px){.sec-ind{display:none}}
 
 .js:not(.rm) .stage .field{animation:lo-fade 1.8s ease-out both}
 @keyframes lo-fade{from{opacity:0}}

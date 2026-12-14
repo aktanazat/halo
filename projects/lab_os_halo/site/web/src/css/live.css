@@ -59,6 +59,11 @@
 .lv-nav a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}
 .lv-nav a:hover,.lv-nav a.on{color:var(--ink)}
 .lv-nav a.on::after{transform:none}
+@media (max-width:640px){
+  .lv-nav ul{scroll-padding-inline:4px}
+  .lv-nav[data-more]:not(:focus-within)::after{content:"";position:absolute;inset-block:0;inset-inline-end:calc((100% - var(--wrap))/2);inline-size:28px;background:linear-gradient(90deg,transparent,var(--bg) 80%);pointer-events:none}
+  .lv-nav a:focus-visible{outline:2px solid var(--sig);outline-offset:-2px}
+}
 .lv-sec{scroll-margin-top:0}
 html:has(body[data-page="live"]){scroll-behavior:auto;scroll-padding-top:calc(var(--nav-h) + 49px + 16px)}
 .js:not(.rm) #replay [data-r]{opacity:1;transform:none;transition:none}

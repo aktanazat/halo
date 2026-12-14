@@ -8,7 +8,7 @@ In a [TRAIN replay](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-re
 
 [New-seed evaluation](EVIDENCE.md#new-seed-evaluation): **0.676065 tuned vs 0.007507 stock** on 72 simulated pairs, +0.668558 (paired bootstrap 95% CI [+0.623843, +0.709865]). Separate team run, not an organizer result. 36/72 cases share their exact initial user text with released training and 60/72 with selection; 0 world-seed matches against the 345 attested training rows; seeds unavailable for the 257 predecessor rows. 0/72 full tuples match the 216 selection tuples.
 
-A cold rerun of the judge command from a fresh clone gave **0.683172 tuned vs 0.019602 stock**. [Sixth team run](EVIDENCE.md#cold-judge-command-rerun), same selection indices 0 to 2; not an organizer result.
+Two cold runs of the judge command reused the same selection indices 0 to 2: **0.683172 tuned vs 0.019602 stock** ([9775e646 receipt](https://github.com/aktanazat/halo/blob/d9b1afe0c5d9cba2460413b2a8c8de8c43780a9a/competition/results/COLD-JUDGE-RERUN.json)) and **0.680139 tuned vs 0.015453 stock** ([861c7d46 receipt](https://github.com/aktanazat/halo/blob/d9b1afe0c5d9cba2460413b2a8c8de8c43780a9a/competition/results/COLD-JUDGE-RERUN-861c7d46.json)). Both are team results outside the five-run mean and spread.
 
 Without ScreenCheck: **0.021066 → 0.635758**. A reserved grader informed revisions used to build examples in an ancestor corpus. [We don't know which examples the model saw or where the final replay rows came from.](EVIDENCE.md#selection-training-and-integrity) Omitting ScreenCheck doesn't establish independence.
 
@@ -23,17 +23,17 @@ On [2,641 separate capability items](EVIDENCE.md#general-capability-check), the 
 - Base: `google/gemma-4-26B-A4B-it@4d7ae4984b7db7de8f8457170b3f1a419ee76d52`.
 - Merged nominee: [public model card](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-merged); evaluated weight revision `c49843852322be6d949a8776e828b69ac75f7274`.
 - Adapter: [public model card](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-lora); submitted weight revision `d39aa73cbc79a4db6cd145a8fca583fa86cdec0c`.
-- [602-row continuation dataset](https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f) · [solver and selector for 345 new rows](../projects/lab_os_halo/train/halo/union_i/datagen/README.md) · [inherited data limits and rights](DATASET_CARD.md#reproduction-and-rights).
+- [Training data audit](DATASET_CARD.md#continuation-row-audit): 602 published continuation rows, 135 distinct rows through update 10, and what the release leaves out.
 
 We submitted update 10 of a planned 50-update continuation from a pinned parent LoRA. [Writeup and six exhibits](WRITEUP.md) · [Score evidence](EVIDENCE.md)
 
 ## Run both arms
 
-**No GPU needed to inspect the evidence.** Read the [five paired summaries](EVIDENCE.md#matched-run-evidence), including the [third rerun](results/PUBLIC-TREE-RERUN-3.json): 144 outcomes at `f78609b8`, not the final checkout. The [sixth run's aggregate-only JSON](results/COLD-JUDGE-RERUN.json) contains counts and summary scores, not case-level outputs.
+**No GPU needed to inspect the evidence.** Read the [five paired summaries](EVIDENCE.md#matched-run-evidence), including the [third rerun](results/PUBLIC-TREE-RERUN-3.json): 144 outcomes at `f78609b8`, not the final checkout. The two cold-run receipts above give counts and summary scores, not case-level outputs.
 
 Use a disposable environment without sensitive mounts or credentials. Bubblewrap checks the host only; scored drivers run without per-case filesystem or network confinement. Require 24 scores per arm and index (0 to 2), four per suite. Keep scored model errors. Reject missing scores, infrastructure failures, `jail_unavailable` or `jail_unavailable.txt`, even at exit 0.
 
-The [route](JUDGE_ROUTE.md#host-requirements) needs one 80 GB GPU and the submitted checkout. The Halo image has no SciPy, and the simulated instruments need it, so the command downloads one hash-locked SciPy wheel from PyPI into a temporary import directory. It changes no image package, pyproject.toml or uv.lock.
+The [route](JUDGE_ROUTE.md#host-requirements) needs one 80 GB GPU. The command needs the submitted checkout and downloads one hash-locked SciPy wheel into a temporary import directory. It changes no image package, `pyproject.toml` or `uv.lock`.
 
 From the submitted checkout root, inside the digest-pinned [Halo image](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases), run:
 
@@ -43,7 +43,7 @@ python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
 
 The 40m 50s run timed the scoring command, with anonymous downloads, from a fresh clone at 9775e646. That run returned 144 numeric outcomes on one A100; its setup was not timed separately.
 
-A second timed cold run from fork checkout 861c7d46, whose scored paths are byte-identical to those in the submitted commit, scored 0.680139 tuned vs 0.015453 stock (+0.664686), with 144/144 outcomes. The literal command took 43m 7s including cold downloads. Setup to the initial scored call took between 8m 22s and 16m 55s; these are bounds from job and phase clocks, not one measured interval. SciPy 1.17.1 was installed once into a temporary import directory; apt supplied the host packages Bubblewrap, uidmap and util-linux. Both cold runs are separate team results, excluded from the five-run headline.
+The [second cold-run receipt](https://github.com/aktanazat/halo/blob/d9b1afe0c5d9cba2460413b2a8c8de8c43780a9a/competition/results/COLD-JUDGE-RERUN-861c7d46.json) records 144/144 numeric outcomes, including six scored stock failures, from checkout `861c7d46`. The literal command took 43m 7s including anonymous downloads. The setup bounds are 8m 22s to 16m 55s from job and phase clocks, not a single measured interval. The setup bounds end at the initial stock scored call; later downloads and model startups fall inside the evaluation bounds. The command installed SciPy 1.17.1 once into the temporary import directory; apt supplied Bubblewrap, uidmap and util-linux on the cold run host.
 
 [Training command and placement plan](JUDGE_ROUTE.md#final-training-stage) · [Model card](MODEL_CARD.md) · [Manifest](submission.yaml). Placement match is not training reproduction. Watch the [submitted-model recording](https://labos-halo-lab-os.static.hf.space/reproduce.html#console-live) of one TRAIN session or the [earlier replays](https://labos-halo-lab-os.static.hf.space/demos.html#recorded).
 
@@ -57,6 +57,6 @@ Team lead: @aktanazat
 
 Davis Rens acknowledges and approves the agent-authored repository changes for this ft-gemma submission.
 
-The [pinned coding-agent archive](https://huggingface.co/datasets/labos-halo/lab-os-agent-trajectories/tree/9f8df8ab186bb7932dcc85657eef9ef035a796c5) has 67 session segments, 3,943 call/result pairs and 38 dialogue excerpts. Results retain status and sometimes paths, not output text. [Trace two edits.](https://labos-halo-lab-os.static.hf.space/team.html#agent-trail)
+The [pinned coding-agent archive](https://huggingface.co/datasets/labos-halo/lab-os-agent-trajectories/tree/9f8df8ab186bb7932dcc85657eef9ef035a796c5) has 67 session segments, 3,943 call/result pairs and 38 dialogue excerpts. [Trajectory evidence index](https://labos-halo-lab-os.static.hf.space/writeup.html#trajectory-evidence): find two recorded edit pairs and the separately documented decision to discard an incomplete run.
 
 - Rules read and accepted by: @aktanazat, 2026-12-01

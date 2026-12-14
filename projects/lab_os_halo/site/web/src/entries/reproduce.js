@@ -9,11 +9,12 @@ import '../js/all-stage.js';
 const consolePanel = document.querySelector('[data-console]');
 if (consolePanel) {
   import('../js/terminal-cast.js').then(({ mountConsole }) => mountConsole(consolePanel)).catch(() => {
-    delete document.documentElement.dataset.consoleRoute;
-    const list = consolePanel.querySelector('[role="tablist"]');
-    if (list) list.hidden = true;
-    const notice = document.createElement('p');
-    notice.textContent = 'Playback is unavailable. The recording downloads are below.';
-    consolePanel.prepend(notice);
+    const isArchive = document.documentElement.dataset.consoleRoute === 'archive';
+    const active = consolePanel.querySelector(isArchive ? '#console-archive' : '#console-live');
+    const other = consolePanel.querySelector(isArchive ? '#console-live' : '#console-archive');
+    active.querySelector('[role="status"]').textContent = 'Playback is unavailable. The download link above still works.';
+    const download = other.querySelector('a[download]').cloneNode();
+    download.textContent = isArchive ? 'Download the submitted-model recording' : 'Download the archive recording';
+    active.querySelector('.terminal-cast__output').append(download);
   });
 }

@@ -58,7 +58,7 @@
     <p class="page-lede">Five runs reused all 72 public selection cases per arm across six equally weighted simulated suites. <a class="text-link" href="./writeup.html#screencheck-exposure">ScreenCheck may reflect prior exposure</a>.</p>
     <p class="sim-context">All instruments, data and replays are simulated. No real hardware was used.</p>
     <p class="cold-proof" id="new-seed-proof"><a class="text-link" href="#fresh-results">New-seed evaluation</a>: <strong>0.676065 tuned vs 0.007507 stock</strong> on 72 simulated pairs. Separate team run, not an organizer result. 36/72 cases share their exact initial user text with released training and 60/72 with selection; 0 world-seed matches against the 345 attested training rows; seeds unavailable for the 257 predecessor rows. 0/72 full tuples match the 216 selection tuples.</p>
-    <p class="cold-proof" id="cold-rerun">A cold rerun of the judge command from a fresh clone gave <strong>0.683172 tuned vs 0.019602 stock</strong>. <a class="text-link" href="#cold-rerun-row">Sixth team run</a>, same selection indices 0 to 2; not an organizer result.</p>
+    <p class="cold-proof" id="cold-rerun"><a class="text-link" href="#cold-rerun-row">Two team cold repeats</a> reused selection indices 0 to 2. Neither is part of the five-run headline or spread.</p>
   </div>
   <figure class="race-panel" aria-labelledby="race-title" data-r>
     <figcaption id="race-title"><span>Tuned vs stock</span><span>Reused selection cases</span></figcaption>
@@ -67,7 +67,7 @@
       <div class="race-lane race-stock"><dt>Stock Gemma</dt><dd>0.017555</dd><dd class="race-track" aria-hidden="true"><i style="--score:0.017555"></i><span class="cold-point" style="--cold-score:0.019602"></span></dd><dd class="race-label">Same five runs; cold rerun: 0.019602</dd></div>
     </dl>
     <div class="race-axis" aria-hidden="true"><span>0</span><span>1</span></div>
-    <p class="cold-legend">Bars: five-run means. <span class="cold-key" aria-hidden="true"></span> Diamonds: cold rerun, not included in those means.</p>
+    <p class="cold-legend"><span><span class="cold-bar" aria-hidden="true"></span>Bars: five-run means.</span> <span><span class="cold-key" aria-hidden="true"></span>Diamonds: cold rerun, not included in those means.</span></p>
   </figure>
 </header>
 <section class="race-details" aria-label="Score details">
@@ -232,12 +232,12 @@
         </div>
       </details>
       <details class="score-view" name="score-run" data-view="cold">
-        <summary id="score-view-cold"><span class="cold-key" aria-hidden="true"></span>Cold rerun</summary>
+        <summary id="score-view-cold"><span class="cold-key" aria-hidden="true"></span>Cold repeat 1</summary>
         <div class="score-panel" role="group" aria-labelledby="score-view-cold">
-        <p class="res-foot">Sixth team run on the same selection indices 0 to 2, separate from the mean and spread.</p>
+        <p class="res-foot">The diamond and suite scores show cold repeat 1 only. See <a class="text-link" href="#cold-rerun-row">both cold repeats and their receipts</a>.</p>
         <div class="score-axis" aria-hidden="true"><span>0</span><span>0.25</span><span>0.5</span><span>0.75</span><span>1</span></div>
         <dl class="score-pairs">
-          <div class="score-row"><dt>Equal-weight mean</dt><dd><span class="score-arm stock"><span>Stock</span><meter aria-hidden="true" value="0.019602"></meter><b>0.019602</b></span><span class="score-arm tuned"><span>Tuned</span><meter aria-hidden="true" value="0.683172"></meter><b>0.683172</b></span><span class="score-context">Paired gain +0.663570</span></dd></div>
+          <div class="score-row"><dt>Cold repeat 1, 9775e646</dt><dd><span class="score-arm stock"><span>Stock</span><meter aria-hidden="true" value="0.019602"></meter><b>0.019602</b></span><span class="score-arm tuned"><span>Tuned</span><meter aria-hidden="true" value="0.683172"></meter><b>0.683172</b></span><span class="score-context">Selection cases · 40m 50s including downloads</span></dd></div>
           <div class="score-row"><dt>HPLC</dt><dd><span class="score-arm stock"><span>Stock</span><meter aria-hidden="true" value="0.117611"></meter><b>0.117611</b></span><span class="score-arm tuned"><span>Tuned</span><meter aria-hidden="true" value="0.894484"></meter><b>0.894484</b></span><span class="score-context">Paired gain +0.776872</span></dd></div>
           <div class="score-row"><dt>PPMS</dt><dd><span class="score-arm stock"><span>Stock</span><meter aria-hidden="true" value="0.000000"></meter><b>0.000000</b></span><span class="score-arm tuned"><span>Tuned</span><meter aria-hidden="true" value="0.471077"></meter><b>0.471077</b></span><span class="score-context">Paired gain +0.471077</span></dd></div>
           <div class="score-row"><dt>Potentiostat</dt><dd><span class="score-arm stock"><span>Stock</span><meter aria-hidden="true" value="0.000000"></meter><b>0.000000</b></span><span class="score-arm tuned"><span>Tuned</span><meter aria-hidden="true" value="0.685011"></meter><b>0.685011</b></span><span class="score-context">Paired gain +0.685011</span></dd></div>
@@ -246,6 +246,7 @@
           <div class="score-row"><dt>ScreenCheck</dt><dd><span class="score-arm stock"><span>Stock</span><meter aria-hidden="true" value="0.000000"></meter><b>0.000000</b></span><span class="score-arm tuned"><span>Tuned</span><meter aria-hidden="true" value="0.916667"></meter><b>0.916667</b></span><span class="score-context">Paired gain +0.916667</span></dd></div>
         </dl>
         </div>
+        <p class="res-foot">The 40m 50s command timing includes anonymous downloads. Setup was not timed separately.</p>
       </details>
     </div>
     <p class="exp-note" data-note>Every paired run reused the same public selection cases. Differences and means use the underlying scores before rounding.</p>
@@ -253,7 +254,7 @@
 </section>
 <section class="res" id="fresh"><div class="res-copy"><p class="res-index">02 / 03</p><h2>Suite by suite</h2><p class="res-line">The same six suites in all five paired runs.</p></div><div class="res-stage"><figure class="res-desk"><figcaption class="res-bar"><span>Judge-route suite scores</span><span>simulated, team-run</span></figcaption><div class="res-body scroll-x" tabindex="0" role="region" aria-label="Judge-route suite scores, table"><table class="tbl"><caption>five runs, three reused seeds per run. Both arms used matched cases.</caption><thead><tr><th scope="col">Suite</th><th scope="col">Stock</th><th scope="col">Tuned</th><th scope="col">Paired gain</th></tr></thead><tbody><tr><th scope="row">HPLC</th><td>0.104327</td><td>0.894451</td><td>+0.790124</td></tr><tr><th scope="row">PPMS</th><td>0.001001</td><td>0.471988</td><td>+0.470986</td></tr><tr><th scope="row">Potentiostat</th><td>0.000000</td><td>0.675838</td><td>+0.675838</td></tr><tr><th scope="row">CSTR</th><td>0.000000</td><td>0.844739</td><td>+0.844739</td></tr><tr><th scope="row">Manual2Driver</th><td>0.000000</td><td>0.291776</td><td>+0.291776</td></tr><tr><th scope="row">ScreenCheck</th><td>0.000000</td><td>0.916667</td><td>+0.916667</td></tr><tr><th scope="row">Equal-weight mean</th><td>0.017555</td><td>0.682576</td><td>+0.665022</td></tr></tbody></table></div><div class="res-foot">The five individual differences and their mean use the exact paired arms.</div></figure><div class="res-prose"><p>Across five complete team executions of the literal judge-route command (two team rehearsals and three public-tree reruns), tuned scored 0.682576 against 0.017555 stock, mean paired difference +0.665022 across six equally weighted simulated suites. All five runs reuse the same public cases at harness indices 0 to 2 that we used for checkpoint selection. They measure repeatability on those cases, not performance on fresh judge cases. These are not official judge scores.</p><p>The previous checkpoint averaged 0.682062 in three separate team runs; the submitted checkpoint averaged 0.682576 in five. The displayed means are 0.000514 apart. Run ranges overlap, and this is not a paired comparison between checkpoints.</p><p>The previous checkpoint also supplied the parent adapter. Saves were ranked on separate selection runs over harness indices 0 to 8. The submitted checkpoint led the previous one there by +0.0046, a gap that is small and not stable across seed blocks. The <a class="text-link" href="./method.html#flow">method</a> shows the blocks and the seed overlap.</p></div></div></section>
 <section class="res" id="seeds">
-  <div class="res-copy"><p class="res-index">03 / 03</p><h2>Five judge-route runs and a cold rerun</h2><p class="res-line">Inspect the paired scores and <a class="text-link" href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/EVIDENCE.md#matched-run-evidence" target="_blank" rel="noopener noreferrer">receipt hashes</a> without a GPU.</p></div>
+  <div class="res-copy"><p class="res-index">03 / 03</p><h2>Five paired runs and two cold repeats</h2><p class="res-line">Inspect the paired scores and <a class="text-link" href="https://github.com/aktanazat/halo/blob/d9b1afe0c5d9cba2460413b2a8c8de8c43780a9a/competition/EVIDENCE.md#matched-run-evidence" target="_blank" rel="noopener noreferrer">receipt hashes</a> without a GPU.</p></div>
   <div class="res-stage">
   <p class="res-foot">The two team rehearsals and three public-tree reruns used matched cases. Public-tree 3 has an aggregate-only receipt from an earlier checkout, not the submitted checkout.</p>
     <figure class="res-desk">
@@ -268,9 +269,11 @@
           <tr><th scope="row">Public-tree 2</th><td>0.020622</td><td>0.676096</td><td>+0.655473</td><td>0.221761</td><td><code>c4984385</code></td><td>Not in summary</td><td><a class="text-link" href="https://github.com/aktanazat/halo/blob/72d3b32b39863ee254c94b077dc331e5ceedd176/competition/EVIDENCE.md#matched-run-evidence" target="_blank" rel="noopener noreferrer"><code>feb11aea</code></a></td></tr>
           <tr><th scope="row">Public-tree 3</th><td>0.014689</td><td>0.699879</td><td>+0.685190</td><td>0.399956</td><td><code>c4984385</code></td><td><code>f78609b8</code></td><td><a class="text-link" href="https://github.com/aktanazat/halo/blob/72d3b32b39863ee254c94b077dc331e5ceedd176/competition/results/PUBLIC-TREE-RERUN-3.json" target="_blank" rel="noopener noreferrer"><code>076d344b</code></a></td></tr>
           <tr><th scope="row">Mean of five runs</th><td>0.017555</td><td>0.682576</td><td>+0.665022</td><td>0.291776</td><td></td><td></td><td></td></tr>
-          <tr id="cold-rerun-row"><th scope="row"><span class="cold-key" aria-hidden="true"></span>Cold rerun (separate)</th><td>0.019602</td><td>0.683172</td><td>+0.663570</td><td>0.281352</td><td><code>c4984385</code></td><td><code>9775e646</code></td><td><a class="text-link" href="https://github.com/aktanazat/halo/blob/861c7d46a6fa21cfcff1a4e5808dddeb1a2ff238/competition/results/COLD-JUDGE-RERUN.json" target="_blank" rel="noopener noreferrer">Aggregate-only JSON</a></td></tr>
+          <tr id="cold-rerun-row"><th scope="row"><span class="cold-key" aria-hidden="true"></span>Cold repeat 1</th><td>0.019602</td><td>0.683172</td><td>+0.663570</td><td>0.281352</td><td><code>c4984385</code></td><td><code>9775e646</code></td><td><a class="text-link" href="https://github.com/aktanazat/halo/blob/d9b1afe0c5d9cba2460413b2a8c8de8c43780a9a/competition/results/COLD-JUDGE-RERUN.json" target="_blank" rel="noopener noreferrer">40m 50s receipt</a></td></tr>
+          <tr><th scope="row">Cold repeat 2</th><td>0.015453</td><td>0.680139</td><td>+0.664686</td><td>0.284162</td><td><code>c4984385</code></td><td><code>861c7d46</code></td><td><a class="text-link" href="https://github.com/aktanazat/halo/blob/d9b1afe0c5d9cba2460413b2a8c8de8c43780a9a/competition/results/COLD-JUDGE-RERUN-861c7d46.json" target="_blank" rel="noopener noreferrer">43m 7s receipt</a></td></tr>
         </tbody>
       </table></div>
+      <p class="res-foot">Both cold repeats reused the selection cases and are excluded from the five-run headline and spread. Both command timings include anonymous downloads. Setup was not timed separately for 9775e646; setup for 861c7d46 was bounded at 8m 22s to 16m 55s.</p>
     </figure>
     <p class="res-foot">Each run scored 72 reused selection cases per arm at indices 0 to 2, 144 outcomes including scored model failures. The receipt revision is where the summaries are published, not a scored checkout. These are aggregates, not per-case scores. <a class="text-link" href="#fresh">Previous nominee, separate cohort</a>.</p>
     <aside class="attempt-note" aria-labelledby="attempt-title">

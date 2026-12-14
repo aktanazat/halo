@@ -717,7 +717,7 @@
     paintNotice(d);
     var st = $('live-state');
     if (initial) {
-      st.textContent = 'Live. Feed built ' + when(d.generated_utc) + '.';
+      st.textContent = `Showing snapshot built ${when(d.generated_utc)}.`;
       if (location.hash === '#replay') S.trajWanted = true;
     } else {
       st.textContent = 'Updated without reload at ' + clock(new Date()) + (changed.length ? ': ' + changed.join(', ') + '.' : '.');

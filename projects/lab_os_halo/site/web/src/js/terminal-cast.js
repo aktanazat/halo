@@ -155,64 +155,23 @@ function parseCast(source, frames) {
   return { steps, text };
 }
 
-function element(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text) node.textContent = text;
-  return node;
-}
-
 async function mountTerminalCast(root) {
   const frames = root.dataset.terminalCast === 'live';
+  const status = root.querySelector('.terminal-cast__bar .terminal-cast__status');
+  const output = root.querySelector('.terminal-cast__output');
+  const transcriptText = root.querySelector('.terminal-cast__text');
+  const controls = root.querySelectorAll('.terminal-cast__buttons button');
+  const [play, restart, step] = controls;
   let steps;
   let text;
-  const frame = element('div', 'terminal-cast__frame');
-  const bar = element('div', 'terminal-cast__bar');
-  const status = element('p', 'terminal-cast__status');
-  status.setAttribute('role', 'status');
-  bar.append(element('p', 'terminal-cast__label', frames ? 'Submitted-model recording' : 'Recorded output'), status);
-  const output = element('pre', 'terminal-cast__output');
-  output.id = `${root.id}-output`;
-  output.tabIndex = 0;
-  output.setAttribute('role', 'region');
-  output.setAttribute('aria-label', 'Recording output');
-
-  const buttons = element('div', 'terminal-cast__buttons');
-  buttons.setAttribute('role', 'group');
-  buttons.setAttribute('aria-label', 'Recording playback');
-  const button = (text, label) => {
-    const control = element('button', '', text);
-    control.type = 'button';
-    control.setAttribute('aria-label', label);
-    control.setAttribute('aria-controls', output.id);
-    control.disabled = true;
-    buttons.append(control);
-    return control;
-  };
-  const play = button('Play', 'Play recording');
-  const restart = button('Restart', 'Restart recording from the beginning');
-  const step = button('Step', 'Step to the next output event');
-  frame.append(bar, output, buttons);
-
-  const transcript = element('details', 'terminal-cast__transcript');
-  const transcriptText = element('pre', 'terminal-cast__text');
-  transcriptText.tabIndex = 0;
-  transcriptText.setAttribute('role', 'region');
-  transcriptText.setAttribute('aria-label', 'Plain recording transcript');
-  transcript.append(element('summary', '', frames ? 'Read all captured frames' : 'Read the plain transcript'),
-    element('p', 'terminal-cast__status', 'Output only. Terminal formatting and cursor movement are not reproduced.'), transcriptText);
-  root.append(frame, transcript);
-  status.textContent = 'Loading recording.';
   try {
     ({ steps, text } = parseCast(await readCast(frames ? LIVE_PATH : ARCHIVE_PATH), frames));
     transcriptText.textContent = text;
   } catch {
     status.textContent = 'Playback is unavailable. The download link above still works.';
-    return () => {};
+    return;
   }
-  play.disabled = false;
-  restart.disabled = false;
-  step.disabled = false;
+  controls.forEach(control => { control.disabled = false; });
 
   let next = 0;
   let elapsed = 0;
@@ -307,9 +266,6 @@ export function mountConsole(root) {
   const views = [...list.querySelectorAll('[role="tab"]')].map(tab => {
     const panel = document.getElementById(tab.getAttribute('aria-controls'));
     const cast = panel.querySelector('[data-terminal-cast]');
-    panel.setAttribute('role', 'tabpanel');
-    panel.setAttribute('aria-labelledby', tab.id);
-    cast.id = `${panel.id}-cast`;
     return { tab, panel, cast };
   });
 
@@ -330,8 +286,13 @@ export function mountConsole(root) {
     });
   }
 
+  function selectFromInput(index) {
+    select(index);
+    history.replaceState(history.state, '', `#${views[index].panel.id}`);
+  }
+
   views.forEach(({ tab }, index) => {
-    tab.addEventListener('click', () => select(index));
+    tab.addEventListener('click', () => selectFromInput(index));
     tab.addEventListener('keydown', event => {
       let target;
       switch (event.key) {
@@ -342,8 +303,8 @@ export function mountConsole(root) {
         default: return;
       }
       event.preventDefault();
-      select(target);
-      views[target].tab.focus();
+      selectFromInput(target);
+      views[target].tab.focus({ preventScroll: true });
     });
   });
 

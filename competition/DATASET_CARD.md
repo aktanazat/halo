@@ -39,6 +39,10 @@ The pinned revision is publicly available on Hugging Face.
 
 All 602 rows are retained. Only the `source` field of 50 CSTR rows was replaced with `<internal>`. A CPU audit found that all 700 scheduled placements render token-identically under the pinned preprocessing. That checks the model-facing inputs, not training replay, gradients, weights or scores. The dataset's provenance note gives the reconstruction rule and release checks. The rights, overlap and lineage limits below still apply.
 
+### Continuation row audit
+
+The [writeup's continuation row audit](https://labos-halo-lab-os.static.hf.space/writeup.html#training-data-audit) joins the pinned data, recipe and placement manifest. It identifies the 135 distinct public rows drawn through update 10 and explains how to sample them or all 602 continuation rows without claiming to verify inherited provenance. See also the [mix and replay checks](#mix) and [inherited data, exclusions and rights](#reproduction-and-rights).
+
 ## Lineage at a glance
 
 The nominee is one adapter, not a weight average. It descends through these saves (R6d-B u100 is called B100 below):

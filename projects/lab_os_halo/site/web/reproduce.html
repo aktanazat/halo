@@ -53,11 +53,11 @@
 <section class="res" id="command">
   <div class="res-copy"><p class="res-index">01 / 04</p><h2>The command</h2><p class="res-line">Submitted-checkout route, distinct from the internal harness screen.</p></div>
   <div class="res-stage">
-    <div class="res-prose"><p><strong>Before running:</strong> use the pinned image, one 80 GB GPU and the submitted checkout. The Halo image has no SciPy, and the simulated instruments need it, so the command downloads one hash-locked SciPy wheel from PyPI into a temporary import directory. It changes no image package, pyproject.toml or uv.lock.</p></div>
+    <div class="res-prose"><p><strong>Before running:</strong> use the pinned image and one 80 GB GPU. The command needs the submitted checkout and downloads one hash-locked SciPy wheel into a temporary import directory. It changes no image package, <code>pyproject.toml</code> or <code>uv.lock</code>.</p></div>
     <p class="res-foot">Use a disposable environment without sensitive mounts or credentials. Bubblewrap checks the host only. The scoring command runs generated drivers without per-case filesystem or network confinement. The separate live console requires network-disabled Bubblewrap for Manual2Driver and has no unisolated fallback. Require 24 scores per arm and index (0 to 2), four per suite. Keep scored model errors. Reject missing scores, infrastructure failures, <code>jail_unavailable</code> or <code>jail_unavailable.txt</code>, even at exit 0.</p>
     <figure class="res-desk"><figcaption class="res-bar"><span>eval_command, three seeds</span><button type="button" class="copy" data-copy="cmd-reproduce">Copy</button></figcaption><div class="res-body"><pre class="cmd" id="cmd-reproduce" tabindex="0">python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3</pre></div></figure>
-    <div class="res-prose"><p>Run from the checkout root, with no overrides. The 40m 50s run timed the scoring command, with anonymous downloads, from a fresh clone at 9775e646. That run returned 144 numeric outcomes on one A100, including scored model failures. Its setup was not timed separately, so it does not establish whether nongrading setup fits within 30 minutes. The <a class="text-link" href="./results.html#cold-rerun-row">sixth team run</a> has an aggregate-only JSON receipt.</p>
-      <p>A second timed cold run from fork checkout 861c7d46, whose scored paths are byte-identical to those in the submitted commit, scored 0.680139 tuned vs 0.015453 stock (+0.664686), with 144/144 outcomes. The literal command took 43m 7s including cold downloads. Setup to the initial scored call took between 8m 22s and 16m 55s; these are bounds from job and phase clocks, not one measured interval. SciPy 1.17.1 was installed once into a temporary import directory; apt supplied the host packages Bubblewrap, uidmap and util-linux. See the <a class="text-link" href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/results/COLD-JUDGE-RERUN-861c7d46.json">second team cold-run receipt</a>.</p>
+    <div class="res-prose"><p>Run from the checkout root, with no overrides. The <a class="text-link" href="https://github.com/aktanazat/halo/blob/d9b1afe0c5d9cba2460413b2a8c8de8c43780a9a/competition/results/COLD-JUDGE-RERUN.json">9775e646 cold-run receipt</a> records 40m 50s for the scoring command, including anonymous downloads, from a fresh clone. It returned 144 numeric outcomes on one A100, including scored model failures. Setup was not timed separately.</p>
+      <p>The <a class="text-link" href="https://github.com/aktanazat/halo/blob/d9b1afe0c5d9cba2460413b2a8c8de8c43780a9a/competition/results/COLD-JUDGE-RERUN-861c7d46.json">second cold-run receipt</a> records 0.680139 tuned vs 0.015453 stock (+0.664686) from checkout <code>861c7d46</code>, with 144/144 numeric outcomes including six scored stock failures. The literal command took 43m 7s including anonymous downloads. The setup bounds are 8m 22s to 16m 55s from job and phase clocks, not a single measured interval. The setup bounds end at the initial stock scored call; later downloads and model startups fall inside the evaluation bounds. The command installed SciPy 1.17.1 once into the temporary import directory; apt supplied Bubblewrap, uidmap and util-linux on the cold run host.</p>
       <p>In five complete team runs (two rehearsals and three public-tree reruns), the tuned model scored 0.682576 vs 0.017555 stock, a paired gain of +0.665022. Each reused the same 72 public selection cases per arm across six equally weighted simulated suites. See the separate <a class="text-link" href="./results.html#fresh-results">new-seed evaluation</a>. Neither cold run is included in the five-run score. These are not official judge scores.</p></div>
   </div>
 </section>
@@ -68,7 +68,7 @@
       <button type="button" role="tab" id="console-live-tab" aria-controls="console-live" aria-selected="true" tabindex="0">Submitted-model recording</button>
       <button type="button" role="tab" id="console-archive-tab" aria-controls="console-archive" aria-selected="false" tabindex="-1">Archive replay</button>
     </div>
-    <section id="console-live" aria-labelledby="console-live-title">
+    <section id="console-live" role="tabpanel" aria-labelledby="console-live-tab">
       <div class="res-prose">
         <h3 id="console-live-title">One recorded TRAIN session</h3>
         <p>The <a class="text-link" href="#pins">submitted merged model</a> called all six simulated stations on TRAIN seed 4999. This is not a benchmark run. vLLM ran on one A100; the recording shows model-call latency, not bench-side performance.</p>
@@ -76,7 +76,22 @@
         <p><strong>ScreenCheck scored 0.000 with 8 simulated safety events; Manual2Driver scored 0.000 with 1.</strong></p>
         <p><a class="text-link" href="./evidence/live-lab-night.json" download="live-lab-night.cast">Download the submitted-model recording</a>.</p>
       </div>
-      <div class="terminal-cast" data-terminal-cast="live"></div>
+      <div class="terminal-cast" data-terminal-cast="live">
+        <div class="terminal-cast__frame">
+          <div class="terminal-cast__bar"><p class="terminal-cast__label">Submitted-model recording</p><p class="terminal-cast__status" role="status">Loading recording.</p></div>
+          <div class="terminal-cast__buttons" role="group" aria-label="Recording playback">
+            <button type="button" aria-label="Play recording" aria-controls="console-live-output" disabled>Play</button>
+            <button type="button" aria-label="Restart recording from the beginning" aria-controls="console-live-output" disabled>Restart</button>
+            <button type="button" aria-label="Step to the next output event" aria-controls="console-live-output" disabled>Step</button>
+          </div>
+          <pre class="terminal-cast__output" id="console-live-output" tabindex="0" role="region" aria-label="Recording output"></pre>
+        </div>
+        <details class="terminal-cast__transcript">
+          <summary>Read all captured frames</summary>
+          <p class="terminal-cast__status">Output only. Terminal formatting and cursor movement are not reproduced.</p>
+          <pre class="terminal-cast__text" tabindex="0" role="region" aria-label="Plain recording transcript"></pre>
+        </details>
+      </div>
       <table class="tbl console-scorecard">
         <caption>Recorded TRAIN session scorecard. No damage recorded in any simulated station.</caption>
         <thead><tr><th scope="col">Station</th><th scope="col">Score</th><th scope="col">Safety events</th></tr></thead>
@@ -90,12 +105,27 @@
         </tbody>
       </table>
     </section>
-    <section id="console-archive" aria-labelledby="console-archive-title">
+    <section id="console-archive" role="tabpanel" aria-labelledby="console-archive-tab">
       <div class="res-prose"><h3 id="console-archive-title">PPMS archive replay</h3><p>From the public repository root, run with Python 3.10 or later. Archive replay needs no packages, GPU, or model weights.</p><p class="sim-context">All instruments, data and replays are simulated. No real hardware was used.</p><pre tabindex="0" aria-label="PPMS archive replay command"><code id="cmd-replay-ppms">python -m projects.lab_os_halo.demo replay ppms</code></pre>
         <p>The replay shows the accepted 11.615 K target, a 7.0 K sample readback with <code>settled: false</code>, a 116 simulated-second wait, then the settling check and measurement. The pace of the recording is not model latency. This is not a nominee scoring run.</p>
         <p><a class="text-link" href="./demos.html#ppms-readback">Inspect the recorded actions</a> or <a class="text-link" href="./evidence/lab-console.cast" download="ppms-replay.cast">download the terminal recording</a>.</p>
       </div>
-      <div class="terminal-cast" data-terminal-cast="archive"></div>
+      <div class="terminal-cast" data-terminal-cast="archive">
+        <div class="terminal-cast__frame">
+          <div class="terminal-cast__bar"><p class="terminal-cast__label">Recorded output</p><p class="terminal-cast__status" role="status">Loading recording.</p></div>
+          <div class="terminal-cast__buttons" role="group" aria-label="Recording playback">
+            <button type="button" aria-label="Play recording" aria-controls="console-archive-output" disabled>Play</button>
+            <button type="button" aria-label="Restart recording from the beginning" aria-controls="console-archive-output" disabled>Restart</button>
+            <button type="button" aria-label="Step to the next output event" aria-controls="console-archive-output" disabled>Step</button>
+          </div>
+          <pre class="terminal-cast__output" id="console-archive-output" tabindex="0" role="region" aria-label="Recording output"></pre>
+        </div>
+        <details class="terminal-cast__transcript">
+          <summary>Read the plain transcript</summary>
+          <p class="terminal-cast__status">Output only. Terminal formatting and cursor movement are not reproduced.</p>
+          <pre class="terminal-cast__text" tabindex="0" role="region" aria-label="Plain recording transcript"></pre>
+        </details>
+      </div>
     </section>
   </div>
 </section>

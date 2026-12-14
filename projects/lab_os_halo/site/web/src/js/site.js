@@ -220,7 +220,17 @@
     if (!box) return;
     var ls = $$('a[href^="#"]', box);
     var ts = ls.map(function (a) { return d.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
-    if (ts.length) spy(ls, ts, $(p[1]));
+    var scroller = $(p[1]);
+    if (ts.length) spy(ls, ts, scroller);
+    if (box === scroller) return;
+    function updateOverflow() {
+      box.toggleAttribute('data-more', scroller.scrollLeft < scroller.scrollWidth - scroller.clientWidth - 1);
+    }
+    scroller.addEventListener('scroll', updateOverflow, { passive: true });
+    var sizes = new ResizeObserver(updateOverflow);
+    sizes.observe(scroller);
+    Array.from(scroller.children).forEach(function (item) { sizes.observe(item); });
+    updateOverflow();
   });
 
   /* ---------- boot ---------- */

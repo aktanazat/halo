@@ -69,12 +69,12 @@
   </div>
   <div class="story-summary">
     <p class="page-lede">This earlier checkpoint read the sample, waited, and checked again before measuring.</p>
-    <div class="story-actions"><a class="pill" href="./demos.html#ppms-readback">Watch it wait <span aria-hidden="true">&rarr;</span></a><a class="text-link" href="./reproduce.html#console-live">Submitted-model recording</a><a class="text-link score-link" href="./results.html">Submitted scores</a></div>
-    <p class="hero-score">Submitted model: 0.683 tuned vs stock Gemma 0.018.</p>
+    <div class="story-actions"><a class="pill" href="./demos.html#ppms-readback">Earlier-checkpoint replay: watch it wait <span aria-hidden="true">&rarr;</span></a><a class="text-link" href="./reproduce.html#console-live">Submitted-model recording</a><a class="text-link score-link" href="./results.html">Submitted scores</a></div>
+    <p class="hero-score">Submitted model: 0.683 tuned vs 0.018 stock.</p>
     <p class="hero-scope">Five paired team runs reused all 72 public selection cases per arm. Without ScreenCheck: 0.636 tuned vs 0.021 stock. <a class="text-link" href="./writeup.html#screencheck-exposure">ScreenCheck may reflect prior exposure</a>.</p>
     <p class="hero-scope" id="new-seed-proof">New-seed team run: <strong>0.676 tuned vs 0.008 stock</strong> on 72 simulated pairs. Initial text matched selection for 60 pairs and released training for 36. <a class="text-link" href="./results.html#fresh-results">See the overlap audit</a>.</p>
     <p class="hero-aim">One tuned Gemma for six separate simulated lab jobs: 26B total parameters, about 4B active per token. The goal is a small on-site node. We did not measure its memory fit or latency.</p>
-    <p class="hero-scope">A cold rerun from a fresh clone gave <strong>0.683172 tuned vs 0.019602 stock</strong>. <a class="text-link" href="./results.html#cold-rerun">Sixth team run</a>, same selection indices 0 to 2; not an organizer result.</p>
+    <p class="hero-scope"><a class="text-link" href="./results.html#cold-rerun">Two team cold repeats</a> reused the selection cases. Both are separate from the five-run headline.</p>
   </div>
   <figure class="story-map" data-hv-map>
     <div class="hv-map hv-map-fallback"><img src="./src/components/hero-viz/hero-lab.svg" width="660" height="432" alt="Manual2Driver, PPMS, Potentiostat, CSTR, HPLC and ScreenCheck"></div>
@@ -488,7 +488,7 @@
 <div class="res-bar"><span>eval_command, three seeds</span><button type="button" class="copy" data-copy="cmd-judge">Copy</button></div>
 <div class="res-body"><pre class="cmd" id="cmd-judge" tabindex="0">python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3</pre></div>
 <p class="res-foot">Run from the submitted checkout inside the <a class="text-link" href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases" target="_blank" rel="noopener noreferrer">digest-pinned Halo image</a>.</p>
-<p class="res-foot">The checkout and a hash-locked SciPy wheel put this outside Section 2’s clean-base, no-install contract. <a class="text-link" href="./reproduce.html#command">Read the command and team rerun evidence</a>.</p>
+<p class="res-foot">The command needs the submitted checkout and downloads one hash-locked SciPy wheel into a temporary import directory. <a class="text-link" href="./reproduce.html#command">Read the command and team rerun evidence</a>.</p>
 </div>
 <div class="tabpanel" role="tabpanel" id="panel-load" aria-labelledby="tab-load" hidden>
 <div class="res-bar"><span>Transformers, pinned revision</span><button type="button" class="copy" data-copy="cmd-load">Copy</button></div>

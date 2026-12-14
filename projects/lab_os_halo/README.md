@@ -28,7 +28,7 @@ python -m projects.lab_os_halo.demo replay lab-night --cast replay-lab-night.jso
 asciinema play replay-lab-night.json
 ```
 
-`lab-night` plays six independent saved episodes, not a single continuous run or a run of the pinned checkpoint. Playback pacing is not model latency. The scorecard distinguishes recorded grades from missing grades. A path to a saved recording JSON can replace the station name. Use `--fast` to skip terminal waits without changing cast pacing, or `NO_COLOR=1` for plain terminal output. `--cast` writes a new asciinema v2 file.
+`lab-night` plays six separate saved episodes, not a single continuous run or a run of the pinned checkpoint. Playback pacing is not model latency. The scorecard distinguishes recorded grades from missing grades. A path to a saved recording JSON can replace the station name. Use `--fast` to skip terminal waits without changing cast pacing, or `NO_COLOR=1` for plain terminal output. `--cast` writes a new asciinema v2 file.
 
 To operate the simulators live from an existing vLLM server, use its OpenAI-compatible endpoint with the Gemma 4 native tool parser. Use Python 3.12+ and install the simulator package with `python -m pip install ./projects/lab_os`. For Manual2Driver (including `--instrument all`), also install Halo and set up its [network-disabled Bubblewrap backend](../../agent-docs/training-methods/async-grpo/environments/sandbox.md#bubblewrap-setup) on Linux. There is no unisolated fallback.
 

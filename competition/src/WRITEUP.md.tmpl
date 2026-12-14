@@ -12,7 +12,7 @@ We tuned open [Gemma 4](https://huggingface.co/google/gemma-4-26b-a4b-it/tree/4d
 
 [New-seed evaluation](#new-seed-evaluation): **0.676065 tuned vs 0.007507 stock** on 72 simulated pairs. Separate team run, not an organizer result. 36/72 cases share their exact initial user text with released training and 60/72 with selection; 0 world-seed matches against the 345 attested training rows; seeds unavailable for the 257 predecessor rows. 0/72 full tuples match the 216 selection tuples.
 
-The [sixth team run](EVIDENCE.md#cold-judge-command-rerun), an anonymous cold rerun, scored **0.683172 tuned vs 0.019602 stock** on the same selection indices 0 to 2, not an organizer result.
+Two cold runs reused the same selection indices 0 to 2: **0.683172 tuned vs 0.019602 stock** ([9775e646 receipt](https://github.com/aktanazat/halo/blob/d9b1afe0c5d9cba2460413b2a8c8de8c43780a9a/competition/results/COLD-JUDGE-RERUN.json)) and **0.680139 tuned vs 0.015453 stock** ([861c7d46 receipt](https://github.com/aktanazat/halo/blob/d9b1afe0c5d9cba2460413b2a8c8de8c43780a9a/competition/results/COLD-JUDGE-RERUN-861c7d46.json)). They are separate team results, outside the five-run mean and spread.
 
 ## What was on the bench
 
@@ -63,25 +63,25 @@ The script beat an earlier adapter on passed visits: 76 of 170 versus 69; stock 
 
 ## Inspect the evidence or rerun the benchmark
 
-GPU-free: [five paired summaries](EVIDENCE.md#matched-run-evidence), [third rerun](results/PUBLIC-TREE-RERUN-3.json) at `f78609b8`, [cold JSON](results/COLD-JUDGE-RERUN.json).
+GPU-free: [five paired summaries](EVIDENCE.md#matched-run-evidence), [third rerun](results/PUBLIC-TREE-RERUN-3.json) at `f78609b8`, and both cold-run receipts below.
 
 Use a disposable environment without sensitive mounts or credentials. Bubblewrap checks the host only; scored drivers lack per-case filesystem or network confinement. Require 24 scores per arm and index (0 to 2), four per suite. Keep scored model errors; reject missing cases, infrastructure failures, `jail_unavailable` or `jail_unavailable.txt`, even at exit 0.
 
-Use the submitted checkout, one 80 GB GPU and the [pinned image](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases). The Halo image has no SciPy, and the simulated instruments need it, so the command downloads one hash-locked SciPy wheel from PyPI into a temporary import directory. It changes no image package, pyproject.toml or uv.lock.
+Use one 80 GB GPU and the [pinned image](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases). The command needs the submitted checkout and downloads one hash-locked SciPy wheel into a temporary import directory. It changes no image package, `pyproject.toml` or `uv.lock`.
 
 ```sh
 python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
 ```
 
-The 40m 50s run timed the scoring command, with anonymous downloads, from a fresh clone at 9775e646. [144 outcomes on one A100](JUDGE_ROUTE.md#host-requirements).
+The [9775e646 cold run](https://github.com/aktanazat/halo/blob/d9b1afe0c5d9cba2460413b2a8c8de8c43780a9a/competition/results/COLD-JUDGE-RERUN.json) took 40m 50s to score 144 outcomes on one A100, including anonymous downloads, from a fresh checkout. Setup was not timed separately.
 
-A second timed cold run from fork checkout 861c7d46, whose scored paths are byte-identical to those in the submitted commit, scored 0.680139 tuned vs 0.015453 stock (+0.664686), with 144/144 outcomes. The literal command took 43m 7s including cold downloads. Setup to the initial scored call took between 8m 22s and 16m 55s; these are bounds from job and phase clocks, not one measured interval. SciPy 1.17.1 was installed once into a temporary import directory; apt supplied the host packages Bubblewrap, uidmap and util-linux. Both cold runs are separate team results, excluded from the five-run headline.
+The [second cold-run receipt](https://github.com/aktanazat/halo/blob/d9b1afe0c5d9cba2460413b2a8c8de8c43780a9a/competition/results/COLD-JUDGE-RERUN-861c7d46.json) records 144/144 numeric outcomes, including six scored stock failures, from checkout `861c7d46`. The literal command took 43m 7s including anonymous downloads. The setup bounds are 8m 22s to 16m 55s from job and phase clocks, not a single measured interval. The setup bounds end at the initial stock scored call; later downloads and model startups fall inside the evaluation bounds. The command installed SciPy 1.17.1 once into the temporary import directory; apt supplied Bubblewrap, uidmap and util-linux on the cold run host.
 
-The [public data](DATASET_CARD.md#pinned-dataset-and-access) cover the 602-row continuation. We can inspect the 135 distinct rows drawn by update 10, but this does not cover [inherited training](DATASET_CARD.md#reproduction-and-rights). Some predecessor rows lack seed records, and the placement audit did not reproduce the weights. CPU audit: 700 placements matched. Sample 100 rows uniformly without replacement from either set.
+The [training data audit](DATASET_CARD.md#continuation-row-audit) brings together the 602 published continuation rows, the 135 distinct rows through u10, the pinned recipe and placement manifest, the generation code for the new rows, and the inherited gaps. It specifies how to sample 100 rows uniformly without replacement from either named public population, not how to verify predecessor lineage or reproduce the weights.
 
 [Training command](../projects/lab_os_halo/train/halo/README.md#single-node-command) · [Parent LoRA](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-lora/tree/03ea7f82321f90e8842d47a9ad45165334eebe92) · [Model card](MODEL_CARD.md) · [Manifest](submission.yaml).
 
-[Agent archive](https://huggingface.co/datasets/labos-halo/lab-os-agent-trajectories/tree/9f8df8ab186bb7932dcc85657eef9ef035a796c5): 67 session segments, 3,943 call/result pairs, 38 dialogue excerpts. [Two edit calls](https://labos-halo-lab-os.static.hf.space/team.html#agent-trail): paths and status, not attribution.
+[Trajectory evidence index](https://labos-halo-lab-os.static.hf.space/writeup.html#trajectory-evidence): two recorded edit pairs and the separately documented decision to discard an incomplete run. The pinned archive contains 67 session segments, 3,943 call/result pairs and 38 dialogue excerpts; recorded paths and status do not establish exact edits, authorship or later checks.
 
 ### New-seed evaluation
 
