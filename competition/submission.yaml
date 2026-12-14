@@ -138,7 +138,9 @@ finetune:
   # Public pinned revision: https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f. Only the source field of 50 CSTR rows was replaced with <internal>; all 602 rows are retained.
   # A CPU audit found token-identical rendering at all 700 placements under pinned preprocessing. The original input bytes are pinned separately in recipe.json.
   dataset: "labos-halo/lab-os-train@e7150ff672e5524162f986b6e2c86b0b5232818f"
+  # Parent corpus: https://huggingface.co/datasets/labos-halo/lab-os-parent-corpus (data/)
   dataset_code: "projects/lab_os_halo/train/halo/union_i/datagen/" # Solver and selector for the 345 new rows; see competition/DATASET_CARD.md#generation-code-and-generating-models for inherited generators.
+  # Parent corpus generation code: https://huggingface.co/datasets/labos-halo/lab-os-parent-corpus/tree/main/code
   generated_with: ["local: google/gemma-4-26B-A4B-it revision 4d7ae4984b7db7de8f8457170b3f1a419ee76d52 with earlier team LoRA adapters", "code teachers: deterministic simulated Potentiostat and PPMS solvers, with earlier scripted and heuristic replay sources"] # See the dataset card for scope.
   # Use the pinned public merged model ID and full revision, not the adapter archive.
   # The wrapper's --seeds value is a count from zero, not a seed list. Timeout is per model-and-seed invocation.
@@ -207,7 +209,7 @@ agents:
   - {name: "omp agent harness (code and orchestration)", model: "Anthropic Claude"}
   - {name: "omp agent harness (code and orchestration)", model: "OpenAI Codex"}
 notes: >-
-  Final nominee: the save at update 10 of Union-I completion-only LoRA supervised fine-tuning on a fixed, ordered mix of deterministic simulator-solver demonstrations and replayed trajectories. The job completed 50 updates at learning rate 4e-6, initialized from the R1v3 u50 adapter.
+  Final nominee: the save at update 10 of Union-I completion-only LoRA supervised fine-tuning on a fixed, ordered mix of deterministic simulator-solver demonstrations and replayed trajectories. The selected save had seen 140 placements from 135 distinct rows. The job completed 50 updates at learning rate 4e-6, initialized from the R1v3 u50 adapter.
   Adapter archive SHA-256 56e8ad151405e3ddf56fe5b98a8cbb523ecd25e0b8ec25c0eb15075904e221a9, 974,643,200 bytes. The archive is private and not published; the public form of the adapter is the Hub repository below.
   Adapter Hub repository: labos-halo/gemma-4-26b-a4b-lab-os-lora, distinct from the merged model. Site: https://labos-halo-lab-os.static.hf.space/.
   Merged model: the merged BF16 copy of the pinned base plus the u10 adapter at scale 1.0; the Hub repository lists the SHA-256 of each file in sha256-manifest.json. The earlier candidate adapter revision 4fb244e90c5d2a33b576128f5437a5fb777423d7 carried a stale sha256-manifest.json that named the previous nominee adapter; repair commit c0229de65f6cedd90af324a5c9e6ac7c46ac6cd4 changed only that file and no weight file. The merged repository is not affected.

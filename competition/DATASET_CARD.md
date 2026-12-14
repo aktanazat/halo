@@ -296,7 +296,7 @@ The panels below used TRAIN seeds for development evaluation. They were not trai
 
 ### Integrity record and open limits
 
-Public artifacts cover the final continuation from the pinned parent LoRA; the full inherited corpus and protected evaluation cases are not released. The continuation has not independently reproduced the submitted weights or scores.
+Public artifacts cover the final continuation from the pinned parent LoRA. The [parent corpus and its generation code](https://huggingface.co/datasets/labos-halo/lab-os-parent-corpus) are public; rows that matched secret or private-data patterns are withheld and counted in its manifest. Protected evaluation cases are not released. The continuation has not independently reproduced the submitted weights or scores.
 
 The release contains 602 distinct continuation rows. You can inspect the 135 distinct rows used through update 10. Some predecessor rows lack seed records. The overlap audit leaves earlier HPLC and potentiostat rows unresolved and cannot establish which ScreenCheck examples shaped by a reserved grader the model saw. The placement audit checked inputs, not weights.
 
@@ -313,7 +313,7 @@ Shared templates and seedless rows leave case independence unresolved. The organ
 
 ## Reproduction and rights
 
-We publish the final-stage solver, selector and placement plan and pin the 602-row continuation dataset. We provide a continuation recipe from the pinned parent LoRA, not a release of the full training corpus and generation code used to train that parent. Judges can attempt the documented continuation from the pinned base model and parent LoRA. Neither portable attempt reached an attested optimizer update, and we have not demonstrated reproduced weights or scores. Organizer acceptance of this narrower release scope has not been confirmed.
+We publish the final-stage solver, selector and placement plan and pin the 602-row continuation dataset. We provide a continuation recipe from the pinned parent LoRA. The [parent corpus and its generation code](https://huggingface.co/datasets/labos-halo/lab-os-parent-corpus) are public; rows that matched secret or private-data patterns are withheld and counted in its manifest. Judges can attempt the documented continuation from the pinned base model and parent LoRA. Neither portable attempt reached an attested optimizer update, and we have not demonstrated reproduced weights or scores. Organizer acceptance of this narrower release scope has not been confirmed.
 
 Historical B100 receipts support digest checks and sampled regeneration of 220 shared W-PP anchor rows from frozen episodes. All 8,882 ordered R6d-B rows were reconstructed from pinned sources and matched the canonical split and Arrow bytes. That reconstruction used the target row order and did not regenerate every upstream trajectory or DAgger state. The F3 mix, generator rows and audit pins above identify the continuation inputs. They are not a complete independent recreation or a verified public export.
 

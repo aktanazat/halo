@@ -218,7 +218,7 @@ The [structural comparison](EVIDENCE.md#selection-training-and-integrity) covers
 
 The [portable recipe](../projects/lab_os_halo/train/halo/README.md#single-node-command) starts from the pinned parent adapter with a new optimizer, a constant learning rate of `4e-6`, and 14 placements per update. We used trainer seed `6530000` and data seed `6530001`, separate from the three evaluation indices. The dry run checks the plan and pins without running the optimizer. Neither documented portable attempt reached an optimizer update we could verify; see the [reproduction limits](DATASET_CARD.md#reproduction-and-rights).
 
-Public artifacts cover the final continuation from the pinned parent LoRA; the full inherited corpus and protected evaluation cases are not released. The continuation has not independently reproduced the submitted weights or scores.
+Public artifacts cover the final continuation from the pinned parent LoRA. The [parent corpus and its generation code](https://huggingface.co/datasets/labos-halo/lab-os-parent-corpus) are public; rows that matched secret or private-data patterns are withheld and counted in its manifest. Protected evaluation cases are not released. The continuation has not independently reproduced the submitted weights or scores.
 
 <a id="sample-100-training-rows"></a>
 
