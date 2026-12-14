@@ -59,35 +59,46 @@
 <header class="method-intro">
   <div class="container grid-12">
     <div class="method-intro-copy">
-      <p class="label">Method / 02</p>
+      <div class="method-kicker">
+        <p class="label">Method</p>
+        <p class="label">/ 02</p>
+      </div>
       <h1>Benchmark method</h1>
       <p class="method-lede">How we trained the adapter, chose update 10 and evaluated it against stock Gemma 4 26B-A4B.</p>
       <p class="sim-context">All instruments, data and replays are simulated. No real hardware was used.</p>
     </div>
-    <nav class="method-index" aria-label="On this page">
-      <a href="#flow">Checkpoint selection</a>
-      <a href="#audit">Training-data audit</a>
-      <a href="#kinds">Evaluation routes</a>
-    </nav>
   </div>
 </header>
+<figure class="method-photo">
+  <img src="./exhibits/optical-table.webp" width="2240" height="1470" alt="Adjustable mounts and rails on an optical table" loading="lazy" decoding="async">
+  <figcaption class="container">Optical table · Reference photograph</figcaption>
+</figure>
+<nav class="method-pipeline" aria-label="Training pipeline">
+  <ol class="method-steps container">
+    <li><a href="#audit">Training data</a></li>
+    <li><a href="#tuning">Fine-tuning</a></li>
+    <li><a href="#flow">Checkpoint selection</a></li>
+    <li><a href="#kinds">Evaluation</a></li>
+  </ol>
+</nav>
 <section class="section method-section" id="flow" aria-labelledby="method-flow-title">
   <div class="container grid-12">
     <div class="method-head">
       <p class="label">01 / Training</p>
       <h2 id="method-flow-title">Checkpoint selection</h2>
-      <p>We continued supervised fine-tuning from the previous adapter for 50 updates and submitted update 10. Its selection-panel gain over stock was 0.0046 higher than the previous checkpoint’s, with the margin changing sign across three seed blocks.</p>
+      <p id="tuning">We continued supervised fine-tuning from the previous adapter for 50 updates and submitted update 10.</p>
+      <p>Its selection-panel gain over stock was 0.0046 higher than the previous checkpoint’s, with the margin changing sign across three seed blocks.</p>
     </div>
     <div class="method-evidence">
-      <table class="method-table">
+      <table class="tbl method-table">
         <thead><tr><th scope="col">Selection panel</th><th scope="col">Tuned minus stock</th></tr></thead>
         <tbody>
           <tr><th scope="row">Submitted checkpoint</th><td>0.6434</td></tr>
           <tr><th scope="row">Previous checkpoint</th><td>0.6388</td></tr>
         </tbody>
       </table>
-      <p class="method-note">Seeds 0 to 8 in three blocks. The margins over the previous checkpoint by block were +0.026, -0.026 and +0.014.</p>
-      <p class="method-note">No standard error was computed. Reused seeds leave selection optimism unquantified; the scored runs reused seeds 0 to 2.</p>
+      <p class="method-note">Seeds 0 to 8 formed three blocks. Margins over the previous checkpoint: +0.026, -0.026 and +0.014.</p>
+      <p class="method-note">No standard error was computed. Scored runs reused seeds 0 to 2, so selection optimism remains unquantified.</p>
     </div>
   </div>
 </section>
@@ -96,10 +107,10 @@
     <div class="method-head">
       <p class="label">02 / Training data</p>
       <h2 id="audit-title">What the audit covers</h2>
-      <p>All 345 new rows matched in simulator replay; the 257 inherited rows were outside that check. The submitted checkpoint used 140 placements from 135 distinct rows.</p>
+      <p>All 345 new rows matched in simulator replay; the check excluded 257 inherited rows. The submitted checkpoint used 140 placements from 135 distinct rows.</p>
     </div>
     <div class="method-evidence">
-      <table class="method-table">
+      <table class="tbl method-table">
         <thead><tr><th scope="col">Continuation mix</th><th scope="col">Rows</th></tr></thead>
         <tbody>
           <tr><th scope="row">Potentiostat simulator demonstrations</th><td>207</td></tr>
@@ -113,36 +124,37 @@
         <a class="text-link" href="https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f" target="_blank" rel="noopener noreferrer">Inspect the pinned data</a>
       </div>
     </div>
-    <details class="method-reference">
-      <summary>Training-data audit: 602 rows / 648 items</summary>
-      <div class="method-reference-body grid-12">
-        <div>
-          <h3>Demonstration lineage</h3>
-          <p>The data producer attributes the 207 Potentiostat and 138 PPMS rows to deterministic simulator solvers rather than model rollouts. The matching replays do not establish authorship.</p>
-          <p>Inherited rows include 107 successful Manual2Driver runs from Gemma with team adapters after removing near-duplicates, 47 completed Gemma reactor runs with no simulated violations and three scripted reactor examples. HPLC and ScreenCheck contributed 50 each from earlier scripted, heuristic and recovery sources.</p>
+    <section class="method-audit" aria-labelledby="method-audit-title">
+      <h3 id="method-audit-title">Training-data audit: 602 rows / 648 items</h3>
+      <div class="method-audit-grid grid-12">
+        <div class="method-audit-part">
+          <h4>Demonstration lineage</h4>
+          <p>The producer attributes 207 Potentiostat and 138 PPMS rows to deterministic simulator solvers. Replay alone does not verify authorship.</p>
+          <p>Inherited rows include 107 successful Manual2Driver runs from Gemma with team adapters after removing near-duplicates.</p>
+          <p>They also include 47 completed Gemma reactor runs with no simulated violations and three scripted reactor examples.</p>
+          <p>HPLC and ScreenCheck each contributed 50 rows from earlier scripted, heuristic and recovery sources.</p>
           <p>Simulator outcomes helped select or check examples. The optimizer did not use them as rewards.</p>
         </div>
-        <div>
-          <h3>Replay and preprocessing limits</h3>
-          <p>Redacting <code>source</code> on 50 reactor rows left the tokens identical at all 700 scheduled placements under pinned preprocessing. The check did not rerun training.</p>
-          <p>Replay of the 345 new rows assumes the same deterministic simulator version and initial conditions. Some predecessor rows lack seed records; an earlier audit left 4 of 1,101 rows unresolved.</p>
-          <p>The release does not include the full corpus used to train the parent adapter. We have not reproduced the weights or scores by retraining.</p>
+        <div class="method-audit-part">
+          <h4>Replay and preprocessing</h4>
+          <p>Redacting <code>source</code> on 50 reactor rows left identical tokens at all 700 scheduled placements under pinned preprocessing. Training was not rerun.</p>
+          <p>Replay of the 345 new rows requires the same deterministic simulator version and initial conditions.</p>
+          <p>Some earlier rows lack seed records. An earlier audit left 4 of 1,101 rows unresolved.</p>
+          <p>The release omits the parent adapter’s full training corpus. We have not reproduced the weights or scores by retraining.</p>
         </div>
-        <div>
-          <h3>Overlap checks</h3>
-          <p>The audit compared 602 continuation rows with 648 regenerated items at indices 0 to 8. Scans found 0 masked 13-gram, seed or hidden-parameter matches; the shared-trunk check found 0 item-specific prompt matches.</p>
-          <p>Five suites reuse seed-independent prompt templates. The audit classified 34 overlapping ScreenCheck 13-grams as template phrases, which does not establish seed independence.</p>
-          <p>A reserved ScreenCheck grader informed an ancestor corpus. The audit cannot establish which examples the model saw.</p>
-        </div>
-        <div>
-          <h3>Audit references</h3>
-          <div class="method-links">
-            <a class="text-link" href="./writeup.html#training-data-audit">Published training-data audit</a>
-            <a class="text-link" href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/DATASET_CARD.md#integrity-record-and-open-limits" target="_blank" rel="noopener noreferrer">Lineage inventory</a>
-          </div>
+        <div class="method-audit-part">
+          <h4>Overlap checks</h4>
+          <p>The audit compared 602 continuation rows with 648 regenerated items at indices 0 to 8.</p>
+          <p>Scans found 0 masked 13-gram, seed or hidden-parameter matches. Shared-trunk checks found 0 item-specific prompt matches.</p>
+          <p>Five suites reuse seed-independent prompt templates. The 34 overlapping ScreenCheck 13-grams were classified as template phrases.</p>
+          <p>Templates do not establish seed independence. A reserved ScreenCheck grader informed an ancestor corpus; model exposure is unknown.</p>
         </div>
       </div>
-    </details>
+      <div class="method-links">
+        <a class="text-link" href="./writeup.html#training-data-audit">Read the full audit</a>
+        <a class="text-link" href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/DATASET_CARD.md#integrity-record-and-open-limits" target="_blank" rel="noopener noreferrer">Lineage inventory</a>
+      </div>
+    </section>
   </div>
 </section>
 <section class="section method-section" id="kinds" aria-labelledby="routes-title">
@@ -150,10 +162,10 @@
     <div class="method-head">
       <p class="label">03 / Evaluation routes</p>
       <h2 id="routes-title">Two evaluation routes</h2>
-      <p>Both routes use simulated cases. Five paired runs at fixed indices produced the team scores below; the organizers did not score those runs.</p>
+      <p>Both routes use simulated cases. Five paired runs at fixed indices produced these team scores, without organizer scoring.</p>
     </div>
     <div class="method-evidence">
-      <table class="method-table">
+      <table class="tbl method-table">
         <thead><tr><th scope="col">Fixed comparison</th><th scope="col">Mean score</th></tr></thead>
         <tbody>
           <tr><th scope="row">Submitted checkpoint</th><td>0.682576</td></tr>
@@ -169,15 +181,15 @@
     <article class="method-route">
       <p class="label">Route A</p>
       <h3>Repeat the reported comparison</h3>
-      <p>In a disposable environment, use the pinned judge image and one 80 GB GPU to run the fixed command; require 24 scores per arm at each of indices 0, 1 and 2.</p>
-      <p>Keep scored model failures. Reject missing cases, infrastructure failures or a failed Manual2Driver preflight even at exit 0; the preflight checks the host and does not isolate individual cases.</p>
+      <p>Run the fixed command in a disposable environment with the pinned judge image and one 80 GB GPU. Require 24 scores per arm at each of indices 0, 1 and 2.</p>
+      <p>Keep scored model failures. Reject missing cases, infrastructure failures or a failed Manual2Driver preflight, even at exit 0. Preflight checks the host and does not isolate individual cases.</p>
       <div class="method-links"><a class="text-link" href="./reproduce.html#command">Run the submitted scoring command</a></div>
     </article>
     <article class="method-route">
       <p class="label">Route B</p>
       <h3>Choose a simulation seed</h3>
-      <p>Run the roster preflight with the harness dependencies and no GPU; it checks replay layout and the same 24 cases for stock and tuned without running either model.</p>
-      <p>To score, use the pinned image and GPU, omit <code>--preflight</code> and look for a <code>matched</code> receipt. A different seed changes the simulated world and may reuse the prompt; it does not replace the fixed comparison.</p>
+      <p>Run roster preflight with the harness dependencies and no GPU. It checks replay layout and the same 24 cases for stock and tuned without running either model.</p>
+      <p>To score, use the pinned image and GPU, omit <code>--preflight</code> and check for a <code>matched</code> receipt. A new seed changes the simulation, may reuse the prompt and does not replace the fixed comparison.</p>
       <div class="method-links"><a class="text-link" href="https://github.com/aktanazat/halo/blob/55831f7e53e51f568f87f0bdba3d6770c530b8ea/projects/lab_os_halo/newseed/README.md#L22-L51" target="_blank" rel="noopener noreferrer">Run the roster preflight</a></div>
     </article>
   </div>

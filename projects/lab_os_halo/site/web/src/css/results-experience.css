@@ -1,4 +1,5 @@
 /* Lab OS evidence tables. All instruments, data and replays are simulated. No real hardware was used. */
+.results-table-caption,
 .results-note {
   max-width: 62ch;
   margin: 0;
@@ -7,46 +8,75 @@
   line-height: var(--lh-small);
 }
 
+.results-evidence .results-note { max-width: none; }
 .results-note code { font: inherit; color: var(--fg); }
-.results-evidence > :is(.results-note, .results-links):not(:first-child),
-.results-history > .results-note { margin-block-start: 16px; }
-.results-evidence > .results-table:not(:first-child) { margin-block-start: 32px; }
+.results-evidence > :is(.results-note, .results-links),
+.results-history > .results-note { margin-block-start: var(--space-3); }
+
+.results-table-caption,
+.results-table-subhead { margin-block-end: var(--space-3); }
+.results-table-subhead { margin-block-start: var(--space-6); }
+
+.results-table-scroll {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  scrollbar-color: var(--muted) var(--bg);
+  scrollbar-width: thin;
+}
+
+:is(.results-table-caption, .results-table-subhead):has(+ .results-table-scroll[data-overflow])::after {
+  content: "Scroll for all columns" / "";
+  display: block;
+  margin-block-start: var(--space-1);
+  color: var(--muted);
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+  font-weight: 400;
+  letter-spacing: normal;
+}
 
 .results-table {
-  width: 100%;
+  inline-size: 100%;
+  min-inline-size: 20rem;
+  table-layout: fixed;
   border-collapse: collapse;
   color: var(--fg);
   font-size: var(--t-small);
   line-height: var(--lh-small);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
-.results-table caption {
-  padding-block-end: 12px;
-  color: var(--muted);
-  text-align: start;
-}
+.results-receipts { min-inline-size: 32rem; }
+.results-table--overlap { min-inline-size: 24rem; }
+.results-table--compact { min-inline-size: 0; }
 
 .results-table :is(th, td) {
   border-block-end: 1px solid var(--line);
-  padding: 10px clamp(3px, 1vw, 14px);
+  padding: var(--space-2) clamp(var(--space-1), 1.2vw, var(--space-4));
   text-align: end;
+  vertical-align: baseline;
 }
 
 .results-table thead th {
   border-block-start: 1px solid var(--line);
 }
 
-.results-table tr > :first-child { padding-inline-start: 0; text-align: start; }
+.results-table thead th:nth-child(1) { inline-size: 31%; }
+.results-receipts thead th:nth-child(1) { inline-size: 25%; }
+.results-table--compact thead th:nth-child(1) { inline-size: 39%; }
+.results-table tr > :nth-child(1) { padding-inline-start: 0; text-align: start; }
 .results-table tr > :last-child { padding-inline-end: 0; }
-.results-table td { white-space: nowrap; }
-.results-table th[scope="row"] { font: inherit; color: inherit; letter-spacing: normal; text-transform: none; }
-.results-table tfoot :is(th[scope="row"], td) { font-weight: 600; }
+.results-table td { font-family: var(--font-mono); white-space: nowrap; }
+.results-receipts tr > :last-child { padding-inline-end: var(--space-2); }
+.results-receipts td:last-child { font-family: inherit; }
+.results-table th[scope="row"] { font: inherit; color: inherit; letter-spacing: normal; text-transform: none; overflow-wrap: anywhere; }
+.results-table tfoot :is(th[scope="row"], td) { border-block-start: 1px solid var(--muted); font-weight: 600; }
 
 .results-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
+  gap: var(--space-2) var(--space-5);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -55,15 +85,13 @@
 }
 
 .results-history {
-  margin-block-start: 32px;
-  padding-block-start: 24px;
+  margin-block-start: var(--space-6);
+  padding-block-start: var(--space-5);
   border-block-start: 1px solid var(--line);
 }
 
 @media (max-width: 479px) {
-  .results-receipts :is(th, td) { padding-inline: calc(var(--space-1) / 2); }
-  .results-receipts tr > :first-child { padding-inline-start: 0; }
-  .results-receipts tr > :last-child { padding-inline-end: 0; }
+  .results-table:not(.results-receipts, .results-table--compact, .results-table--overlap) thead th:nth-child(1) { inline-size: 26%; }
 }
 
 @media (min-width: 1024px) {

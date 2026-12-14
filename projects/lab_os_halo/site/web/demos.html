@@ -79,14 +79,21 @@
               <h2 id="sl-heading">PPMS cryostat</h2>
               <a class="sl-sequence-link" href="#ppms-sequence">Sequence ↓</a>
             </div>
-            <p class="demo-note">Model-free simulator. Adjust a setpoint and verify the sample readback.</p>
+            <p class="demo-note">Adjust a setpoint and verify the sample readback.</p>
           </header>
+          <dl class="console-status" data-console>
+            <div><dt>Instrument ID</dt><dd>PPMS</dd></div>
+            <div><dt>Connection</dt><dd>Simulated</dd></div>
+            <div><dt>Run state</dt><dd class="console-state"><span class="console-dot" aria-hidden="true"></span><span data-console-state>Ready</span></dd></div>
+            <div><dt>Elapsed</dt><dd><samp class="telemetry-time" data-console-time>0.0 s</samp></dd></div>
+            <div><dt>Last command</dt><dd><code data-console-last>None</code></dd></div>
+          </dl>
           <div class="demo-app">
             <div class="sl-viewport">
               <dl class="demo-readouts sl-readout">
-                <div><dt>Sample</dt><dd><span data-sl-sample>7.000</span> <small>K</small></dd></div>
-                <div><dt>Chamber</dt><dd><span data-sl-chamber>7.000</span> <small>K</small></dd></div>
-                <div><dt>Field</dt><dd><span data-sl-field>0.000</span> <small>T</small></dd></div>
+                <div><dt>Sample</dt><dd><samp class="telemetry-value" data-sl-sample>7.000</samp> <small>K</small></dd></div>
+                <div><dt>Chamber</dt><dd><samp class="telemetry-value" data-sl-chamber>7.000</samp> <small>K</small></dd></div>
+                <div><dt>Field</dt><dd><samp class="telemetry-value" data-sl-field>0.000</samp> <small>T</small></dd></div>
               </dl>
               <figure class="sl-chart">
                 <figcaption class="sl-legend"><strong>Temperature (K)</strong><span class="sl-key">Sample</span><span class="sl-key sl-key-chamber">Chamber</span><span class="sl-key sl-key-target">Setpoint</span></figcaption>
@@ -96,17 +103,18 @@
                 <figcaption class="sl-legend"><strong>Field (T)</strong><span class="sl-key">Ramp</span><span class="sl-key sl-key-replay">Recorded points</span></figcaption>
                 <div class="sl-plot sl-plot-field"><canvas data-sl-magnet role="img" aria-label="Field ramp and recorded field readbacks over simulated time"></canvas><p class="sl-plot-idle">0.000 T</p></div>
               </figure>
-              <div class="sl-state">
-                <span data-sl-phase>Ready</span>
-                <span>Simulated time <b data-sl-time>0 s</b></span>
-              </div>
+              <p class="sl-state" data-sl-phase>Ready</p>
             </div>
             <div class="demo-app-controls" role="group" aria-label="Cryostat commands and log">
               <h3 id="ppms-sequence" tabindex="-1">Sequence</h3>
               <form class="sl-controls" data-sl-form>
                 <fieldset data-sl-enable disabled>
                   <legend class="demo-sr">Simulated PPMS sequence</legend>
-                  <label class="sl-wide">Mode<select name="mode"><option value="sweep">Sweep</option><option value="setpoint">Setpoint</option></select></label>
+                  <fieldset class="sl-mode sl-wide">
+                    <legend>Mode</legend>
+                    <label class="demo-check"><input type="radio" name="mode" value="sweep" checked> Sweep</label>
+                    <label class="demo-check"><input type="radio" name="mode" value="setpoint"> Setpoint</label>
+                  </fieldset>
                   <label>Temperature (K)<input name="targetK" type="number" min="1.9" max="30" step="any" value="10" required></label>
                   <label data-sl-sweep>Return (K)<input name="returnK" type="number" min="1.9" max="30" step="any" value="7" required></label>
                   <label>Field (T)<input name="targetT" type="number" min="-9" max="9" step="any" value="2" required></label>
@@ -116,9 +124,8 @@
                   <div class="demo-actions sl-wide"><button type="submit" class="demo-primary">Run sequence</button><button type="button" data-sl-reset>Reset</button></div>
                 </fieldset>
               </form>
-              <div class="sl-call-head"><h3>Command log</h3><span data-sl-progress>Ready</span></div>
-              <ol class="sl-call-log" aria-label="Command log, newest call at top" tabindex="0" data-sl-log></ol>
-              <p class="sl-log-empty">Drill and replay calls appear here.</p>
+              <div class="console-log" data-sl-log></div>
+              <p class="demo-note sl-call-progress" data-sl-progress hidden></p>
             </div>
           </div>
           <div class="sl-utilities">
@@ -155,15 +162,29 @@
       <div class="demo-tab-panel" id="demo-sim_potentiostat">
         <header class="demo-instrument-head">
           <h2 id="demo-sim_potentiostat-h">Potentiostat</h2>
-          <p class="demo-note">Model-free simulator. Change the scan rate or cell settings and compare voltammograms.</p>
+          <p class="demo-note">Set the scan rate and compare voltammograms.</p>
         </header>
+        <dl class="console-status" data-console>
+          <div><dt>Instrument ID</dt><dd>Potentiostat</dd></div>
+          <div><dt>Connection</dt><dd>Simulated</dd></div>
+          <div><dt>Run state</dt><dd class="console-state"><span class="console-dot" aria-hidden="true"></span><span data-console-state>Ready</span></dd></div>
+          <div><dt>Elapsed</dt><dd><samp class="telemetry-time" data-console-time>0.0 s</samp></dd></div>
+          <div><dt>Last command</dt><dd><code data-console-last>None</code></dd></div>
+        </dl>
         <div data-demo="sim_potentiostat"><p class="demo-fallback">Interactive controls require JavaScript.</p></div>
       </div>
       <div class="demo-tab-panel" id="demo-cstr-sim">
         <header class="demo-instrument-head">
           <h2 id="demo-cstr-sim-h">Stirred-tank reactor</h2>
-          <p class="demo-note">Model-free simulator. Adjust the feed and cooling settings, then watch the reactor respond.</p>
+          <p class="demo-note">Set the feed and cooling controls, then run the reactor.</p>
         </header>
+        <dl class="console-status" data-console>
+          <div><dt>Instrument ID</dt><dd>CSTR</dd></div>
+          <div><dt>Connection</dt><dd>Simulated</dd></div>
+          <div><dt>Run state</dt><dd class="console-state"><span class="console-dot" aria-hidden="true"></span><span data-console-state>Ready</span></dd></div>
+          <div><dt>Elapsed</dt><dd><samp class="telemetry-time" data-console-time>0.0 s</samp></dd></div>
+          <div><dt>Last command</dt><dd><code data-console-last>None</code></dd></div>
+        </dl>
         <div data-demo="cstr-sim"><p class="demo-fallback">Interactive controls require JavaScript.</p></div>
       </div>
       <p class="demo-workspace-caption demo-note">Interactive runs are simulated and outside scored evaluation.</p>

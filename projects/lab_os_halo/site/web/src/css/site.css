@@ -202,6 +202,16 @@
 .res { padding-block: var(--section-pad); border-block-start: 1px solid var(--line); }
 .res-index { margin-block-end: var(--space-2); }
 .res-line, .hero .hero-cap { margin-block-start: var(--space-4); }
+
+/* Page openings use the section rhythm and clear the fixed nav on narrow screens.
+   The demo intro and adjoining bench retain their existing internal gap. */
+main :is(.demo-intro, .live-layout, .results-intro, .m2d-intro, .team-page, .method-intro, .writeup-intro),
+main.reproduce-page .repro-intro {
+  padding-block-start: max(var(--section-pad), calc(var(--nav-h) + var(--space-6)));
+}
+main .live-layout { padding-block-end: var(--section-pad); }
+
+main :is(.live-intro, .scored-intro) .label { margin-block-end: var(--space-3); }
 .res-num, .stat .n {
   font-size: var(--t-num);
   line-height: var(--lh-num);

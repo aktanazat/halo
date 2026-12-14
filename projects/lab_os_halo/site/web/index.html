@@ -59,7 +59,7 @@
 <!-- r35:hero -->
 <header class="home-photo-hero" aria-labelledby="home-title">
   <img class="home-photo-hero-image" src="./exhibits/wide-lab-module-at-night.webp" width="1600" height="1065" fetchpriority="high" alt="Lit monitors and instrument racks inside a dark laboratory module">
-  <div class="container home-photo-hero-content">
+  <div class="container grid-12 home-photo-hero-content">
     <p class="eyebrow home-photo-hero-eyebrow">Lab OS on Halo</p>
     <h1 class="display" id="home-title"><span>One small model</span> <span>runs the lab.</span></h1>
     <p class="home-photo-hero-deck">We tuned open Gemma 4 26B-A4B (about 4B active parameters per token) for end-to-end control of six simulated instruments.</p>
@@ -131,6 +131,69 @@
   </div>
 </section>
 
+<section class="section home-section" id="instruments" aria-labelledby="home-instruments-title">
+  <div class="container">
+    <h2 id="home-instruments-title">Instrument suites</h2>
+    <p class="home-note">Reference photos. Mean task scores: tuned / stock.</p>
+  </div>
+  <ul class="container home-instrument-strip">
+    <li>
+      <a class="home-instrument" href="./demos.html#demo-hplc">
+        <img src="./exhibits/hplc-autosampler.webp" width="2240" height="1198" loading="lazy" decoding="async" alt="Open HPLC autosampler tray">
+        <span class="home-instrument-caption">
+          <span class="home-instrument-title"><span class="home-instrument-name">HPLC</span><span aria-hidden="true">→</span></span>
+          <span class="home-instrument-score"><span class="sr">Tuned </span>0.894 <span aria-hidden="true">/</span> <span class="sr">stock </span>0.104</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="home-instrument" href="./demos.html#instrument-ppms">
+        <img src="./exhibits/dilution-refrigerator.webp" width="1680" height="2240" loading="lazy" decoding="async" alt="Exposed stages of a dilution refrigerator">
+        <span class="home-instrument-caption">
+          <span class="home-instrument-title"><span class="home-instrument-name">PPMS</span><span aria-hidden="true">→</span></span>
+          <span class="home-instrument-score"><span class="sr">Tuned </span>0.472 <span aria-hidden="true">/</span> <span class="sr">stock </span>0.001</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="home-instrument" href="./demos.html#demo-sim_potentiostat">
+        <img src="./exhibits/electrochemical-cell.webp" width="2048" height="1536" loading="lazy" decoding="async" alt="Electrochemical cell and controls on a lab bench">
+        <span class="home-instrument-caption">
+          <span class="home-instrument-title"><span class="home-instrument-name">Potentiostat</span><span aria-hidden="true">→</span></span>
+          <span class="home-instrument-score"><span class="sr">Tuned </span>0.676 <span aria-hidden="true">/</span> <span class="sr">stock </span>0.000</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="home-instrument" href="./demos.html#demo-cstr-sim">
+        <img src="./exhibits/glass-pressure-reactor.webp" width="1619" height="2240" loading="lazy" decoding="async" alt="Glass reactor vessel with a pressure gauge and controller">
+        <span class="home-instrument-caption">
+          <span class="home-instrument-title"><span class="home-instrument-name">Reactor</span><span aria-hidden="true">→</span></span>
+          <span class="home-instrument-score"><span class="sr">Tuned </span>0.845 <span aria-hidden="true">/</span> <span class="sr">stock </span>0.000</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="home-instrument" href="./demos.html#demo-manual2driver">
+        <img src="./exhibits/optical-table.webp" width="2240" height="1470" loading="lazy" decoding="async" alt="Adjustable optic mounts and rails on an optical table">
+        <span class="home-instrument-caption">
+          <span class="home-instrument-title"><span class="home-instrument-name">Manual2Driver</span><span aria-hidden="true">→</span></span>
+          <span class="home-instrument-score"><span class="sr">Tuned </span>0.292 <span aria-hidden="true">/</span> <span class="sr">stock </span>0.000</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="home-instrument" href="./demos.html#demo-comparison">
+        <img src="./exhibits/electron-microscope-chamber.webp" width="2240" height="1493" loading="lazy" decoding="async" alt="Sample loading rod on an electron microscope chamber">
+        <span class="home-instrument-caption">
+          <span class="home-instrument-title"><span class="home-instrument-name">ScreenCheck</span><span aria-hidden="true">→</span></span>
+          <span class="home-instrument-score"><span class="sr">Tuned </span>0.917 <span aria-hidden="true">/</span> <span class="sr">stock </span>0.000</span>
+        </span>
+      </a>
+    </li>
+  </ul>
+</section>
+
 <section class="section home-section" aria-labelledby="home-machines-title">
   <div class="container">
     <div class="home-machines">
@@ -139,7 +202,7 @@
         <p>Millions of legacy machines worth billions sit idle overnight and on weekends.</p>
         <p>Lab OS is built to run them through those same controls.</p>
       </div>
-      <img src="./exhibits/hplc-autosampler-red-vials.webp" width="1600" height="856" loading="lazy" decoding="async" alt="Sample vials in a chromatograph autosampler">
+      <img src="./exhibits/cryo-optical-bench-green-lasers.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Laser beams and adjustable optics on an optical bench">
     </div>
     <ol class="home-track home-loop" aria-label="Instrument control loop">
       <li><h3>Read</h3><p>Reads the instrument's own state before it acts.</p></li>

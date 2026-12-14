@@ -1,10 +1,17 @@
 // All instruments, data and replays are simulated. No real hardware was used.
 // Reactor bench presentation; physics is provided by the pinned public/demos/sim.js.
+import { mountConsole } from './instrument-console.js';
 
-const REASONS = {
-  temperature: 'reactor reading reached the 350 K warning limit',
-  temperature_rise_rate: 'reading rose faster than 0.20 K/s above 330 K',
-};
+function describeInterlock(kind, limits) {
+  if (kind === 'temperature_rise_rate') return {
+    label: 'Rise-rate interlock', result: 'Reactor temp. rise rate', labelOffset: -9,
+    reason: `Reactor temperature rose faster than ${limits.rate_warning_K_s.toFixed(2)} K/s above ${limits.rate_warning_K} K`,
+  };
+  return {
+    label: 'Thermal interlock', result: 'Reactor temp. limit', labelOffset: 22,
+    reason: `Reactor temperature reached the ${limits.warning_K} K warning limit`,
+  };
+}
 
 function esc(text) {
   return String(text).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -38,6 +45,12 @@ function plotSvg(spec, W) {
     g += `<polyline class="ln ${s.cls}" points="${pts}"/>`;
   }
   g += `<line class="cur" x1="${X(spec.cursor).toFixed(1)}" x2="${X(spec.cursor).toFixed(1)}" y1="${T}" y2="${H - B}"/>`;
+  if (spec.event) {
+    const x = X(spec.event.time), y = Y(spec.event.temperature);
+    const right = x < W / 2;
+    g += `<circle class="reactor-event" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"/>`
+      + `<text class="reactor-event-label" x="${(x + (right ? 7 : -7)).toFixed(1)}" y="${(y + spec.event.labelOffset).toFixed(1)}" text-anchor="${right ? 'start' : 'end'}">${spec.event.label}</text>`;
+  }
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(spec.label)}">${g}</svg>`;
 }
 
@@ -45,23 +58,24 @@ export function mount(el, data, { makeSim, snapshot, advance, jacketHeat }) {
   const k = data.constants;
   const uid = 'sim' + Math.random().toString(36).slice(2, 8);
   const root = document.createElement('div');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const controls = data.controls;
-  const ctl = controls.map(c => `<label class="demo-slider" for="${uid}-${c.key}"><span>${esc(c.label)}</span><output id="${uid}-${c.key}-o" for="${uid}-${c.key}"></output>`
-    + `<input type="range" id="${uid}-${c.key}" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.default}"></label>`).join('');
+  const ctl = controls.map(c => `<div class="demo-slider"><label for="${uid}-${c.key}">${esc(c.label)}</label><output class="telemetry-output" for="${uid}-${c.key}"><samp></samp></output>`
+    + `<input type="range" id="${uid}-${c.key}" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.default}"></div>`).join('');
   const presets = data.presets.map((p, i) => `<button type="button" data-preset="${i}" aria-pressed="false">${esc(p.name)}</button>`).join('');
   root.innerHTML = `<div class="demo-app"><div>`
-    + `<dl class="demo-readouts"><div><dt>Sensor reading</dt><dd data-readout="T"></dd></div><div><dt>Reactor temperature</dt><dd data-readout="Tr"></dd></div>`
-    + `<div><dt>Concentration</dt><dd data-readout="C"></dd></div><div><dt>Jacket heat removal</dt><dd data-readout="Q"></dd></div></dl>`
+    + `<dl class="demo-readouts">${[['Sensor reading', 'T', 'K'], ['Reactor temperature', 'Tr', 'K'], ['Concentration', 'C', 'mol/L'], ['Jacket heat removal', 'Q', 'W']].map(([label, key, unit]) =>
+      `<div><dt>${label}</dt><dd><samp class="telemetry-value" data-readout="${key}"></samp> <small>${unit}</small></dd></div>`).join('')}</dl>`
     + `<div class="demo-chart-set"><figure class="demo-chart"><figcaption>Temperature (K): sensor (solid), reactor (dashed)</figcaption><div data-plot="T"></div></figure>`
     + `<figure class="demo-chart"><figcaption>Reactant concentration (mol/L)</figcaption><div data-plot="C"></div></figure></div>`
-    + `<div class="demo-actions sim-transport" role="group" aria-label="Time controls"><button type="button" data-act="play" aria-pressed="false">Play</button>`
+    + `<div class="demo-actions sim-transport" role="group" aria-label="Time controls"><button class="demo-primary" type="button" data-act="play">Run reactor</button>`
     + `<button type="button" data-act="start">Back to start</button>`
-    + `<label class="demo-slider sim-cur" for="${uid}-t"><span>Time cursor</span><output id="${uid}-t-o" for="${uid}-t"></output>`
-    + `<input type="range" id="${uid}-t" min="0" max="0" step="1" value="0"></label></div></div>`
+    + `<div class="demo-slider sim-cur"><label for="${uid}-t">Time cursor</label><output class="telemetry-output" for="${uid}-t"><samp></samp></output>`
+    + `<input type="range" id="${uid}-t" min="0" max="0" step="1" value="0"></div></div>`
+    + `<div class="demo-run-note"><p><b data-readout="A"></b></p><p data-out></p></div></div>`
     + `<div class="demo-app-controls"><h3>Reactor settings</h3>`
     + `<div class="demo-actions sim-presets" role="group" aria-label="Preset settings">${presets}</div>${ctl}`
-    + `<div class="demo-app-log"><h3>Run status</h3><p>Alarm: <b data-readout="A"></b></p><p data-out></p></div></div></div>`
+    + `<div class="console-log"></div></div></div>`
     + `<p class="demo-note demo-app-note">Feed concentration is fixed at ${data.fixed.concentration_mol_L} mol/L. The simulated run lasts up to ${k.budget_s} s and stops if the thermal alarm latches.</p>`
     + `<p class="demo-note demo-app-note">${esc(data.parity.statement)} <a href="./demos/cstr-sim.json">Port source and receipt</a></p>`
     + `<div class="demo-sr" role="status" data-live></div>`;
@@ -69,18 +83,24 @@ export function mount(el, data, { makeSim, snapshot, advance, jacketHeat }) {
   const q = s => root.querySelector(s);
   const sliders = Object.fromEntries(controls.map(c => [c.key, q('#' + uid + '-' + c.key)]));
   const cursor = q('#' + uid + '-t');
-  const cursorOut = q('#' + uid + '-t-o');
+  const cursorOut = q(`output[for="${uid}-t"] samp`);
   const playBtn = q('[data-act=play]');
   const live = q('[data-live]');
   const temperaturePlot = q('[data-plot=T]');
   const concentrationPlot = q('[data-plot=C]');
+  const instrument = mountConsole(el.parentElement.querySelector('[data-console]'), q('.console-log'));
+  const telemetry = ['T', 'Tr', 'C', 'Q'].map(key => q(`[data-readout=${key}]`));
+  const alarm = q('[data-readout=A]');
+  const summary = q('[data-out]');
+  const outputs = controls.map(c => q(`output[for="${uid}-${c.key}"] samp`));
   let plotWidth = temperaturePlot.clientWidth || 480;
   let run = null;
   let timer = 0;
   let playing = false;
   let visible = true;
+  let runFinish = null;
 
-  const fmt = (c, v) => (+v).toFixed(c.digits) + ' ' + c.unit;
+  const fmt = (c, v) => (+v).toFixed(c.digits) + (c.unit ? ' ' + c.unit : '');
   const setting = () => {
     const s = {concentration_mol_L: data.fixed.concentration_mol_L};
     for (const c of controls) s[c.key] = +sliders[c.key].value / c.divisor;
@@ -95,12 +115,13 @@ export function mount(el, data, { makeSim, snapshot, advance, jacketHeat }) {
     }
     return lo;
   };
-  function drawPlots(t) {
+  function drawPlots(t, tripped) {
     const tickEvery = +cursor.max > 100 ? 100 : +cursor.max > 40 ? 10 : 5;
     const tmax = Math.max(tickEvery, Math.ceil(+cursor.max / tickEvery) * tickEvery);
     const base = {ts: run.t, tmax, tickEvery, cursor: Math.min(t, run.t[run.t.length - 1]), limits: []};
+    const event = tripped ? {...run.interlock, time: run.alarmAt, temperature: run.reactor.at(-1)} : null;
     temperaturePlot.innerHTML = plotSvg({...base, lo: 270, hi: 390, ticks: [280, 300, 320, 340, 360, 380],
-      label: 'Reactor temperature in kelvin against time in seconds',
+      event, label: `Reactor temperature in kelvin against time in seconds${event ? `; ${event.label} at ${event.time.toFixed(1)} seconds` : ''}`,
       limits: [{v: k.warning_K, label: 'warning 350 K'}, {v: k.trip_K, label: 'trip 385 K'}],
       series: [{ys: run.reactor, cls: 'l2'}, {ys: run.sensor, cls: 'l1'}]}, plotWidth);
     concentrationPlot.innerHTML = plotSvg({...base, lo: 0, hi: 6, ticks: [0, 1, 2, 3, 4, 5, 6],
@@ -110,13 +131,16 @@ export function mount(el, data, { makeSim, snapshot, advance, jacketHeat }) {
   function draw() {
     const t = +cursor.value;
     const i = index(t);
-    drawPlots(t);
-    q('[data-readout=T]').textContent = run.sensor[i].toFixed(2) + ' K';
-    q('[data-readout=Tr]').textContent = run.reactor[i].toFixed(2) + ' K';
-    q('[data-readout=C]').textContent = run.conc[i].toFixed(3) + ' mol/L';
-    q('[data-readout=Q]').textContent = run.heat[i].toFixed(0) + ' W';
-    q('[data-readout=A]').textContent = run.alarmAt !== null && run.t[i] >= run.alarmAt - 1e-9 ? 'latched' : 'none';
-    cursorOut.textContent = run.t[i].toFixed(1) + ' s';
+    const tripped = run.alarmAt !== null && i === run.t.length - 1;
+    drawPlots(t, tripped);
+    const values = [run.sensor[i].toFixed(2), run.reactor[i].toFixed(2), run.conc[i].toFixed(3), run.heat[i].toFixed(0)];
+    telemetry.forEach((node, j) => { node.textContent = values[j]; });
+    alarm.textContent = tripped ? `Thermal interlock · ${run.alarmAt.toFixed(1)} s` : 'Thermal interlock: clear';
+    cursor.setAttribute('aria-valuetext', `${run.t[i].toFixed(1)} s`);
+    cursorOut.textContent = `${run.t[i].toFixed(1)} s`;
+    instrument.time(run.t[i]);
+    instrument.state(playing ? 'Running' : tripped ? 'Interlock' : t >= +cursor.max ? 'Complete' : t === 0 ? 'Ready' : 'Paused');
+    summary.textContent = playing ? 'Reading the simulated run.' : t >= +cursor.max ? run.summary : '';
   }
   function simulate() {
     const s = setting();
@@ -125,46 +149,69 @@ export function mount(el, data, { makeSim, snapshot, advance, jacketHeat }) {
     const reactor = step.y.map(v => v[1]);
     const alarm = sim.warning ? step.t[step.t.length - 1] : null;
     run = {t: step.t, reactor, sensor: step.y.map(v => v[2]), conc: step.y.map(v => v[0]),
-      heat: reactor.map(v => jacketHeat(k, v, s.coolant_K, s.jacket_duty)), alarmAt: alarm};
+      heat: reactor.map(v => jacketHeat(k, v, s.coolant_K, s.jacket_duty)), alarmAt: alarm,
+      interlock: sim.warning ? describeInterlock(sim.warning, k) : null};
     const last = step.t.length - 1;
     const end = Math.floor(step.t[last]);
     cursor.max = String(step.t[last] > end ? end + 1 : end);
     const snap = snapshot(sim);
     let text;
     if (sim.warning) {
-      text = `Thermal alarm latched at ${step.t[last].toFixed(1)} s: ${REASONS[sim.warning] || sim.warning}. The simulator stops the run there. Reading ${snap.T.toFixed(1)} K.`;
+      text = `${run.interlock.reason}. Sensor: ${snap.T.toFixed(2)} K.`;
     } else {
       text = `No alarm in ${step.t[last].toFixed(0)} s. The sensor reads ${snap.T.toFixed(2)} K and C_A is ${snap.C_A.toFixed(2)} mol/L at the end.`;
     }
-    q('[data-out]').textContent = text;
-    return text;
+    run.summary = text;
   }
+  const elapsed = () => run.t[index(+cursor.value)];
+  const outcome = () => run.alarmAt === null ? 'Run complete' : 'Alarm latched';
+
   function refresh(announce) {
-    for (const c of controls) q('#' + uid + '-' + c.key + '-o').textContent = fmt(c, sliders[c.key].value);
-    stop();
-    const text = simulate();
+    controls.forEach((c, i) => {
+      const value = fmt(c, sliders[c.key].value);
+      outputs[i].textContent = value;
+      sliders[c.key].setAttribute('aria-valuetext', value);
+    });
+    stop('Settings changed');
+    simulate();
     cursor.value = cursor.max;
     draw();
-    if (announce) live.textContent = text;
+    if (announce) live.textContent = run.summary;
   }
-  function stop() {
+
+  function stop(result) {
     playing = false;
     clearInterval(timer);
-    playBtn.textContent = 'Play';
-    playBtn.setAttribute('aria-pressed', 'false');
+    timer = 0;
+    runFinish?.(result);
+    runFinish = null;
+    playBtn.textContent = 'Run reactor';
   }
+
+  function complete() {
+    stop(outcome());
+    if (run.interlock) instrument.record(run.alarmAt, 'thermal_interlock', run.interlock.result, null);
+    draw();
+    live.textContent = run.summary;
+  }
+
   function play() {
-    if (reduce) return;
     if (+cursor.value >= +cursor.max) cursor.value = '0';
+    runFinish = instrument.record(elapsed(), 'run_reactor()', 'Running', 'run_reactor');
     playing = true;
     playBtn.textContent = 'Pause';
-    playBtn.setAttribute('aria-pressed', 'true');
+    if (reduced.matches) {
+      cursor.value = cursor.max;
+      complete();
+      return;
+    }
+    draw();
     const stepSize = Math.max(1, Math.ceil(+cursor.max / 120));
     timer = setInterval(() => {
       if (!visible) return;
       cursor.value = String(Math.min(+cursor.max, +cursor.value + stepSize));
-      draw();
-      if (+cursor.value >= +cursor.max) stop();
+      if (+cursor.value >= +cursor.max) complete();
+      else draw();
     }, 60);
   }
   const apply = values => {
@@ -173,11 +220,21 @@ export function mount(el, data, { makeSim, snapshot, advance, jacketHeat }) {
   const mark = active => {
     root.querySelectorAll('[data-preset]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.preset === active)));
   };
+  const controlFor = input => controls.find(c => sliders[c.key] === input);
   root.addEventListener('input', e => {
-    if (e.target === cursor) { stop(); draw(); } else if (sliders[e.target.id.slice(uid.length + 1)] === e.target) { mark(''); refresh(false); }
+    if (e.target === cursor) { stop('Cursor moved'); draw(); }
+    else if (controlFor(e.target)) { mark(''); refresh(false); }
   });
   root.addEventListener('change', e => {
-    if (e.target !== cursor) live.textContent = q('[data-out]').textContent;
+    if (e.target === cursor) {
+      instrument.record(elapsed(), 'seek()', 'Sample selected', 'seek');
+      return;
+    }
+    const c = controlFor(e.target);
+    if (c) {
+      instrument.record(0, `set_${c.key}(${fmt(c, e.target.value)})`, outcome(), `set_${c.key}`);
+      live.textContent = run.summary;
+    }
   });
   root.addEventListener('click', e => {
     const b = e.target.closest('button');
@@ -186,32 +243,41 @@ export function mount(el, data, { makeSim, snapshot, advance, jacketHeat }) {
       apply(data.presets[+b.dataset.preset].setting);
       mark(b.dataset.preset);
       refresh(true);
+      instrument.record(0, `apply_preset(${data.presets[+b.dataset.preset].name})`, outcome(), 'apply_preset');
     } else if (b.dataset.act === 'play') {
-      if (playing) stop(); else play();
+      if (playing) {
+        stop('Paused');
+        draw();
+        instrument.record(elapsed(), 'pause()', 'Paused', 'pause');
+      } else play();
     } else if (b.dataset.act === 'start') {
-      stop();
+      stop('Reset');
       cursor.value = '0';
       draw();
+      instrument.record(0, 'rewind()', 'Ready', 'rewind');
     }
   });
-  if (reduce) playBtn.hidden = true;
   const watcher = 'IntersectionObserver' in window
-    ? new IntersectionObserver(entries => { visible = entries[entries.length - 1].isIntersecting; if (!visible && playing) stop(); })
+    ? new IntersectionObserver(entries => {
+      visible = entries[entries.length - 1].isIntersecting;
+      if (!visible && playing) { stop('Paused'); draw(); }
+    })
     : null;
   if (watcher) watcher.observe(root);
   const openingPreset = 1; // Weak jacket: the reading rises before the thermal alarm stops the run.
   apply(data.presets[openingPreset].setting);
   mark(String(openingPreset));
   refresh(false);
+  instrument.record(0, 'simulate_reactor()', outcome(), 'simulate_reactor');
   const plotObserver = new ResizeObserver(([entry]) => {
     const width = Math.round(entry.contentRect.width);
     if (width < 100 || width === plotWidth) return;
     plotWidth = width;
-    drawPlots(+cursor.value);
+    draw();
   });
   plotObserver.observe(temperaturePlot);
   return () => {
-    stop();
+    stop('Stopped');
     if (watcher) watcher.disconnect();
     plotObserver.disconnect();
     el.replaceChildren();

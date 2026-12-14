@@ -1,1 +1,58 @@
-[]
+[
+  {
+    "file": "dilution-refrigerator.webp",
+    "title": "Helium dilution cryostat.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Helium_dilution_cryostat.jpg",
+    "author": "Wiso",
+    "license": "Public domain (author release)",
+    "license_url": "https://commons.wikimedia.org/wiki/File:Helium_dilution_cryostat.jpg#Licensing"
+  },
+  {
+    "file": "electrochemical-cell.webp",
+    "title": "BASi epsilon C3 cell stand.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:BASi_epsilon_C3_cell_stand.jpg",
+    "author": "George Chriss",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5/"
+  },
+  {
+    "file": "electron-microscope-chamber.webp",
+    "title": "Scanning electron microscope - UFCH JH (2020) 04.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Scanning_electron_microscope_-_UFCH_JH_(2020)_04.jpg",
+    "author": "Tadeáš Bednarz",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "file": "glass-pressure-reactor.webp",
+    "title": "Glass Pressure Reactor.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Glass_Pressure_Reactor.jpg",
+    "author": "Rudyher27",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "file": "hplc-autosampler.webp",
+    "title": "HPLC autosampler close up.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:HPLC_autosampler_close_up.jpg",
+    "author": "Martin Schaier",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "file": "laboratory-exterior-night.webp",
+    "title": "Cmglee Sainsbury Laboratory Cambridge University night.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cmglee_Sainsbury_Laboratory_Cambridge_University_night.jpg",
+    "author": "Cmglee",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "file": "optical-table.webp",
+    "title": "Attocube table GWMorley.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Attocube_table_GWMorley.jpg",
+    "author": "Gavin Morley",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+]

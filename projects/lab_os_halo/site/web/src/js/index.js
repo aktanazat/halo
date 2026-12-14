@@ -194,3 +194,11 @@ async function loadReplay() {
 }
 
 loadReplay();
+
+const instrumentStrip = document.querySelector('.home-instrument-strip');
+instrumentStrip.addEventListener('focusin', ({ target }) => {
+  if (!target.matches('.home-instrument:focus-visible') || instrumentStrip.scrollWidth <= instrumentStrip.clientWidth) return;
+  const stripLeft = instrumentStrip.getBoundingClientRect().left;
+  const gutter = parseFloat(getComputedStyle(instrumentStrip).scrollPaddingInlineStart);
+  instrumentStrip.scrollBy({ left: target.getBoundingClientRect().left - stripLeft - gutter, behavior: 'instant' });
+});

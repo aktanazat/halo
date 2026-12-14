@@ -34,40 +34,36 @@ const stations = {
 };
 
 const actions = {
-  read_telemetry: ['Read', 'Read cryostat telemetry'],
-  configure_lockin: ['Act', 'Configure the lock-in amplifier'],
-  set_switch_heater: ['Act', 'Change the magnet’s switch heater'],
-  measure_transport: ['Read', 'Measure sample resistance'],
-  set_field: ['Act', 'Change the magnetic field'],
-  set_temperature: ['Act', 'Change the temperature setpoint'],
-  read_cell_status: ['Read', 'Read electrochemical cell status'],
-  measure_ocp: ['Read', 'Measure open-circuit potential'],
-  run_eis: ['Act', 'Run an impedance scan'],
-  set_potential_window: ['Act', 'Set the voltage window and scan rate'],
-  run_cv: ['Act', 'Run a cyclic voltammetry scan'],
-  read_reactor_state: ['Read', 'Read reactor conditions'],
-  set_feed: ['Act', 'Change the reactor feed'],
-  set_cooling: ['Act', 'Adjust the cooling jacket'],
-  sample_outlet: ['Read', 'Wait and sample the outlet'],
-  set_method: ['Act', 'Set the chromatography method'],
-  read_status: ['Read', 'Read chromatography status'],
-  equilibrate: ['Act', 'Equilibrate the column'],
-  run_injection: ['Act', 'Inject a sample and record its trace'],
-  dismiss_modal: ['Act', 'Press Escape to dismiss the dialog'],
-  assert_visual_readback: ['Verify', 'Check the value shown on screen'],
-  type_value: ['Act', 'Try to change the shaker time'],
-  read_manual: ['Read', 'Read the instrument manual'],
-  submit_driver_and_checker: ['Act', 'Submit the driver and checker'],
-  submit_result: ['Act', 'Submit the fitted result'],
+  read_telemetry: 'Reading cryostat telemetry',
+  configure_lockin: 'Configuring the lock-in amplifier',
+  set_switch_heater: 'Switching the magnet heater',
+  measure_transport: 'Measuring sample resistance',
+  read_cell_status: 'Reading cell status',
+  measure_ocp: 'Measuring open-circuit potential',
+  run_eis: 'Running an impedance scan',
+  set_potential_window: 'Setting the voltage window',
+  run_cv: 'Scanning the cell voltage',
+  read_reactor_state: 'Reading reactor conditions',
+  set_feed: 'Changing the reactor feed',
+  sample_outlet: 'Sampling the reactor outlet',
+  set_method: 'Setting the chromatography method',
+  read_status: 'Reading chromatography status',
+  equilibrate: 'Equilibrating the column',
+  run_injection: 'Injecting a sample',
+  dismiss_modal: 'Trying to dismiss the dialog',
+  assert_visual_readback: 'Checking the displayed value',
+  read_manual: 'Reading the instrument manual',
+  submit_driver_and_checker: 'Submitting driver and checker',
+  submit_result: 'Submitting the fitted result',
 };
 
 const modes = {
-  diagnose: ['Read', 'Look for a simulator fault'],
-  repair_thermal_contact: ['Act', 'Repair thermal contact'],
-  stabilize: ['Act', 'Wait for the sample to stabilize'],
-  recalibrate_reference: ['Act', 'Recalibrate the reference electrode'],
-  replace_feed: ['Act', 'Isolate and replace the feed'],
-  rezero: ['Act', 'Re-zero the detector baseline'],
+  diagnose: 'Checking for a simulator fault',
+  repair_thermal_contact: 'Repairing thermal contact',
+  stabilize: 'Waiting for the sample to settle',
+  recalibrate_reference: 'Recalibrating the reference',
+  replace_feed: 'Isolating and replacing the feed',
+  rezero: 'Re-zeroing the detector',
 };
 
 function parsePanel(lines) {
@@ -86,17 +82,19 @@ function describeAction(run, tool, args, before, after) {
     const command = JSON.parse(args).command;
     if (command.endsWith('?')) {
       return command === run.lastWrite + '?'
-        ? ['Verify', 'Query the pump after a setting change']
-        : ['Read', 'Query the pump'];
+        ? 'Verifying the pump setting'
+        : 'Querying the pump';
     }
     run.lastWrite = command.split(' ')[0];
-    return ['Act', 'Write a pump setting'];
+    return 'Changing a pump setting';
   }
-  const [tag, label] = actions[tool] ?? modes[args.match(/"mode":\s*"([^"]+)"/)?.[1]];
-  if (tag === 'Read' && tool.startsWith('read_') && before && before !== 'none' && after === 'none') {
-    return ['Verify', 'Read back ' + before.replaceAll('_', ' ')];
-  }
-  return [tag, label];
+  if (tool.startsWith('read_') && before && before !== 'none' && after === 'none') return 'Verifying the instrument setting';
+  if (tool === 'set_field') return `Ramping field to ${JSON.parse(args).field_T} T`;
+  if (tool === 'set_temperature') return `Setting temperature to ${JSON.parse(args).temperature_K} K`;
+  if (tool === 'set_cooling') return `Setting coolant to ${JSON.parse(args).coolant_K} K`;
+  if (tool === 'type_value') return `Trying ${JSON.parse(args).value} s shaker time`;
+  if (tool === 'submit_result' && run.name === 'HPLC') return 'Submitting concentrations';
+  return actions[tool] ?? modes[args.match(/"mode":\s*"([^"]+)"/)?.[1]];
 }
 
 function parseRecording(source) {
@@ -123,16 +121,18 @@ function parseRecording(source) {
     const fields = parsePanel(frame.slice(panel + 1, log));
     const prior = run.frames.at(-1)?.fields;
     run.frames.push({ time, fields });
-    const response = frame.slice(log + 1).filter(row => /^(?:Simulator|Warning): /.test(row)).join(' ');
+    const rows = frame.slice(log + 1);
+    const warning = rows.some(row => row.startsWith('Warning: '));
 
     // Each full console frame repeats a window of calls. Keep every new call once.
-    for (const row of frame.slice(log + 1)) {
+    for (const row of rows) {
       const call = row.match(/^(\d+) \[(\w+)\] \[model round trip [^\]]+\] (\w+) (.*)$/);
       if (call && Number(call[1]) > run.actions.length) {
         const [, index, status, tool, args] = call;
         if (Number(index) !== run.actions.length + 1) throw new Error('Missing recorded action.');
-        const [tag, label] = describeAction(run, tool, args, prior?.['Readback pending'], fields['Readback pending']);
-        run.actions.push({ index, time, status, tool, tag, label, command: tool + ' ' + args, response });
+        const label = describeAction(run, tool, args, prior?.['Readback pending'], fields['Readback pending']);
+        const result = status === 'OK' ? (warning ? 'Warning' : 'Accepted') : 'Rejected';
+        run.actions.push({ index: Number(index), time, status, tool, label, result });
       }
       const end = row.match(/^\w+ environment done (\d+) calls \| score: (\d+\.\d+) \| safety events: (\d+) \| damage: (yes|no)$/);
       if (end) {

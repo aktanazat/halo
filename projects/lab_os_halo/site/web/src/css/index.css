@@ -128,6 +128,80 @@
 #home-ppms-call { background: transparent; }
 .home-scrubber span { min-inline-size: 10ch; color: var(--muted); text-align: end; white-space: nowrap; font-size: var(--t-small); font-variant-numeric: tabular-nums; }
 
+.home-instrument-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  margin-block: 24px 0;
+  padding-block: 6px 10px;
+  list-style: none;
+}
+
+.home-section .home-instrument {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-inline-size: 0;
+  block-size: clamp(360px, 33vw, 460px);
+  text-decoration: none;
+}
+
+.home-instrument img,
+.home-instrument::before {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.home-instrument img { object-fit: cover; filter: grayscale(1); }
+.home-instrument::before {
+  background: linear-gradient(to bottom, transparent 46%, var(--bg) 93%);
+  content: "";
+  z-index: 1;
+}
+
+.home-instrument-caption {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 8px;
+  padding: clamp(12px, 1.25vw, 20px);
+}
+
+.home-instrument-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--t-h3);
+  font-weight: 600;
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
+}
+
+.home-instrument-score {
+  font: 400 var(--t-small)/var(--lh-small) var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-instrument:focus-visible { z-index: 3; }
+
+.home-instrument:is(:hover, :focus-visible) .home-instrument-name { text-decoration: underline; }
+
+@media (max-width: 1240px) {
+  .home-instrument-strip {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(76vw, 300px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pad);
+    scrollbar-color: var(--muted) var(--bg);
+  }
+
+  .home-instrument-strip > li { scroll-snap-align: start; }
+}
+
 .home-machines { align-items: center; }
 .home-machine-copy { grid-column: span 5; }
 .home-machines > img { grid-column: span 7; aspect-ratio: 16 / 9; }

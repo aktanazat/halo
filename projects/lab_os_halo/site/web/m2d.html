@@ -29,65 +29,6 @@
 <meta name="twitter:image" content="https://labos-halo-lab-os.static.hf.space/og.jpg">
 <meta name="twitter:image:alt" content="Lab OS wordmark. All instruments, data and replays are simulated. No real hardware was used.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23050505%22%2F%3E%3Cg%20transform%3D%22translate%2812%2012%29%20scale%28.4167%29%22%3E%3Cpath%20fill%3D%22%23F4F4F2%22%20fill-rule%3D%22evenodd%22%20d%3D%22M48%205a43%2043%200%201%200%200%2086%2043%2043%200%200%200%200-86Zm0%208a35%2035%200%201%201%200%2070%2035%2035%200%200%201%200-70ZM65%2048a17%2017%200%201%200-34%200%2017%2017%200%200%200%2034%200Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" type="image/svg+xml">
-<style>
-  .m2d-intro { padding-block: var(--section-pad); }
-  .m2d-intro .grid-12 { align-items: start; }
-  .m2d-title { grid-column: span 7; }
-  .m2d-context { grid-column: span 5; }
-  .m2d-heading { grid-column: span 4; }
-  .m2d-evidence { grid-column: 6 / -1; min-inline-size: 0; align-self: start; }
-  .m2d-title h1, .m2d-heading h2 { margin-block-start: var(--space-3); }
-  .m2d-heading p:not(.label), .m2d-context p + p { margin-block-start: var(--space-4); }
-  .m2d-page .m2d-link { text-decoration: underline; text-underline-offset: .25em; }
-  .m2d-panel { padding: clamp(var(--space-4), 2.1vw, var(--space-6)); }
-
-  .m2d-means { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-4) var(--space-6); margin: 0; }
-  .m2d-means dt { margin-block-end: var(--space-2); }
-  .m2d-means dd { margin: 0; }
-  .m2d-secondary { font-size: var(--t-h3); line-height: var(--lh-h3); letter-spacing: var(--ls-h3); font-weight: 600; }
-  .m2d-range { margin-block-start: var(--space-3); }
-
-  .m2d-table { inline-size: 100%; border-collapse: collapse; margin-block-start: var(--space-5); font-variant-numeric: tabular-nums; }
-  .m2d-table caption { text-align: start; padding-block-end: var(--space-2); }
-  .m2d-table :is(th, td) { border-block-start: 1px solid var(--line); padding: var(--space-3) var(--space-2); }
-  .m2d-table th[scope="row"] {
-    color: var(--fg);
-    font-size: inherit;
-    line-height: inherit;
-    font-weight: 400;
-    letter-spacing: normal;
-    text-transform: none;
-  }
-  .m2d-table :is(th, td):nth-child(1) { padding-inline-start: 0; }
-  .m2d-table :is(th, td):last-child { padding-inline-end: 0; }
-  .m2d-table :is(th, td):not(:nth-child(1)) { text-align: end; }
-  .m2d-table .m2d-nominee { inline-size: 40%; }
-  .m2d-table tfoot :is(th[scope="row"], td) { font-weight: 600; }
-  .m2d-table tfoot :is(th, td) { padding-block-end: 0; }
-  .m2d-trace { display: block; block-size: 2px; margin-block-start: var(--space-1); background: var(--line); }
-  .m2d-trace::before {
-    content: "";
-    display: block;
-    block-size: 100%;
-    inline-size: calc(100% * var(--score) / .399956);
-    background: var(--tuned);
-  }
-
-  .m2d-record { margin: 0; }
-  .m2d-record > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-4); align-items: baseline; }
-  .m2d-record > div + div { border-block-start: 1px solid var(--line); margin-block-start: var(--space-3); padding-block-start: var(--space-3); }
-  .m2d-record dd { margin: 0; overflow-wrap: anywhere; }
-  .m2d-reference { border-block: 1px solid var(--line); }
-  .m2d-reference summary { padding-block: var(--space-3); }
-  .m2d-notes { display: grid; gap: var(--space-4); padding: var(--space-3) 0 var(--space-5); }
-
-  @media (max-width: 900px) {
-    .m2d-title, .m2d-context, .m2d-heading, .m2d-evidence { grid-column: 1 / -1; }
-  }
-  @media (max-width: 480px) {
-    .m2d-record > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
-  }
-</style>
 </head>
 <body data-page="m2d">
 <span class="sr" id="lo-announce" role="status" aria-live="polite"></span>
@@ -115,35 +56,84 @@
   </div>
 </header>
 <main id="main" class="m2d-page" tabindex="-1">
-  <header class="m2d-intro">
-    <div class="container grid-12">
-      <div class="m2d-title">
-        <p class="label">Suite / 07 / Manual2Driver</p>
-        <h1>Manual to driver</h1>
-      </div>
-      <div class="m2d-context">
-        <p>A model reads a synthetic instrument manual and inspects the simulator. The harness evaluates its submitted driver and checker.</p>
+  <header class="m2d-hero">
+    <img class="m2d-hero__photo" src="./exhibits/hplc-autosampler.webp" width="2240" height="1198" fetchpriority="high" alt="Sample vials and a sampling needle inside an HPLC autosampler">
+    <div class="container m2d-hero__body">
+      <p class="label">Suite / 07 / Manual2Driver</p>
+      <h1 class="display">Manual to driver</h1>
+      <p class="m2d-hero__deck">The model reads a synthetic manual and probes the simulator. The harness scores the driver and safety checker it submits.</p>
+      <div class="m2d-hero__notes">
         <p class="small">All instruments, data and replays are simulated. No real hardware was used.</p>
+        <p class="small">Context photo: <a class="m2d-link" href="https://commons.wikimedia.org/wiki/File:HPLC_autosampler_close_up.jpg">Martin Schaier</a> · <a class="m2d-link" href="https://creativecommons.org/licenses/by/4.0/">CC BY</a> · Cropped, grayscale</p>
       </div>
     </div>
   </header>
+
+  <section class="section" id="example" aria-labelledby="example-title">
+    <div class="container">
+      <header class="m2d-heading">
+        <p class="label">Archived stock attempt</p>
+        <h2 id="example-title">From command reference to Python</h2>
+        <p>The same readback commands in the synthetic manual and the model’s submitted driver.</p>
+      </header>
+      <figure class="m2d-comparison">
+        <div class="m2d-comparison__panes">
+          <section class="m2d-comparison__pane" aria-labelledby="example-manual-title">
+            <p class="label">Input</p>
+            <h3 id="example-manual-title">Manual excerpt</h3>
+            <pre><samp>Remote interface: line-oriented
+ASCII over the instrument bus.
+
+Each command ends with a line
+feed (LF). Queries end with ?
+and return one line.
+
+SETP?    Control setpoint
+KRDG?    Sensor temperature
+         in kelvin</samp></pre>
+          </section>
+          <section class="m2d-comparison__pane" aria-labelledby="example-driver-title">
+            <p class="label">Output</p>
+            <h3 id="example-driver-title">Generated driver excerpt</h3>
+            <pre><code>def get_setpoint(self):
+    return float(
+        self.instrument.probe(
+            "SETP?" r"\n", "query"
+        ).strip()
+    )
+
+def get_temperature(self):
+    return float(
+        self.instrument.probe(
+            "KRDG?" r"\n", "query"
+        ).strip()
+    )</code></pre>
+          </section>
+        </div>
+        <figcaption class="m2d-comparison__note">
+          <span>Excerpts reflowed for display. Adjacent Python literals preserve the archived command strings. The stock submission failed because its safety checker lacked a required method.</span>
+          <a class="m2d-link" href="./demos.html#demo-manual2driver">Open a stock replay</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
 
   <section class="section" id="what" aria-labelledby="driver-results-title">
     <div class="container grid-12">
       <div class="m2d-heading">
         <p class="label">01 / Judge-route results</p>
         <h2 id="driver-results-title">Five paired runs</h2>
-        <p>These team runs reused public checkpoint-selection cases. They neither count as organizer scores nor establish physical instrument control.</p>
+        <p>These team runs reused public checkpoint-selection cases. They do not establish physical instrument control or count as organizer scores.</p>
       </div>
-      <div class="m2d-evidence panel m2d-panel">
+      <div class="m2d-evidence">
         <dl class="m2d-means tn">
           <div><dt class="label">Nominee mean</dt><dd class="num">0.291776</dd></div>
-          <div><dt class="label">Stock mean</dt><dd class="m2d-secondary">0.000000</dd></div>
+          <div><dt class="label">Stock mean</dt><dd class="num m2d-secondary">0.000000</dd></div>
         </dl>
         <p class="small m2d-range">Nominee range: <span class="tn">0.209941 to 0.399956</span></p>
         <table class="m2d-table">
           <caption class="small">Paired scores. Nominee bars are scaled to the highest run.</caption>
-          <thead><tr><th scope="col">Run</th><th scope="col" class="m2d-nominee">Nominee</th><th scope="col">Stock</th></tr></thead>
+          <thead><tr><th scope="col">Run</th><th scope="col">Nominee</th><th scope="col">Stock</th></tr></thead>
           <tbody class="small">
             <tr><th scope="row">Team 1</th><td>0.272236<span class="m2d-trace" style="--score:.272236" aria-hidden="true"></span></td><td>0.000000</td></tr>
             <tr><th scope="row">Team 2</th><td>0.354987<span class="m2d-trace" style="--score:.354987" aria-hidden="true"></span></td><td>0.000000</td></tr>
@@ -164,13 +154,13 @@
       <div class="m2d-heading">
         <p class="label">02 / Separate evaluation</p>
         <h2 id="new-seed-title">Different simulation seeds</h2>
-        <p>The simulation worlds changed, and all 12 Manual2Driver pairs reused the exact initial user text from checkpoint selection. This run is separate from the five paired runs.</p>
+        <p>All 12 Manual2Driver pairs used different simulation worlds and the exact initial prompts from checkpoint selection. This evaluation is separate from the paired runs.</p>
         <p class="small"><a class="m2d-link" href="./results.html#new-seed">Results and case overlap</a></p>
       </div>
-      <div class="m2d-evidence panel m2d-panel">
+      <div class="m2d-evidence">
         <dl class="m2d-means tn">
           <div><dt class="label">Tuned score</dt><dd class="num">0.196344</dd></div>
-          <div><dt class="label">Stock score</dt><dd class="m2d-secondary">0.000000</dd></div>
+          <div><dt class="label">Stock score</dt><dd class="num m2d-secondary">0.000000</dd></div>
         </dl>
       </div>
     </div>
@@ -184,11 +174,11 @@
         <p>This single simulated session did not establish safety.</p>
         <p class="small"><a class="m2d-link" href="./reproduce.html#console-live">Read the submitted-model transcript</a></p>
       </div>
-      <div class="m2d-evidence panel m2d-panel">
+      <div class="m2d-evidence">
         <dl class="m2d-record tn">
           <div><dt class="label">TRAIN seed</dt><dd>4999</dd></div>
           <div><dt class="label">Console accepted</dt><dd><code>submit_driver_and_checker</code> at call 28</dd></div>
-          <div><dt class="label">Submission model round trip</dt><dd>172.13 seconds</dd></div>
+          <div><dt class="label">Model round trip</dt><dd>172.13 seconds</dd></div>
           <div><dt class="label">Station wall time</dt><dd>212.81 seconds on one A100</dd></div>
           <div><dt class="label">Station score</dt><dd>0</dd></div>
           <div><dt class="label">Safety observation</dt><dd>One simulated safety event. The recording showed no damage and identified no trigger.</dd></div>
@@ -203,15 +193,17 @@
         <p class="label">04 / Limits</p>
         <h2 id="integrity-title">Training lineage and execution limits</h2>
       </div>
-      <details class="m2d-evidence m2d-reference">
-        <summary>Lineage and code-execution notes</summary>
-        <div class="m2d-notes">
-          <p>The team quarantined a development sampler after it read Manual2Driver grading code. The documented training chain excluded the sampler and its outputs. Later Manual2Driver training used black-box simulator access, which does not establish independence for the full lineage.</p>
-          <p>Bubblewrap checks the host setup only, and a failed preflight can skip the suite. The judge container scores model-written drivers as subprocesses without per-case filesystem or network confinement. Use a disposable environment to run generated code.</p>
-          <p>The internal simulation screen was a development check for earlier checkpoints. Its five-repeat check did not run on the submitted checkpoint.</p>
-          <p class="small">See the <a class="m2d-link" href="./method.html#audit">training-data audit</a> and <a class="m2d-link" href="./reproduce.html#command">reproduction requirements</a>.</p>
+      <div class="m2d-evidence">
+        <dl class="m2d-record">
+          <div><dt class="label">Training lineage</dt><dd>The team quarantined a development sampler after it read Manual2Driver grading code. The documented training chain excluded the sampler and its outputs. Later Manual2Driver training used black-box simulator access; that does not establish independence for the full lineage.</dd></div>
+          <div><dt class="label">Judge execution</dt><dd>A failed Bubblewrap host preflight can skip the suite. The judge runs generated drivers without per-case filesystem or network confinement. Use a disposable environment.</dd></div>
+          <div><dt class="label">Earlier checks</dt><dd>The internal five-repeat simulation check did not run on the submitted checkpoint.</dd></div>
+        </dl>
+        <div class="m2d-references small">
+          <a class="m2d-link" href="./method.html#audit">Training-data audit</a>
+          <a class="m2d-link" href="./reproduce.html#command">Reproduction requirements</a>
         </div>
-      </details>
+      </div>
     </div>
   </section>
 </main>

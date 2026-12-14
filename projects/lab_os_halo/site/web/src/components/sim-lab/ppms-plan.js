@@ -31,6 +31,7 @@ export function traceAction(run, tool, args, phase) {
 export function plan(settings) {
   const run = startTrace();
   const { sim, points } = run;
+  const commands = [];
   let error = null;
   let phase = 'Ready';
   let turn = null;
@@ -40,7 +41,10 @@ export function plan(settings) {
   function act(tool, args, label) {
     if (error) return;
     if (label) phase = label;
+    const start = sim.used;
     error = traceAction(run, tool, args, phase);
+    const result = error ?? (tool === 'read_telemetry' ? (sim.settled ? 'Settled' : 'Not settled') : 'Accepted');
+    commands.push({ start, end: sim.used, tool, args, result });
   }
 
   const temperature = value => act('set_temperature', { temperature_K: value }, 'Thermal settling');
@@ -82,5 +86,5 @@ export function plan(settings) {
       if (amount > 0 && (!overshoot || amount > overshoot.amount)) overshoot = { ...sample, amount };
     }
   }
-  return { points, time: sim.used, verified, telemetry, error, overshoot };
+  return { points, time: sim.used, verified, telemetry, error, overshoot, commands };
 }

@@ -56,7 +56,7 @@
   </div>
 </header>
 <main id="main" class="results-page" tabindex="-1">
-<header class="results-intro">
+<header class="results-intro" id="overview">
   <div class="container grid-12 results-grid">
     <div class="results-intro-copy">
       <p class="eyebrow">Results</p>
@@ -64,8 +64,8 @@
       <p class="results-lede" id="results-chart-scope">Five paired team runs reused the same 72 cases per arm used to choose the checkpoint. All six suites carry equal weight.</p>
       <p class="results-note">All instruments, data and replays are simulated. No real hardware was used.</p>
     </div>
-    <figure class="panel results-chart" id="explore" aria-labelledby="results-chart-title" aria-describedby="results-chart-scope results-chart-note">
-      <figcaption id="results-chart-title">Mean task score</figcaption>
+    <figure class="panel results-chart" id="explore" aria-labelledby="results-chart-title" aria-describedby="results-chart-scope results-chart-note results-chart-caveat">
+      <figcaption><span class="eyebrow">What we measured</span><span id="results-chart-title">Mean task score</span></figcaption>
       <p class="eyebrow">Common scale: 0 to 1</p>
       <dl class="results-readouts">
         <div>
@@ -78,21 +78,38 @@
         </div>
       </dl>
       <div class="results-axis" aria-hidden="true"><span>0</span><span>0.25</span><span>0.5</span><span>0.75</span><span>1</span></div>
-      <p class="results-note" id="results-chart-note">Paired difference: +0.665022. Tuned range (max minus min): 0.033385. Team runs are separate from organizer scoring and do not measure unattended shifts.</p>
+      <p class="results-note" id="results-chart-note">Paired difference: +0.665022; tuned range (max minus min): 0.033385.</p>
+      <p class="results-note" id="results-chart-caveat">Team runs are separate from organizer scoring and do not measure unattended shifts.</p>
     </figure>
   </div>
 </header>
 
-<section class="section results-section" id="seeds" aria-labelledby="seeds-title">
+<div class="section results-report">
   <div class="container grid-12 results-grid">
+    <nav class="results-index" aria-labelledby="results-index-title">
+      <p class="eyebrow" id="results-index-title">On this page</p>
+      <ul>
+        <li><a href="#overview">Score overview</a></li>
+        <li><a href="#seeds">Five paired runs</a></li>
+        <li><a href="#five-run-suites">Suite means</a></li>
+        <li><a href="#new-seed">New-seed evaluation</a></li>
+        <li><a href="#reworded-prompts">Reworded prompts</a></li>
+        <li><a href="#cold-rerun">Cold repeats</a></li>
+        <li><a href="#limits">Limits</a></li>
+      </ul>
+    </nav>
+    <div class="results-article">
+<section class="results-section" id="seeds" aria-labelledby="seeds-title">
+  <div class="results-section-inner">
     <header class="results-section-head">
       <p class="eyebrow">Reused selection cases</p>
       <h2 id="seeds-title">Five paired runs</h2>
-      <p class="results-lede">Selection indices 0 to 2 yielded 72 cases per arm in each run. The 144 outcomes include scored model failures.</p>
+      <p class="results-lede">Selection indices 0 to 2 yielded 72 cases per arm in each run.</p>
     </header>
     <div class="results-evidence">
-      <table class="results-table results-receipts" id="exp-data">
-        <caption>Stock and tuned mean task scores on the 0 to 1 scale.</caption>
+      <p class="results-table-caption" id="paired-runs-caption">Mean task scores on the 0 to 1 scale</p>
+      <section class="results-table-scroll" aria-labelledby="paired-runs-caption" tabindex="0">
+      <table class="results-table results-receipts" id="exp-data" aria-labelledby="paired-runs-caption">
         <thead><tr><th scope="col">Run</th><th scope="col">Stock</th><th scope="col">Tuned</th><th scope="col">Difference</th><th scope="col">Receipt</th></tr></thead>
         <tbody>
           <tr><th scope="row">Team 1</th><td>0.019755</td><td>0.680897</td><td>+0.661142</td><td><a class="text-link" href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/EVIDENCE.md#matched-run-evidence" target="_blank" rel="noopener noreferrer">d52ef09c</a></td></tr>
@@ -103,21 +120,24 @@
         </tbody>
         <tfoot><tr><th scope="row">Mean of five</th><td>0.017555</td><td>0.682576</td><td>+0.665022</td><td></td></tr></tfoot>
       </table>
+      </section>
+      <p class="results-note">The 144 outcomes include scored model failures.</p>
       <p class="results-note">Public-tree 3 used the earlier checkout <code>f78609b8</code> instead of the submitted checkout. Receipts publish aggregate scores without scored checkouts or per-case scores.</p>
     </div>
   </div>
 </section>
 
-<section class="section results-section" id="five-run-suites" aria-labelledby="suite-means-title">
-  <div class="container grid-12 results-grid">
+<section class="results-section" id="five-run-suites" aria-labelledby="suite-means-title">
+  <div class="results-section-inner">
     <header class="results-section-head">
       <p class="eyebrow">Reused selection cases</p>
       <h2 id="suite-means-title">Five-run suite means</h2>
-      <p class="results-lede">Manual2Driver had the lowest tuned mean, 0.291776. The <a class="text-link" href="./writeup.html#what-drove-the-headline-score">12-case failure breakdown</a> found errors without timeouts.</p>
+      <p class="results-lede">Manual2Driver had the lowest tuned mean, 0.291776.</p>
     </header>
     <div class="results-evidence">
-      <table class="results-table">
-        <caption>Mean task scores by suite on the shared selection cases.</caption>
+      <p class="results-table-caption" id="suite-means-caption">Mean task scores by suite</p>
+      <section class="results-table-scroll" aria-labelledby="suite-means-caption" tabindex="0">
+      <table class="results-table" aria-labelledby="suite-means-caption">
         <thead><tr><th scope="col">Suite</th><th scope="col">Stock</th><th scope="col">Tuned</th><th scope="col">Paired gain</th></tr></thead>
         <tbody>
           <tr><th scope="row">HPLC</th><td>0.104327</td><td>0.894451</td><td>+0.790124</td></tr>
@@ -128,22 +148,26 @@
           <tr><th scope="row">ScreenCheck</th><td>0.000000</td><td>0.916667</td><td>+0.916667</td></tr>
         </tbody>
       </table>
-      <p class="results-note" id="screencheck-failure">In the <a class="text-link" href="./reproduce.html#console-live">separate submitted-model TRAIN recording</a>, Escape left the <a class="text-link" href="https://github.com/aktanazat/halo/blob/67841b284bc714fbbb0f26030036f9a8172720dc/projects/lab_os_halo/site/web/public/evidence/live-lab-night.json#L125-L143">modal readback pending</a>. The simulator rejected changing <code>shake_s</code> from 249 to 367 while the model verified 249. ScreenCheck scored 0 after 18 calls and eight simulated safety events. Manual2Driver also scored 0 in that session, outside the paired evaluation.</p>
+      </section>
+      <p class="results-note">The <a class="text-link" href="./writeup.html#what-drove-the-headline-score">12-case failure breakdown</a> found errors without timeouts.</p>
+      <p class="results-note" id="screencheck-failure">In the <a class="text-link" href="./reproduce.html#console-live">separate submitted-model TRAIN recording</a>, Escape left the <a class="text-link" href="https://github.com/aktanazat/halo/blob/67841b284bc714fbbb0f26030036f9a8172720dc/projects/lab_os_halo/site/web/public/evidence/live-lab-night.json#L125-L143">modal readback pending</a>. The simulator rejected changing <code>shake_s</code> from 249 to 367 while the model verified 249. ScreenCheck scored 0 after 18 calls and eight simulated safety events.</p>
+      <p class="results-note">Manual2Driver also scored 0 in that session, outside the paired evaluation.</p>
     </div>
   </div>
 </section>
 
-<section class="section results-section" id="new-seed" aria-labelledby="new-seed-title">
+<section class="results-section" id="new-seed" aria-labelledby="new-seed-title">
   <span class="results-compat-anchor" id="fresh-results" aria-hidden="true"></span>
-  <div class="container grid-12 results-grid">
+  <div class="results-section-inner">
     <header class="results-section-head">
       <p class="eyebrow">Separate team evaluation</p>
       <h2 id="new-seed-title">New-seed evaluation</h2>
-      <p class="results-lede"><strong>0.676065 tuned vs 0.007507 stock</strong> across 72 pairs, 12 per suite. Simulation seeds changed; many opening prompts matched checkpoint-selection or training cases.</p>
+      <p class="results-lede"><strong>0.676065 tuned vs 0.007507 stock</strong> across 72 pairs, 12 per suite.</p>
     </header>
     <div class="results-evidence">
-      <table class="results-table">
-        <caption>New-seed mean scores by suite, on the 0 to 1 scale.</caption>
+      <p class="results-table-caption" id="new-seed-suites-caption">New-seed mean scores by suite on the 0 to 1 scale</p>
+      <section class="results-table-scroll" aria-labelledby="new-seed-suites-caption" tabindex="0">
+      <table class="results-table" aria-labelledby="new-seed-suites-caption">
         <thead><tr><th scope="col">Suite</th><th scope="col">Stock</th><th scope="col">Tuned</th><th scope="col">Gain</th></tr></thead>
         <tbody>
           <tr><th scope="row">HPLC</th><td>0.045045</td><td>0.938156</td><td>+0.893112</td></tr>
@@ -154,10 +178,13 @@
           <tr><th scope="row">ScreenCheck</th><td>0.000000</td><td>0.916667</td><td>+0.916667</td></tr>
         </tbody>
       </table>
+      </section>
+      <p class="results-note">Simulation seeds changed; many opening prompts matched checkpoint-selection or training cases.</p>
       <p class="results-note" id="new-seed-proof">Paired difference: +0.668558. The <a class="text-link" href="./writeup.html#new-seed-evaluation">95% paired-bootstrap interval</a> of +0.623843 to +0.709865 describes variation across case pairs only.</p>
-      <table class="results-table">
-        <caption>Mean scores by exact initial user text match.</caption>
-        <thead><tr><th scope="col">Reference and match</th><th scope="col">Pairs</th><th scope="col">Stock</th><th scope="col">Tuned</th></tr></thead>
+      <h3 class="results-table-subhead" id="new-seed-matches-caption">Scores by exact opening-text match</h3>
+      <section class="results-table-scroll" aria-labelledby="new-seed-matches-caption" tabindex="0">
+      <table class="results-table results-table--overlap" aria-labelledby="new-seed-matches-caption">
+        <thead><tr><th scope="col">Reference</th><th scope="col">Pairs</th><th scope="col">Stock</th><th scope="col">Tuned</th></tr></thead>
         <tbody>
           <tr><th scope="row">Released training: match</th><td>36</td><td>0.015015</td><td>0.708720</td></tr>
           <tr><th scope="row">Released training: no exact match</th><td>36</td><td>0.000000</td><td>0.643410</td></tr>
@@ -165,7 +192,9 @@
           <tr><th scope="row">Selection: no exact match</th><td>12</td><td>0.000000</td><td>0.916667</td></tr>
         </tbody>
       </table>
-      <p class="results-note" id="new-seed-overlap-note">Exact opening text matched released training in 36/72 pairs and selection cases in 60/72. World seeds matched 0/345 attested training rows, with seeds unavailable for 257 predecessor rows. Complete case tuples matched 0/72 against the 216 selection tuples.</p>
+      </section>
+      <p class="results-note" id="new-seed-overlap-note">Exact opening text matched released training in 36/72 pairs and selection cases in 60/72.</p>
+      <p class="results-note">World seeds matched 0/345 attested training rows, with seeds unavailable for 257 predecessor rows. Complete case tuples matched 0/72 against the 216 selection tuples.</p>
       <p class="results-note" id="new-seed-text-group-note">ScreenCheck alone had no exact selection-text match; prior training exposure remains unresolved. The groups cover different suites, so these 60 matches do not isolate overlap effects or provide a clean holdout.</p>
       <p class="results-note">A separate 24-pair <a class="text-link" href="https://github.com/aktanazat/halo/blob/652c023260ec426e9807eff7df071361ff46abc0/projects/lab_os_halo/newseed/README.md#test-run">public-runner check</a> scored 0.592978 tuned vs 0.007971 stock on one world seed. It did not report an interval or audit prompt overlap, and is outside the results above.</p>
       <ul class="results-links">
@@ -177,16 +206,17 @@
   </div>
 </section>
 
-<section class="section results-section" id="reworded-prompts" aria-labelledby="reworded-title">
-  <div class="container grid-12 results-grid">
+<section class="results-section" id="reworded-prompts" aria-labelledby="reworded-title">
+  <div class="results-section-inner">
     <header class="results-section-head">
       <p class="eyebrow">Separate team run</p>
       <h2 id="reworded-title">24 pairs with reworded prompts</h2>
-      <p class="results-lede"><strong>0.6315 submitted Lab OS vs 0.0072 stock Gemma 4.</strong> The team changed the opening instructions and simulator seeds (outer seed 7859), with four cases per suite.</p>
+      <p class="results-lede">The submitted Lab OS checkpoint scored <strong>0.6315 vs 0.0072 for stock Gemma 4</strong> with reworded opening instructions and changed simulator seeds (outer seed 7859), using four cases per suite.</p>
     </header>
     <div class="results-evidence">
-      <table class="results-table">
-        <caption>All 24 matched pairs, scored on the 0 to 1 scale.</caption>
+      <p class="results-table-caption" id="reworded-caption">All 24 matched pairs on the 0 to 1 scale</p>
+      <section class="results-table-scroll" aria-labelledby="reworded-caption" tabindex="0">
+      <table class="results-table results-table--compact" aria-labelledby="reworded-caption">
         <thead><tr><th scope="col">Suite</th><th scope="col">Stock</th><th scope="col">Submitted</th></tr></thead>
         <tbody>
           <tr><th scope="row">HPLC</th><td>0.0401</td><td>0.9448</td></tr>
@@ -197,46 +227,54 @@
           <tr><th scope="row">ScreenCheck</th><td>0.0000</td><td>0.7500</td></tr>
         </tbody>
       </table>
-      <p class="results-note">Exact opening text matched 0/24 cases against each set: 602 released training rows, 216 reconstructed selection cases and 72 reconstructed new-seed cases. The audit excluded ScreenCheck images and cannot establish semantic novelty or absence from pretraining.</p>
+      </section>
+      <p class="results-note">Exact opening text matched 0/24 cases against each set: 602 released training rows, 216 reconstructed selection cases and 72 reconstructed new-seed cases.</p>
+      <p class="results-note">The audit excluded ScreenCheck images and cannot establish semantic novelty or absence from pretraining.</p>
       <p class="results-note"><a class="text-link" href="https://huggingface.co/datasets/labos-halo/lab-os-eval-reworded/tree/ea2a0adc9eec660b15954e1b42e520501f19291f">Public dataset and results</a></p>
     </div>
   </div>
 </section>
 
-<section class="section results-section" id="cold-rerun" aria-labelledby="cold-title">
-  <div class="container grid-12 results-grid">
+<section class="results-section" id="cold-rerun" aria-labelledby="cold-title">
+  <div class="results-section-inner">
     <header class="results-section-head">
       <p class="eyebrow">Separate cold checks</p>
       <h2 id="cold-title">Two cold repeats</h2>
-      <p class="results-lede">Both reused selection indices 0 to 2. The five-run mean and spread exclude these repeats.</p>
+      <p class="results-lede">Both reused selection indices 0 to 2.</p>
     </header>
     <div class="results-evidence">
-      <table class="results-table results-receipts">
-        <caption>Cold-repeat mean task scores on the 0 to 1 scale.</caption>
+      <p class="results-table-caption" id="cold-caption">Cold-repeat mean task scores on the 0 to 1 scale</p>
+      <section class="results-table-scroll" aria-labelledby="cold-caption" tabindex="0">
+      <table class="results-table results-receipts" aria-labelledby="cold-caption">
         <thead><tr><th scope="col">Run</th><th scope="col">Stock</th><th scope="col">Tuned</th><th scope="col">Difference</th><th scope="col">Receipt</th></tr></thead>
         <tbody>
           <tr id="cold-rerun-row"><th scope="row">Cold repeat 1</th><td>0.019602</td><td>0.683172</td><td>+0.663570</td><td><a class="text-link" href="https://github.com/aktanazat/halo/blob/d9b1afe0c5d9cba2460413b2a8c8de8c43780a9a/competition/results/COLD-JUDGE-RERUN.json" target="_blank" rel="noopener noreferrer" aria-label="Receipt 9775e646">9775e646</a></td></tr>
           <tr><th scope="row">Cold repeat 2</th><td>0.015453</td><td>0.680139</td><td>+0.664686</td><td><a class="text-link" href="https://github.com/aktanazat/halo/blob/d9b1afe0c5d9cba2460413b2a8c8de8c43780a9a/competition/results/COLD-JUDGE-RERUN-861c7d46.json" target="_blank" rel="noopener noreferrer" aria-label="Receipt 861c7d46">861c7d46</a></td></tr>
         </tbody>
       </table>
+      </section>
+      <p class="results-note">The five-run mean and spread exclude these repeats.</p>
       <p class="results-note"><a class="text-link" href="./writeup.html#what-the-cold-repeat-clocks-include">Command timings</a> include anonymous downloads: 40m 50s and 43m 7s. Repeat 2 setup was bounded between 8m 22s and 16m 55s; repeat 1 setup was not timed separately.</p>
     </div>
   </div>
 </section>
 
-<section class="section results-section" id="limits" aria-labelledby="limits-title">
-  <div class="container grid-12 results-grid">
+<section class="results-section" id="limits" aria-labelledby="limits-title">
+  <div class="results-section-inner">
     <header class="results-section-head">
       <p class="eyebrow">Boundaries</p>
       <h2 id="limits-title">What the scores leave open</h2>
-      <p class="results-lede">Prior ScreenCheck training exposure is unresolved. Task scores do not establish safety clearance.</p>
+      <p class="results-lede">Task scores do not establish safety clearance.</p>
     </header>
     <div class="results-evidence">
-      <table class="results-table">
-        <caption>Five-run mean without ScreenCheck, reusing selection cases on the 0 to 1 scale.</caption>
+      <p class="results-table-caption" id="limits-caption">Five-run selection mean on the 0 to 1 scale</p>
+      <section class="results-table-scroll" aria-labelledby="limits-caption" tabindex="0">
+      <table class="results-table" aria-labelledby="limits-caption">
         <thead><tr><th scope="col">Selection suites</th><th scope="col">Stock</th><th scope="col">Tuned</th><th scope="col">Paired gain</th></tr></thead>
         <tbody><tr><th scope="row">Five suites, ScreenCheck excluded</th><td>0.021066</td><td>0.635758</td><td>+0.614693</td></tr></tbody>
       </table>
+      </section>
+      <p class="results-note">Prior ScreenCheck training exposure is unresolved.</p>
       <p class="results-note">The largest observed drop in the <a class="text-link" href="./writeup.html#capability-retention">retention check</a> was 0.4 pp. Neither earlier multi-night campaign finished or tested the submitted checkpoint.</p>
       <ul class="results-links">
         <li><a class="text-link" href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/EVIDENCE.md#matched-run-evidence" target="_blank" rel="noopener noreferrer">Five-run summaries</a></li>
@@ -250,6 +288,9 @@
     </div>
   </div>
 </section>
+    </div>
+  </div>
+</div>
 </main>
 <footer class="site-foot">
   <div class="foot-in container">

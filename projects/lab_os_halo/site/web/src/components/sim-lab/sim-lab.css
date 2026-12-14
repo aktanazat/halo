@@ -17,24 +17,16 @@
 #sim-lab .sl-plot canvas { position: absolute; inset: 0; display: block; inline-size: 100%; block-size: 100%; }
 #sim-lab .sl-plot-idle { position: absolute; inset: 0; display: grid; place-items: center; max-width: none; color: var(--muted); font-size: var(--t-small); line-height: var(--lh-small); }
 #sim-lab[data-sl-live] .sl-plot-idle { display: none; }
-#sim-lab .sl-state { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-1) var(--space-3); color: var(--muted); font-size: var(--t-small); }
-#sim-lab [data-sl-time], #sim-lab [data-sl-count] { font-variant-numeric: tabular-nums; }
+#sim-lab .sl-state { min-block-size: calc(2 * var(--t-small) * var(--lh-small)); color: var(--muted); font-size: var(--t-small); line-height: var(--lh-small); }
+#sim-lab [data-sl-count] { font-variant-numeric: tabular-nums; }
 #sim-lab [data-sl-verified] { color: var(--fg); }
-#sim-lab .sl-controls fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: var(--space-3); }
-#sim-lab :is(.sl-controls, .sl-challenge-actions) label { display: grid; min-width: 0; gap: var(--space-1); line-height: var(--lh-small); }
+#sim-lab .sl-controls > fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: var(--space-3); }
+#sim-lab :is(.sl-controls, .sl-challenge-actions) label:not(.demo-check) { display: grid; min-width: 0; gap: var(--space-1); line-height: var(--lh-small); }
+#sim-lab .sl-mode { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+#sim-lab .sl-mode legend { font-size: var(--t-small); }
 #sim-lab .sl-wide { grid-column: 1 / -1; }
-#sim-lab .sl-call-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); margin-block-start: var(--space-5); border-block-start: 1px solid var(--line); padding-block-start: var(--space-3); }
-#sim-lab .sl-call-head h3 { margin: 0; }
-#sim-lab [data-sl-progress], #sim-lab .sl-log-empty, #sim-lab .sl-tallies { color: var(--muted); font-size: var(--t-small); }
-#sim-lab .sl-log-empty { margin-block-start: var(--space-2); }
-#sim-lab .sl-call-log { list-style: none; max-block-size: 9rem; margin: 0; padding: 0; overflow: auto; overscroll-behavior: contain; overflow-anchor: none; }
-#sim-lab .sl-call-log:not(:empty) { margin-block-start: var(--space-2); }
-#sim-lab .sl-call-log:empty, #sim-lab .sl-call-log:not(:empty) + .sl-log-empty { display: none; }
-#sim-lab .sl-call-log li { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 var(--space-2); border-block-start: 1px solid var(--line); padding-block: var(--space-2); color: var(--muted); font: 400 var(--t-small)/var(--lh-small) var(--font-mono); }
-#sim-lab .sl-call-log code { color: var(--fg); overflow-wrap: anywhere; }
-#sim-lab .sl-call-result { grid-column: 2; overflow-wrap: anywhere; }
-#sim-lab .sl-call-result:empty { display: none; }
-#sim-lab .sl-call-log [data-sl-confirmed] { color: var(--fg); }
+#sim-lab .sl-call-progress { margin-block-start: var(--space-2); }
+#sim-lab .sl-tallies { color: var(--muted); font-size: var(--t-small); }
 #sim-lab .sl-utilities { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); border-block-start: 1px solid var(--line); }
 #sim-lab .sl-utilities > section { display: grid; align-content: start; min-width: 0; gap: var(--space-3); padding: var(--gap); }
 #sim-lab .sl-replay { border-inline-start: 1px solid var(--line); }

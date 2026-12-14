@@ -4,11 +4,20 @@ import { plan, startTrace, traceAction } from './ppms-plan.js';
 import { plot } from './ppms-plot.js';
 import recorded from './ppms-replay.js';
 import archive from './ppms-commands.js';
+import { mountConsole } from './instrument-console.js';
 
 const mounted = new WeakMap();
 const goalK = 10;
 const total = archive.steps.length;
-const clamp = value => Math.min(1, Math.max(0, value));
+const commandText = (tool, args) => `${tool}(${JSON.stringify(args)})`;
+
+function sequenceCommand(tool, args) {
+  if (tool === 'set_temperature') return [tool, `set_temperature(${args.temperature_K} K)`];
+  if (tool === 'quench_recovery_or_stabilize') return ['stabilize', `stabilize(${args.seconds} s)`];
+  if (tool === 'set_field') return [tool, `set_field(${args.field_T} T, ${args.rate_T_s} T/s)`];
+  if (tool === 'set_switch_heater') return [tool, 'set_switch_heater(on)'];
+  return [tool, `${tool}()`];
+}
 
 export function mountSimLab(root = document.getElementById('sim-lab')) {
   if (!root) return null;
@@ -24,8 +33,9 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
   const challenge = get('challenge'), count = get('count'), proof = get('proof');
   const target = get('challenge-k'), hold = get('challenge-hold');
   const drillActions = challenge.querySelectorAll('button');
-  const log = get('log'), progress = get('progress');
-  const readout = ['sample', 'chamber', 'field', 'time'].map(get);
+  const progress = get('progress');
+  const instrument = mountConsole(root.querySelector('[data-console]'), get('log'));
+  const readout = ['sample', 'chamber', 'field'].map(get);
   const temperature = plot(get('temperature'), 'sample');
   const magnet = plot(get('magnet'), 'field');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -37,6 +47,7 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
   let previewPending = true;
   let playing = false, step = 0, lastSettled = null;
   let calls = 0, proved = false;
+  let commandIndex = 0, commandFinish = null;
 
   function charts() {
     const overlay = replay.checked ? recorded.samples : [];
@@ -57,9 +68,27 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
   }
 
   function panel() {
-    const values = [state.sample.toFixed(3), state.chamber.toFixed(3), state.field.toFixed(3), `${Math.floor(time)} s`];
+    const values = [state.sample.toFixed(3), state.chamber.toFixed(3), state.field.toFixed(3)];
     for (let i = 0; i < readout.length; i++) {
       if (readout[i].textContent !== values[i]) readout[i].textContent = values[i];
+    }
+    instrument.time(time);
+    if (mode === 'sweep') revealSequenceCommands();
+  }
+
+  function revealSequenceCommands() {
+    const { commands } = run;
+    while (commandIndex < commands.length) {
+      const { start, end, tool, args, result } = commands[commandIndex];
+      if (start > time) break;
+      if (!commandFinish) {
+        const [name, text] = sequenceCommand(tool, args);
+        commandFinish = instrument.record(start, text, 'Running', name);
+      }
+      if (end > time) break;
+      commandFinish(result);
+      commandFinish = null;
+      commandIndex++;
     }
   }
 
@@ -92,7 +121,6 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
     const work = motion;
     motion = null;
     pause();
-    work.type?.(1);
     if (work.draw) {
       position(work.to);
       panel();
@@ -114,7 +142,6 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
       panel();
       draw();
     }
-    work.type?.(clamp(work.elapsed / Math.min(280, work.duration)));
     schedule();
   }
 
@@ -123,8 +150,8 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
         (mode !== 'watch' || playing)) frame = requestAnimationFrame(animate);
   }
 
-  function move(to, duration, done, type, drawStep = true) {
-    motion = { from: time, to, duration, elapsed: 0, done, type, draw: drawStep };
+  function move(to, duration, done, drawStep = true) {
+    motion = { from: time, to, duration, elapsed: 0, done, draw: drawStep };
     if (reduced.matches || !duration) complete();
     else schedule();
   }
@@ -154,9 +181,13 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
     lastSettled = null;
     run = startTrace(sim);
     state = run.points[0];
-    log.replaceChildren();
-    log.scrollTop = 0;
-    progress.textContent = 'Ready';
+    commandIndex = 0;
+    commandFinish = null;
+    instrument.clear();
+    instrument.state('Ready');
+    instrument.time(0);
+    progress.hidden = true;
+    progress.textContent = '';
     announce.textContent = '';
     status('Ready');
   }
@@ -172,6 +203,7 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
 
   function reset() {
     begin('idle');
+    instrument.record(0, 'reset()', 'Ready', 'reset');
     clearChallenge();
     form.reset();
     syncMode();
@@ -180,52 +212,14 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
     panel();
   }
 
-  function chip(tool, args, number, animated) {
-    const item = document.createElement('li');
-    const serial = document.createElement('span');
-    serial.textContent = String(number).padStart(2, '0');
-    const code = document.createElement('code');
-    const text = `${tool}(${JSON.stringify(args)})`;
-    let type = null;
-    if (animated) {
-      code.textContent = tool;
-      const tail = text.slice(tool.length);
-      const stride = Math.ceil(tail.length / 12);
-      const chunks = [];
-      for (let i = 0; i < tail.length; i += stride) {
-        const chunk = document.createElement('span');
-        chunk.textContent = tail.slice(i, i + stride);
-        chunk.style.opacity = '0';
-        chunks.push(chunk);
-        code.append(chunk);
-      }
-      let revealed = 0;
-      type = fraction => {
-        const limit = Math.floor(chunks.length * fraction);
-        while (revealed < limit) chunks[revealed++].style.opacity = '1';
-      };
-    } else code.textContent = text;
-    const result = document.createElement('span');
-    result.className = 'sl-call-result';
-    item.append(serial, code, result);
-    log.prepend(item);
-    log.scrollTop = 0;
-    return {
-      type,
-      finish(label, transition) {
-        result.textContent = label;
-        item.toggleAttribute('data-sl-confirmed', transition);
-      },
-    };
-  }
-
   function call(tool, args, archiveStep = null) {
     const isWatch = archiveStep !== null;
     const number = isWatch ? ++step : ++calls;
     if (!isWatch) count.textContent = calls;
     progress.textContent = isWatch ? `Call ${number} / ${total}` : `Your call ${number}`;
+    progress.hidden = false;
     const { sim } = run;
-    const row = chip(tool, args, number, playing && !reduced.matches);
+    const finish = instrument.record(time, commandText(tool, args), 'Running', tool);
     const error = traceAction(run, tool, args, tool);
     const length = run.time - time;
     const isRead = tool === 'read_telemetry';
@@ -245,13 +239,17 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
     }
     const mismatch = isWatch && (error === null) !== archiveStep.ok;
     status('Executing call');
+    instrument.state('Running');
     if (!isWatch && length) announce.textContent = 'Stabilizing…';
     position(time);
     charts();
     const duration = isWatch ? (playing ? Math.min(850, 320 + length * 2) : 0) : length ? 720 : 0;
     move(run.time, duration, () => {
-      row.finish(label, transition || (verified && !isWatch));
       if (mismatch) label = 'Live response differs from the archive.';
+      finish(label);
+      if (mismatch || (!isWatch && error)) instrument.state('Blocked');
+      else if (isWatch) instrument.state(step === total ? 'Complete' : playing ? 'Running' : 'Paused');
+      else instrument.state(verified ? 'Complete' : 'Ready');
       status(label, verified, transition || (verified && !isWatch));
       if (!isWatch) {
         proved = verified;
@@ -260,10 +258,10 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
       } else {
         if (mismatch || step === total) playing = false;
         if (transition || step === total || mismatch) announce.textContent = label;
-        if (playing) move(time, transition ? 1000 : 180, watchNext, null, false);
+        if (playing) move(time, transition ? 1000 : 180, watchNext, false);
       }
       syncControls();
-    }, row.type);
+    });
     syncControls();
   }
 
@@ -277,9 +275,13 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
   function watchToggle() {
     if (mode === 'watch' && (step < total || motion) && !reduced.matches) {
       playing = !playing;
-      if (!playing) pause();
-      else if (motion) schedule();
-      else watchNext();
+      if (!playing) {
+        pause();
+        instrument.state('Paused');
+      } else if (motion) {
+        instrument.state('Running');
+        schedule();
+      } else watchNext();
       syncControls();
       return;
     }
@@ -292,6 +294,7 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
   function startChallenge() {
     begin('challenge');
     clearChallenge();
+    instrument.record(0, 'start_drill()', 'Ready', 'start_drill');
     status('Set temperature, stabilize, then read telemetry.');
     syncControls();
     charts();
@@ -310,10 +313,13 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
       returnK: values.returnK.valueAsNumber, hold: values.hold.valueAsNumber,
       targetT: values.targetT.valueAsNumber, returnT: values.returnT.valueAsNumber, rate: values.rate.valueAsNumber });
     position(0);
+    instrument.state('Running');
+    status(state.phase);
     charts();
     panel();
     syncControls();
     move(run.time, run.time ? Math.min(10000, Math.max(2200, run.time * 18)) : 0, () => {
+      instrument.state(run.error ? 'Blocked' : 'Complete');
       status(run.error ?? state.phase, run.verified);
       if (preview) return;
       announce.textContent = run.verified
@@ -323,9 +329,14 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
   }
 
   function visibility() {
-    if (document.hidden || !visible) pause();
-    else if (previewPending) runSequence(true);
-    else schedule();
+    if (document.hidden || !visible) {
+      pause();
+      if (motion) instrument.state('Paused');
+    } else if (previewPending) runSequence(true);
+    else if (motion) {
+      if (mode !== 'watch' || playing) instrument.state('Running');
+      schedule();
+    }
   }
 
   const observer = new IntersectionObserver(([entry]) => {
@@ -340,7 +351,7 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
     runSequence();
   }, opts);
   form.addEventListener('input', () => { previewPending = false; }, opts);
-  form.elements.mode.addEventListener('change', syncMode, opts);
+  form.addEventListener('change', event => { if (event.target.name === 'mode') syncMode(); }, opts);
   get('reset').addEventListener('click', reset, opts);
   watch.addEventListener('click', watchToggle, opts);
   next.addEventListener('click', () => {
@@ -362,6 +373,7 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
       playing = false;
       if (motion?.draw) complete();
       else { pause(); motion = null; }
+      if (mode === 'watch' && step < total) instrument.state('Paused');
     }
     syncControls();
   }, opts);

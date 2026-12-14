@@ -20,18 +20,31 @@
   z-index: -2;
   object-fit: cover;
   object-position: 64% 40%;
-  filter: grayscale(1);
+  filter: grayscale(1) brightness(1.45) contrast(1.04);
 }
 .home-photo-hero::before {
   content: "";
   z-index: -1;
   background:
-    linear-gradient(to bottom, color-mix(in srgb, var(--bg) 38%, transparent), transparent 24%, color-mix(in srgb, var(--bg) 40%, transparent) 53%, var(--bg) 100%),
-    linear-gradient(to right, color-mix(in srgb, var(--bg) 55%, transparent), transparent 78%);
+    linear-gradient(to bottom, color-mix(in srgb, var(--bg) 64%, transparent), transparent 19%, transparent 35%, color-mix(in srgb, var(--bg) 65%, transparent) 71%, var(--bg) 100%),
+    linear-gradient(to right, color-mix(in srgb, var(--bg) 25%, transparent), transparent 65%);
+}
+.home-photo-hero::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 50%;
+  block-size: var(--space-3);
+  border-inline-start: 1px solid var(--muted);
+  pointer-events: none;
 }
 .home-photo-hero-content {
   inline-size: 100%;
+  row-gap: 0;
   padding-block: calc(var(--nav-h) + var(--space-5)) max(min(var(--space-5), 5vw), env(safe-area-inset-bottom));
+}
+.home-photo-hero-content > * {
+  grid-column: 1 / -1;
 }
 .home-photo-hero-eyebrow {
   margin-block-end: var(--space-4);
@@ -47,6 +60,10 @@
   max-inline-size: 35rem;
   min-block-size: 2lh;
   margin-block-start: min(var(--space-5), 5vw);
+}
+@media (min-width: 1024px) {
+  .home-photo-hero-content .display { grid-column-end: span 9; }
+  .home-photo-hero-deck { grid-column-end: span 7; }
 }
 .home-photo-hero-actions {
   display: flex;

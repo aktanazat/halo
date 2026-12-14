@@ -17,6 +17,7 @@ const formatTime = seconds => {
   const s = Math.floor(seconds);
   return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 };
+const formatActionTime = seconds => `${formatTime(seconds)}.${Math.floor(seconds * 10) % 10}`;
 const number = value => {
   const match = value?.match(/^(-?\d+(?:\.\d+)?)(?:\s|$)/);
   return match ? Number(match[1]) : null;
@@ -36,6 +37,7 @@ function readout(key, label, unit) {
       const recorded = fields[key];
       if (recorded === prior && value.hasChildNodes()) return;
       prior = recorded;
+      value.toggleAttribute('data-numeric', number(recorded) !== null || !recorded || recorded === '-');
       if (!recorded || recorded === '-') value.textContent = '-';
       else if (suffix) value.replaceChildren(recorded.split(' ')[0] + ' ', suffix);
       else value.textContent = recorded;
@@ -113,13 +115,12 @@ function chart(run, spec, index) {
 
 function actionRow(action) {
   const item = make('li');
-  const meta = make('div', 'live-action-meta');
-  const status = make('span', 'live-action-status', action.status === 'OK' ? 'Accepted' : action.status);
+  const status = make('span', 'live-action-status', action.result);
   status.dataset.status = action.status;
-  meta.append(make('span', null, `${action.index} / ${action.tag}`), status, make('time', null, formatTime(action.time)));
-  item.value = Number(action.index);
-  item.append(meta, make('strong', 'live-action-label', action.label), make('code', null, action.command));
-  if (action.response) item.append(make('p', 'small', action.response));
+  item.value = action.index;
+  const time = make('time', null, formatActionTime(action.time));
+  time.dateTime = `PT${action.time}S`;
+  item.append(time, make('span', null, action.label), status);
   return item;
 }
 
@@ -129,11 +130,14 @@ function mount(runs) {
   const scrub = byId('live-scrub'), play = byId('live-play');
   const station = byId('live-station'), task = byId('live-task'), state = byId('live-replay-state'), clock = byId('live-elapsed');
   const readouts = byId('live-readouts'), charts = byId('live-charts');
-  const outcome = byId('live-outcome'), score = byId('live-task-score');
+  const step = byId('live-step'), outcome = byId('live-outcome');
+  const score = byId('live-task-score'), calls = byId('live-result-calls');
   const log = byId('live-log'), awaiting = byId('live-awaiting'), progress = byId('live-progress');
+  const logScroll = log.parentElement;
   const speed = [...panel.querySelectorAll('[data-rate]')];
 
-  let run, elapsed, rate = 2, selected = -1, frameIndex = -1, actionCount = -1;
+  let run, elapsed, rate, selectedRate = 'auto', selected = -1, frameIndex = -1, actionCount = -1;
+  let inView = false, autoplay = false;
   let meters, plots, playing = false, ticker = 0, origin, started, lastSecond = -1, lastStatus;
 
   const buttons = runs.map((item, index) => {
@@ -178,10 +182,13 @@ function mount(runs) {
     }
     const count = run.actions.findLastIndex(action => action.time <= elapsed) + 1;
     if (count !== actionCount) {
-      while (log.childElementCount > count) log.firstElementChild.remove();
-      for (let i = Math.max(0, actionCount); i < count; i++) log.prepend(actionRow(run.actions[i]));
+      const following = logScroll.scrollHeight - logScroll.clientHeight - logScroll.scrollTop <= 1;
+      while (log.childElementCount > count) log.lastElementChild.remove();
+      for (let i = Math.max(0, actionCount); i < count; i++) log.append(actionRow(run.actions[i]));
+      if (following) logScroll.scrollTop = logScroll.scrollHeight;
       awaiting.hidden = count !== 0;
       progress.textContent = `${count} / ${run.outcome.calls} calls`;
+      step.textContent = count ? run.actions[count - 1].label : 'Waiting on the model';
       actionCount = count;
     }
 
@@ -192,21 +199,6 @@ function mount(runs) {
       state.textContent = status;
       panel.dataset.state = status;
       play.textContent = playing ? 'Pause' : 'Play';
-      if (done) {
-        const result = run.outcome;
-        const submission = run.actions.at(-1);
-        let context = run.name === 'ScreenCheck' ? 'Modal check stayed pending. ' : '';
-        if (submission?.status === 'OK') {
-          if (submission.tool === 'submit_result') context = run.name === 'HPLC' ? 'Concentrations submitted. ' : 'Fit submitted. ';
-          if (submission.tool === 'submit_driver_and_checker') context = 'Driver and checker submitted. ';
-        }
-        if (Number(result.score) === 0 && run.name === 'Manual2Driver') context += 'No task credit. ';
-        outcome.textContent = `${context}${result.safety} safety ${result.safety === 1 ? 'event' : 'events'} · ${result.damage === 'no' ? 'No damage' : 'Damage recorded'}.`;
-        score.textContent = result.score;
-      } else {
-        outcome.textContent = 'Appears at the end of the recording.';
-        score.textContent = '-';
-      }
       lastStatus = status;
     }
   }
@@ -229,11 +221,38 @@ function mount(runs) {
     cancelAnimationFrame(ticker);
   }
 
+  function maybeAutoplay() {
+    if (autoplay && inView) {
+      autoplay = false;
+      start(elapsed);
+    }
+  }
+
+  function updateRate() {
+    rate = selectedRate === 'auto' ? run.duration / 20 : Number(selectedRate);
+  }
+
+  function setResult() {
+    const result = run.outcome;
+    const submission = run.actions.at(-1);
+    let context = run.name === 'ScreenCheck' ? 'Modal check stayed pending. ' : '';
+    if (submission?.status === 'OK') {
+      if (submission.tool === 'submit_result') context = run.name === 'HPLC' ? 'Concentrations submitted. ' : 'Fit submitted. ';
+      if (submission.tool === 'submit_driver_and_checker') context = 'Driver and checker submitted. ';
+    }
+    if (Number(result.score) === 0 && run.name === 'Manual2Driver') context += 'No task credit. ';
+    outcome.textContent = `${context}${result.safety} safety ${result.safety === 1 ? 'event' : 'events'} · ${result.damage === 'no' ? 'No damage' : 'Damage recorded'}.`;
+    score.textContent = result.score;
+    calls.textContent = result.calls;
+  }
+
   function select(index) {
     if (index === selected) return;
     selected = index;
     stop();
     run = runs[index];
+    updateRate();
+    setResult();
     buttons.forEach((button, n) => {
       button.tabIndex = n === index ? 0 : -1;
       button.setAttribute('aria-selected', String(n === index));
@@ -247,26 +266,31 @@ function mount(runs) {
     readouts.replaceChildren(...meters.map(meter => meter.node));
     charts.replaceChildren(...plots.map(plot => plot.node));
     log.replaceChildren();
+    logScroll.scrollTop = 0;
     frameIndex = actionCount = lastSecond = -1;
     lastStatus = undefined;
-    if (reducedMotion.matches) draw(run.duration);
-    else start(0);
+    autoplay = !reducedMotion.matches;
+    draw(autoplay ? 0 : run.duration);
+    maybeAutoplay();
   }
 
   play.addEventListener('click', () => {
+    autoplay = false;
     if (playing) {
       stop();
       draw(elapsed);
     } else start(elapsed >= run.duration ? 0 : elapsed);
   });
   scrub.addEventListener('input', () => {
+    autoplay = false;
     const value = Number(scrub.value);
     stop();
     draw(value);
   });
   for (const button of speed) {
     button.addEventListener('click', () => {
-      rate = Number(button.dataset.rate);
+      selectedRate = button.dataset.rate;
+      updateRate();
       for (const item of speed) item.setAttribute('aria-pressed', String(item === button));
       if (playing) {
         origin = elapsed;
@@ -275,12 +299,20 @@ function mount(runs) {
     });
   }
   reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches && playing) {
+    if (reducedMotion.matches) {
+      autoplay = false;
       stop();
       draw(run.duration);
     }
   });
   select(0);
+  byId('live-replay').hidden = false;
+  if (reducedMotion.matches) logScroll.scrollTop = logScroll.scrollHeight;
+  const visibility = new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= .15;
+    maybeAutoplay();
+  }, { rootMargin: '-64px 0px 0px', threshold: .15 });
+  visibility.observe(panel);
 }
 
 async function init() {
@@ -289,7 +321,6 @@ async function init() {
   loading.hidden = false;
   try {
     mount(await loadLiveReplay());
-    byId('live-replay').hidden = false;
     loading.hidden = true;
   } catch (error) {
     loading.textContent = 'Could not load the run replay. Download the recording below.';
@@ -702,8 +733,7 @@ init();
     $('traj-foot').textContent = 'Recorded ' + when(t.recorded_utc.adapter) + ' (adapter) and ' + when(t.recorded_utc.stock) + ' (stock).';
     $('traj-foot').hidden = false;
     paintReplay();
-    var box = $('replay-box');
-    box.classList.remove('loading');
+    $('replay-box').classList.remove('unavailable');
   }
 
   function wireReplay() {
@@ -754,7 +784,7 @@ init();
   }
 
   function replayUnavailable() {
-    $('replay-box').classList.remove('loading');
+    $('replay-box').classList.add('unavailable');
     $('traj-state').textContent = 'Replay unavailable';
     $('traj-pair').replaceChildren();
   }
