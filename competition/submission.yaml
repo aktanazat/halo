@@ -146,7 +146,7 @@ finetune:
   eval_command: >-
     python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
   eval_data: "labos-halo/lab-os-eval-newseed@d069458bda295749275a8c84a160f874ffbadd2b" # Public cases and per-case scores for the separate 72-pair new-seed team run; the headline matched cases are protected and scored by the protocol in competition/JUDGE_ROUTE.md.
-  post: "" # X post URL field stays blank until posted, then must be filled before cutoff.
+  post: "https://x.com/aktan_azat_/status/2132332251371458915" # X post URL field stays blank until posted, then must be filled before cutoff.
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
