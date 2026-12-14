@@ -18,6 +18,9 @@
   var status = $('[data-replay-status]');
   var callCount = $('[data-call-count]');
   var heroChart = document.getElementById('home-ppms-chart');
+  var replayChart = document.getElementById('home-replay-chart');
+  var chartFrame = replayChart.parentElement;
+  var traceHint = $('#home-trace-hint');
   var grid = heroChart.querySelector('[data-chart-grid]');
   var setpointPath = heroChart.querySelector('[data-setpoint]');
   var sampleGroup = heroChart.querySelector('[data-samples]');
@@ -89,16 +92,18 @@
       var value = bounds.max - fraction * (bounds.max - bounds.min);
       var y = bounds.top + fraction * (bounds.bottom - bounds.top);
       grid.appendChild(svgElement('line', { x1: bounds.left, x2: bounds.right, y1: y, y2: y, class: i === tickCount - 1 ? 'home-chart-axis' : '' }));
-      grid.appendChild(svgElement('text', { x: bounds.left - 12, y: y + 4, 'text-anchor': 'end' }, value.toFixed(1)));
+      grid.appendChild(svgElement('text', { x: bounds.left - 12, y: y, 'dominant-baseline': 'middle', 'text-anchor': 'end', class: i % 2 ? 'home-chart-minor-tick' : '' }, value.toFixed(1)));
     }
     var tickIndexes = [0, Math.round((steps.length - 1) / 4), Math.round((steps.length - 1) / 2), Math.round((steps.length - 1) * 3 / 4), steps.length - 1];
-    tickIndexes.forEach(function (index) {
+    tickIndexes.forEach(function (index, tick) {
       var x = chartX(index);
       grid.appendChild(svgElement('line', { x1: x, x2: x, y1: bounds.top, y2: bounds.bottom }));
-      grid.appendChild(svgElement('text', { x: x, y: bounds.bottom + 19, 'text-anchor': 'middle' }, String(index + 1)));
+      grid.appendChild(svgElement('text', { x: x, y: bounds.bottom + 19, 'text-anchor': tick === 0 ? 'start' : 'middle', class: 'home-chart-x-tick' + (tick % 2 ? ' home-chart-minor-tick' : '') }, String(index + 1)));
     });
-    grid.appendChild(svgElement('text', { x: 17, y: 151, transform: 'rotate(-90 17 151)', 'text-anchor': 'middle' }, 'Temperature (K)'));
-    grid.appendChild(svgElement('text', { x: (bounds.left + bounds.right) / 2, y: 328, 'text-anchor': 'middle' }, 'Recorded call'));
+    var temperatureTitle = svgElement('g', { class: 'home-chart-y-title' });
+    temperatureTitle.appendChild(svgElement('text', { x: 17, y: 151, transform: 'rotate(-90 17 151)', 'text-anchor': 'middle', class: 'home-chart-title' }, 'Temperature (K)'));
+    grid.appendChild(temperatureTitle);
+    grid.appendChild(svgElement('text', { x: (bounds.left + bounds.right) / 2, y: 328, 'text-anchor': 'middle', class: 'home-chart-title home-chart-x-title' }, 'Recorded call'));
   }
 
   function drawChart() {
@@ -135,6 +140,17 @@
     var x = chartX(currentCall - 1);
     cursor.setAttribute('x1', x);
     cursor.setAttribute('x2', x);
+    keepCursorInView(x);
+  }
+
+  function keepCursorInView(x) {
+    var width = chartFrame.clientWidth;
+    if (!width || chartFrame.scrollWidth <= width) return;
+    var position = x * replayChart.clientWidth / replayChart.viewBox.baseVal.width;
+    var left = chartFrame.scrollLeft;
+    if (position < left + 12 || position > left + width - 12) {
+      chartFrame.scrollLeft = position - width / 2;
+    }
   }
 
   function updateControls() {
@@ -213,7 +229,7 @@
     slider.min = '1';
     slider.max = String(steps.length);
     setCall(currentCall);
-    status.textContent = 'Replay ready. ' + steps.length + ' recorded calls.';
+    status.textContent = 'Replay ready.';
   }
 
   previous.addEventListener('click', function () { stopPlayback(); setCall(currentCall - 1); });
@@ -227,6 +243,15 @@
   });
   if (motion.addEventListener) motion.addEventListener('change', function () { if (motion.matches) stopPlayback(); else updateControls(); });
   else if (motion.addListener) motion.addListener(function () { if (motion.matches) stopPlayback(); else updateControls(); });
+
+  new ResizeObserver(function () {
+    var scrollable = chartFrame.scrollWidth > chartFrame.clientWidth;
+    chartFrame.tabIndex = scrollable ? 0 : -1;
+    traceHint.hidden = !scrollable;
+    if (scrollable) chartFrame.setAttribute('aria-describedby', traceHint.id);
+    else chartFrame.removeAttribute('aria-describedby');
+    if (ready) keepCursorInView(chartX(currentCall - 1));
+  }).observe(chartFrame);
 
   fetch('./demos/ppms.json', { credentials: 'same-origin' })
     .then(function (response) {

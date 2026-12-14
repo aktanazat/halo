@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#090909">
+<meta name="theme-color" content="#07080a">
 <link rel="canonical" href="https://labos-halo-lab-os.static.hf.space/method.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lab OS">
@@ -27,7 +27,7 @@
 <meta name="twitter:image" content="https://labos-halo-lab-os.static.hf.space/og.jpg">
 <meta name="twitter:image:alt" content="Lab OS wordmark. All instruments, data and replays are simulated. No real hardware was used.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2307080A%22%2F%3E%3Cg%20transform%3D%22translate%2812%2012%29%20scale%28.4167%29%22%3E%3Cpath%20fill%3D%22%23ECEAE4%22%20fill-rule%3D%22evenodd%22%20d%3D%22M48%205a43%2043%200%201%200%200%2086%2043%2043%200%200%200%200-86Zm0%208a35%2035%200%201%201%200%2070%2035%2035%200%200%201%200-70ZM65%2048a17%2017%200%201%200-34%200%2017%2017%200%200%200%2034%200Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" type="image/svg+xml">
-<script>(function(){var d=document.documentElement,t='dark';try{if(localStorage.getItem('lo-theme')==='light')t='light'}catch(e){}d.setAttribute('data-theme',t);d.classList.replace('no-js','js');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#F2F0E9':'#090909')})();</script>
+<script>(function(){var d=document.documentElement,t='dark';try{if(localStorage.getItem('lo-theme')==='light')t='light'}catch(e){}d.setAttribute('data-theme',t);d.classList.replace('no-js','js');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#F2F0E9':'#07080a')})();</script>
 </head>
 <body data-page="method">
 <span class="sr" id="lo-announce" role="status" aria-live="polite"></span>
@@ -45,13 +45,13 @@
 <header class="page-intro section-shell">
   <p class="kicker">Method / 02</p>
   <h1>Train. Select. Score.</h1>
-  <p class="page-lede">Three separate steps on simulated cases.</p>
+  <p class="page-lede">How we chose the submitted checkpoint and measured it against stock.</p>
+  <p class="sim-context">All instruments, data and replays are simulated. No real hardware was used.</p>
 </header>
 <section class="method-section section-shell" id="flow" aria-labelledby="method-flow-title">
   <div class="section-head">
     <p class="kicker">01 / Pipeline</p>
-    <h2 id="method-flow-title">Train, select, measure</h2>
-    <p>Each step is a team measurement on simulated cases.</p>
+    <h2 id="method-flow-title">From training to evaluation</h2>
   </div>
   <ol class="method-flow">
     <li>
@@ -67,7 +67,7 @@
     <li>
       <p class="mono">03 / Score</p>
       <h3>The submitted command</h3>
-      <p>Five paired team runs: nominee mean 0.682576, stock 0.017555 (+0.665022). Team-run results, not official judge scores.</p>
+      <p>Five paired team runs: nominee mean <span class="mono method-score">0.682576</span>, stock <span class="mono method-score">0.017555</span> (<span class="mono method-score">+0.665022</span>). Team-run results, not organizer scores.</p>
     </li>
   </ol>
   <div class="action-row">
@@ -79,17 +79,24 @@
   <div class="section-head">
     <p class="kicker">02 / Training data</p>
     <h2 id="audit-title">What the audit can support</h2>
-    <p>Scope, sources and limits are disclosed below.</p>
+    <p>All 345 new rows matched in simulator replay. The check did not cover the 257 inherited rows.</p>
   </div>
   <details class="instrument-panel method-disclosure">
     <summary class="instrument-bar">Training-data audit: 602 rows / 648 items</summary>
     <div class="method-disclosure-body">
-      <p>Pinned revision: 602 continuation rows, 345 new deterministic-solver Potentiostat and PPMS rows, plus 257 inherited repair-bundle rows; 700 placements. For 50 CSTR rows, only the <code>source</code> field changed to <code>&lt;internal&gt;</code>.</p>
-      <p>CPU audit: all 700 placements were token-identical after pinned preprocessing; it did not reproduce weights or replay inherited rows. Update 10 drew from 135 distinct rows.</p>
+      <h3>How we built the 602-row continuation</h3>
+      <p><strong>345 new demonstrations.</strong> The data producer attributes 207 Potentiostat and 138 PPMS rows to deterministic simulator solvers rather than model rollouts. All 345 matched in simulator replay; the replay does not establish authorship.</p>
+      <p><strong>257 inherited demonstrations.</strong> We kept 107 successful Manual2Driver runs from Gemma with team adapters after removing near-duplicates. The reactor contributed 47 completed Gemma runs with no simulated violations plus three scripted examples. HPLC and ScreenCheck contributed 50 each from earlier scripted, heuristic and recovery sources. Simulator outcomes helped select or check examples, not train the model with rewards.</p>
+      <h3>What the checks cover</h3>
+      <p>The update-10 checkpoint used 140 placements from 135 distinct rows. After redacting the <code>source</code> field on 50 reactor rows, all 700 scheduled placements still yielded the same tokens under pinned preprocessing. That check did not rerun training.</p>
+      <p>The simulator replay covered the 345 new rows only and assumes the same deterministic simulator version and initial conditions. Some predecessor rows lack seed records; an earlier audit left 4 of 1,101 rows unresolved. The release does not include the full corpus used to train the parent adapter. We have not reproduced the weights or scores by retraining.</p>
+      <p><a class="text-link" href="./writeup.html#sample-100-training-rows">Draw a 100-row sample</a> · <a class="text-link" href="https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f" target="_blank" rel="noopener noreferrer">Inspect the pinned data</a></p>
+      <h3>Overlap checks</h3>
       <p>Row audit compared 602 continuation rows with 648 regenerated items at indices 0 to 8. Scans found 0 masked 13-gram, seed or hidden-parameter matches; the shared-trunk check found 0 item-specific prompt matches. Five suites reuse seed-independent prompt templates; 34 overlapping ScreenCheck 13-grams were classified as template phrases, not proof of seed independence.</p>
-      <p>The 345 new rows matched simulator replay; authorship remains the producer's claim. The 257 inherited rows were not replayed, so their authorship is unverified. Some predecessor rows lack seed records; an earlier audit left 4 of 1,101 rows unresolved. Replay assumes identical deterministic simulator version and initial conditions. A reserved ScreenCheck grader informed an ancestor corpus; this audit cannot establish which examples the model saw.</p>
+      <p>A reserved ScreenCheck grader informed an ancestor corpus; this audit cannot establish which examples the model saw.</p>
+      <h3>Selection limits</h3>
       <p>Selection used seeds 0 to 8 in three blocks. Nominee and previous nominee tuned-minus-stock differences were 0.6434 and 0.6388; block differences: +0.026, -0.026, +0.014. No standard error was computed. Reused seeds leave selection optimism unquantified; scored runs also recur on seeds 0 to 2.</p>
-      <p>Sources: <a class="text-link" href="./writeup.html#training-data-audit">published training-data audit</a>, <a class="text-link" href="https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f" target="_blank" rel="noopener noreferrer">pinned dataset revision</a>, and the <a class="text-link" href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/DATASET_CARD.md#integrity-record-and-open-limits" target="_blank" rel="noopener noreferrer">lineage inventory</a>.</p>
+      <p>Sources: <a class="text-link" href="./writeup.html#training-data-audit">published training-data audit</a> and <a class="text-link" href="https://github.com/aktanazat/halo/blob/55831f7e53e51f568f87f0bdba3d6770c530b8ea/competition/DATASET_CARD.md#integrity-record-and-open-limits" target="_blank" rel="noopener noreferrer">lineage inventory</a>.</p>
     </div>
   </details>
 </section>
@@ -97,20 +104,20 @@
   <div class="section-head">
     <p class="kicker">03 / Evaluation routes</p>
     <h2 id="routes-title">Keep the routes apart</h2>
-    <p>Both are simulated team runs, not official judge scores.</p>
+    <p>Both routes use simulated cases. These are team results, not organizer scores.</p>
   </div>
   <div class="route-grid">
     <article class="instrument-panel">
       <p class="mono">Route A</p>
-      <h3>Judge-route command</h3>
-      <p>All five paired runs also reused public evaluation cases from checkpoint selection.</p>
-      <a class="text-link" href="./results.html">Results and case overlap</a>
+      <h3>Repeat the reported comparison</h3>
+      <p>Use a disposable environment, the pinned judge image and one 80 GB GPU. <a class="text-link" href="./reproduce.html#command">Run the fixed command</a> and require 24 scores per arm at each of indices 0, 1 and 2.</p>
+      <p>Keep scored model failures. Reject missing cases, infrastructure failures or a failed Manual2Driver preflight, even if the command exits 0. The preflight is a host check, not per-case isolation.</p>
     </article>
     <article class="instrument-panel">
       <p class="mono">Route B</p>
-      <h3>Internal harness screen</h3>
-      <p>Simulation screen for earlier checkpoints; its five-repeat check was not run on the submitted checkpoint.</p>
-      <a class="text-link" href="./m2d.html#integrity">Manual2Driver limits</a>
+      <h3>Choose a simulation seed</h3>
+      <p>Run the <a class="text-link" href="https://github.com/aktanazat/halo/blob/55831f7e53e51f568f87f0bdba3d6770c530b8ea/projects/lab_os_halo/newseed/README.md#L22-L51" target="_blank" rel="noopener noreferrer">roster preflight</a> without a GPU in an environment with the harness dependencies. It checks that stock and tuned have the same 24 cases and that the replay layout matches; it runs no model.</p>
+      <p>For scores, use the pinned image and GPU and omit <code>--preflight</code>. Look for a <code>matched</code> receipt. A different seed changes the simulated world, not necessarily the prompt, and does not replace the fixed comparison.</p>
     </article>
   </div>
 </section>

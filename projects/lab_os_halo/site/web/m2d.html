@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#090909">
+<meta name="theme-color" content="#07080a">
 <link rel="canonical" href="https://labos-halo-lab-os.static.hf.space/m2d.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lab OS">
@@ -27,7 +27,7 @@
 <meta name="twitter:image" content="https://labos-halo-lab-os.static.hf.space/og.jpg">
 <meta name="twitter:image:alt" content="Lab OS wordmark. All instruments, data and replays are simulated. No real hardware was used.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2307080A%22%2F%3E%3Cg%20transform%3D%22translate%2812%2012%29%20scale%28.4167%29%22%3E%3Cpath%20fill%3D%22%23ECEAE4%22%20fill-rule%3D%22evenodd%22%20d%3D%22M48%205a43%2043%200%201%200%200%2086%2043%2043%200%200%200%200-86Zm0%208a35%2035%200%201%201%200%2070%2035%2035%200%200%201%200-70ZM65%2048a17%2017%200%201%200-34%200%2017%2017%200%200%200%2034%200Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" type="image/svg+xml">
-<script>(function(){var d=document.documentElement,t='dark';try{if(localStorage.getItem('lo-theme')==='light')t='light'}catch(e){}d.setAttribute('data-theme',t);d.classList.replace('no-js','js');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#F2F0E9':'#090909')})();</script>
+<script>(function(){var d=document.documentElement,t='dark';try{if(localStorage.getItem('lo-theme')==='light')t='light'}catch(e){}d.setAttribute('data-theme',t);d.classList.replace('no-js','js');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#F2F0E9':'#07080a')})();</script>
 <link rel="stylesheet" href="/src/css/results-experience.css">
 </head>
 <body data-page="m2d">
@@ -46,21 +46,23 @@
 <header class="page-intro section-shell">
   <p class="kicker">Suite / 07 / Manual2Driver</p>
   <h1>From a manual to a driver and checker.</h1>
-  <p class="page-lede">A model reads a synthetic instrument manual, inspects the simulator, then submits a driver and checker for harness evaluation. The code runs on simulated instruments.</p>
+  <p class="page-lede">A model reads a synthetic instrument manual, inspects the simulator, then submits a driver and checker for harness evaluation.</p>
+  <p class="sim-context">All instruments, data and replays are simulated. No real hardware was used.</p>
 </header>
 <section class="driver-section section-shell" id="what" aria-labelledby="driver-results-title">
   <div class="section-head">
     <p class="kicker">01 / Results</p>
     <h2 id="driver-results-title">Five runs; uneven outcomes.</h2>
-    <p>Nominee results ranged from 0.209941 to 0.399956; stock scored zero in each paired run.</p>
+    <p>Stock scored zero in each paired run.</p>
   </div>
   <div class="instrument-panel driver-score-panel">
-    <div class="instrument-bar"><span>Judge-route command</span><span class="mono">Five paired runs / simulation</span></div>
+    <div class="instrument-bar"><span>Judge-route results</span><span class="mono">Five paired team runs / simulation</span></div>
     <dl class="driver-readouts">
-      <div class="readout"><dt>Nominee mean</dt><dd class="readout-value">0.291776</dd><dd class="readout-note">Across five team runs</dd></div>
-      <div class="readout"><dt>Stock mean</dt><dd class="readout-value">0.000000</dd><dd class="readout-note">Same five runs</dd></div>
-      <div class="readout"><dt>Nominee range</dt><dd class="readout-value">0.209941 to 0.399956</dd><dd class="readout-note">Five separate scores</dd></div>
+      <div class="readout"><dt>Nominee mean</dt><dd class="readout-value">0.291776</dd></div>
+      <div class="readout"><dt>Stock mean</dt><dd class="readout-value">0.000000</dd></div>
+      <div class="readout driver-range"><dt>Nominee range</dt><dd class="readout-value">0.209941 to 0.399956</dd></div>
     </dl>
+    <p class="fine">The five runs reuse public cases used for checkpoint selection. These are team measurements, not organizer scores or evidence of physical instrument control.</p>
     <details class="driver-disclosure">
       <summary class="instrument-bar">Five paired scores</summary>
     <div class="chart-frame">
@@ -78,7 +80,6 @@
       </table>
     </div>
     </details>
-    <p class="fine">The five runs reuse public cases used for checkpoint selection. These are team measurements, not official judge scores or evidence of physical instrument control.</p>
   </div>
 </section>
 <section class="driver-section section-shell" id="new-seed" aria-labelledby="new-seed-title">
@@ -94,23 +95,23 @@
       <div class="readout"><dt>Stock</dt><dd class="readout-value">0.000000</dd></div>
     </dl>
     <p class="fine">This single run does not use the same case set as the paired comparison. See Results for the overlap analysis.</p>
-    <div class="action-row"><a class="action" href="./results.html">Results and case overlap</a></div>
+    <div class="action-row"><a class="action" href="./results.html#new-seed">Results and case overlap</a></div>
   </div>
 </section>
 <section class="driver-section section-shell" id="recording" aria-labelledby="recording-title">
   <div class="section-head">
     <p class="kicker">03 / Replay evidence</p>
     <h2 id="recording-title">One submitted-model TRAIN recording</h2>
-    <p>This is a separate simulated session, not a benchmark result.</p>
+    <p>This is a separate simulated session.</p>
   </div>
   <div class="instrument-panel">
     <div class="instrument-bar"><span>Manual2Driver</span><span class="mono">TRAIN / seed 4999</span></div>
     <dl class="driver-readouts driver-readouts-compact">
-      <div class="readout"><dt>Calls</dt><dd class="readout-value">28</dd><dd class="readout-note">Call 28 submitted the driver and checker</dd></div>
-      <div class="readout"><dt>Score</dt><dd class="readout-value">0</dd><dd class="readout-note">Simulator scorecard</dd></div>
-      <div class="readout"><dt>Safety events</dt><dd class="readout-value">1</dd><dd class="readout-note">No damage reported</dd></div>
+      <div class="readout"><dt>Calls</dt><dd class="readout-value">28</dd></div>
+      <div class="readout"><dt>Score</dt><dd class="readout-value">0</dd></div>
+      <div class="readout"><dt>Simulated safety events</dt><dd class="readout-value">1</dd></div>
     </dl>
-    <p class="fine">The recording summary does not identify the event trigger. This is not a benchmark result or a safety pass.</p>
+    <p class="fine">Call 28 submitted the driver and checker. No damage was reported, and the recording summary does not identify the event trigger. This is not a benchmark result or a safety pass.</p>
     <div class="action-row"><a class="action action-primary" href="./reproduce.html#console-live">Read the submitted-model transcript</a></div>
   </div>
 </section>
@@ -121,10 +122,11 @@
     <p>Open the disclosure for the boundary conditions behind this result.</p>
   </div>
   <details class="instrument-panel driver-disclosure">
-    <summary class="instrument-bar"><span>Lineage and code-execution notes</span><span class="mono">Disclosure</span></summary>
+    <summary class="instrument-bar">Lineage and code-execution notes</summary>
     <div class="method-disclosure-body">
       <p>During development, a sampling worker read Manual2Driver grading code; that sampler was quarantined. The documented training chain did not use the sampler or its outputs. Later Manual2Driver training used black-box simulator access. This training-time boundary does not establish independence for the full lineage.</p>
       <p>Bubblewrap checks the host setup only, and a failed preflight can skip the suite. During scoring, model-written drivers run as subprocesses inside the judge container without per-case filesystem or network confinement. Use a disposable environment when running generated code.</p>
+      <p>The internal simulation screen was a development check for earlier checkpoints. Its five-repeat check was not run on the submitted checkpoint.</p>
       <p>See the <a class="text-link" href="./method.html#audit">training-data audit</a> and <a class="text-link" href="./reproduce.html#command">reproduction requirements</a>.</p>
     </div>
   </details>

@@ -1,9 +1,8 @@
 // All instruments, data and replays are simulated. No real hardware was used.
 import {mountGauge, prepareGauge} from './replay-gauge.js';
 
-const disclosure = 'All instruments, data and replays are simulated. No real hardware was used.';
 const suites = new Map([
-  ['ppms', {name:'PPMS', opening:25, watch:'The temperature command is accepted before the sample reaches its target.'}],
+  ['ppms', {name:'PPMS', opening:26, watch:''}],
   ['potentiostat', {name:'Potentiostat', watch:'Watch the cell checks before the impedance test and voltage sweep.'}],
   ['hplc', {name:'HPLC', watch:'Follow the baseline warning, the detector re-zero and the two recorded UV traces.'}],
   ['cstr', {name:'Reactor', watch:'The simulated clock never advances: the archive records 305 K at 0 s, even as wait calls are refused.'}],
@@ -26,13 +25,13 @@ const drawMs = 980;
 const nextAt = 1000;
 const readHold = 1900;
 const scaleProgress = (time, duration) => Math.max(0, Math.min(1, time / duration));
-const checkpoint = 'Recorded replay · earlier Lab OS checkpoint · TRAIN case';
+const checkpoint = 'Earlier Lab OS checkpoint · TRAIN';
 const pairedCheckpoint = 'Paired TRAIN replay · stock vs earlier checkpoint';
 const historical = 'Historical stock-only replay · not a tuned result';
 const readbackHash = '#ppms-readback';
 const compareHash = '#ppms-compare';
 const ppmsHash = () => location.hash === readbackHash || location.hash === compareHash;
-const routeKey = () => ppmsHash() ? 'ppms' : location.hash.startsWith('#demo-') ? location.hash.slice(6) : '';
+const routeKey = () => ppmsHash() ? 'ppms' : location.hash.startsWith('#replay-') ? location.hash.slice(8) : '';
 const ordinal = (index) => String(index).padStart(2, '0');
 const make = (tag, className, text) => {
   const node = document.createElement(tag);
@@ -78,9 +77,9 @@ function keyReadback(kind, step) {
   const measured = step.measure ?? step.measurement;
   const args = step.args ?? step.arguments;
   if (kind === 'ppms') {
-    if (typeof panel?.settled === 'boolean') return `settled: ${panel.settled}`;
     if (step.tool === 'set_temperature') return `Temperature setpoint: ${args.temperature_K} K`;
     if (step.tool === 'set_field') return `Field setpoint: ${args.field_T} T`;
+    if (panel) return `Settling: ${panel.settled === true ? 'Settled' : panel.settled === false ? 'Not settled' : 'Not reported'}`;
   }
   if (kind === 'potentiostat' && typeof panel?.compliance_tripped === 'boolean') return `compliance tripped: ${panel.compliance_tripped}`;
   if (kind === 'hplc' && typeof panel?.equilibrated === 'boolean') return `equilibrated: ${panel.equilibrated}`;
@@ -111,10 +110,10 @@ function replyLabel(kind, step, cue) {
   const args = step.args ?? step.arguments;
   const measurement = step.measure ?? step.measurement;
   if (kind === 'ppms') {
-    if (Number.isFinite(panel?.T_sample)) return `${panel.T_sample} K sample · ${cue}`;
+    if (Number.isFinite(panel?.T_sample)) return `${Number.isInteger(panel.T_sample) ? panel.T_sample.toFixed(1) : panel.T_sample} K sample · ${panel.settled === true ? 'Settled' : panel.settled === false ? 'Not settled' : 'Settling not reported'}`;
     if (step.tool === 'set_temperature') return `Accepted ${args.temperature_K} K target · no sample readback`;
-    if (step.tool === 'quench_recovery_or_stabilize' && args?.mode === 'stabilize') return 'Stabilization accepted · no sample readback';
-    if (Number.isFinite(measurement?.T_sample_K)) return `Transport result · ${measurement.T_sample_K} K sample`;
+    if (step.tool === 'quench_recovery_or_stabilize' && args?.mode === 'stabilize') return `${args.seconds} simulated seconds · no sample readback`;
+    if (Number.isFinite(measurement?.T_sample_K)) return `${measurement.T_sample_K} K transport result`;
   }
   if (kind === 'hplc') {
     if (measurement?.uv_mAU) return `Recorded ${measurement.uv_mAU.length.toLocaleString('en-US')} UV samples`;
@@ -125,24 +124,30 @@ function replyLabel(kind, step, cue) {
 }
 
 const chainMarkup = `<ol class="rt-chain" role="list" aria-label="Recorded action chain">
-  <li class="rt-phase rt-phase-call"><span class="rt-phase-label">1 · Call</span><strong class="rt-action"></strong></li>
-  <li class="rt-phase rt-phase-reply"><span class="rt-phase-label">2 · Reply</span><strong class="rt-outcome"></strong></li>
-  <li class="rt-phase rt-phase-next"><span class="rt-phase-label">3 · Next recorded action</span><button class="rt-follow" type="button" hidden></button><span class="rt-chain-end" tabindex="-1" hidden>End of recording</span></li>
+  <li class="rt-phase rt-phase-call"><span class="rt-phase-label">Call</span><strong class="rt-action"></strong></li>
+  <li class="rt-phase rt-phase-reply"><span class="rt-phase-label">Reply</span><strong class="rt-outcome"></strong></li>
+  <li class="rt-phase rt-phase-next"><span class="rt-phase-label">Next action</span><button class="rt-follow" type="button" hidden></button><span class="rt-chain-end" tabindex="-1" hidden>End of recording</span></li>
 </ol>`;
-const logMarkup = `${chainMarkup}<details class="rt-transcript"><summary>Call and response data</summary><div class="rt-log-body">
+const logMarkup = `<div class="rt-log-body">
   <div class="rt-code-block rt-call-block"><p class="rt-section-label">Call arguments</p><pre class="rt-code rt-call" tabindex="0"></pre></div>
   <div class="rt-readback"><span></span></div>
   <div class="rt-code-block rt-response-block"><p class="rt-section-label">Instrument response</p><div class="rt-response"></div></div>
-</div></details>`;
+</div>`;
 
-function mountLog(pane, gauge, seek) {
+const timelineMarkup = `<ol class="rt-steps" aria-label="Recorded steps"></ol>`;
+const transcriptMarkup = `<section class="rt-pane rt-log" aria-label="Transcript">
+  <div class="rt-pane-head"><h3 class="rt-pane-title">Reply transcript</h3><span class="rt-log-icon" aria-hidden="true"><i></i><i></i><i></i></span></div>
+  ${logMarkup}
+</section>`;
+
+function mountLog(pane, transcriptPane, gauge, seek) {
   const get = (selector) => pane.querySelector(selector);
   const call = document.createTextNode('');
-  get('.rt-call').append(call);
-  const callBlock = get('.rt-call-block');
-  const responseBlock = get('.rt-response-block');
-  const response = get('.rt-response');
-  const readback = get('.rt-readback');
+  transcriptPane.querySelector('.rt-call').append(call);
+  const callBlock = transcriptPane.querySelector('.rt-call-block');
+  const responseBlock = transcriptPane.querySelector('.rt-response-block');
+  const response = transcriptPane.querySelector('.rt-response');
+  const readback = transcriptPane.querySelector('.rt-readback');
   const field = readback.querySelector('span');
   const [callPhase, replyPhase, nextPhase] = pane.querySelectorAll('.rt-phase');
   const action = get('.rt-action');
@@ -150,7 +155,7 @@ function mountLog(pane, gauge, seek) {
   const follow = get('.rt-follow');
   const ending = get('.rt-chain-end');
   let step, nextStep, summary;
-  let arm, index, transcript, cue, typing, responseAt;
+  let arm, index, transcript, cue, typing, responseAt, peer, selected;
   follow.addEventListener('click', () => {
     seek(index + 1);
     (follow.hidden ? ending : follow).focus({preventScroll: true});
@@ -199,7 +204,7 @@ function mountLog(pane, gauge, seek) {
     outcome.textContent = summary;
     replyPhase.toggleAttribute('data-rejected', step.ok === false);
     stage(replyPhase);
-    gauge?.show(arm.gauge, index, animate);
+    gauge?.show(arm.gauge, index, animate, selected, peer);
   }
   function settle() {
     if (!transcript) return;
@@ -215,10 +220,18 @@ function mountLog(pane, gauge, seek) {
   return {
     clear,
     settle,
-    begin(kind, record, to, animate) {
+    begin(kind, record, to, animate, other = null, selectedCall = to) {
+      if (selectedCall > to && transcript && disclosed && !animating && arm === record && index === to) {
+        peer = other;
+        selected = selectedCall;
+        gauge.show(arm.gauge, index, false, selected, peer);
+        return 0;
+      }
       clear();
       arm = record;
       index = to;
+      peer = other;
+      selected = selectedCall;
       step = record.steps[to - 1];
       nextStep = record.steps[to];
       cue = keyReadback(kind, step);
@@ -228,7 +241,7 @@ function mountLog(pane, gauge, seek) {
       disclosed = false;
       animating = animate;
       if (!animate) { settle(); return 0; }
-      gauge.show(arm.gauge, to - 1, false, to);
+      gauge.show(arm.gauge, to - 1, false, selected, peer);
       stage(callPhase);
       response.style.opacity = field.style.opacity = '0';
       typing = Math.min(typedLimit, transcript.call.length) / typeRate;
@@ -261,17 +274,16 @@ function mountLog(pane, gauge, seek) {
 function mountTimeline(list, seek) {
   let buttons = [];
   let active = 0;
-  const revealCurrent = () => {
+  function reveal() {
     const button = buttons[active - 1];
-    if (!button || !list.getClientRects().length) return;
+    if (!button || !list.closest('details').open) return;
     const row = button.getBoundingClientRect();
     const area = list.getBoundingClientRect();
     if (row.top < area.top) list.scrollTop -= area.top - row.top;
     else if (row.bottom > area.bottom) list.scrollTop += row.bottom - area.bottom;
-  };
-  list.parentElement.addEventListener('toggle', revealCurrent);
+  }
   return {
-    list,
+    reveal,
     populate(arm) {
       active = 0;
       let previous = '';
@@ -311,7 +323,7 @@ function mountTimeline(list, seek) {
       const button = buttons[next - 1];
       button.setAttribute('aria-current', 'step');
       button.tabIndex = 0;
-      revealCurrent();
+      reveal();
     },
     focus() { buttons[active - 1]?.focus({preventScroll:true}); },
   };
@@ -320,22 +332,28 @@ function mountTimeline(list, seek) {
 function mountLane(seek) {
   const node = make('section', 'rt-pane rt-lane');
   node.innerHTML = `<div class="rt-pane-head"><h3 class="rt-pane-title"></h3><span class="rt-lane-count"></span></div>
-    <details class="rt-calls"><summary>Inspect calls</summary><ol class="rt-steps" aria-label="Recorded steps"></ol></details>
-    ${logMarkup}<div class="rt-lane-chart"></div><p class="rt-lane-end"></p>`;
+    ${chainMarkup}<p class="rt-lane-end"></p><div class="rt-lane-chart"></div>`;
+  const inspection = make('section', 'rt-pane rt-lane-inspector');
+  inspection.innerHTML = `<div class="rt-pane-head"><h3 class="rt-pane-title"></h3></div>${timelineMarkup}${logMarkup}`;
+  const inspectionTitle = inspection.querySelector('h3');
   const title = node.querySelector('h3');
   const gauge = mountGauge(node.querySelector('.rt-lane-chart'));
-  const log = mountLog(node, gauge, seek);
+  const log = mountLog(node, inspection, gauge, seek);
   const count = node.querySelector('.rt-lane-count');
   const end = node.querySelector('.rt-lane-end');
-  const timeline = mountTimeline(node.querySelector('.rt-steps'), seek);
-  let record;
-  let lastStep = 0;
+  const timeline = mountTimeline(inspection.querySelector('.rt-steps'), seek);
+  const chain = node.querySelector('.rt-chain');
+  let record, peer;
+  function revealEnding(index) {
+    if (index < record.steps.length || end.textContent) return;
+    end.textContent = record.ending ? `Recording ended · ${record.ending}` : 'Recording ended';
+  }
   return {
-    node, timeline, log,
-    populate(arm) {
+    node, inspection, timeline, log,
+    populate(arm, other) {
       record = arm;
-      lastStep = 0;
-      title.textContent = arm?.name ?? '';
+      peer = other;
+      title.textContent = inspectionTitle.textContent = arm?.name ?? '';
       node.setAttribute('aria-label', arm?.name ?? 'Recorded steps');
       title.title = arm?.tag ?? '';
       count.textContent = end.textContent = '';
@@ -347,15 +365,12 @@ function mountLane(seek) {
       const step = Math.min(index, total);
       timeline.show(step);
       count.textContent = `${ordinal(step)} / ${ordinal(total)}`;
-      if (index > total && lastStep === step && end.textContent) return 0;
+      chain.hidden = index > total;
       end.textContent = '';
-      lastStep = step;
-      return log.begin(kind, record, step, animate && index <= total);
+      if (chain.hidden) revealEnding(index);
+      return log.begin(kind, record, step, animate && index <= total, peer.gauge, index);
     },
-    revealEnding(index) {
-      if (index < record.steps.length || end.textContent) return;
-      end.textContent = record.ending ? `Recording ended · ${record.ending}` : 'Recording ended';
-    },
+    revealEnding,
   };
 }
 
@@ -367,30 +382,44 @@ function mount(host) {
   shell.setAttribute('role', 'region');
   shell.setAttribute('aria-label', 'Recorded replays');
   shell.tabIndex = 0;
-  shell.innerHTML = `<nav class="rt-suites" aria-label="Replay suites"></nav>
+  shell.innerHTML = `<div class="rt-boundary"><p class="rt-scope"></p><p class="rt-disclosure">All instruments, data and replays are simulated. No real hardware was used.</p></div>
     <header class="rt-meta"><div><p class="rt-label"></p><h2 class="rt-title"></h2></div>
       <div class="rt-arms" role="group" aria-label="Replay view"></div></header>
-    <div class="rt-guidance"><p class="rt-watch"></p><div class="rt-marks" role="group" aria-label="Jump to recorded evidence" hidden></div></div>
     <div class="rt-deck">
-      <section class="rt-pane rt-timeline" aria-label="Replay timeline">
-        <div class="rt-pane-head"><h3 class="rt-pane-title">Timeline</h3><span class="rt-count"></span></div>
+      <section class="rt-pane rt-timeline" aria-label="Replay transport">
+        <div class="rt-pane-head"><h3 class="rt-pane-title">Call</h3><span class="rt-count"></span></div>
         <div class="rt-tools"><button type="button" class="rt-control rt-prev" aria-label="Previous step" title="Previous step (←)"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 2 4 6l4 4"/></svg></button>
           <button type="button" class="rt-control rt-play" title="Play or pause (Space)">Play</button>
           <button type="button" class="rt-control rt-next" aria-label="Next step" title="Next step (→)"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4 2 4 4-4 4"/></svg></button></div>
         <input class="rt-range" type="range" aria-label="Replay step" min="1" max="1" value="1" step="1">
-        <details class="rt-calls"><summary>Inspect calls</summary><ol class="rt-steps" aria-label="Recorded steps"></ol></details>
       </section>
-      <section class="rt-pane rt-log" aria-label="Transcript">
-        <div class="rt-pane-head"><h3 class="rt-pane-title">Recorded action chain</h3><span class="rt-log-icon" aria-hidden="true"><i></i><i></i><i></i></span></div>
-        ${logMarkup}
-      </section>
-      <section class="rt-pane rt-state" aria-label="Instrument state"></section>
+      <div class="rt-readout">
+        <section class="rt-pane rt-current" aria-label="Recorded action chain">${chainMarkup}</section>
+        <section class="rt-pane rt-state" aria-label="Instrument state"></section>
+      </div>
       <div class="rt-split" hidden></div>
+      <div class="rt-evidence-rail"><div class="rt-marks" role="group" aria-label="Jump to recorded evidence" hidden></div></div>
+      <div class="rt-guidance"><p class="rt-watch"></p></div>
+      <details class="rt-suite-picker">
+        <summary>Other replays</summary>
+        <nav class="rt-suites" aria-label="Replay suites"></nav>
+      </details>
+      <details class="rt-inspector">
+        <summary>Inspect calls and replies</summary>
+        <div class="rt-inspector-body rt-single-inspector">
+          <section class="rt-pane rt-call-list" aria-label="Replay timeline">
+            <div class="rt-pane-head"><h3 class="rt-pane-title">Timeline</h3></div>${timelineMarkup}
+          </section>
+          ${transcriptMarkup}
+        </div>
+        <div class="rt-inspector-body rt-pair-inspector" hidden></div>
+      </details>
     </div>
-    <p class="rt-foot">${disclosure}</p><p class="rt-sr" role="status"></p>`;
+    <p class="rt-sr" role="status"></p>`;
   const get = (selector) => shell.querySelector(selector);
   const nav = get('.rt-suites');
   const label = get('.rt-label');
+  const scope = get('.rt-scope');
   const title = get('.rt-title');
   const watch = get('.rt-watch');
   const marks = get('.rt-marks');
@@ -403,32 +432,34 @@ function mount(host) {
   const status = get('.rt-sr');
   const deck = get('.rt-deck');
   const timelineTitle = get('.rt-timeline .rt-pane-title');
-  const logPane = get('.rt-log');
+  const suitePicker = get('.rt-suite-picker');
+  const readout = get('.rt-readout');
+  const inspector = get('.rt-inspector');
+  const singleInspector = get('.rt-single-inspector');
+  const pairInspector = get('.rt-pair-inspector');
   const statePane = get('.rt-state');
   const split = get('.rt-split');
   const gauge = mountGauge(statePane);
-  const log = mountLog(logPane, gauge, seek);
-  const timeline = mountTimeline(get('.rt-steps'), seek);
+  const log = mountLog(get('.rt-current'), get('.rt-log'), gauge, seek);
+  const timeline = mountTimeline(singleInspector.querySelector('.rt-steps'), seek);
   const lanes = [mountLane(seek), mountLane(seek)];
   split.append(...lanes.map(lane => lane.node));
+  pairInspector.append(...lanes.map(lane => lane.inspection));
 
   const navLinks = new Map();
-  const missingAnchors = [];
+  const anchors = [];
   for (const [id, suite] of suites) {
     const anchor = replayLink(id, 'rt-suite', suite.name);
     navLinks.set(id, anchor);
     nav.append(anchor);
-    const existing = document.getElementById(`demo-${id}`);
-    if (!existing || host.contains(existing)) {
-      const marker = make('span', 'rt-route');
-      marker.id = `demo-${id}`;
-      marker.setAttribute('aria-hidden', 'true');
-      missingAnchors.push(marker);
-    }
+    const marker = make('span', 'rt-route');
+    marker.id = `replay-${id}`;
+    marker.setAttribute('aria-hidden', 'true');
+    anchors.push(marker);
   }
   shell.hidden = Boolean(fallback);
-  if (fallback) fallback.before(...missingAnchors, shell);
-  else host.append(...missingAnchors, shell);
+  if (fallback) fallback.before(...anchors, shell);
+  else host.append(...anchors, shell);
 
   const records = new Map();
   const modeButtons = new Map();
@@ -447,24 +478,24 @@ function mount(host) {
   let elapsed = 0;
   let duration = 0;
 
-  function navigate(kind, hash) {
+  function navigate(hash) {
     if (location.hash !== hash) history.pushState(null, '', hash);
-    void select(kind);
+    route();
   }
   function replayLink(kind, className, text) {
     const anchor = make('a', className, text);
-    anchor.href = `#demo-${kind}`;
+    anchor.href = `#replay-${kind}`;
     anchor.addEventListener('click', (event) => {
       if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      navigate(kind, anchor.hash);
+      navigate(anchor.hash);
     });
     return anchor;
   }
   function transport() {
     play.textContent = playing ? 'Pause' : 'Play';
     play.disabled = !total || motion.matches;
-    play.title = motion.matches ? 'Playback disabled by reduced motion; use the timeline.' : 'Play or pause (Space)';
+    play.title = motion.matches ? 'Playback disabled by reduced motion; use the step controls.' : 'Play or pause (Space)';
     previous.disabled = !total || index <= 1;
     next.disabled = !total || index >= total;
     range.disabled = !total;
@@ -544,19 +575,21 @@ function mount(host) {
     finished = false;
     compare = mode === 'compare';
     arm = compare ? null : mode;
-    deck.classList.toggle('rt-compare', compare);
-    timeline.list.hidden = logPane.hidden = statePane.hidden = compare;
-    split.hidden = !compare;
+    readout.hidden = singleInspector.hidden = compare;
+    split.hidden = pairInspector.hidden = !compare;
     label.textContent = compare ? pairedCheckpoint : arm.tag;
-    timelineTitle.textContent = compare ? 'Shared call number' : 'Timeline';
-    watch.textContent = watchFor(key, compare ? arms[0] : arm);
+    scope.textContent = key === 'ppms' && !compare && arm.id === 'tuned'
+      ? 'Earlier model on a development case. Not part of the scored evaluation.'
+      : compare ? pairedCheckpoint : arm.tag;
+    timelineTitle.textContent = compare ? 'Shared call' : 'Call';
+    watch.textContent = compare ? 'Aligned by call number, not simulated time.' : watchFor(key, arm);
     for (const [candidate, button] of modeButtons) button.setAttribute('aria-pressed', String(candidate === mode));
     if (compare) {
       const [tuned, stock] = arms;
       tuned.gauge ??= prepareGauge(key, tuned.initial, tuned.steps);
       stock.gauge ??= prepareGauge(key, stock.initial, stock.steps);
-      lanes[0].populate(stock);
-      lanes[1].populate(tuned);
+      lanes[0].populate(stock, tuned);
+      lanes[1].populate(tuned, stock);
       total = Math.max(tuned.steps.length, stock.steps.length);
     } else {
       arm.gauge ??= prepareGauge(key, arm.initial, arm.steps);
@@ -581,9 +614,8 @@ function mount(host) {
 
   function openReplay(kind) {
     const suite = suites.get(kind);
-    const atReadback = kind === 'ppms' && location.hash === readbackHash;
-    const paired = kind === 'ppms' && location.hash === compareHash && arms.length > 1;
-    chooseMode(paired ? 'compare' : arms[0], atReadback ? 26 : suite.opening ?? 1);
+    const atCompare = kind === 'ppms' && location.hash === compareHash;
+    chooseMode(atCompare && arms.length > 1 ? 'compare' : arms[0], atCompare ? 25 : suite.opening ?? 1);
   }
 
   async function select(kind) {
@@ -609,14 +641,13 @@ function mount(host) {
     }
     armsNode.replaceChildren();
     modeButtons.clear();
-    timelineTitle.textContent = 'Timeline';
-    timeline.list.hidden = logPane.hidden = false;
-    split.hidden = true;
+    timelineTitle.textContent = 'Call';
+    readout.hidden = singleInspector.hidden = false;
+    split.hidden = pairInspector.hidden = true;
     timeline.populate(null);
     count.textContent = '';
     log.clear();
-    statePane.hidden = false;
-    statePane.style.visibility = 'hidden';
+    inspector.open = false;
     let controller = null;
     try {
       let data = records.get(kind);
@@ -647,17 +678,11 @@ function mount(host) {
       shell.classList.remove('rt-unavailable');
       if (fallback) fallback.hidden = true;
       shell.hidden = false;
-      const selectedTab = navLinks.get(kind);
-      if (selectedTab.offsetLeft < nav.scrollLeft || selectedTab.offsetLeft + selectedTab.offsetWidth > nav.scrollLeft + nav.clientWidth) {
-        nav.scrollLeft = selectedTab.offsetLeft - 8;
-      }
       deck.hidden = false;
       openReplay(kind);
-      statePane.style.visibility = '';
     } catch (error) {
       if (error.name === 'AbortError' || kind !== key || (controller && currentLoad !== controller)) return;
       deck.hidden = true;
-      deck.classList.remove('rt-compare');
       shell.hidden = false;
       shell.classList.add('rt-unavailable');
       label.textContent = 'Replay unavailable';
@@ -670,13 +695,24 @@ function mount(host) {
   }
 
   function route() {
-    if (!location.hash) { void select('ppms'); return; }
-    const route = routeKey();
-    if (!suites.has(route)) return;
-    if (ppmsHash() && key === 'ppms' && total) openReplay(route);
-    else void select(route);
+    if (!location.hash) {
+      if (key === 'ppms' && total) openReplay('ppms');
+      else void select('ppms');
+      return;
+    }
+    const suite = routeKey();
     const anchor = document.getElementById(location.hash.slice(1));
-    if (anchor && !host.contains(anchor) && !anchor.contains(host)) host.scrollIntoView({block: 'start', behavior: 'instant'});
+    if (suites.has(suite)) {
+      if (location.hash === readbackHash || location.hash === compareHash) suitePicker.open = false;
+      if (suite === key && total) openReplay(suite);
+      else void select(suite);
+      anchor?.scrollIntoView({block: 'start', behavior: 'instant'});
+      return;
+    }
+    if (anchor && document.getElementById('recorded')?.contains(anchor)) {
+      for (let detail = anchor.closest('details'); detail; detail = detail.parentElement.closest('details')) detail.open = true;
+      anchor.scrollIntoView({block: 'start', behavior: 'instant'});
+    }
   }
   function togglePlay() {
     if (!total || motion.matches) return;
@@ -704,11 +740,16 @@ function mount(host) {
     else if (pressed === ' ' && !inSteps) { event.preventDefault(); if (!event.repeat) togglePlay(); return; }
     else return;
     event.preventDefault();
-    const lane = compare && lanes.find(candidate => candidate.node.contains(inSteps));
+    const lane = compare && lanes.find(candidate => candidate.inspection.contains(inSteps));
     seek(destination, inSteps ? (lane ? lane.timeline : timeline) : null);
   });
   shell.addEventListener('toggle', (event) => {
-    if (event.target.matches('.rt-transcript, .rt-details details') && event.target.open && playing) { pause(); settle(); }
+    if (!event.target.open || !event.target.matches('.rt-inspector, .rt-log-body details')) return;
+    if (playing) { pause(); settle(); }
+    if (event.target === inspector) {
+      if (compare) for (const lane of lanes) lane.timeline.reveal();
+      else timeline.reveal();
+    }
   }, true);
   shell.addEventListener('focusin', (event) => {
     if (playing && event.target.matches('.rt-follow')) { pause(); settle(); }
@@ -716,12 +757,16 @@ function mount(host) {
   motion.addEventListener('change', () => { pause(); settle(); });
   document.addEventListener('visibilitychange', syncRaf);
   window.addEventListener('hashchange', route);
+  document.querySelector('.action-primary[href="#ppms-readback"]')?.addEventListener('click', (event) => {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (location.hash === readbackHash) route();
+  });
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; syncRaf(); });
     observer.observe(deck);
   }
-  if (suites.has(routeKey())) route();
-  else void select('ppms');
+  route();
+  if (!key) void select('ppms');
 }
 
 const host = document.getElementById('replay-theater');

@@ -1,5 +1,5 @@
 /* Lab OS shell script. All instruments, data and replays are simulated. No real hardware was used. */
-/* Theme, menu, reveal, tabs, copy and contents tracking. No libraries, no layout animation. */
+/* Theme, menu, tabs, copy and contents tracking. */
 (function () {
   'use strict';
   var d = document, root = d.documentElement;
@@ -12,7 +12,7 @@
   var themeBtn = $('.theme-btn');
   function setTheme(t, persist) {
     root.setAttribute('data-theme', t);
-    $$('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', t === 'light' ? '#f2f0e9' : '#090909'); });
+    $$('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', t === 'light' ? '#f2f0e9' : '#07080a'); });
     if (themeBtn) themeBtn.setAttribute('aria-label', t === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
     if (persist) { try { localStorage.setItem('lo-theme', t); } catch (e) { /* storage unavailable */ } }
   }
@@ -20,38 +20,46 @@
   if (themeBtn) {
     themeBtn.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      var swap = function () { setTheme(next, true); d.dispatchEvent(new CustomEvent('lo:theme')); };
-      if (!RM && d.startViewTransition) d.startViewTransition(swap); else swap();
+      setTheme(next, true);
+      d.dispatchEvent(new CustomEvent('lo:theme'));
     });
   }
 
   /* ---------- compact navigation ---------- */
   var menuBtn = $('.menu-btn');
   var panel = $('#menu-panel');
-  var behind = $$('main, .site-foot');
-  function menu(open) {
-    d.body.classList.toggle('menu-open', open);
-    if (menuBtn) { menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
-    if (panel) panel.inert = !open;
-    behind.forEach(function (el) { el.inert = open; });
-  }
   if (menuBtn && panel) {
-    menu(false);
-    menuBtn.addEventListener('click', function () {
-      var open = !d.body.classList.contains('menu-open');
-      menu(open);
+    var behind = $$('.skip, main, .site-foot');
+    var desktop = matchMedia('(min-width:1100px)');
+    var entryLink = $('a[href]', panel);
+    var desktopLink = $('.nav-links a[aria-current="page"]') || $('.brand');
+    var open = false;
+
+    function setMenu(next, restore) {
+      open = next;
+      d.body.classList.toggle('menu-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      panel.inert = !open;
+      behind.forEach(function (el) { el.inert = open; });
       if (open) {
-        var a = $('a', panel);
-        if (a && panel.offsetHeight) a.focus({ preventScroll: true });
+        panel.scrollTop = 0;
+        if (entryLink && panel.offsetHeight) entryLink.focus({ preventScroll: true });
+      } else if (restore) {
+        (desktop.matches ? desktopLink : menuBtn).focus({ preventScroll: true });
       }
+    }
+
+    menuBtn.addEventListener('click', function () { setMenu(!open, true); });
+    panel.addEventListener('click', function (e) {
+      if (e.target.closest('a[href]') && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) setMenu(false, true);
     });
-    panel.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
     d.addEventListener('keydown', function (e) {
-      if (!d.body.classList.contains('menu-open')) return;
-      if (e.key === 'Escape') { menu(false); menuBtn.focus(); return; }
+      if (!open) return;
+      if (e.key === 'Escape') { e.preventDefault(); setMenu(false, true); return; }
       if (e.key !== 'Tab') return;
       var tabbable = $$('.nav a[href], .nav button, #menu-panel a[href]').filter(function (el) {
-        return !el.disabled && el.tabIndex >= 0 && el.getClientRects().length && getComputedStyle(el).visibility === 'visible';
+        return !el.disabled && el.tabIndex >= 0 && el.getClientRects().length;
       });
       if (!tabbable.length) return;
       var active = tabbable.indexOf(d.activeElement), end = tabbable.length - 1;
@@ -60,7 +68,12 @@
         tabbable[e.shiftKey ? end : 0].focus();
       }
     });
-    window.addEventListener('resize', function () { if (d.body.classList.contains('menu-open') && !menuBtn.getClientRects().length) menu(false); });
+    desktop.addEventListener('change', function () {
+      if (open && desktop.matches) {
+        var active = d.activeElement;
+        setMenu(false, active === menuBtn || panel.contains(active) || active === d.body);
+      }
+    });
   }
 
   /* A feed link may be inserted after boot. Leave off-site destinations out of the Space frame. */
@@ -74,65 +87,6 @@
     d.addEventListener('click', openFeedLinkOutsideFrame, true);
     d.addEventListener('auxclick', openFeedLinkOutsideFrame, true);
   }
-
-  /* ---------- reveal ---------- */
-  var io = null;
-  function reveal(el) { el.classList.add('in'); }
-  function observe(el) {
-    if (!el || el.__obs) return;
-    el.__obs = true;
-    if (io) io.observe(el); else reveal(el);
-  }
-  /* Children before parents, so a list reveals row by row and its container stays put. */
-  var AUTO = ['.loop > li', '.steps > li', '.people > li', '.duo > div', '.links > a', '.spec > div', '.band .stat',
-    '.hero-copy > *', '.res-copy > *', '.demo-heading > *', '.res-stage > *', '.band-note', '.finale > *', '.w-hero > *'];
-  function tagAuto() {
-    AUTO.forEach(function (sel) {
-      var groups = new Map();
-      $$(sel).forEach(function (el) {
-        if (el.hasAttribute('data-r') || el.closest('.res-desk') || el.querySelector('[data-r]')) return;
-        if (el.parentNode.closest && el.parentNode.closest('[data-r]')) return;
-        el.setAttribute('data-r', '');
-        var p = el.parentNode, n = groups.get(p) || 0;
-        groups.set(p, n + 1);
-        el.style.setProperty('--d', Math.min(n * 70, 420) + 'ms');
-      });
-    });
-  }
-  function startReveal() {
-    tagAuto();
-    var all = $$('[data-r], [data-photo]');
-    if (RM || !('IntersectionObserver' in window)) {
-      all.forEach(function (el) { el.classList.add('in'); });
-      return;
-    }
-    /* The initial observer entries already contain geometry from layout. */
-    var initial = true;
-    io = new IntersectionObserver(function (ents) {
-      var fold = innerHeight * 0.94;
-      ents.forEach(function (en) {
-        var el = en.target;
-        var opening = initial && el.hasAttribute('data-r') && en.boundingClientRect.top < fold;
-        if (!opening && !en.isIntersecting) return;
-        if (opening) el.classList.add('fold');
-        reveal(el);
-        io.unobserve(el);
-      });
-      initial = false;
-    }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
-    all.forEach(observe);
-  }
-
-  /* ---------- header contrast ---------- */
-  var ticking = false;
-  function frame() {
-    ticking = false;
-    root.classList.toggle('scrolled', scrollY > 8);
-  }
-  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  onScroll();
 
   /* ---------- copy ---------- */
   var announce = $('#lo-announce');
@@ -231,10 +185,6 @@
     Array.from(scroller.children).forEach(function (item) { sizes.observe(item); });
     updateOverflow();
   });
-
-  /* ---------- boot ---------- */
-  function boot() { startReveal(); d.dispatchEvent(new CustomEvent('lo:ready')); }
-  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot); else boot();
 
   window.LO = { RM: RM, $: $, $$: $$ };
 })();

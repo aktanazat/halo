@@ -69,6 +69,10 @@
     return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()) + ' ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds()) + ' UTC';
   }
   function clock(d) { return pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds()) + ' UTC'; }
+  function snapshotClock(s) {
+    var d = new Date(s || '');
+    return isNaN(d) ? 'Archive snapshot' : 'Archive snapshot: ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ' UTC';
+  }
   function ageMin(s) {
     var t = Date.parse(s);
     return isNaN(t) ? null : Math.max(0, (Date.now() - t) / 60000);
@@ -170,7 +174,7 @@
   /* ------------------------------------------------------------ feed status */
 
   function health() {
-    if (!S.data) return S.err ? { k: 'off', label: 'Offline' } : { k: 'load', label: 'Connecting' };
+    if (!S.data) return S.err ? { k: 'off', label: 'Archive unavailable' } : { k: 'load', label: 'Connecting to archive' };
     if (S.err) return { k: 'off', label: 'Reconnecting' };
     if (Date.now() >= FINAL_MS) return { k: 'final', label: 'Window ended' };
     var m = ageMin(S.data.generated_utc);
@@ -184,7 +188,7 @@
     if (!d) return S.err ? { c: 'bad', t: 'The feed is unreachable right now. Retrying in ' + S.next + ' s. Fixed results are on the Results page.' } : null;
     if (h.k === 'final') return { c: '', t: 'The scheduled refresh window has ended. Showing the snapshot built ' + when(d.generated_utc) + '.' };
     if (S.err) return { c: 'bad', t: 'The last check failed. Showing the snapshot built ' + when(d.generated_utc) + ' (' + ago(d.generated_utc) + '). Retrying in ' + S.next + ' s.' };
-    if (h.k === 'warn') return { c: 'warn', t: 'The feed is later than usual. The last snapshot was built ' + ago(d.generated_utc) + '. Refreshes are attempted about every ten minutes.' };
+    if (h.k === 'warn') return { c: 'warn', t: 'The feed is later than usual. The last snapshot was built ' + ago(d.generated_utc) + '. Refreshes are attempted about every minute.' };
     if (h.k === 'bad') return { c: 'bad', t: 'The feed has not updated for ' + Math.round(ageMin(d.generated_utc)) + ' min. The numbers below come from the snapshot built ' + when(d.generated_utc) + '.' };
     return null;
   }
@@ -194,7 +198,10 @@
     var box = $('lv-status');
     if (box) box.setAttribute('data-state', h.k);
     var lab = $('lv-label');
-    if (lab) lab.textContent = h.label;
+    if (lab) {
+      var label = S.data ? snapshotClock(S.data.generated_utc) : h.label;
+      if (lab.textContent !== label) lab.textContent = label;
+    }
     var ring = $('lv-ring');
     if (ring) ring.style.strokeDashoffset = String(RING * (1 - Math.max(0, Math.min(1, S.next / POLL))));
     var cnt = $('lv-count');
@@ -311,7 +318,8 @@
         el('span', null, el('i'), 'Nominee, mean over runs'),
         el('span', null, el('i', { class: 's' }), 'Stock, mean over runs'),
         el('span', null, el('i', { class: 'r' }), 'Lowest and highest nominee run')),
-      el('div', { class: 'lv-bars', 'aria-hidden': 'true' }, bars));
+      el('div', { class: 'lv-bars', 'aria-hidden': 'true' },
+        el('div', { class: 'lv-bars-axis' }, el('div', { class: 'lv-ticks' }, el('span', { text: '0' }), el('span', { text: '0.5' }), el('span', { text: '1' }))), bars));
 
     var seen = {};
     var runRows = sb.runs.map(function (r) {
@@ -559,45 +567,140 @@
   }
 
   var replayMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  var mobileRailMedia = matchMedia('(max-width: 580px)');
+  var replayVisit, drawArms, mobileRailState;
 
-  function armPanel(label, v, k, max, isAdapter, open) {
+  function callState(c) {
+    return c.interlock ? (c.rejected ? 'Rejected · Interlock' : 'Interlock') : c.rejected ? 'Rejected' : 'Accepted';
+  }
+
+  function markerCenter(k, max) {
+    return ((k - .5) / max * 100) + '%';
+  }
+
+  function armPanel(label, v, max, isAdapter, open, hplc) {
     var calls = v.calls || [];
-    var shown = calls.slice(0, Math.min(k, calls.length));
-    var cur = shown.length ? shown[shown.length - 1] : null;
-    var trace = el('div', { class: 'live-trace', 'aria-hidden': 'true', style: '--calls:' + max }, calls.map(function (c, i) {
-      var style = c.interlock ? 'lock' : c.rejected ? 'reject' : 'accept';
-      return el('i', { class: style + (i + 1 === k ? ' now' : i + 1 > k ? ' later' : '') });
-    }));
+    var markers = calls.map(function (c) { return el('i', { class: c.interlock ? 'lock' : c.rejected ? 'reject' : 'accept' }); });
+    var trace = el('div', { class: 'live-trace', 'aria-hidden': 'true', style: '--calls:' + max }, markers);
     var facts = [];
-    if (isAdapter && num(v.score) !== null) facts.push(el('span', null, 'visit score ', el('b', { text: fx(v.score, 3) })));
+    if (calls.length && isAdapter && num(v.score) !== null) facts.push(el('span', null, 'visit score ', el('b', { text: fx(v.score, 3) })));
     facts.push(el('span', null, 'faults ', el('b', { text: (v.faults_injected || 0) + ' in, ' + (v.faults_recovered || 0) + ' recovered' })));
+    var ticks = el('div', { class: 'live-trace-ticks', 'aria-hidden': 'true' });
+    function axisTick(k, className, hidden) {
+      return el('span', { class: className, hidden: hidden, text: k, style: 'left:' + markerCenter(k, max) });
+    }
+    var tick = axisTick(1, 'current', true);
+    if (max) ticks.append(axisTick(1), tick);
+    if (max > 1) ticks.append(axisTick(max));
     facts.push(el('span', null, 'violations ', el('b', { text: String(v.safety_violations || 0) })));
     if (v.fault_types && v.fault_types.length) facts.push(el('span', null, 'fault ', el('b', { text: v.fault_types.join(', ').replace(/_/g, ' ') })));
-    var list = el('ol', { 'aria-label': label + ' tool calls' }, shown.map(function (c, i) {
-      var flags = (c.rejected ? 'rejected ' : '') + (c.interlock ? 'interlock' : '');
-      return el('li', { class: i === shown.length - 1 ? 'cur' : null }, el('span', { text: '#' + c.n }), el('span', { text: '+' + Math.round(c.t) + ' s' }),
-        el('span', { text: c.tool }), el('span', { class: 'f', text: flags.trim() }));
-    }));
-    var end = null;
-    if (!calls.length) end = el('div', { class: 'end', text: 'No tool calls. ' + (v.intervention || '') });
-    else if (k >= calls.length) end = el('div', { class: 'end', text: (v.passed ? 'Visit passed.' : 'Visit ended: ' + v.status + '.') + (v.intervention ? ' ' + v.intervention : '') });
+    var rows = calls.map(function (c) {
+      return el('li', null, el('span', { text: '#' + c.n }), el('span', { text: '+' + Math.round(c.t) + ' s' }),
+        el('span', { class: 'tool', text: c.tool }), el('span', { text: callState(c) }));
+    });
+    var list = el('ol', { 'aria-label': label + ' tool calls', tabindex: '0' }, rows);
+    var call = el('span', { class: 'live-call-label' });
+    var tool = el('strong', { class: 'tool' });
+    var state = el('span', { class: 'live-call-state' });
+    var flush = 'Flush residual buffer before high-organic solvent.';
+    var cue = el('p', { class: 'live-reply-cue', hidden: true, text: flush });
+    var current = el('div', { class: 'live-current', 'aria-label': label + ' current call', hidden: !max }, call, tool, state, cue);
+    var reply = el('pre', { class: 'rb', tabindex: '0', 'aria-label': 'Archived call reply' });
+    var result = v.passed ? 'Passed' : v.status;
+    var end = el('p', { class: 'end' }, el('strong', { text: 'Visit result: ' + result + '.' }), v.intervention ? ' ' + v.intervention : null);
+    var inspector = el('details', { class: 'live-readback', open: open },
+      el('summary', { text: calls.length ? 'Inspect calls and replies' : 'Visit result: ' + result }),
+      end, calls.length ? el('div', { class: 'facts' }, facts) : null, calls.length ? list : null, calls.length ? reply : null);
     var panel = el('section', { class: 'live-arm' + (isAdapter ? ' is-adapter' : ''), 'aria-label': label },
-      el('header', null, el('h3', { text: label }), tag(v.passed ? 'passed' : v.status, v.passed ? 'on' : 'lo')),
-      el('div', { class: 'facts' }, el('span', null, el('b', { text: String(calls.length) }), ' calls')), trace,
-      list,
-      calls.length ? el('details', { class: 'live-readback', open: open ? '' : null },
-        el('summary', { text: 'Readback and visit details' }),
-        el('div', { class: 'facts' }, facts),
-        el('pre', { class: 'rb', tabindex: '0', 'aria-label': 'Readback' }, cur ? 'readback of #' + cur.n + ' ' + cur.tool + (cur.latency_s !== null ? ', ' + fx(cur.latency_s, 2) + ' s latency' : '') + '\n' + prettyRb(cur.readback) : 'Step through the calls to see their replies.')) : null,
-      end);
-    requestAnimationFrame(function () { list.scrollTop = list.scrollHeight; });
-    return panel;
+      el('header', null, el('h3', { text: label })), current, max ? trace : null, max ? ticks : null, inspector);
+    var shown = 0;
+    var previous = -1;
+    var inspected = -1;
+
+    function readback() {
+      if (!inspector.open || inspected === shown) return;
+      inspected = shown;
+      var cur = calls[shown - 1];
+      reply.textContent = cur ? 'Archived reply for call ' + cur.n + ' · ' + cur.tool + (cur.latency_s != null ? ', ' + fx(cur.latency_s, 2) + ' s latency' : '') + '\n' + prettyRb(cur.readback) : 'Step through the calls to see their replies.';
+      if (list.parentElement) list.scrollTop = list.scrollHeight;
+    }
+    inspector.addEventListener('toggle', function () {
+      if (!inspector.open) return;
+      if (S.timer) stopPlay();
+      readback();
+    });
+    function draw(k) {
+      shown = Math.min(k, calls.length);
+      if (k === previous) return;
+      var cur = calls[k - 1];
+      call.textContent = cur ? 'Call ' + String(cur.n).padStart(2, '0') : !calls.length ? 'No recorded calls'
+        : !k ? 'Before call 1' : 'Recording ended after ' + calls.length + (calls.length === 1 ? ' call' : ' calls');
+      tool.hidden = state.hidden = !cur;
+      if (cur) {
+        tool.textContent = cur.tool;
+        state.textContent = callState(cur);
+      }
+      cue.hidden = !(hplc && !isAdapter && k === 2 && cur?.tool === 'set_method' && cur.rejected &&
+        (typeof cur.readback === 'string' ? cur.readback : JSON.stringify(cur.readback) || '').includes(flush));
+      tick.hidden = k <= 1 || k >= max;
+      if (!tick.hidden) {
+        tick.textContent = k;
+        tick.style.left = markerCenter(k, max);
+      }
+      for (var i = Math.max(0, Math.min(previous, k) - 1); i < Math.min(Math.max(previous, k), calls.length); i++) {
+        markers[i].classList.toggle('now', i + 1 === k);
+        markers[i].classList.toggle('later', i + 1 > k);
+        rows[i].hidden = i + 1 > k;
+        rows[i].classList.toggle('cur', i + 1 === k);
+      }
+      if (previous < 0) for (var j = k; j < calls.length; j++) {
+        markers[j].classList.add('later');
+        rows[j].hidden = true;
+      }
+      list.hidden = shown === 0;
+      previous = k;
+      readback();
+    }
+    return { panel: panel, draw: draw, trace: trace, ticks: ticks, inspector: inspector };
   }
 
   function maxStep() {
     var v = S.traj.visits[S.vi];
     return Math.max((v.adapter.calls || []).length, (v.stock.calls || []).length);
   }
+  function syncTraceLayout() {
+    if (!mobileRailState) return;
+    var rail = $('traj-mobile-rail');
+    var adapter = mobileRailState.adapter;
+    var stock = mobileRailState.stock;
+    if (mobileRailMedia.matches) {
+      if (adapter.trace.parentElement !== mobileRailState.adapterRow) mobileRailState.adapterRow.appendChild(adapter.trace);
+      if (stock.trace.parentElement !== mobileRailState.stockRow) mobileRailState.stockRow.appendChild(stock.trace);
+      if (rail.firstElementChild !== mobileRailState.trackArea || adapter.ticks.parentElement !== rail) {
+        rail.replaceChildren(mobileRailState.trackArea, adapter.ticks);
+      }
+      stock.ticks.hidden = true;
+      rail.hidden = false;
+      updateMobileLine(S.step);
+      return;
+    }
+    rail.hidden = true;
+    adapter.panel.insertBefore(adapter.trace, adapter.inspector);
+    adapter.panel.insertBefore(adapter.ticks, adapter.inspector);
+    stock.panel.insertBefore(stock.trace, stock.inspector);
+    stock.panel.insertBefore(stock.ticks, stock.inspector);
+    stock.ticks.hidden = false;
+  }
+
+  function updateMobileLine(step) {
+    if (!mobileRailState || !mobileRailMedia.matches) return;
+    var max = mobileRailState.max;
+    mobileRailState.currentLine.hidden = step < 1;
+    if (step < 1) return;
+    mobileRailState.currentLine.style.left = markerCenter(Math.min(step, max), max);
+  }
+
+  mobileRailMedia.addEventListener('change', syncTraceLayout);
 
   function paintReplay() {
     var t = S.traj;
@@ -606,41 +709,87 @@
     var mx = maxStep();
     S.step = Math.max(0, Math.min(S.step, mx));
     var r = $('traj-range');
+    var hplc = /^HPLC\b/i.test(v.label);
+    var manual = /^Manual\s*2\s*Driver\b/i.test(v.label);
+    var position = !mx ? 'No recorded calls' : S.step ? 'Call ' + S.step + ' of ' + mx : 'Before call 1';
     r.max = String(mx);
     r.value = String(S.step);
-    r.disabled = mx === 0;
-    $('traj-prev').disabled = $('traj-next').disabled = r.disabled;
-    $('traj-play').disabled = r.disabled || replayMotion.matches;
-    $('traj-step').textContent = 'step ' + S.step + ' of ' + mx;
+    r.disabled = !mx;
+    r.setAttribute('aria-valuetext', position);
+    $('traj-state').hidden = true;
+    $('traj-step').hidden = false;
+    $('traj-step').textContent = position;
+    $('traj-controls').hidden = $('traj-legend').hidden = $('traj-axis-label').hidden = !mx;
+    $('traj-empty').hidden = Boolean(mx);
+    $('traj-empty-reason').textContent = manual ? 'Isolated sandbox unavailable in this archived visit' : 'Neither arm recorded calls in this visit';
+    $('traj-submitted').hidden = !manual;
+    $('live-recording-link').hidden = !mx && manual;
+    $('traj-prev').disabled = S.step === 0;
+    $('traj-next').disabled = S.step === mx;
+    $('traj-play').disabled = !mx || replayMotion.matches;
+    syncPlay(mx);
     setNum('n-traj', (v.adapter.calls || []).length + ' / ' + (v.stock.calls || []).length, 'Tool calls for this visit, n=1 simulated replay each');
-    var prior = $('traj-pair').children;
-    var adapterOpen = prior[0]?.querySelector('.live-readback')?.open;
-    var stockOpen = prior[1]?.querySelector('.live-readback')?.open;
-    fill('traj-pair', armPanel('Earlier adapter', v.adapter, S.step, mx, true, adapterOpen), armPanel('Stock model', v.stock, S.step, mx, false, stockOpen));
+    if (replayVisit !== v) {
+      replayVisit = v;
+      var prior = $('traj-pair').children;
+      var adapter = armPanel('Earlier adapter', v.adapter, mx, true, prior[0]?.querySelector('.live-readback')?.open, hplc);
+      var stock = armPanel('Stock', v.stock, mx, false, prior[1]?.querySelector('.live-readback')?.open, hplc);
+      fill('traj-pair', adapter.panel, stock.panel);
+      var mobileRail = $('traj-mobile-rail');
+      mobileRail.classList.remove('live-mobile-rail-loading');
+      mobileRail.replaceChildren();
+      mobileRailState = null;
+      if (mx) {
+        var adapterRow = el('div', { class: 'live-mobile-track-row' }, el('span', { class: 'live-mobile-track-label', text: 'Earlier adapter' }));
+        var stockRow = el('div', { class: 'live-mobile-track-row' }, el('span', { class: 'live-mobile-track-label', text: 'Stock' }));
+        var currentLine = el('span', { class: 'live-mobile-current-line', 'aria-hidden': 'true' });
+        var trackArea = el('div', { class: 'live-mobile-track-area' }, adapterRow, stockRow, currentLine);
+        mobileRailState = { max: mx, adapter: adapter, stock: stock, adapterRow: adapterRow, stockRow: stockRow, trackArea: trackArea, currentLine: currentLine };
+        syncTraceLayout();
+      } else {
+        mobileRail.hidden = true;
+      }
+      drawArms = function (k) { adapter.draw(k); stock.draw(k); };
+    }
+    drawArms(S.step);
+    updateMobileLine(S.step);
     Array.prototype.forEach.call($('traj-tabs').children, function (b, i) { b.setAttribute('aria-pressed', i === S.vi ? 'true' : 'false'); });
+  }
+
+  function syncPlay(max) {
+    $('traj-play').setAttribute('aria-pressed', String(Boolean(S.timer)));
+    $('traj-play').textContent = S.timer ? 'Pause' : max && S.step === max ? 'Replay' : 'Play';
   }
 
   function stopPlay() {
     clearInterval(S.timer);
     S.timer = null;
-    $('traj-play').setAttribute('aria-pressed', 'false');
-    $('traj-play').textContent = 'Play';
+    syncPlay(S.traj ? maxStep() : 0);
+  }
+
+  function openingCall(visit) {
+    return /^HPLC\b/i.test(visit.label) ? 2 : 1;
   }
 
   function renderTraj(t) {
+    var firstLoad = !S.traj;
+    if (!firstLoad) stopPlay();
     S.traj = t;
     if (S.vi >= t.visits.length) S.vi = 0;
-    $('replay-box').classList.add('ready');
+    if (firstLoad) S.step = openingCall(t.visits[S.vi]);
     fill('p-traj', t.note + ' Shift totals. Earlier adapter: ' + t.arms.adapter.report.replace(/^Displayed TRAIN outcomes: /, '') +
       ' Stock model: ' + t.arms.stock.report.replace(/^Displayed TRAIN outcomes: /, ''));
     fill('traj-tabs', t.visits.map(function (v, i) {
       return el('button', { type: 'button', 'aria-pressed': i === S.vi ? 'true' : 'false', text: v.label });
     }));
     Array.prototype.forEach.call($('traj-tabs').children, function (b, i) {
-      b.addEventListener('click', function () { stopPlay(); S.vi = i; S.step = 1; paintReplay(); });
+      b.addEventListener('click', function () { stopPlay(); S.vi = i; S.step = openingCall(t.visits[i]); paintReplay(); });
     });
     $('traj-foot').textContent = 'Recorded ' + when(t.recorded_utc.adapter) + ' (adapter) and ' + when(t.recorded_utc.stock) + ' (stock). Simulator visit verdicts, not judge scores.';
     paintReplay();
+    var box = $('replay-box');
+    box.classList.remove('loading');
+    box.classList.add('ready');
   }
 
   function wireReplay() {
@@ -651,14 +800,15 @@
     $('traj-play').addEventListener('click', function () {
       if (!S.traj || replayMotion.matches) return;
       if (S.timer) { stopPlay(); return; }
-      if (S.step >= maxStep()) S.step = 0;
-      $('traj-play').setAttribute('aria-pressed', 'true');
-      $('traj-play').textContent = 'Pause';
+      var max = maxStep();
+      if (!max) return;
+      if (S.step >= max) S.step = 0;
       S.timer = setInterval(function () {
-        if (S.step >= maxStep()) { stopPlay(); return; }
         S.step++;
+        if (S.step === max) stopPlay();
         paintReplay();
       }, 650);
+      paintReplay();
     });
     var sec = $('replay');
     if ('IntersectionObserver' in window && sec) {
@@ -681,8 +831,17 @@
       if (keep !== JSON.stringify(t)) renderTraj(t);
     }).catch(function () {
       S.trajSha = null;
-      if (!S.traj) fill('p-traj', 'Replays could not be loaded; retrying at the next check.');
+      if (!S.traj) {
+        replayUnavailable();
+        fill('p-traj', 'Replays could not be loaded; retrying at the next check.');
+      }
     });
+  }
+
+  function replayUnavailable() {
+    $('replay-box').classList.remove('loading');
+    $('traj-state').textContent = 'Replay unavailable';
+    $('traj-pair').replaceChildren();
   }
 
   /* ------------------------------------------------------------ update loop */
@@ -737,6 +896,7 @@
       S.err = e;
       S.fail++;
       if (!S.data) {
+        if (!S.traj) replayUnavailable();
         $('live-state').textContent = 'The live feed is unreachable right now; retrying shortly.';
         Array.prototype.forEach.call($('live-stats').querySelectorAll('.stat .n'), function (n) { n.classList.remove('lv-load'); n.textContent = 'n/a'; });
         ['live-score', 'live-runs', 'live-chall', 'live-screen-tbl', 'live-m2d-log', 'live-m2d-probes', 'live-m2d-nz'].forEach(function (id) {
@@ -751,9 +911,19 @@
     });
   }
 
+  function revealArchive() {
+    var exhibit = document.querySelector('.lv-exhibits');
+    var target = $(location.hash.slice(1));
+    if (!target || !exhibit?.contains(target)) return;
+    exhibit.open = true;
+    target.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+
   function start() {
     if (!$('live-stats')) return;
     wireReplay();
+    window.addEventListener('hashchange', revealArchive);
+    revealArchive();
     var now = $('lv-now');
     if (now) now.addEventListener('click', function () { check(); });
     check();

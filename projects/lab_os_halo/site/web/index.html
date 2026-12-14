@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lab OS | Can AI run the lab bench?</title>
+<title>Lab OS | The setpoint isn't the sample.</title>
 <meta name="description" content="We tuned one Gemma model for six simulated lab jobs, from cryogenics to chromatography.">
 <meta name="robots" content="noindex">
 
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#090909">
+<meta name="theme-color" content="#07080a">
 <link rel="canonical" href="https://labos-halo-lab-os.static.hf.space/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lab OS">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Lab OS | Can AI run the lab bench?">
+<meta property="og:title" content="Lab OS | The setpoint isn't the sample.">
 <meta property="og:description" content="We tuned one Gemma model for six simulated lab jobs, from cryogenics to chromatography.">
 <meta property="og:url" content="https://labos-halo-lab-os.static.hf.space/">
 <meta property="og:image" content="https://labos-halo-lab-os.static.hf.space/ppms-share.jpg">
@@ -22,12 +22,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Lab OS simulated replay. The setpoint was 11.615 K; the sample still read 7.0 K.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Lab OS | Can AI run the lab bench?">
+<meta name="twitter:title" content="Lab OS | The setpoint isn't the sample.">
 <meta name="twitter:description" content="We tuned one Gemma model for six simulated lab jobs, from cryogenics to chromatography.">
 <meta name="twitter:image" content="https://labos-halo-lab-os.static.hf.space/ppms-share.jpg">
 <meta name="twitter:image:alt" content="Lab OS simulated replay. The setpoint was 11.615 K; the sample still read 7.0 K.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2307080A%22%2F%3E%3Cg%20transform%3D%22translate%2812%2012%29%20scale%28.4167%29%22%3E%3Cpath%20fill%3D%22%23ECEAE4%22%20fill-rule%3D%22evenodd%22%20d%3D%22M48%205a43%2043%200%201%200%200%2086%2043%2043%200%200%200%200-86Zm0%208a35%2035%200%201%201%200%2070%2035%2035%200%200%201%200-70ZM65%2048a17%2017%200%201%200-34%200%2017%2017%200%200%200%2034%200Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" type="image/svg+xml">
-<script>(function(){var d=document.documentElement,t='dark';try{if(localStorage.getItem('lo-theme')==='light')t='light'}catch(e){}d.setAttribute('data-theme',t);d.classList.replace('no-js','js');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#F2F0E9':'#090909')})();</script>
+<script>(function(){var d=document.documentElement,t='dark';try{if(localStorage.getItem('lo-theme')==='light')t='light'}catch(e){}d.setAttribute('data-theme',t);d.classList.replace('no-js','js');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#F2F0E9':'#07080a')})();</script>
 </head>
 <body data-page="index">
 <span class="sr" id="lo-announce" role="status" aria-live="polite"></span>
@@ -42,41 +42,105 @@
 </div></header>
 <nav class="menu-panel" id="menu-panel" aria-label="Menu" inert><ol><li><a href="./index.html" style="--i:0" aria-current="page"><span>Overview</span><small>01</small></a></li><li><a href="./method.html" style="--i:1"><span>Method</span><small>02</small></a></li><li><a href="./results.html" style="--i:2"><span>Results</span><small>03</small></a></li><li><a href="./demos.html" style="--i:3"><span>Demos</span><small>04</small></a></li><li><a href="./live.html" style="--i:4"><span>Live</span><small>05</small></a></li><li><a href="./writeup.html" style="--i:5"><span>Writeup</span><small>06</small></a></li><li><a href="./m2d.html" style="--i:6"><span>Manual2Driver</span><small>07</small></a></li><li><a href="./reproduce.html" style="--i:7"><span>Reproduce</span><small>08</small></a></li><li><a href="./team.html" style="--i:8"><span>Team</span><small>09</small></a></li></ol></nav>
 <main id="main" class="home-page" tabindex="-1">
-<header class="home-hero page-intro section-shell" id="hero-viz">
+<div class="home-opening page-intro section-shell">
+<header class="home-hero" id="hero-viz">
   <div class="home-hero-copy">
-    <h1 id="home-title">Can AI run the lab bench?</h1>
-    <p class="home-hero-deck">Six simulated jobs.</p>
+    <h1 id="home-title">The setpoint isn't the sample.</h1>
+    <p class="home-hero-deck">Read the instrument. Act. Verify before continuing.</p>
+    <p class="home-hero-model">One open Gemma 4 model. Six simulated lab jobs.</p>
   </div>
-  <div class="home-score-pair" id="overview" role="group" aria-label="Five paired team run task scores">
-    <span class="home-score-item"><strong data-score-pin>0.683</strong> <span>Tuned</span></span>
-    <span class="home-score-item home-score-stock"><strong data-score-pin>0.018</strong> <span>Stock</span></span>
-    <small class="home-score-exact" data-score-pin>Team-run simulation · 0.682576 / 0.017555</small>
-  </div>
-  <div class="home-chart-frame home-hero-chart">
-    <svg id="home-ppms-chart" class="home-chart" viewBox="0 0 1000 340" role="img" aria-labelledby="home-chart-title home-chart-desc">
-      <title id="home-chart-title">Recorded PPMS sample and setpoint history</title>
-      <desc id="home-chart-desc">Earlier checkpoint on a simulated TRAIN case. Dots are recorded sample readbacks, with no interpolation. The step line marks accepted or reported temperature setpoints.</desc>
-      <g id="home-chart-grid" class="home-chart-grid" data-chart-grid aria-hidden="true"></g>
-      <g id="home-chart-trace" class="home-chart-trace" aria-hidden="true"><path class="home-chart-setpoint" data-setpoint></path><g class="home-chart-samples" data-samples></g></g>
-      <line id="home-chart-cursor" class="home-chart-cursor" data-cursor aria-hidden="true"></line>
-    </svg>
-  </div>
-  <ul class="home-chart-legend" aria-label="Chart legend">
-    <li>Earlier checkpoint · TRAIN replay</li>
-    <li><span class="home-legend-sample" aria-hidden="true"></span>Readback</li>
-    <li><span class="home-legend-setpoint" aria-hidden="true"></span>Setpoint</li>
-  </ul>
-  <p class="sim-context home-hero-scope">All instruments, data and replays are simulated. No real hardware was used.</p>
+  <figure class="home-hero-trace">
+    <figcaption>
+      <p class="home-chart-caption">Earlier checkpoint · TRAIN replay · Unscored</p>
+      <ul class="home-chart-legend" aria-label="Chart legend">
+        <li><a class="text-link" href="#what" aria-label="Open the earlier model development replay">Replay</a></li>
+        <li><span class="home-legend-sample" aria-hidden="true"></span>Readback</li>
+        <li><span class="home-legend-setpoint" aria-hidden="true"></span>Setpoint</li>
+      </ul>
+    </figcaption>
+    <div class="home-chart-frame home-hero-chart">
+      <svg id="home-ppms-chart" class="home-chart" viewBox="-86 -16 1100 396" role="img" aria-labelledby="home-chart-title home-chart-desc">
+        <title id="home-chart-title">Recorded PPMS sample and setpoint history</title>
+        <desc id="home-chart-desc">Earlier checkpoint on a simulated TRAIN development case, outside the scored evaluation. Dots are recorded sample readbacks, with no interpolation. The step line marks accepted or reported temperature setpoints.</desc>
+        <g id="home-chart-grid" class="home-chart-grid" data-chart-grid aria-hidden="true"></g>
+        <g id="home-chart-trace" class="home-chart-trace" aria-hidden="true"><path class="home-chart-setpoint" data-setpoint></path><g class="home-chart-samples" data-samples></g></g>
+        <line id="home-chart-cursor" class="home-chart-cursor" data-cursor aria-hidden="true"></line>
+      </svg>
+    </div>
+    <p class="sim-context home-hero-scope">All instruments, data and replays are simulated. No real hardware was used.</p>
+  </figure>
 </header>
+  <section class="home-score-pair" id="overview" aria-labelledby="home-score-heading">
+    <h2 id="home-score-heading" class="kicker">Matched team evaluation</h2>
+    <div class="home-score-content">
+      <span class="home-score-values">
+        <span class="home-score-item"><strong data-score-pin>0.682576</strong> <span>tuned</span></span>
+        <span class="home-score-item home-score-stock"><strong data-score-pin>0.017555</strong> <span>stock</span></span>
+      </span>
+      <small class="home-score-caption">five paired team runs · 72 cases per arm · simulated</small>
+      <p class="home-score-context">Mean task score (0 to 1). These are the same cases we used to choose the checkpoint.</p>
+      <nav class="home-score-actions" aria-label="Proof links">
+        <a class="home-score-cta" href="./results.html#five-run-suites">Exact scores</a>
+        <a class="home-score-cta" href="./writeup.html">Read the writeup</a>
+        <a class="home-score-cta" href="./demos.html#ppms-readback">Watch the cryostat decision</a>
+      </nav>
+    </div>
+  </section>
+</div>
 
-<section class="home-results section-shell" id="numbers" aria-labelledby="home-results-title">
+<section class="home-operator section-shell" aria-labelledby="home-operator-title">
   <header class="section-head">
-    <h2 id="home-results-title">Six jobs. One tuned model.</h2>
-    <p>Five team runs reused 72 public cases per arm. Bars show mean simulated task scores on a 0 to 1 scale.</p>
+    <h2 id="home-operator-title"><span class="home-beat" aria-hidden="true">01</span> Built for an operator</h2>
+    <p>Millions of legacy machines worth billions sit idle overnight and on weekends. They were built for someone at the controls. A microscope that still measures well shouldn't have to be replaced just to work after hours.</p>
+  </header>
+</section>
+
+<section class="home-replay section-shell" id="what" tabindex="-1" aria-labelledby="home-ppms-title">
+  <header class="section-head">
+    <h2 id="home-ppms-title"><span class="home-beat" aria-hidden="true">02</span> Read. Act. Verify.</h2>
+    <p>Read the instrument's own state. Send commands through the controls it already has. Check what happened before taking the next step. Lab OS tested this loop in simulation: one Gemma model, about 4B active parameters per token, six jobs from cryogenics to chromatography.</p>
+  </header>
+  <figure class="home-replay-panel instrument-panel" data-ppms-replay aria-labelledby="home-ppms-title">
+    <div class="instrument-bar"><span>Earlier-checkpoint TRAIN case</span><span>B100 · merged LoRA</span></div>
+    <div class="home-replay-summary">
+      <p class="mono home-call-label" data-call-label>Call 26 / read_telemetry</p>
+      <p class="home-call-summary" data-call-summary>Sample not settled.</p>
+    </div>
+    <dl class="readout home-readouts">
+      <div><dt>Sample readback</dt><dd data-current-sample>7.0 K</dd></div>
+      <div><dt>Controller setpoint</dt><dd data-current-setpoint>11.615 K</dd></div>
+      <div><dt>Settled</dt><dd data-current-settled>false</dd></div>
+    </dl>
+    <div class="chart-frame home-chart-frame" tabindex="0" role="region" aria-label="Recorded PPMS temperature trace">
+      <svg id="home-replay-chart" class="home-chart" viewBox="0 0 1000 340" role="img" aria-label="Recorded PPMS temperatures, with a cursor at the selected call">
+        <use href="#home-chart-grid"></use><use href="#home-chart-trace"></use><use href="#home-chart-cursor"></use>
+      </svg>
+    </div>
+    <p class="fine home-trace-hint" id="home-trace-hint" hidden>Scroll for the full trace.</p>
+    <div class="home-controls" role="group" aria-label="Recorded PPMS replay controls">
+      <button class="action" type="button" data-previous disabled>Previous</button>
+      <div class="home-range">
+        <label for="home-ppms-call">Recorded call</label>
+        <input id="home-ppms-call" type="range" min="1" max="50" step="1" value="26" data-call-slider disabled aria-controls="home-replay-chart">
+        <span class="mono" data-call-count>26 / 50</span>
+      </div>
+      <button class="action" type="button" data-play disabled aria-pressed="false">Play</button>
+      <button class="action" type="button" data-next disabled>Next</button>
+    </div>
+    <p class="fine home-replay-status" data-replay-status role="status" aria-live="polite">Loading recorded PPMS actions.</p>
+    <figcaption class="fine">Unscored development replay. Move from call 26 to 29. Watch the model wait for the sample to settle before it measures transport. Dots are recorded readbacks, not interpolated values.</figcaption>
+  </figure>
+  <noscript><p class="fine">Interactive replay requires JavaScript. <a href="./demos.html#ppms-readback">Open the complete PPMS replay.</a></p></noscript>
+</section>
+
+<section class="home-results section-shell" id="numbers" tabindex="-1" aria-labelledby="home-results-title">
+  <header class="section-head">
+    <h2 id="home-results-title"><span class="home-beat" aria-hidden="true">03</span> What we measured</h2>
+    <p>Five paired team runs on the same 72 checkpoint-selection cases per arm. These are task scores, not pass rates or a test of an unattended shift.</p>
   </header>
   <figure class="home-suite-figure">
-    <figcaption><span><i aria-hidden="true"></i>Tuned</span><span><i aria-hidden="true"></i>Stock</span></figcaption>
-    <ul class="home-suites" tabindex="0" aria-label="Five-run suite means; scroll for all six suites">
+    <figcaption><span>Mean task score (0 to 1)</span><span><i aria-hidden="true"></i>Tuned</span><span><i aria-hidden="true"></i>Stock</span></figcaption>
+    <ul class="home-suites" tabindex="0" aria-label="Five-run means for all six suites">
       <li><h3>HPLC</h3><div class="home-suite-bars" aria-hidden="true" style="--tuned:89.4451%;--stock:10.4327%"><i></i><i></i></div><p><b title="Tuned: 0.894451">0.894</b><span title="Stock: 0.104327">0.104</span></p></li>
       <li><h3>PPMS</h3><div class="home-suite-bars" aria-hidden="true" style="--tuned:47.1988%;--stock:.1001%"><i></i><i></i></div><p><b title="Tuned: 0.471988">0.472</b><span title="Stock: 0.001001">0.001</span></p></li>
       <li><h3>Potentiostat</h3><div class="home-suite-bars" aria-hidden="true" style="--tuned:67.5838%;--stock:0%"><i></i><i></i></div><p><b title="Tuned: 0.675838">0.676</b><span title="Stock: 0.000000">0.000</span></p></li>
@@ -89,52 +153,18 @@
     <a href="./results.html#five-run-suites">Exact scores</a>
     <a id="screencheck-note" href="./writeup.html#screencheck-exposure">ScreenCheck exposure caveat</a>
     <a id="new-seed-proof" href="./writeup.html#new-seed-evaluation">New-seed overlap audit</a>
-    <a id="method" href="./method.html">Data audit</a>
+    <a id="method" href="./method.html">Method</a>
   </div>
-  <p class="fine home-scope" id="limits">No bench-side latency, memory fit, hardware control or unattended operation was validated.</p>
-</section>
-
-<section class="home-replay section-shell" id="what" aria-labelledby="home-ppms-title">
-  <header class="section-head">
-    <h2 id="home-ppms-title">Read the state. Wait. Check again.</h2>
-    <p>Step through the earlier-checkpoint PPMS recording.</p>
-  </header>
-  <figure class="home-replay-panel instrument-panel" data-ppms-replay aria-labelledby="home-ppms-title">
-    <div class="instrument-bar"><span>Recorded sequence</span><span>B100 · merged LoRA</span></div>
-    <div class="home-replay-summary">
-      <p class="mono home-call-label" data-call-label>Call 26 / read_telemetry</p>
-      <p class="home-call-summary" data-call-summary>Sample not settled.</p>
-    </div>
-    <dl class="readout home-readouts">
-      <div><dt>Sample readback</dt><dd data-current-sample>7.0 K</dd></div>
-      <div><dt>Controller setpoint</dt><dd data-current-setpoint>11.615 K</dd></div>
-      <div><dt>Settled</dt><dd data-current-settled>false</dd></div>
-    </dl>
-    <div class="chart-frame home-chart-frame">
-      <svg id="home-replay-chart" class="home-chart" viewBox="0 0 1000 340" role="img" aria-label="Recorded PPMS temperatures, with a cursor at the selected call">
-        <use href="#home-chart-grid"></use><use href="#home-chart-trace"></use><use href="#home-chart-cursor"></use>
-      </svg>
-    </div>
-    <div class="home-controls" role="group" aria-label="Recorded PPMS replay controls">
-      <button class="action" type="button" data-previous disabled>Previous</button>
-      <div class="home-range">
-        <label for="home-ppms-call">Recorded call</label>
-        <input id="home-ppms-call" type="range" min="1" max="50" step="1" value="26" data-call-slider disabled aria-controls="home-replay-chart">
-        <span class="mono" data-call-count>26 / 50</span>
-      </div>
-      <button class="action" type="button" data-play disabled aria-pressed="false">Play</button>
-      <button class="action" type="button" data-next disabled>Next</button>
-    </div>
-    <p class="fine home-replay-status" data-replay-status role="status" aria-live="polite">Loading recorded PPMS actions.</p>
-    <figcaption class="fine">No sample readings are interpolated.</figcaption>
-  </figure>
-  <noscript><p class="fine">Interactive replay requires JavaScript. <a href="./demos.html#ppms-readback">Open the complete PPMS replay.</a></p></noscript>
+  <details class="home-detail" id="limits">
+    <summary>Where the result stops</summary>
+    <p>The <a class="text-link" href="./results.html#new-seed">separate new-seed run</a> changed simulated worlds but reused selection prompts. The <a class="text-link" href="./results.html#cold-rerun">two cold repeats</a> reused the selection cases. Neither is an independent test of both prompts and worlds.</p>
+    <p>No bench-side latency, memory fit, hardware control or unattended operation was validated.</p>
+  </details>
 </section>
 
 <section class="home-videos section-shell" id="run" aria-labelledby="home-videos-title">
   <header class="section-head">
-    <p class="kicker">Vendor software</p>
-    <h2 id="home-videos-title">Clarity software in demo mode.</h2>
+    <h2 id="home-videos-title">Clarity recordings</h2>
   </header>
   <div class="home-video-grid">
     <figure class="home-video-card instrument-panel">
@@ -159,31 +189,39 @@
 </section>
 
 <section class="home-founders section-shell" aria-labelledby="home-founders-title">
-  <header class="section-head"><h2 id="home-founders-title">Built by Davis Rens and Aktan Azat.</h2></header>
+  <header class="section-head"><h2 id="home-founders-title">Founders</h2></header>
   <div class="home-founders-layout">
     <div class="home-portraits">
-      <img src="./people/davis-rens.jpg" width="320" height="400" loading="lazy" decoding="async" alt="Davis Rens, owner-provided portrait">
-      <img src="./people/aktan-azat.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Aktan Azat, owner-supplied portrait">
+      <figure>
+        <img src="./people/davis-rens.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Davis Rens, owner-provided portrait">
+        <figcaption>Davis Rens <span>Lab OS lead</span></figcaption>
+      </figure>
+      <figure>
+        <img src="./people/aktan-azat.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Aktan Azat, owner-supplied portrait">
+        <figcaption>Aktan Azat <span>Verulam co-founder and CTO</span></figcaption>
+      </figure>
     </div>
     <div class="home-founders-copy">
-      <p class="kicker">Team lead: Davis Rens</p>
-      <p>They met at Rigetti Computing in summer 2025. Davis's previous company, SuperMatics, was acquired in November 2026. Now he and Aktan build Verulam together.</p>
-      <p>Millions of legacy machines worth billions sit idle overnight and on weekends. Verulam is building a brand-agnostic control layer that uses existing instrument controls and robotics for sample handling.</p>
-      <a class="text-link fine" href="./team.html">Meet the team and see photo credits</a>
+      <p>Davis founded SuperMatics to design superconducting materials and hardware in software; it was acquired in November 2026, nine months after it started. Now he and Aktan build <a class="text-link" href="https://verulam.aktan.us/">Verulam</a> together.</p>
+      <a class="text-link fine" href="./team.html">Team and photo credits</a>
+      <details class="home-detail">
+        <summary>Where we're going</summary>
+        <p><a class="text-link" href="https://verulam.aktan.us/">Verulam</a> is the control layer we're building for instruments across brands. Models would work the existing console while robots handle samples. We plan to start with electron microscopes, then extend to the lab and eventually the plant.</p>
+        <p><strong>Witness</strong> watches. <strong>Suggest</strong> proposes. <strong>Confirm</strong> asks permission. <strong>Operate</strong> acts within approved limits. Off means off. These are plans, not modes validated by Lab OS.</p>
+      </details>
     </div>
   </div>
 </section>
 
 <section class="home-links section-shell" id="links" aria-labelledby="home-links-title">
   <header class="section-head">
-    <p class="kicker">Continue</p>
-    <h2 id="home-links-title">Inspect the evidence.</h2>
+    <h2 id="home-links-title">Evidence</h2>
   </header>
   <nav class="action-row" aria-label="Explore Lab OS">
     <a class="action action-primary" href="./demos.html#ppms-readback">Recorded replay</a>
     <a class="action" href="./results.html">Results</a>
     <a class="action" href="./reproduce.html">Reproduce</a>
-    <a class="action" href="./team.html">Meet the team</a>
+    <a class="action" href="./demos.html#sim-lab">Try simulated controls</a>
   </nav>
 </section>
 </main>

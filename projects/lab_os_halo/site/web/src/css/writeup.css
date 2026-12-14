@@ -8,34 +8,41 @@
 .writeup-evidence a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line-2);border-radius:8px;font-size:.86rem;color:var(--ink);text-decoration:none;transition:background .2s,color .2s}
 .writeup-evidence a:hover,.writeup-evidence a:focus-visible{background:var(--ink);color:var(--bg)}
 .writeup-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;max-width:72rem;margin-inline:auto}
-.writeup-copy{min-width:0;max-width:73ch;margin-inline:auto;color:var(--ink-2);font-size:clamp(1rem,1.6vw,1.125rem);line-height:1.65;overflow-wrap:anywhere}
-.writeup-copy h2,.writeup-copy h3{max-width:29ch;color:var(--ink);text-wrap:balance}
+.writeup-copy{inline-size:100%;min-inline-size:0;max-inline-size:73ch;margin-inline:auto;color:var(--ink-2);font-size:clamp(1rem,1.6vw,1.125rem);line-height:1.65;overflow-wrap:anywhere}
+.writeup-copy :is(h2,h3,h4){max-width:29ch;color:var(--ink);text-wrap:balance}
 .writeup-copy h2{font-size:clamp(1.8rem,3.6vw,3rem);line-height:1.02;letter-spacing:-.052em;margin:1.65em 0 .45em}
 .writeup-copy h3{font-size:clamp(1.2rem,2.2vw,1.6rem);line-height:1.2;letter-spacing:-.026em;margin:1.75em 0 .55em}
+.writeup-copy h4{font-size:1em;line-height:1.3;letter-spacing:-.014em;margin:1.35em 0 .45em}
 .writeup-copy h2:nth-of-type(1){margin-top:.4em}
 .writeup-copy p,.writeup-copy ul,.writeup-copy ol{margin:0 0 1.1em}
+.writeup-copy>p{max-inline-size:68ch}
 .writeup-copy li+li{margin-top:.4em}
 .writeup-copy strong,.writeup-copy td strong{color:var(--ink);font-weight:650}
 .writeup-copy a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--ink-3);text-underline-offset:.16em}
 .writeup-copy a:hover{text-decoration-color:currentColor}
 .writeup-copy code{padding:.08em .26em;border:1px solid var(--line);border-radius:4px;background:var(--bg-2);color:var(--ink);font-size:.82em}
-.writeup-command{max-width:100%;margin:0 0 1.2em;padding:15px 17px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg-2);overflow-x:auto}
-.writeup-command code{padding:0;border:0;background:none;white-space:pre-wrap;overflow-wrap:anywhere}
+.writeup-command{box-sizing:border-box;max-inline-size:100%;margin:0 0 1.2em;padding:15px 17px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg-2);overflow-x:auto;overscroll-behavior-x:contain}
+.writeup-command>code{padding:0;border:0;background:none;white-space:pre;overflow-wrap:normal;word-break:normal}
 .writeup-copy blockquote{margin:0 0 1.25em;padding-left:16px;border-left:2px solid var(--ink-3)}
 .writeup-copy hr{border:0;border-top:1px solid var(--line);margin:2em 0}
 .writeup-alias{display:block;height:0}
-.writeup-table{margin:1.25em 0 1.6em;overflow:auto;overscroll-behavior-x:contain;border:1px solid var(--line-2);border-radius:8px}
+.writeup-table{min-inline-size:0;max-inline-size:100%;margin:1.25em 0 1.6em;overflow-x:auto;overscroll-behavior-x:contain;border:1px solid var(--line-2);border-radius:8px}
 .writeup-table table{width:100%;border-collapse:collapse;font-size:clamp(.77rem,1.7vw,.96rem);line-height:1.35;font-variant-numeric:tabular-nums}
 .writeup-table th,.writeup-table td{padding:10px clamp(8px,2vw,15px);border-block-end:1px solid var(--line);text-align:start;vertical-align:baseline}
 .writeup-table thead th{background:var(--bg-2);color:var(--ink);font:600 .71rem/1.35 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.writeup-table :is(th,td)[style="text-align:right"]{white-space:nowrap}
 .writeup-table tr:last-child td{border-block-end:0}
 .writeup-toc{display:none}
 .writeup-toc ol,.writeup-contents ol{list-style:none;margin:0;padding:0}
 .writeup-toc a,.writeup-contents a{display:block;padding:5px 0;font-size:.89rem;line-height:1.35;color:var(--ink-2);text-decoration:none}
+.writeup-contents a{display:flex;align-items:center;min-block-size:44px}
 .writeup-toc a:hover,.writeup-contents a:hover{text-decoration:underline;color:var(--ink)}
 .writeup-contents{margin-block:0 18px;border-block:1px solid var(--line-2)}
-.writeup-contents summary{padding:12px 0;color:var(--ink);cursor:pointer;font-size:.93rem}
+.writeup-contents summary{min-block-size:44px;align-content:center;padding:12px 0;color:var(--ink);cursor:pointer;font-size:.93rem}
 .writeup-contents ol{padding-bottom:12px}
+@media (max-width:599px){
+  .writeup-table--jobs td,.writeup-table--receipts td:is(:nth-child(1),:last-child){font-size:14px;line-height:1.4}
+}
 @media (min-width:965px){
   .writeup-grid{grid-template-columns:minmax(10rem,13rem) minmax(0,1fr);gap:clamp(22px,5vw,64px)}
   .writeup-toc{display:block;position:sticky;top:calc(var(--nav-h) + 22px);align-self:start;max-height:calc(100vh - var(--nav-h) - 44px);overflow:auto;scrollbar-width:thin}

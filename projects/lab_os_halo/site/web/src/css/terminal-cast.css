@@ -6,6 +6,10 @@
   margin-bottom: 16px;
 }
 
+html:has(body[data-page="reproduce"]) {
+  scrollbar-gutter: stable;
+}
+
 html:has(body[data-page="reproduce"] :is(#console-live, #console-archive):target) {
   scroll-behavior: auto;
 }

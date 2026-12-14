@@ -1,17 +1,7 @@
 /* Lab OS stage layer styles. All instruments, data and replays are simulated. No real hardware was used. */
 
-/* nav thumb: no transition while it is placed on load */
-.nav.nt .nav-links ul::before{transition:none}
-
-/* section counter, bottom right */
-.sec-ind{position:fixed;right:var(--pad);bottom:18px;z-index:90;display:flex;align-items:center;gap:12px;height:44px;padding:0 18px;font:600 12px/1 var(--f);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);opacity:0;transform:translateY(10px);transition:opacity .35s,transform .45s var(--ease);pointer-events:none}
-.sec-ind.on{opacity:1;transform:none}
-.sec-ind b{width:4em;text-align:center;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-.sec-ind span{width:15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media (max-width:999px){.sec-ind{display:none}}
-
-.js:not(.rm) .stage .field{animation:lo-fade 1.8s ease-out both}
-@keyframes lo-fade{from{opacity:0}}
+/* Recorded displays and their own labels carry the visual detail. */
+.field,.sec-ind{display:none}
 
 /* demo sections: same rhythm as result sections */
 [data-demo]{color:var(--fg);font-family:var(--font-sans)}
