@@ -129,11 +129,11 @@ const chainMarkup = `<ol class="rt-chain" role="list" aria-label="Recorded actio
   <li class="rt-phase rt-phase-reply"><span class="rt-phase-label">2 · Reply</span><strong class="rt-outcome"></strong></li>
   <li class="rt-phase rt-phase-next"><span class="rt-phase-label">3 · Next recorded action</span><button class="rt-follow" type="button" hidden></button><span class="rt-chain-end" tabindex="-1" hidden>End of recording</span></li>
 </ol>`;
-const logMarkup = `${chainMarkup}<div class="rt-log-body">
+const logMarkup = `${chainMarkup}<details class="rt-transcript"><summary>Call and response data</summary><div class="rt-log-body">
   <div class="rt-code-block rt-call-block"><p class="rt-section-label">Call arguments</p><pre class="rt-code rt-call" tabindex="0"></pre></div>
   <div class="rt-readback"><span></span></div>
   <div class="rt-code-block rt-response-block"><p class="rt-section-label">Instrument response</p><div class="rt-response"></div></div>
-</div>`;
+</div></details>`;
 
 function mountLog(pane, gauge, seek) {
   const get = (selector) => pane.querySelector(selector);
@@ -261,6 +261,15 @@ function mountLog(pane, gauge, seek) {
 function mountTimeline(list, seek) {
   let buttons = [];
   let active = 0;
+  const revealCurrent = () => {
+    const button = buttons[active - 1];
+    if (!button || !list.getClientRects().length) return;
+    const row = button.getBoundingClientRect();
+    const area = list.getBoundingClientRect();
+    if (row.top < area.top) list.scrollTop -= area.top - row.top;
+    else if (row.bottom > area.bottom) list.scrollTop += row.bottom - area.bottom;
+  };
+  list.parentElement.addEventListener('toggle', revealCurrent);
   return {
     list,
     populate(arm) {
@@ -302,10 +311,7 @@ function mountTimeline(list, seek) {
       const button = buttons[next - 1];
       button.setAttribute('aria-current', 'step');
       button.tabIndex = 0;
-      const row = button.getBoundingClientRect();
-      const area = list.getBoundingClientRect();
-      if (row.top < area.top) list.scrollTop -= area.top - row.top;
-      else if (row.bottom > area.bottom) list.scrollTop += row.bottom - area.bottom;
+      revealCurrent();
     },
     focus() { buttons[active - 1]?.focus({preventScroll:true}); },
   };
@@ -314,7 +320,8 @@ function mountTimeline(list, seek) {
 function mountLane(seek) {
   const node = make('section', 'rt-pane rt-lane');
   node.innerHTML = `<div class="rt-pane-head"><h3 class="rt-pane-title"></h3><span class="rt-lane-count"></span></div>
-    <ol class="rt-steps"></ol>${logMarkup}<div class="rt-lane-chart"></div><p class="rt-lane-end"></p>`;
+    <details class="rt-calls"><summary>Inspect calls</summary><ol class="rt-steps" aria-label="Recorded steps"></ol></details>
+    ${logMarkup}<div class="rt-lane-chart"></div><p class="rt-lane-end"></p>`;
   const title = node.querySelector('h3');
   const gauge = mountGauge(node.querySelector('.rt-lane-chart'));
   const log = mountLog(node, gauge, seek);
@@ -371,7 +378,7 @@ function mount(host) {
           <button type="button" class="rt-control rt-play" title="Play or pause (Space)">Play</button>
           <button type="button" class="rt-control rt-next" aria-label="Next step" title="Next step (→)"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4 2 4 4-4 4"/></svg></button></div>
         <input class="rt-range" type="range" aria-label="Replay step" min="1" max="1" value="1" step="1">
-        <ol class="rt-steps" aria-label="Recorded steps"></ol>
+        <details class="rt-calls"><summary>Inspect calls</summary><ol class="rt-steps" aria-label="Recorded steps"></ol></details>
       </section>
       <section class="rt-pane rt-log" aria-label="Transcript">
         <div class="rt-pane-head"><h3 class="rt-pane-title">Recorded action chain</h3><span class="rt-log-icon" aria-hidden="true"><i></i><i></i><i></i></span></div>
@@ -701,7 +708,7 @@ function mount(host) {
     seek(destination, inSteps ? (lane ? lane.timeline : timeline) : null);
   });
   shell.addEventListener('toggle', (event) => {
-    if (event.target.matches('.rt-details details') && event.target.open) pause();
+    if (event.target.matches('.rt-transcript, .rt-details details') && event.target.open && playing) { pause(); settle(); }
   }, true);
   shell.addEventListener('focusin', (event) => {
     if (playing && event.target.matches('.rt-follow')) { pause(); settle(); }

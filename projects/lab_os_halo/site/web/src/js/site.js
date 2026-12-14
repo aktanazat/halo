@@ -7,7 +7,6 @@
   var RM = root.classList.contains('rm') || !!(mq && mq.matches);
   function $(s, c) { return (c || d).querySelector(s); }
   function $$(s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); }
-  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
 
   /* ---------- theme ---------- */
   var themeBtn = $('.theme-btn');
@@ -41,7 +40,10 @@
     menuBtn.addEventListener('click', function () {
       var open = !d.body.classList.contains('menu-open');
       menu(open);
-      if (open) { var a = $('a', panel); if (a) setTimeout(function () { a.focus({ preventScroll: true }); }, 60); }
+      if (open) {
+        var a = $('a', panel);
+        if (a && panel.offsetHeight) a.focus({ preventScroll: true });
+      }
     });
     panel.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
     d.addEventListener('keydown', function (e) {
@@ -121,14 +123,11 @@
     all.forEach(observe);
   }
 
-  /* ---------- scroll progress ---------- */
-  var line = $('.scroll-line');
+  /* ---------- header contrast ---------- */
   var ticking = false;
   function frame() {
     ticking = false;
-    var y = scrollY, h = y > 0 ? root.scrollHeight - innerHeight : 0;
-    if (line) line.style.setProperty('--sp', (h > 0 ? clamp(y / h, 0, 1) : 0).toFixed(4));
-    root.classList.toggle('scrolled', y > 8);
+    root.classList.toggle('scrolled', scrollY > 8);
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   window.addEventListener('scroll', onScroll, { passive: true });

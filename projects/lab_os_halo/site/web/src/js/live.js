@@ -19,7 +19,7 @@
 
   var S = { sha: null, data: null, content: null, prev: {}, checked: null, next: POLL, busy: false, err: null,
     traj: null, trajSha: null, trajWanted: false, vi: 0, step: 1, timer: null, charts: [], okAt: 0, fail: 0, rows: {} };
-  var ROW_HOSTS = ['live-score', 'live-runs', 'live-chall', 'live-screen-tbl', 'live-train', 'live-train-tbl', 'live-m2d-log', 'live-m2d-probes', 'live-m2d-nz'];
+  var ROW_HOSTS = ['live-score', 'live-runs', 'live-chall', 'live-screen-tbl', 'live-m2d-log', 'live-m2d-probes', 'live-m2d-nz'];
 
   /* ------------------------------------------------------------ helpers */
 
@@ -143,7 +143,7 @@
   function diffRows(id) {
     var host = $(id);
     if (!host) return;
-    var rows = host.querySelectorAll('tbody tr, .lv-job, .live-log > li');
+    var rows = host.querySelectorAll('tbody tr, .live-log > li');
     var seen = Object.create(null);
     var fresh = [];
     var before = S.rows[id];
@@ -490,24 +490,9 @@
     fill('live-queue', 'Screen decisions are selection-only; they do not establish judge performance.');
   }
 
-  /* ------------------------------------------------------------ training */
+  /* ------------------------------------------------------------ Manual2Driver */
 
   function statusTag(s) { return tag(s, s === 'in progress' ? 'on' : (s === 'finished' ? '' : 'lo')); }
-
-  function renderTrain(d) {
-    var feed = d.azure_jobs || {};
-    var jobs = feed.jobs || [];
-    setNum('n-train', String(jobs.length), 'Recent training jobs', jobs.length, 0, false);
-    fill('p-train', feed.available ? 'Read-only Azure ML listing of up to 100 recent workspace jobs observed ' + when(feed.observed_utc) + '. Statuses are job states, not scores or proof of saved checkpoints.' : 'Azure ML job listing unavailable at the last refresh.');
-    fill('live-train', jobs.length ? el('div', { class: 'lv-jobs' }, jobs.slice(0, 12).map(function (r) {
-      return el('div', { class: 'lv-job' }, statusTag(r.status), el('code', { text: r.name }));
-    })) : el('p', { class: 'lv-empty' }, el('b', { text: 'No jobs in the recent listing.' }), ' Training runs show up here as soon as the workspace reports them.'));
-    fill('live-train-tbl', jobs.length ? scrollBox(table('Recent training jobs from the workspace listing.',
-      ['Job', 'Status'], jobs.map(function (r) { return el('tr', null,
-        el('th', { scope: 'row', text: r.name }), el('td', { text: r.status })); }))) : null);
-  }
-
-  /* ------------------------------------------------------------ Manual2Driver */
 
   function renderM2D(d) {
     var m = d.m2d;
@@ -573,15 +558,20 @@
     try { return JSON.stringify(JSON.parse(s), null, 1); } catch (e) { return s; }
   }
 
-  function armPanel(label, v, k, isAdapter) {
+  var replayMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function armPanel(label, v, k, max, isAdapter, open) {
     var calls = v.calls || [];
     var shown = calls.slice(0, Math.min(k, calls.length));
     var cur = shown.length ? shown[shown.length - 1] : null;
+    var trace = el('div', { class: 'live-trace', 'aria-hidden': 'true', style: '--calls:' + max }, calls.map(function (c, i) {
+      var style = c.interlock ? 'lock' : c.rejected ? 'reject' : 'accept';
+      return el('i', { class: style + (i + 1 === k ? ' now' : i + 1 > k ? ' later' : '') });
+    }));
     var facts = [];
     if (isAdapter && num(v.score) !== null) facts.push(el('span', null, 'visit score ', el('b', { text: fx(v.score, 3) })));
     facts.push(el('span', null, 'faults ', el('b', { text: (v.faults_injected || 0) + ' in, ' + (v.faults_recovered || 0) + ' recovered' })));
     facts.push(el('span', null, 'violations ', el('b', { text: String(v.safety_violations || 0) })));
-    facts.push(el('span', null, 'calls ', el('b', { text: String(calls.length) })));
     if (v.fault_types && v.fault_types.length) facts.push(el('span', null, 'fault ', el('b', { text: v.fault_types.join(', ').replace(/_/g, ' ') })));
     var list = el('ol', { 'aria-label': label + ' tool calls' }, shown.map(function (c, i) {
       var flags = (c.rejected ? 'rejected ' : '') + (c.interlock ? 'interlock' : '');
@@ -593,8 +583,12 @@
     else if (k >= calls.length) end = el('div', { class: 'end', text: (v.passed ? 'Visit passed.' : 'Visit ended: ' + v.status + '.') + (v.intervention ? ' ' + v.intervention : '') });
     var panel = el('section', { class: 'live-arm' + (isAdapter ? ' is-adapter' : ''), 'aria-label': label },
       el('header', null, el('h3', { text: label }), tag(v.passed ? 'passed' : v.status, v.passed ? 'on' : 'lo')),
-      el('div', { class: 'facts' }, facts), list,
-      calls.length ? el('pre', { class: 'rb', tabindex: '0', 'aria-label': 'Readback' }, cur ? 'readback of #' + cur.n + ' ' + cur.tool + (cur.latency_s !== null ? ', ' + fx(cur.latency_s, 2) + ' s latency' : '') + '\n' + prettyRb(cur.readback) : 'Press Play or Next to step through the calls.') : null,
+      el('div', { class: 'facts' }, el('span', null, el('b', { text: String(calls.length) }), ' calls')), trace,
+      list,
+      calls.length ? el('details', { class: 'live-readback', open: open ? '' : null },
+        el('summary', { text: 'Readback and visit details' }),
+        el('div', { class: 'facts' }, facts),
+        el('pre', { class: 'rb', tabindex: '0', 'aria-label': 'Readback' }, cur ? 'readback of #' + cur.n + ' ' + cur.tool + (cur.latency_s !== null ? ', ' + fx(cur.latency_s, 2) + ' s latency' : '') + '\n' + prettyRb(cur.readback) : 'Step through the calls to see their replies.')) : null,
       end);
     requestAnimationFrame(function () { list.scrollTop = list.scrollHeight; });
     return panel;
@@ -615,10 +609,14 @@
     r.max = String(mx);
     r.value = String(S.step);
     r.disabled = mx === 0;
-    $('traj-prev').disabled = $('traj-play').disabled = $('traj-next').disabled = r.disabled;
+    $('traj-prev').disabled = $('traj-next').disabled = r.disabled;
+    $('traj-play').disabled = r.disabled || replayMotion.matches;
     $('traj-step').textContent = 'step ' + S.step + ' of ' + mx;
     setNum('n-traj', (v.adapter.calls || []).length + ' / ' + (v.stock.calls || []).length, 'Tool calls for this visit, n=1 simulated replay each');
-    fill('traj-pair', armPanel('Earlier adapter', v.adapter, S.step, true), armPanel('Stock model', v.stock, S.step, false));
+    var prior = $('traj-pair').children;
+    var adapterOpen = prior[0]?.querySelector('.live-readback')?.open;
+    var stockOpen = prior[1]?.querySelector('.live-readback')?.open;
+    fill('traj-pair', armPanel('Earlier adapter', v.adapter, S.step, mx, true, adapterOpen), armPanel('Stock model', v.stock, S.step, mx, false, stockOpen));
     Array.prototype.forEach.call($('traj-tabs').children, function (b, i) { b.setAttribute('aria-pressed', i === S.vi ? 'true' : 'false'); });
   }
 
@@ -646,11 +644,12 @@
   }
 
   function wireReplay() {
+    replayMotion.addEventListener('change', function () { stopPlay(); if (S.traj) paintReplay(); });
     $('traj-prev').addEventListener('click', function () { stopPlay(); S.step--; paintReplay(); });
     $('traj-next').addEventListener('click', function () { stopPlay(); S.step++; paintReplay(); });
     $('traj-range').addEventListener('input', function (e) { stopPlay(); S.step = +e.target.value; paintReplay(); });
     $('traj-play').addEventListener('click', function () {
-      if (!S.traj) return;
+      if (!S.traj || replayMotion.matches) return;
       if (S.timer) { stopPlay(); return; }
       if (S.step >= maxStep()) S.step = 0;
       $('traj-play').setAttribute('aria-pressed', 'true');
@@ -692,7 +691,6 @@
     scoreboard: function (d) { return [d.scoreboard, d.nominee]; },
     challengers: function (d) { return d.selection_wides; },
     screening: function (d) { return d.selection_screens; },
-    training: function (d) { return d.azure_jobs; },
     m2d: function (d) { return d.m2d; },
     release: function (d) { return d.release; }
   };
@@ -709,7 +707,7 @@
       if (S.prev[k] !== undefined && S.prev[k] !== j) changed.push(k);
       S.prev[k] = j;
     });
-    [renderScore, renderChall, renderScreen, renderTrain, renderM2D, renderRelease].forEach(function (f) {
+    [renderScore, renderChall, renderScreen, renderM2D, renderRelease].forEach(function (f) {
       try { f(d); } catch (e) { if (window.console) console.error(e); }
     });
     ROW_HOSTS.forEach(diffRows);

@@ -2,5 +2,6 @@
 import '../css/site.css';
 import '../css/all-stage.css';
 import '../css/design.css';
+import '../css/people-reproduce.css';
 import '../js/site.js';
 import '../js/all-stage.js';

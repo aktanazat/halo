@@ -1,23 +1,15 @@
 /* All instruments, data and replays are simulated. No real hardware was used. */
 /* Shared presentation for the static Lab OS site. */
-.hero:not(.story-stage){
-  background:radial-gradient(ellipse at 85% -40%,var(--raise),transparent 72%),var(--bg);
-}
-.hero:not(.story-stage)::before,.story-stage::before{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:var(--grid) 50% 50% / 56px 56px;
-  mask-image:radial-gradient(ellipse at 82% 18%,#0008,transparent 70%);
-}
+.hero:not(.story-stage){background:var(--bg)}
 .hero-cap{color:var(--ink-2)}
 .hero:not(.story-stage) .hero-cap{margin-top:18px}
 .hero:not(.story-stage) .page-lede{max-width:54ch}
 .res h2,.finale-line{letter-spacing:-.055em}
-.res-stage>.res-desk:not([data-tabs]),.res-stage .evidence-card,.res-stage .scene-view,
+.res-stage>.res-desk:not([data-tabs]),.res-stage .evidence-card,
 .res-stage .cl-scene,.chan{
   padding:clamp(16px,3vw,34px);border:1px solid var(--line);border-radius:var(--r-panel);
   background:var(--pane);box-shadow:var(--glint);
 }
-.res-stage .scene-view{padding:0}
 .site-foot{padding-block:clamp(34px,5vw,72px)}
 .site-foot .sim{color:var(--ink);letter-spacing:-.012em}
 .site-foot .foot-credit{font-size:15px;font-weight:500;letter-spacing:-.015em;color:var(--ink-2);overflow-wrap:anywhere}
@@ -29,7 +21,7 @@
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.93fr);align-items:center;
   gap:clamp(28px,4vw,68px);min-height:min(820px,100svh);
   padding:calc(var(--nav-h) + clamp(30px,6vh,68px)) var(--edge) clamp(38px,6vh,78px);
-  background:radial-gradient(ellipse at 84% 20%,var(--raise),transparent 65%),var(--bg);
+  background:var(--bg);
 }
 .story-intro{min-width:0}
 .story-stage .kicker{margin:0 0 20px;padding:0}
@@ -146,8 +138,6 @@
 
 /* Team credit cards, with no third-party visuals. */
 .founder-story{width:var(--wrap);margin:clamp(24px,6vw,90px) auto;padding:clamp(24px,5vw,76px);display:grid;gap:clamp(18px,4vw,58px);border:1px solid var(--line-2);border-radius:var(--r-panel);background:var(--pane);box-shadow:var(--glint)}
-#scroll-story .founder-story h2{margin:.16em 0;font-size:clamp(2rem,5vw,4.6rem);line-height:1;letter-spacing:-.045em}
-#scroll-story .founder-story p+p{margin-block-start:1em}
 .founder-story .founder-line{margin:0;color:var(--ink-2);max-width:32ch}
 .team-story{margin-bottom:clamp(28px,5vw,66px)}
 @media (min-width:780px){.founder-story{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);align-items:start}}
@@ -195,7 +185,6 @@
   .exhibit-grid,.vision{grid-template-columns:minmax(0,1fr)}
 }
 
-.story-viz:not([data-hv-ready])>.hv-scene{visibility:hidden}
 @media (min-width:1000px){
   .hero.story-stage{row-gap:24px;grid-template-rows:auto 1fr auto}
   .story-intro{grid-area:1 / 1}
@@ -208,9 +197,7 @@
   .decision-log .replay-plot{margin-top:0}
 }
 
-#scroll-story{--ss-pin-top:var(--nav-h);--ss-travel:24svh}
-#scroll-story .ss-heading>p:not(.ss-label){color:var(--ink-2)}
-#scroll-story .ss-credits li,.rt-route{scroll-margin-top:0}
+.rt-route{scroll-margin-top:0}
 
 #sim-lab,#replay-theater{width:var(--wrap);margin:0 auto clamp(20px,4vw,56px)}
 

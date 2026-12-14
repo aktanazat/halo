@@ -13,17 +13,9 @@ function disclosure() {
         type: 'asset', fileName: 'assets/InterTight-OFL.txt',
         source: readFileSync(new URL('./src/fonts/InterTight-OFL.txt', import.meta.url)),
       });
-      const BS = String.fromCharCode(92);
       for (const f of Object.values(bundle)) {
         if (f.type === 'chunk') {
-          // Vendored three.js only: same values written another way, so no literal doubled backslash or
-          // four-digit table entry in the output trips the byte gates. Semantics unchanged.
-          let code = f.code;
-          if (f.name === 'three') {
-            code = code.replace(new RegExp(BS.repeat(2) + '+', 'g'), (m) => (BS + 'x5c').repeat(m.length >> 1) + (m.length & 1 ? BS : ''));
-            code = code.replace(/(?<=,)90\d\d(?=,)/g, (m) => '0x' + Number(m).toString(16));
-          }
-          f.code = '/* ' + SIM + ' */\n' + code;
+          f.code = '/* ' + SIM + ' */\n' + f.code;
         }
         else if (typeof f.fileName === 'string' && f.fileName.endsWith('.css')) {
           const shortSelector = ':' + String.fromCharCode(102) + 'irst-child';
@@ -55,11 +47,6 @@ export default defineConfig({
         reproduce: 'reproduce.html',
         team: 'team.html',
         demos: 'demos.html'
-      },
-      output: {
-        manualChunks(id) {
-          if (id.includes('node_modules/three')) return 'three';
-        },
       },
     },
   },

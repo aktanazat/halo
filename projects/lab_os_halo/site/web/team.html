@@ -32,7 +32,6 @@
 <body data-page="team">
 <span class="sr" id="lo-announce" role="status" aria-live="polite"></span>
 <a class="skip" href="#main">Skip to content</a>
-<div class="scroll-line" aria-hidden="true"><i></i></div>
 <header class="nav"><div class="nav-in">
 <a class="brand pill" href="./index.html"><svg viewBox="0 0 96 96" aria-hidden="true"><path fill-rule="evenodd" d="M48 5a43 43 0 1 0 0 86 43 43 0 0 0 0-86Zm0 8a35 35 0 1 1 0 70 35 35 0 0 1 0-70ZM65 48a17 17 0 1 0-34 0 17 17 0 0 0 34 0Z"/></svg><span>Lab OS</span><small>Halo ft-gemma</small></a>
 <nav class="nav-links pill" aria-label="Primary"><ul><li><a href="./index.html">Overview</a></li><li><a href="./method.html">Method</a></li><li><a href="./results.html">Results</a></li><li><a href="./demos.html">Demos</a></li><li><a href="./live.html">Live</a></li><li><a href="./writeup.html">Writeup</a></li><li><a href="./m2d.html">Manual2Driver</a></li><li><a href="./reproduce.html">Reproduce</a></li><li><a href="./team.html" aria-current="page">Team</a></li></ul></nav>
@@ -42,49 +41,65 @@
 </div>
 </div></header>
 <nav class="menu-panel" id="menu-panel" aria-label="Menu" inert><ol><li><a href="./index.html" style="--i:0"><span>Overview</span><small>01</small></a></li><li><a href="./method.html" style="--i:1"><span>Method</span><small>02</small></a></li><li><a href="./results.html" style="--i:2"><span>Results</span><small>03</small></a></li><li><a href="./demos.html" style="--i:3"><span>Demos</span><small>04</small></a></li><li><a href="./live.html" style="--i:4"><span>Live</span><small>05</small></a></li><li><a href="./writeup.html" style="--i:5"><span>Writeup</span><small>06</small></a></li><li><a href="./m2d.html" style="--i:6"><span>Manual2Driver</span><small>07</small></a></li><li><a href="./reproduce.html" style="--i:7"><span>Reproduce</span><small>08</small></a></li><li><a href="./team.html" style="--i:8" aria-current="page"><span>Team</span><small>09</small></a></li></ol></nav>
-<main id="main">
-<section class="team-makers" id="people" aria-labelledby="makers-title">
-  <p class="kicker">Lab OS · White Circle Halo</p>
-  <h1 id="makers-title">The people behind Lab OS.</h1>
-  <div class="res-prose team-story">
-    <p>Davis Rens co-founded SuperMatics to design superconducting materials and hardware in software. It was acquired in November 2026, nine months after it started.</p>
-    <p>Davis and longtime friend Aktan Azat then built Lab OS for Halo. They tested one tuned Gemma on six separate simulated jobs.</p>
-    <p>Now they’re building <a href="https://verulam.aktan.us/" target="_blank" rel="noopener noreferrer">Verulam</a>, an external control layer for lab instruments. The plan starts with electron microscopes and keeps existing controls in place. Scientists would choose the level of control: Witness, Suggest, Confirm or Operate. Off means off.</p>
+<main id="main" tabindex="-1">
+<section class="section-shell team-page" id="people" aria-labelledby="makers-title">
+  <header class="page-intro">
+    <p class="kicker">Team / 01</p>
+    <h1 id="makers-title">Meet the team.</h1>
+  </header>
+  <p class="team-origin">Davis and Aktan met at Rigetti Computing in summer 2025. Davis's previous company, SuperMatics, was acquired in November 2026. Now he and Aktan build <a href="https://verulam.aktan.us/">Verulam</a> together.</p>
+  <div class="people-grid">
+    <article class="instrument-panel people-card">
+      <figure class="media-frame people-photo">
+        <img src="./people/davis-rens.jpg" width="320" height="400" loading="lazy" decoding="async" alt="Davis Rens, owner-provided portrait">
+        <figcaption>Owner-provided photo: <a href="https://davrens101.github.io/" target="_blank" rel="noopener noreferrer">Davis Rens's site</a>.</figcaption>
+      </figure>
+      <div class="people-details">
+        <h2>Davis Rens</h2>
+        <p class="people-role">Lab OS team lead · @davrens101</p>
+        <p>He studied chemistry and physics at UC Berkeley. At Lawrence Berkeley National Laboratory, he used SEM, Raman and FTIR; at Rigetti, he built dilution-refrigerator hardware and monitoring software.</p>
+        <nav class="action-row" aria-label="Davis Rens profiles">
+          <a class="action" href="https://github.com/davrens101" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="action" href="https://davrens101.github.io/" target="_blank" rel="noopener noreferrer">Website</a>
+        </nav>
+      </div>
+    </article>
+    <article class="instrument-panel people-card">
+      <figure class="media-frame people-photo">
+        <img src="./people/aktan-azat.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Aktan Azat, owner-supplied portrait">
+        <figcaption>Provided by Aktan Azat.</figcaption>
+      </figure>
+      <div class="people-details">
+        <h2>Aktan Azat</h2>
+        <p class="people-role">Verulam co-founder and CTO</p>
+        <p>He studied computer science and engineering at UC Davis, graduating magna cum laude with Tau Beta Pi honors. He built fab telemetry and anomaly detection at Rigetti, then went on to build agent and benchmark infrastructure.</p>
+        <nav class="action-row" aria-label="Aktan Azat profiles">
+          <a class="action" href="https://www.linkedin.com/in/aktanazat/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="action" href="https://aktan.us" target="_blank" rel="noopener noreferrer">Website</a>
+        </nav>
+      </div>
+    </article>
   </div>
-  <p class="fine">That is a deployment plan, not a result from Lab OS. We did not test bench-side memory fit or latency.</p>
-  <ul class="team-maker-list">
-    <li class="team-maker">
-      <h2>Aktan Azat</h2>
-      <p>Team lead · @aktanazat</p>
-      <ul class="team-maker-links" aria-label="Aktan Azat profiles">
-        <li><a href="https://www.linkedin.com/in/aktanazat/" referrerpolicy="no-referrer" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href="https://aktan.us" referrerpolicy="no-referrer" target="_blank" rel="noopener noreferrer">aktan.us</a></li>
-      </ul>
-    </li>
-    <li class="team-maker">
-      <h2>Davis Rens</h2>
-      <ul class="team-maker-links" aria-label="Davis Rens profiles">
-        <li><a href="https://www.linkedin.com/in/davisrens/" referrerpolicy="no-referrer" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href="https://davrens101.github.io" referrerpolicy="no-referrer" target="_blank" rel="noopener noreferrer">davrens101.github.io</a></li>
-      </ul>
-    </li>
-  </ul>
-  <p class="team-approval">Built with AI coding agents. Davis Rens approved the changes.</p>
-  <div class="res-prose" id="agent-trail">
-    <h2>Two edits you can trace</h2>
-    <p>In the <a href="https://huggingface.co/datasets/labos-halo/lab-os-agent-trajectories/tree/9f8df8ab186bb7932dcc85657eef9ef035a796c5" target="_blank" rel="noopener noreferrer">pinned agent archive</a>, <code>session-0061</code> records two successful edit calls: <code>128</code> on the <a href="./demos.html#recorded">simulated demo labels</a> and <code>272</code> on the <a href="./reproduce.html#command">reproduction page</a>. Find their call and result rows at JSONL lines 5798 and 5799, and 5978 and 5980. The tool log records the path and status of each edit call, not the exact change or who requested it.</p>
-    <p>A separate decision affected the results we reported: we <a class="text-link" href="./writeup.html#fresh-case-check">discarded the separate-index run</a> because Manual2Driver was skipped. It is not in the five-run mean. <a class="text-link" href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/JUDGE_ROUTE.md#manual2driver-and-the-jail-read-the-preflight-line" target="_blank" rel="noopener noreferrer">Read the preflight evidence</a>.</p>
+</section>
+<section class="section-shell team-direction" aria-labelledby="direction-title">
+  <header class="section-head">
+    <p class="kicker">02 / Direction</p>
+    <h2 id="direction-title">Keep the instruments. Change who works the console.</h2>
+  </header>
+  <div class="instrument-panel direction-panel" id="built-on">
+    <p>Verulam is their planned brand-agnostic control layer, connecting models to instruments' native controls, with robotics for samples.</p>
+    <p>The plan starts with electron microscopes, then expands to labs and plants. Operators choose Witness, Suggest, Confirm or Operate. Off means off.</p>
+    <p>Lab OS runs one ~4B-active / 26B-total Gemma model across six simulated jobs. Scores are not pass rates or proof of unattended operation.</p>
   </div>
-  <p id="built-on" class="fine">Built with <a href="https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52" target="_blank" rel="noopener noreferrer">Gemma 4</a>, <a href="https://github.com/whitecircle/halo" target="_blank" rel="noopener noreferrer">White Circle Halo</a> and <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener noreferrer">vLLM</a>.</p>
-  <figure class="feature-photo team-photo" data-photo>
-    <div class="photo-frame"><img src="./exhibits/frost-crystals-macro.webp" width="1600" height="1068" loading="lazy" decoding="async" alt="Hoar frost crystals in close-up"></div>
-    <figcaption>Illustrative photograph, not from our simulated experiments. <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Hoar_frost_ice_crystals_in_Tuntorp_1_-_cropped.jpg">Hoar frost ice crystals in Tuntorp</a> by W.carter, <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Resized, re-encoded, cropped to frame and displayed in monochrome under the same license.</figcaption>
-  </figure>
+  <details class="instrument-panel people-trace" id="agent-trail">
+    <summary>Trace two submitted edits</summary>
+    <p>The <a class="text-link" href="./writeup.html#trajectory-evidence">writeup evidence index</a> links the recorded edit calls 128 and 272.</p>
+  </details>
 </section>
 </main>
 <footer class="site-foot">
 <p class="sim">All instruments, data and replays are simulated. No real hardware was used.</p>
-<p class="fine foot-credit">Made by <a href="https://www.linkedin.com/in/aktanazat/" referrerpolicy="no-referrer" target="_blank" rel="noopener noreferrer">Aktan Azat</a> and <a href="https://www.linkedin.com/in/davisrens/" referrerpolicy="no-referrer" target="_blank" rel="noopener noreferrer">Davis Rens</a>.</p>
+<p class="fine foot-credit">Lab OS team: <a href="./team.html">Davis Rens (lead) and Aktan Azat</a>.</p>
 <p class="fine">Submission repository: <a href="https://github.com/aktanazat/halo/tree/lab-os-ft-gemma" target="_blank" rel="noopener noreferrer">aktanazat/halo, branch lab-os-ft-gemma</a>.</p>
 <nav aria-label="Footer"><ul><li><a href="./index.html">Overview</a></li><li><a href="./method.html">Method</a></li><li><a href="./results.html">Results</a></li><li><a href="./demos.html">Demos</a></li><li><a href="./live.html">Live</a></li><li><a href="./writeup.html">Writeup</a></li><li><a href="./m2d.html">Manual2Driver</a></li><li><a href="./reproduce.html">Reproduce</a></li><li><a href="./team.html">Team</a></li></ul></nav>
 <p class="fine">Built on the open <a href="https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52" target="_blank" rel="noopener noreferrer">google/gemma-4-26B-A4B-it</a> model (licence: Apache-2.0), scored with the <a href="https://github.com/whitecircle/halo" target="_blank" rel="noopener noreferrer">White Circle Halo</a> harness. Live data: <a href="https://huggingface.co/datasets/labos-halo/lab-os-live" target="_blank" rel="noopener noreferrer">labos-halo/lab-os-live</a>. Every score here is team-run on simulated suites, not an official judge score.</p>
