@@ -141,14 +141,37 @@
   margin-block: var(--space-2) var(--space-5);
   overflow-x: auto;
   overscroll-behavior-x: contain;
+  scrollbar-color: var(--muted) var(--bg);
+  scrollbar-width: thin;
   border-block: 1px solid var(--line);
   font-size: var(--t-small);
   line-height: var(--lh-small);
 }
+.writeup-copy :is(.writeup-table, .writeup-command):focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+.writeup-copy > p:has(+ .writeup-table[data-overflow])::after,
+.writeup-copy > p:has(+ section > .writeup-command[data-overflow])::after {
+  display: block;
+  margin-block-start: var(--space-2);
+  color: var(--muted);
+  font-size: var(--t-small);
+  line-height: var(--lh-small);
+}
+.writeup-copy > p:has(+ .writeup-table[data-overflow])::after {
+  content: "Scroll for all columns" / "";
+}
+.writeup-copy > p:has(+ section > .writeup-command[data-overflow])::after {
+  content: "Scroll for the full command" / "";
+}
 .writeup-copy :is(code, pre), .writeup-table td.num { font-family: var(--font-mono); }
 .writeup-copy code { font-size: var(--t-small); }
 .writeup-command { padding: var(--space-4) 0; white-space: pre; }
+.writeup-command code { overflow-wrap: normal; }
 .writeup-table table { inline-size: 100%; border-collapse: collapse; }
+.writeup-table--receipts table { min-inline-size: 32rem; }
+.writeup-table--jobs table { min-inline-size: 26rem; }
 .writeup-table :is(th, td) {
   padding: var(--space-3) var(--space-4);
   border-block-end: 1px solid var(--line);
@@ -157,20 +180,20 @@
 }
 .writeup-table :is(th, td).num { text-align: end; white-space: nowrap; }
 .writeup-table--receipts tr > :nth-child(1) code { white-space: nowrap; }
+.writeup-table--receipts th:last-child { overflow-wrap: normal; }
 .writeup-table tbody tr:last-child td { border-block-end: 0; }
 
-@media (width >= 640px) {
-  .writeup-table--receipts tr > :nth-child(1) { inline-size: 28%; }
-}
+.writeup-table--receipts tr > :nth-child(1) { inline-size: 28%; }
 
 @media (width < 640px) {
   .writeup-evidence { display: grid; justify-items: start; }
   .writeup-copy h2 { margin-block-end: var(--space-4); }
   .writeup-table :is(th, td) { padding-inline: var(--space-2); }
+  .writeup-table--jobs tr > :first-child { min-inline-size: 9rem; }
   .writeup-table :is(th, td).num:nth-child(4):last-child { white-space: normal; }
 }
 @media (width < 390px) {
-  .writeup-copy > .writeup-table {
+  .writeup-copy > .writeup-table:not(.writeup-table--receipts, .writeup-table--jobs) {
     max-inline-size: none;
     margin-inline: calc(-1 * var(--space-3));
   }

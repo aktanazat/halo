@@ -54,7 +54,7 @@
 
 .live-status {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr) 14ch 10ch;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(max-content, 1fr) 14ch 10ch;
   gap: var(--space-3) var(--gap);
   margin: 0;
   padding: var(--space-5);
@@ -209,7 +209,7 @@
 .live-key { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); }
 .live-key span { display: inline-flex; align-items: center; gap: var(--space-1); }
 .live-key span::before { content: ''; inline-size: var(--space-4); border-block-start: 2px solid var(--fg); }
-.live-key [data-series="1"]::before { border-block-start-style: dashed; border-color: var(--muted); }
+.live-key [data-series="1"]::before { border-block-start: 3px dashed var(--muted); }
 .live-key [data-series="2"]::before { border-block-start-style: dotted; border-color: var(--muted); }
 .live-plot {
   display: grid;
@@ -219,18 +219,13 @@
   color: var(--muted);
   font: 400 var(--t-label)/var(--lh-label) var(--font-mono);
 }
-.live-axis {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  text-align: end;
-}
-.live-axis:has(:only-child) { justify-content: center; }
+.live-axis { position: relative; }
+.live-axis span { position: absolute; inset-inline-end: 0; translate: 0 -50%; }
 .live-plot svg { inline-size: 100%; block-size: var(--space-8); }
 .live-guide { stroke: var(--line); }
 .live-cursor { stroke: var(--muted); }
 .live-plot path { fill: none; stroke: var(--fg); stroke-width: 1.5px; }
-.live-plot path[data-series="1"] { stroke: var(--muted); stroke-dasharray: 6 4; }
+.live-plot path[data-series="1"] { stroke: var(--muted); stroke-width: 4px; stroke-dasharray: 6 4; }
 .live-plot path[data-series="2"] { stroke: var(--muted); stroke-dasharray: 1 4; stroke-linecap: round; }
 .live-time-axis {
   display: flex;
@@ -288,7 +283,6 @@
 #live-awaiting { padding-block: var(--space-2); }
 .live-source {
   display: flex;
-  justify-content: space-between;
   align-items: baseline;
   flex-wrap: wrap;
   gap: 0 var(--space-4);
@@ -296,6 +290,7 @@
 }
 .live-source a {
   display: inline-flex;
+  margin-inline-start: auto;
   align-items: center;
   min-block-size: var(--control-h);
   text-decoration: underline;
@@ -328,7 +323,7 @@
   .live-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block-end: var(--space-3); }
   .live-tabs button { padding-inline: var(--space-1); }
   .live-status, .live-telemetry { padding: var(--space-3); }
-  .live-status { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-3) var(--space-2); }
+  .live-status { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.25fr) minmax(0, .75fr); gap: var(--space-3) var(--space-2); }
   .live-status dd { margin-block-start: var(--space-1); }
   .live-status dt { letter-spacing: 0; }
   .live-controls { gap: var(--space-2); padding-inline: var(--space-3); }
@@ -338,13 +333,14 @@
   .live-charts { padding-inline: var(--space-3); }
   .live-step .h2 { min-block-size: 2lh; }
   .live-value { font-size: var(--t-body); }
+  .live-value[data-numeric] { flex-wrap: nowrap; white-space: nowrap; }
   .live-readouts dt { min-block-size: calc(2 * var(--t-label) * var(--lh-small)); letter-spacing: 0; }
   .live-summary, .live-log header { padding-inline: var(--space-3); }
   .live-log-ledger { margin-inline: var(--space-3); }
 }
 @media (max-width: 460px) {
   @media (scripting: enabled) {
-    .live-stage[data-loading] { min-block-size: 1156px; }
+    .live-stage[data-loading] { min-block-size: calc(1156px + var(--t-small) * var(--lh-small)); }
   }
   .live-outcome { grid-template-columns: max-content 1fr; gap: var(--space-3) var(--space-5); }
   .live-outcome > :last-child { grid-column: 1 / -1; }
@@ -501,6 +497,7 @@
 .scored-feed { padding-block-end: var(--space-2); }
 .scored-check { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .scored-check #lv-now { flex: none; white-space: nowrap; }
+#live-state { min-block-size: 1lh; }
 .scored-provenance .text-link, .scored-feed .text-link, .scored-empty .text-link {
   color: var(--fg);
   text-decoration: underline;

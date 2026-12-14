@@ -81,6 +81,55 @@
       <p class="results-note" id="results-chart-note">Paired difference: +0.665022; tuned range (max minus min): 0.033385.</p>
       <p class="results-note" id="results-chart-caveat">Team runs are separate from organizer scoring and do not measure unattended shifts.</p>
     </figure>
+    <figure class="results-suites" aria-labelledby="suite-chart-caption">
+      <figcaption>
+        <span class="eyebrow">Five paired runs</span>
+        <h2 id="suite-chart-caption">Suite means</h2>
+        <ul class="results-suite-legend">
+          <li class="results-suite-tuned">Tuned checkpoint</li>
+          <li class="results-suite-stock">Stock Gemma</li>
+        </ul>
+        <a class="text-link" href="#suite-means-table">Exact scores and paired gains</a>
+      </figcaption>
+      <svg class="results-suite-plot" width="100%" height="244" role="img" aria-labelledby="suite-plot-title" aria-describedby="suite-plot-description" aria-details="suite-means-table">
+        <title id="suite-plot-title">Tuned and stock task scores for all six suites</title>
+        <desc id="suite-plot-description">Each pair shows the tuned checkpoint above stock Gemma on a common scale from zero to one. The suite means table gives the exact values behind the rounded labels.</desc>
+        <g class="results-suite-labels">
+          <text x="0" y="20">HPLC</text>
+          <text x="0" y="56">PPMS</text>
+          <text x="0" y="92">Potentiostat</text>
+          <text x="0" y="128">CSTR</text>
+          <text x="0" y="164">Manual2Driver</text>
+          <text x="0" y="200">ScreenCheck</text>
+        </g>
+        <g class="results-suite-scale" aria-hidden="true">
+          <rect class="results-suite-baseline" y="216" height="1"/>
+          <g class="results-suite-ticks" text-anchor="middle">
+            <g style="--fraction:0"><line y2="220"/><text y="240" text-anchor="start">0</text></g>
+            <g style="--fraction:0.25"><line y2="220"/><text y="240">0.25</text></g>
+            <g style="--fraction:0.5"><line y2="220"/><text y="240">0.5</text></g>
+            <g style="--fraction:0.75"><line y2="220"/><text y="240">0.75</text></g>
+            <g style="--fraction:1"><line y2="220"/><text y="240" text-anchor="end">1</text></g>
+          </g>
+          <g class="results-suite-tuned">
+            <g class="results-suite-bar" style="--score:0.894451"><rect y="4" height="8"/><text y="12">0.894</text></g>
+            <g class="results-suite-bar" style="--score:0.471988"><rect y="40" height="8"/><text y="48">0.472</text></g>
+            <g class="results-suite-bar" style="--score:0.675838"><rect y="76" height="8"/><text y="84">0.676</text></g>
+            <g class="results-suite-bar" style="--score:0.844739"><rect y="112" height="8"/><text y="120">0.845</text></g>
+            <g class="results-suite-bar" style="--score:0.291776"><rect y="148" height="8"/><text y="156">0.292</text></g>
+            <g class="results-suite-bar" style="--score:0.916667"><rect y="184" height="8"/><text y="192">0.917</text></g>
+          </g>
+          <g class="results-suite-stock">
+            <g class="results-suite-bar" style="--score:0.104327"><rect y="20" height="8"/><text y="28">0.104</text></g>
+            <g class="results-suite-bar" style="--score:0.001001"><rect y="56" height="8"/><text y="64">0.001</text></g>
+            <g class="results-suite-bar" style="--score:0.000000"><rect y="92" height="8"/><text y="100">0.000</text></g>
+            <g class="results-suite-bar" style="--score:0.000000"><rect y="128" height="8"/><text y="136">0.000</text></g>
+            <g class="results-suite-bar" style="--score:0.000000"><rect y="164" height="8"/><text y="172">0.000</text></g>
+            <g class="results-suite-bar" style="--score:0.000000"><rect y="200" height="8"/><text y="208">0.000</text></g>
+          </g>
+        </g>
+      </svg>
+    </figure>
   </div>
 </header>
 
@@ -137,7 +186,7 @@
     <div class="results-evidence">
       <p class="results-table-caption" id="suite-means-caption">Mean task scores by suite</p>
       <section class="results-table-scroll" aria-labelledby="suite-means-caption" tabindex="0">
-      <table class="results-table" aria-labelledby="suite-means-caption">
+      <table class="results-table" id="suite-means-table" aria-labelledby="suite-means-caption">
         <thead><tr><th scope="col">Suite</th><th scope="col">Stock</th><th scope="col">Tuned</th><th scope="col">Paired gain</th></tr></thead>
         <tbody>
           <tr><th scope="row">HPLC</th><td>0.104327</td><td>0.894451</td><td>+0.790124</td></tr>

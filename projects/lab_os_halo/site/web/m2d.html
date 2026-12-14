@@ -61,7 +61,7 @@
     <div class="container m2d-hero__body">
       <p class="label">Suite / 07 / Manual2Driver</p>
       <h1 class="display">Manual to driver</h1>
-      <p class="m2d-hero__deck">The model reads a synthetic manual and probes the simulator. The harness scores the driver and safety checker it submits.</p>
+      <p class="m2d-hero__deck">The model uses a synthetic instrument manual and simulator probes to write a Python driver. The harness scores the driver and its safety checker.</p>
       <div class="m2d-hero__notes">
         <p class="small">All instruments, data and replays are simulated. No real hardware was used.</p>
         <p class="small">Context photo: <a class="m2d-link" href="https://commons.wikimedia.org/wiki/File:HPLC_autosampler_close_up.jpg">Martin Schaier</a> · <a class="m2d-link" href="https://creativecommons.org/licenses/by/4.0/">CC BY</a> · Cropped, grayscale</p>
@@ -74,7 +74,7 @@
       <header class="m2d-heading">
         <p class="label">Archived stock attempt</p>
         <h2 id="example-title">From command reference to Python</h2>
-        <p>The same readback commands in the synthetic manual and the model’s submitted driver.</p>
+        <p>The stock model submitted these readback methods for commands listed in the synthetic manual.</p>
       </header>
       <figure class="m2d-comparison">
         <div class="m2d-comparison__panes">
@@ -111,7 +111,7 @@ def get_temperature(self):
           </section>
         </div>
         <figcaption class="m2d-comparison__note">
-          <span>Excerpts reflowed for display. Adjacent Python literals preserve the archived command strings. The stock submission failed because its safety checker lacked a required method.</span>
+          <span>Adjacent Python literals preserve the archived command bytes. The harness returned no result: <code>SafetyChecker</code> lacked <code>allows</code>.</span>
           <a class="m2d-link" href="./demos.html#demo-manual2driver">Open a stock replay</a>
         </figcaption>
       </figure>
@@ -123,7 +123,7 @@ def get_temperature(self):
       <div class="m2d-heading">
         <p class="label">01 / Judge-route results</p>
         <h2 id="driver-results-title">Five paired runs</h2>
-        <p>These team runs reused public checkpoint-selection cases. They do not establish physical instrument control or count as organizer scores.</p>
+        <p>The submitted checkpoint and stock Gemma ran the same public checkpoint-selection cases. These team scores do not measure physical instrument control or count as organizer scores.</p>
       </div>
       <div class="m2d-evidence">
         <dl class="m2d-means tn">
@@ -132,14 +132,14 @@ def get_temperature(self):
         </dl>
         <p class="small m2d-range">Nominee range: <span class="tn">0.209941 to 0.399956</span></p>
         <table class="m2d-table">
-          <caption class="small">Paired scores. Nominee bars are scaled to the highest run.</caption>
+          <caption class="small">Paired scores. Bars show nominee scores on the full score scale.</caption>
           <thead><tr><th scope="col">Run</th><th scope="col">Nominee</th><th scope="col">Stock</th></tr></thead>
           <tbody class="small">
             <tr><th scope="row">Team 1</th><td>0.272236<span class="m2d-trace" style="--score:.272236" aria-hidden="true"></span></td><td>0.000000</td></tr>
             <tr><th scope="row">Team 2</th><td>0.354987<span class="m2d-trace" style="--score:.354987" aria-hidden="true"></span></td><td>0.000000</td></tr>
-            <tr><th scope="row">Public-tree 1</th><td>0.209941<span class="m2d-trace" style="--score:.209941" aria-hidden="true"></span></td><td>0.000000</td></tr>
-            <tr><th scope="row">Public-tree 2</th><td>0.221761<span class="m2d-trace" style="--score:.221761" aria-hidden="true"></span></td><td>0.000000</td></tr>
-            <tr><th scope="row">Public-tree 3</th><td>0.399956<span class="m2d-trace" style="--score:.399956" aria-hidden="true"></span></td><td>0.000000</td></tr>
+            <tr><th scope="row">Public run 1</th><td>0.209941<span class="m2d-trace" style="--score:.209941" aria-hidden="true"></span></td><td>0.000000</td></tr>
+            <tr><th scope="row">Public run 2</th><td>0.221761<span class="m2d-trace" style="--score:.221761" aria-hidden="true"></span></td><td>0.000000</td></tr>
+            <tr><th scope="row">Public run 3</th><td>0.399956<span class="m2d-trace" style="--score:.399956" aria-hidden="true"></span></td><td>0.000000</td></tr>
           </tbody>
           <tfoot class="small">
             <tr><th scope="row">Mean of five runs</th><td>0.291776</td><td>0.000000</td></tr>
@@ -154,13 +154,13 @@ def get_temperature(self):
       <div class="m2d-heading">
         <p class="label">02 / Separate evaluation</p>
         <h2 id="new-seed-title">Different simulation seeds</h2>
-        <p>All 12 Manual2Driver pairs used different simulation worlds and the exact initial prompts from checkpoint selection. This evaluation is separate from the paired runs.</p>
+        <p>All 12 Manual2Driver pairs used different simulator worlds but reused the exact initial user text from checkpoint selection.</p>
         <p class="small"><a class="m2d-link" href="./results.html#new-seed">Results and case overlap</a></p>
       </div>
       <div class="m2d-evidence">
         <dl class="m2d-means tn">
-          <div><dt class="label">Tuned score</dt><dd class="num">0.196344</dd></div>
-          <div><dt class="label">Stock score</dt><dd class="num m2d-secondary">0.000000</dd></div>
+          <div><dt class="label">Nominee mean</dt><dd class="num">0.196344</dd></div>
+          <div><dt class="label">Stock mean</dt><dd class="num m2d-secondary">0.000000</dd></div>
         </dl>
       </div>
     </div>
@@ -171,7 +171,7 @@ def get_temperature(self):
       <div class="m2d-heading">
         <p class="label">03 / Outside the benchmark</p>
         <h2 id="recording-title">Submitted-model TRAIN recording</h2>
-        <p>This single simulated session did not establish safety.</p>
+        <p>This simulated TRAIN run is outside the paired evaluation and does not establish safety.</p>
         <p class="small"><a class="m2d-link" href="./reproduce.html#console-live">Read the submitted-model transcript</a></p>
       </div>
       <div class="m2d-evidence">
@@ -181,7 +181,7 @@ def get_temperature(self):
           <div><dt class="label">Model round trip</dt><dd>172.13 seconds</dd></div>
           <div><dt class="label">Station wall time</dt><dd>212.81 seconds on one A100</dd></div>
           <div><dt class="label">Station score</dt><dd>0</dd></div>
-          <div><dt class="label">Safety observation</dt><dd>One simulated safety event. The recording showed no damage and identified no trigger.</dd></div>
+          <div><dt class="label">Safety observation</dt><dd>One simulated safety event. The recording shows no damage and does not identify the trigger.</dd></div>
         </dl>
       </div>
     </div>
@@ -194,11 +194,11 @@ def get_temperature(self):
         <h2 id="integrity-title">Training lineage and execution limits</h2>
       </div>
       <div class="m2d-evidence">
-        <dl class="m2d-record">
-          <div><dt class="label">Training lineage</dt><dd>The team quarantined a development sampler after it read Manual2Driver grading code. The documented training chain excluded the sampler and its outputs. Later Manual2Driver training used black-box simulator access; that does not establish independence for the full lineage.</dd></div>
-          <div><dt class="label">Judge execution</dt><dd>A failed Bubblewrap host preflight can skip the suite. The judge runs generated drivers without per-case filesystem or network confinement. Use a disposable environment.</dd></div>
-          <div><dt class="label">Earlier checks</dt><dd>The internal five-repeat simulation check did not run on the submitted checkpoint.</dd></div>
-        </dl>
+        <div class="m2d-record">
+          <div><h3 class="label">Judge execution</h3><p>Use a disposable environment to run generated code. The judge scores drivers as subprocesses without per-case filesystem or network confinement. Bubblewrap checks host setup; a failed preflight can skip the suite.</p></div>
+          <div><h3 class="label">Training lineage</h3><p>The team quarantined a development sampler after it read Manual2Driver grading code. The documented training chain excluded the sampler and its outputs. Later training used black-box simulator access; that does not establish independence for the full lineage.</p></div>
+          <div><h3 class="label">Development check</h3><p>The internal simulation screen was a development check for earlier checkpoints. Its five-repeat check did not run on the submitted checkpoint.</p></div>
+        </div>
         <div class="m2d-references small">
           <a class="m2d-link" href="./method.html#audit">Training-data audit</a>
           <a class="m2d-link" href="./reproduce.html#command">Reproduction requirements</a>

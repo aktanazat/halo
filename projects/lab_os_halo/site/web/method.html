@@ -75,7 +75,7 @@
 </figure>
 <nav class="method-pipeline" aria-label="Training pipeline">
   <ol class="method-steps container">
-    <li><a href="#audit">Training data</a></li>
+    <li><a href="#audit">Data audit</a></li>
     <li><a href="#tuning">Fine-tuning</a></li>
     <li><a href="#flow">Checkpoint selection</a></li>
     <li><a href="#kinds">Evaluation</a></li>
@@ -88,8 +88,6 @@
       <h2 id="method-flow-title">Checkpoint selection</h2>
       <p id="tuning">We continued supervised fine-tuning from the previous adapter for 50 updates and submitted update 10.</p>
       <p>Its selection-panel gain over stock was 0.0046 higher than the previous checkpoint’s, with the margin changing sign across three seed blocks.</p>
-    </div>
-    <div class="method-evidence">
       <table class="tbl method-table">
         <thead><tr><th scope="col">Selection panel</th><th scope="col">Tuned minus stock</th></tr></thead>
         <tbody>
@@ -99,6 +97,26 @@
       </table>
       <p class="method-note">Seeds 0 to 8 formed three blocks. Margins over the previous checkpoint: +0.026, -0.026 and +0.014.</p>
       <p class="method-note">No standard error was computed. Scored runs reused seeds 0 to 2, so selection optimism remains unquantified.</p>
+    </div>
+    <div class="method-evidence">
+      <table class="tbl method-table method-config">
+        <caption>Training configuration</caption>
+        <thead><tr><th scope="col">Setting</th><th scope="col">Value</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Base revision</th><td class="method-revision">4d7ae4984b7db7de8f8457170b3f1a419ee76d52</td></tr>
+          <tr><th scope="row">LoRA rank / alpha</th><td>16 / 32</td></tr>
+          <tr><th scope="row">Learning rate</th><td>4e-6</td></tr>
+          <tr><th scope="row">Completed updates</th><td>50</td></tr>
+          <tr><th scope="row">Submitted update</th><td>10</td></tr>
+          <tr><th scope="row">Continuation rows</th><td>602</td></tr>
+          <tr><th scope="row">Trainer / data seeds</th><td>6530000 / 6530001</td></tr>
+          <tr><th scope="row">Paired evaluation GPU</th><td>One A100 80GB PCIe</td></tr>
+        </tbody>
+      </table>
+      <div class="method-links">
+        <a class="text-link" href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/projects/lab_os_halo/train/halo/union_i/kit/r1.yaml" target="_blank" rel="noopener noreferrer">Public training recipe</a>
+        <a class="text-link" href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/JUDGE_ROUTE.md#final-training-stage" target="_blank" rel="noopener noreferrer">Judge route</a>
+      </div>
     </div>
   </div>
 </section>
@@ -173,6 +191,7 @@
         </tbody>
         <tfoot><tr><th scope="row">Tuned minus stock</th><td>+0.665022</td></tr></tfoot>
       </table>
+      <p class="method-note">The tuned model includes the parent adapter, so the stock comparison does not isolate the final continuation’s contribution.</p>
       <div class="method-links">
         <a class="text-link" href="./results.html">Review all results</a>
         <a class="text-link" href="./m2d.html#what">Manual2Driver case study</a>

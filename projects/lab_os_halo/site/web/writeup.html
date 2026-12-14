@@ -67,7 +67,6 @@
 <div class="writeup-grid">
 <nav class="writeup-toc" aria-label="Contents"><p class="kicker">Contents</p><ol><li><a href="#built-for-an-operator">Why the console still needs an operator</a></li><li><a href="#read-the-instrument-act-verify">The instrument decides when to continue</a></li><li><a href="#matched-six-suite-results">Matched six-suite results</a></li><li><a href="#new-seed-evaluation">Different simulation seeds, overlapping prompts</a></li><li><a href="#what-the-operator-would-control">What the operator would control</a></li><li><a href="#who-we-are">Who we are</a></li><li><a href="#technical-appendix">Technical appendix</a></li><li><a href="#third-party-materials">Third-party materials</a></li><li><a href="#platforms-used">Platforms used</a></li></ol></nav>
 <div class="writeup-copy">
-<details class="writeup-contents"><summary>Contents</summary><ol><li><a href="#built-for-an-operator">Why the console still needs an operator</a></li><li><a href="#read-the-instrument-act-verify">The instrument decides when to continue</a></li><li><a href="#matched-six-suite-results">Matched six-suite results</a></li><li><a href="#new-seed-evaluation">Different simulation seeds, overlapping prompts</a></li><li><a href="#what-the-operator-would-control">What the operator would control</a></li><li><a href="#who-we-are">Who we are</a></li><li><a href="#technical-appendix">Technical appendix</a></li><li><a href="#third-party-materials">Third-party materials</a></li><li><a href="#platforms-used">Platforms used</a></li></ol></details>
 <span aria-hidden="true" class="writeup-alias" id="what-we-built-and-why"></span>
 
 <span aria-hidden="true" class="writeup-alias" id="why-start-with-the-instruments-labs-already-own"></span><h2 id="built-for-an-operator">Why the console still needs an operator</h2>
@@ -76,11 +75,13 @@
 <h2 id="read-the-instrument-act-verify">The instrument decides when to continue</h2>
 <span aria-hidden="true" class="writeup-alias" id="the-setpoint-isnt-the-sample"></span>
 <p>The simulated PPMS controller accepted a target of <strong>11.615 K</strong>. At call 26, the sample <a href="./demos.html#ppms-readback">read <strong>7.0 K</strong></a> and the reply said <code>settled: false</code>. The earlier tuned checkpoint waited 116 simulated seconds. Its next <code>read_telemetry</code> returned <strong>11.523 K</strong> and <code>settled: true</code>; only then did it measure transport. Stock ran out of calls. Neither arm in this TRAIN replay used the submitted checkpoint, and the replay was not scored.</p>
+<p>In this replay, the useful decision is when <strong>not</strong> to measure. <a href="./demos.html#drill-heading">Try the 10 K readback drill</a> with no model running. In the <a href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/EVIDENCE.md#default-schedule-matched-overnight-results">earlier overnight comparison</a>, the script passed more visits than the earlier adapter. That campaign did not test the submitted checkpoint.</p>
 <p>For Halo's <code>ft-gemma</code> track, we used supervised fine-tuning to continue a <a href="https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52">Gemma 4 26B-A4B-it</a> adapter. The model activates about 4B of its 26B parameters per token. We trained on assistant tool calls and replies from simulator demonstrations and earlier runs, without a reward objective.</p>
 <p>Four suites test whether the model's instrument actions produce usable measurements. ScreenCheck asks it to verify a setting and a new acquisition through a screen. In Manual2Driver, it has to write a driver from a synthetic manual and make the driver enforce those checks.</p>
 <span aria-hidden="true" class="writeup-alias" id="vision"></span><span aria-hidden="true" class="writeup-alias" id="matched-six-suite-rehearsal"></span><h2 id="matched-six-suite-results">Matched six-suite results</h2>
 <p><strong>0.682576 tuned vs 0.017555 untuned (stock Gemma)</strong></p>
 <p>The score averages task outcomes on a scale of 0 to 1. In five paired team runs, both models got the same 72 cases per arm that we used to choose the checkpoint. Prior <a href="#screencheck-exposure">ScreenCheck exposure</a> remains unresolved. Without ScreenCheck, the means were <strong>0.635758 tuned vs 0.021066 stock</strong>, still on selection cases. We did not test unattended shifts or measure memory fit and latency on a small on-site computer.</p>
+<p>See the <a href="#reworded-prompts-and-different-simulation-worlds">24-pair reworded team check</a> for a separate comparison that changed the prompts and simulated worlds.</p>
 <p><strong>Scores and sources</strong></p>
 <ul>
 <li><a href="#suite-scores">See paired scores</a></li>
@@ -94,8 +95,9 @@
 <li>The <a href="./reproduce.html#console-live">submitted-model TRAIN recording</a> shows one session.</li>
 <li>In the <a href="./demos.html#clarity-recordings">Clarity recordings</a>, DataApex Clarity ran in demo mode with an emulated Agilent 1100. The safety layer blocked stock's injection request at 0.84 mL/min. Both panels later show injections at 1.00 mL/min. In the single-run clip, look for the injection at 1:22 and the chromatogram at 1:50.</li>
 </ul>
+<h3 id="reworded-prompts-and-different-simulation-worlds">Reworded prompts and different simulation worlds</h3>
 <p>In a separate check at outer seed <code>7859</code>, we reworded the opening task and changed the simulator seeds, then scored both models on the same 24 cases (four per suite). Across suites, 0 of 24 opening user messages matched the exact text in 602 released training continuation rows, 216 reconstructed selection cases, or 72 reconstructed cases from the separate new-seed run. All pairs count, including four stock model failures scored at zero. The paired interval applies to this panel. There is no public command to rerun this exact comparison. The exact-text audit does not establish semantic novelty or absence from pretraining, and the scores are from a team run, not an organizer result.</p>
-<section aria-labelledby="matched-six-suite-results" class="writeup-table" tabindex="0"><table>
+<section aria-labelledby="reworded-prompts-and-different-simulation-worlds" class="writeup-table" tabindex="0"><table>
 <thead>
 <tr>
 <th scope="col">Separate team check</th>
@@ -302,9 +304,83 @@
 <p>Download the <a href="https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-merged/tree/c49843852322be6d949a8776e828b69ac75f7274">evaluated merged weights</a> or the <a href="https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-lora/tree/d39aa73cbc79a4db6cd145a8fca583fa86cdec0c">submitted adapter</a>. The dataset card lists the <a href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/DATASET_CARD.md#generation-code-and-generating-models">recorded generation tools and model revisions</a>. Parts of the older lineage remain unresolved. Simulators are not vendor implementations; protected manuals are not included.</p>
 <p>The <a href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/DATASET_CARD.md#generation-code-and-generating-models">source inventory</a> also lists the base Gemma revision, the F3ePot u100 fold and the two Manual2Driver overlay archives (68 and 39 rows). The exact training mix of each overlay is unresolved. The <a href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/results/retention.json">retention dataset and scorer revisions</a> apply to the separate retention check.</p>
 <h2 id="platforms-used">Platforms used</h2>
-<p>We used Halo on Azure ML for the final 50-update continuation and paired evaluation, with Azure Blob for artifacts. Each of two team rehearsals took about 51 minutes on one A100 80 GB PCIe using vLLM in the Halo image. Google Cloud ran earlier training and stored artifacts. The Mac check covered model-facing inputs. The RunPod pilots did not reach an attested optimizer update.</p>
-<p>Hugging Face hosts the weights, datasets and site; GitHub hosts the code and evidence. Claude and Codex in omp assisted development. The DataApex Clarity recordings show its demo mode with an emulated Agilent 1100. We did not score those recordings.</p>
-<p>OpenAI and OpenRouter served separate development comparisons (30 cases per scored model). The <a href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/submission.yaml">partner disclosure</a> records White Circle hosted-policy calibration, a private Lovable prototype, a historical Modal verifier and a Baseten teacher pilot with no admitted rows. None contributed to the headline score.</p>
+<section aria-labelledby="platforms-used" class="writeup-table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Platform</th>
+<th scope="col">Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Azure ML and Halo</td>
+<td>Final continuation ran for 50 updates; the submitted checkpoint was saved at update 10. Each of two paired team rehearsals took about 51 minutes on one A100 80 GB PCIe using vLLM in the Halo image.</td>
+</tr>
+<tr>
+<td>Azure Blob</td>
+<td>Artifact storage.</td>
+</tr>
+<tr>
+<td>Google Cloud</td>
+<td>Earlier training and artifact storage.</td>
+</tr>
+<tr>
+<td>Mac</td>
+<td>Check of model-facing inputs.</td>
+</tr>
+<tr>
+<td>RunPod</td>
+<td>Pilots did not reach an attested optimizer update.</td>
+</tr>
+<tr>
+<td>Hugging Face</td>
+<td>Hosts the weights, datasets and site.</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td>Hosts the code and evidence.</td>
+</tr>
+<tr>
+<td>Claude and Codex in omp</td>
+<td>Assisted development.</td>
+</tr>
+<tr>
+<td>DataApex Clarity</td>
+<td>Unscored recordings in demo mode with an emulated Agilent 1100.</td>
+</tr>
+<tr>
+<td>OpenAI and OpenRouter</td>
+<td>Separate development comparisons (30 cases per scored model).</td>
+</tr>
+</tbody>
+</table></section>
+<p>The <a href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/submission.yaml">partner disclosure</a> records these uses. None contributed to the headline score.</p>
+<section aria-label="Partner uses" class="writeup-table" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Partner</th>
+<th scope="col">Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>White Circle</td>
+<td>Hosted-policy calibration.</td>
+</tr>
+<tr>
+<td>Lovable</td>
+<td>Private prototype.</td>
+</tr>
+<tr>
+<td>Modal</td>
+<td>Historical verifier.</td>
+</tr>
+<tr>
+<td>Baseten</td>
+<td>Teacher pilot with no admitted rows.</td>
+</tr>
+</tbody>
+</table></section>
 <p>No best-use partner track is claimed.</p>
 </div>
 </div>

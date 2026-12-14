@@ -67,6 +67,18 @@
   color: var(--fg);
 }
 .method-table tfoot :is(th, td) { font-weight: 600; }
+.method-head .method-table { margin-block-start: var(--space-5); }
+.method-config { table-layout: fixed; }
+.method-config caption {
+  caption-side: top;
+  padding-block: 0 var(--space-3);
+  color: var(--fg);
+  font: 600 var(--t-h3)/var(--lh-h3) var(--font-sans);
+  letter-spacing: var(--ls-h3);
+}
+.method-config th:first-child { inline-size: 42%; }
+.method-config td { font-family: var(--font-mono); text-align: end; white-space: normal; }
+.method-config .method-revision { overflow-wrap: anywhere; }
 .method-note {
   margin-block-start: var(--space-3);
   color: var(--muted);

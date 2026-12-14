@@ -49,3 +49,15 @@ window.addEventListener('resize', queueContentsSync);
 window.addEventListener('hashchange', queueContentsSync);
 window.addEventListener('pageshow', queueContentsSync);
 document.fonts.ready.then(queueContentsSync);
+
+const fitScrollRegions = new ResizeObserver(entries => {
+  for (const { target } of entries) {
+    const overflow = target.scrollWidth > target.clientWidth;
+    target.toggleAttribute('data-overflow', overflow);
+    target.tabIndex = overflow ? 0 : -1;
+  }
+});
+
+for (const region of document.querySelectorAll('.writeup-table, .writeup-command')) {
+  fitScrollRegions.observe(region);
+}

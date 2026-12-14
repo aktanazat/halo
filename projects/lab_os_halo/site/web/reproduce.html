@@ -67,7 +67,8 @@
       </div>
       <nav class="repro-jump" aria-label="Reproduction sections">
         <p class="repro-label">On this page</p>
-        <a href="#command">Runbook</a>
+        <a href="#repro-score">Scoring command</a>
+        <a href="#repro-ppms">Local PPMS command</a>
         <a href="#console-live">Submitted-model recording</a>
         <a href="#console-archive">PPMS archive replay</a>
         <a href="#pins">Artifact pins</a>
@@ -95,8 +96,10 @@
               <p class="repro-label" id="repro-score-label">Scoring · Indices 0 to 2</p>
               <button type="button" data-copy="cmd-reproduce" aria-describedby="repro-score-label">Copy</button>
             </div>
-            <pre class="repro-command__text" id="cmd-reproduce"><code>python3 -B projects/<wbr>lab_os_halo/<wbr>submission/<wbr>eval_command.py <span class="repro-command__flag">--seeds 3</span></code></pre>
+            <pre class="repro-command__text" id="cmd-reproduce" role="group" aria-labelledby="repro-score-label" tabindex="0"><code>python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3</code></pre>
+            <p class="repro-note repro-command__hint">Scroll horizontally for the full command.</p>
           </div>
+          <p class="repro-note"><a href="./results.html#cold-rerun">Team cold repeats</a> took 40m 50s and 43m 7s, including downloads and startup.</p>
           <p class="repro-note">The command installs one hash-locked SciPy wheel in a temporary import directory without changing the image package, <code>pyproject.toml</code> or <code>uv.lock</code>.</p>
           <ul class="repro-handoffs">
             <li><a href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/projects/lab_os_halo/newseed/README.md" target="_blank" rel="noopener noreferrer">Judge-selected seed procedure</a></li>
@@ -110,7 +113,8 @@
               <p class="repro-label" id="repro-ppms-label">PPMS archive replay</p>
               <button type="button" data-copy="cmd-replay-ppms" aria-describedby="repro-ppms-label">Copy</button>
             </div>
-            <pre class="repro-command__text" id="cmd-replay-ppms"><code>python -m projects.lab_os_halo.demo replay ppms</code></pre>
+            <pre class="repro-command__text" id="cmd-replay-ppms" role="group" aria-labelledby="repro-ppms-label" tabindex="0"><code>python -m projects.lab_os_halo.demo replay ppms</code></pre>
+            <p class="repro-note repro-command__hint">Scroll horizontally for the full command.</p>
           </div>
         </li>
       </ol>
@@ -200,7 +204,7 @@
               <li><a href="./evidence/lab-console.cast" download="ppms-replay.cast">Download the terminal recording</a></li>
             </ul>
           </div>
-          <div class="terminal-cast" data-terminal-cast="archive">
+          <div class="terminal-cast" data-terminal-cast="archive" data-terminal-snapshots>
             <div class="panel terminal-cast__frame">
               <div class="terminal-cast__bar"><p class="repro-label">Recorded output</p><p class="terminal-cast__status" role="status">Loading recording.</p></div>
               <div class="terminal-cast__buttons" role="group" aria-label="Recording playback">
@@ -218,7 +222,7 @@
             </div>
             <section class="repro-transcript" aria-labelledby="console-archive-transcript">
               <h4 id="console-archive-transcript">Plain transcript</h4>
-              <p class="repro-note">Output only. Terminal formatting and cursor movement are not reproduced.</p>
+              <p class="repro-note">Blank lines separate captured frames. Terminal formatting and cursor movement are not reproduced.</p>
               <pre class="panel terminal-cast__text" tabindex="0"></pre>
             </section>
           </div>
@@ -233,16 +237,17 @@
         <p class="repro-label">03 / Artifact pins</p>
         <h2 id="pins-title">Weights and image</h2>
         <p>The judge command loads stock and merged weights. The standalone adapter is included for lineage.</p>
+        <p class="repro-note">Scroll long pins horizontally to read the full value.</p>
       </header>
       <table class="repro-pins evidence-table" aria-labelledby="pins-title">
         <thead><tr><th scope="col">Artifact</th><th scope="col">Pin</th></tr></thead>
         <tbody>
           <tr><th scope="row">Submitted adapter</th><td>Saved after 10 updates.</td></tr>
-          <tr><th scope="row">Standalone adapter revision</th><td><code>d39aa73cbc79a4db6cd145a8fca583fa86cdec0c</code></td></tr>
-          <tr><th scope="row">Merged-model revision</th><td><code>c49843852322be6d949a8776e828b69ac75f7274</code></td></tr>
-          <tr><th scope="row">Base model</th><td><code>google/gemma-4-26B-A4B-it</code></td></tr>
-          <tr><th scope="row">Base revision</th><td><code>4d7ae4984b7db7de8f8457170b3f1a419ee76d52</code></td></tr>
-          <tr><th scope="row">Judge image</th><td><code>public.ecr.aws/<wbr>whitecircle/<wbr>halo@sha256:<wbr>d52223b873a9e58f281591b1<wbr>fb1f149d8fd5a75da2ed44dd<wbr>b6cf18c729f930db</code></td></tr>
+          <tr><th scope="row" id="pin-adapter">Standalone adapter revision</th><td><div class="repro-pin-value" role="group" aria-labelledby="pin-adapter" tabindex="0"><code>d39aa73cbc79a4db6cd145a8fca583fa86cdec0c</code></div></td></tr>
+          <tr><th scope="row" id="pin-merged">Merged-model revision</th><td><div class="repro-pin-value" role="group" aria-labelledby="pin-merged" tabindex="0"><code>c49843852322be6d949a8776e828b69ac75f7274</code></div></td></tr>
+          <tr><th scope="row" id="pin-base-model">Base model</th><td><div class="repro-pin-value" role="group" aria-labelledby="pin-base-model" tabindex="0"><code>google/gemma-4-26B-A4B-it</code></div></td></tr>
+          <tr><th scope="row" id="pin-base-revision">Base revision</th><td><div class="repro-pin-value" role="group" aria-labelledby="pin-base-revision" tabindex="0"><code>4d7ae4984b7db7de8f8457170b3f1a419ee76d52</code></div></td></tr>
+          <tr><th scope="row" id="pin-image">Judge image</th><td><div class="repro-pin-value" role="group" aria-labelledby="pin-image" tabindex="0"><code>public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db</code></div></td></tr>
         </tbody>
       </table>
     </div>

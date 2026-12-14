@@ -49,6 +49,7 @@
 
 .results-receipts { min-inline-size: 32rem; }
 .results-table--overlap { min-inline-size: 24rem; }
+#exp-data tbody th { white-space: nowrap; }
 .results-table--compact { min-inline-size: 0; }
 
 .results-table :is(th, td) {

@@ -45,15 +45,44 @@ function readout(key, label, unit) {
   };
 }
 
+function chartScale(series) {
+  let low = Infinity, high = -Infinity;
+  for (const samples of series) {
+    for (const value of samples) {
+      if (value === null) continue;
+      low = Math.min(low, value);
+      high = Math.max(high, value);
+    }
+  }
+  if (low === high) {
+    const pad = (Math.abs(low) || 1) / 10;
+    low -= pad;
+    high += pad;
+  }
+  const half = (high - low) / 2;
+  const power = Math.floor(Math.log10(half));
+  const magnitude = 10 ** power;
+  // Find the tightest round step that fits both extremes in two intervals.
+  for (const factor of [1, 1.5, 2, 2.5, 3, 5, 10, 20]) {
+    const step = factor * magnitude;
+    if (step < half) continue;
+    const bottom = Math.floor(low / step + 1e-9);
+    const top = Math.ceil(high / step - 1e-9);
+    if (top - bottom > 2) continue;
+    const digits = Math.max(0, -power + (factor % 1 === 0 ? 0 : 1));
+    return [top, top - 1, top - 2].map(tick => Number((tick * step).toFixed(digits)));
+  }
+}
+
 function chart(run, spec, index) {
   const [title, ...keys] = spec;
   const width = 1000;
   const height = 100;
   const series = keys.map(key => run.frames.map(frame => number(frame.fields[key])));
-  const values = series.flat().filter(value => value !== null);
-  const low = Math.min(...values), high = Math.max(...values);
+  const ticks = chartScale(series);
+  const [high, , low] = ticks;
   const x = t => t / run.duration * width;
-  const y = value => low === high ? height / 2 : 5 + (high - value) / (high - low) * (height - 10);
+  const y = value => 5 + (high - value) / (high - low) * (height - 10);
   const node = make('figure', 'live-chart');
   const caption = make('figcaption', 'live-plot-caption');
   const legend = make('span', 'live-key');
@@ -69,12 +98,13 @@ function chart(run, spec, index) {
   clip.append(reveal);
   defs.append(clip);
 
-  const guides = [5, 50, 95];
-  for (const guide of guides) {
+  for (const tick of ticks) {
+    const guide = y(tick);
+    const label = make('span', null, String(tick));
+    label.style.insetBlockStart = `${guide}%`;
+    axis.append(label);
     image.append(svg('line', { class: 'live-guide', x1: 0, x2: width, y1: guide, y2: guide, 'vector-effect': 'non-scaling-stroke' }));
   }
-  axis.append(make('span', null, String(high)));
-  if (high !== low) axis.append(make('span', null, String(low)));
 
   series.forEach((samples, i) => {
     const item = make('span', null, keys[i]);
@@ -90,7 +120,7 @@ function chart(run, spec, index) {
       last = value;
     });
     if (last !== null) path += `H${width}`;
-    traces.append(svg('path', { 'data-series': i, 'vector-effect': 'non-scaling-stroke', d: path }));
+    traces.prepend(svg('path', { 'data-series': i, 'vector-effect': 'non-scaling-stroke', d: path }));
   });
 
   image.append(defs, traces, cursor);
@@ -188,7 +218,7 @@ function mount(runs) {
       if (following) logScroll.scrollTop = logScroll.scrollHeight;
       awaiting.hidden = count !== 0;
       progress.textContent = `${count} / ${run.outcome.calls} calls`;
-      step.textContent = count ? run.actions[count - 1].label : 'Waiting on the model';
+      step.textContent = count ? run.actions[count - 1].label : awaiting.textContent;
       actionCount = count;
     }
 
@@ -348,7 +378,7 @@ init();
   var FINAL_MS = Date.parse('2026-12-14T06:59:00Z');
 
   var S = { sha: null, data: null, checked: null, next: POLL, busy: false, err: null,
-    traj: null, trajSha: null, trajWanted: false, vi: 0, step: 1, timer: null, okAt: 0, fail: 0 };
+    traj: null, trajSha: null, trajWanted: false, vi: 0, step: 1, timer: null, fail: 0 };
 
   function $(id) { return document.getElementById(id); }
 
@@ -790,25 +820,25 @@ init();
   }
 
   function apply(d, sha) {
-    var initial = !S.data;
+    if (!S.data) $('live-state').textContent = '';
     S.sha = sha;
     S.data = d;
-    $('live-state').textContent = initial ? 'Showing snapshot built ' + when(d.generated_utc) + '.' : 'Updated without reload at ' + clock(new Date()) + '.';
     if (location.hash === '#replay') S.trajWanted = true;
     paintStatus();
     paintNotice(d);
     loadTraj(sha);
   }
 
-  function check() {
+  function check(manual) {
     if (S.busy) return;
     S.busy = true;
+    var previous = S.sha;
     paintStatus();
     getJSON(HF + '/api/datasets/' + REPO + '/revision/main').then(function (rev) {
       if (!rev || !rev.sha) throw new Error('no revision');
       if (rev.sha === S.sha) { loadTraj(rev.sha); return null; }
       return getJSON(HF + '/datasets/' + REPO + '/resolve/' + rev.sha + '/live.json').then(function (d) { apply(d, rev.sha); });
-    }).then(function () { S.err = null; S.fail = 0; S.okAt = Date.now(); }, function (e) {
+    }).then(function () { S.err = null; S.fail = 0; }, function (e) {
       S.err = e;
       S.fail++;
       if (!S.data) {
@@ -817,6 +847,11 @@ init();
       }
     }).then(function () {
       S.checked = new Date();
+      if (manual && !S.err) {
+        $('live-state').textContent = 'Checked ' + clock(S.checked) + (S.sha === previous ? ' · no new snapshot' : ' · new snapshot');
+      } else if (manual && S.data) {
+        $('live-state').textContent = '';
+      }
       S.next = S.err ? Math.min(600, POLL * Math.pow(2, Math.min(S.fail, 4))) : POLL;
       S.busy = false;
       paintStatus();
@@ -827,7 +862,7 @@ init();
     if (!$('replay')) return;
     wireReplay();
     var now = $('lv-now');
-    if (now) now.addEventListener('click', function () { check(); });
+    if (now) now.addEventListener('click', function () { check(true); });
     check();
     /* One tick a second while the tab is visible. A hidden tab neither counts down nor polls. */
     setInterval(function () {

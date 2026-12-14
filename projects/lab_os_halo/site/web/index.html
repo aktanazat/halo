@@ -58,18 +58,19 @@
 <main id="main" class="home-page" tabindex="-1">
 <!-- r35:hero -->
 <header class="home-photo-hero" aria-labelledby="home-title">
-  <img class="home-photo-hero-image" src="./exhibits/wide-lab-module-at-night.webp" width="1600" height="1065" fetchpriority="high" alt="Lit monitors and instrument racks inside a dark laboratory module">
+  <img class="home-photo-hero-image" src="./exhibits/observatory-instrument-room.webp" width="2240" height="1493" fetchpriority="high" alt="Control consoles and monitors inside an observatory instrument room" aria-describedby="home-photo-credit">
   <div class="container grid-12 home-photo-hero-content">
     <p class="eyebrow home-photo-hero-eyebrow">Lab OS on Halo</p>
     <h1 class="display" id="home-title"><span>One small model</span> <span>runs the lab.</span></h1>
-    <p class="home-photo-hero-deck">We tuned open Gemma 4 26B-A4B (about 4B active parameters per token) for end-to-end control of six simulated instruments.</p>
+    <p class="home-photo-hero-deck">We tuned open Gemma 4 26B-A4B (about 4B active parameters per token) to run six simulated instruments.</p>
     <div class="home-photo-hero-actions">
       <a class="btn" href="#bench">Watch it run</a>
-      <a class="btn btn--secondary" href="./writeup.html">Read the writeup</a>
+      <a class="home-photo-hero-writeup" href="./writeup.html">Read the writeup</a>
     </div>
     <div class="home-photo-hero-notes">
       <p class="small"><strong>0.683 tuned vs 0.018 stock</strong> <span>(mean task score, same 72 cases)</span></p>
       <p class="small">All instruments, data and replays are simulated. No real hardware was used.</p>
+      <p class="small home-photo-hero-credit" id="home-photo-credit"><a href="https://commons.wikimedia.org/wiki/File:At_Teide_Observatory_2022_056.jpg">Reference photo by Mike Peel</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Grayscale, resized and cropped</p>
     </div>
   </div>
 </header>
@@ -77,22 +78,25 @@
 
 <section class="section home-section" id="bench" aria-labelledby="home-bench-title">
   <div class="container">
-    <h2 id="home-bench-title">Bench exhibits</h2>
+    <h2 id="home-bench-title">Exhibits</h2>
     <p class="home-note" id="home-clarity-scope">Genuine DataApex Clarity software in demo mode; the Agilent 1100 is emulated. No physical instrument. Outside scored evaluation.</p>
     <div class="home-films" id="run">
       <figure aria-describedby="home-clarity-scope">
         <video src="./media/clarity-compare.mp4" controls muted playsinline preload="none" width="1600" height="900" poster="./media/clarity-compare.webp" aria-label="Stock and tuned models compared on the same pump fault" aria-describedby="home-clarity-scope home-clarity-correction"></video>
-        <figcaption id="home-clarity-correction">The overlays at 0:17 and 0:26 are misleading: the demo safety layer blocked the low-flow request; both injections ran after flow returned to 1.00 mL/min. <a href="./demos.html#clarity-compare-transcript">Transcript</a></figcaption>
+        <figcaption>
+          Stock vs tuned in Clarity
+          <p id="home-clarity-correction">The overlays at 0:17 and 0:26 are misleading: the demo safety layer blocked the low-flow request; both injections ran after flow returned to 1.00 mL/min. <a href="./demos.html#clarity-compare-transcript">Transcript</a></p>
+        </figcaption>
       </figure>
       <figure aria-describedby="home-clarity-scope">
         <video src="./media/clarity-run.mp4" controls muted playsinline preload="none" width="1600" height="700" poster="./media/clarity-run.webp" aria-label="Recorded injection and chromatogram in Clarity demo mode" aria-describedby="home-clarity-scope"></video>
-        <figcaption>Demo injection</figcaption>
+        <figcaption>Clarity demo injection</figcaption>
       </figure>
     </div>
 
     <section class="panel home-replay" id="what" aria-labelledby="home-ppms-title" data-ppms-replay>
       <div class="home-replay-head">
-        <h3 id="home-ppms-title">Wait for stability</h3>
+        <h3 id="home-ppms-title">Stabilization</h3>
         <p class="home-note">Unscored PPMS replay. Earlier tuned checkpoint.</p>
       </div>
       <dl class="home-readbacks">
@@ -214,14 +218,14 @@
 
 <section class="section home-section" id="numbers" aria-labelledby="home-results-title">
   <div class="container">
-    <h2 id="home-results-title">What we measured</h2>
+    <h2 id="home-results-title">Checkpoint-selection scores</h2>
     <div class="home-results-grid">
       <div class="home-score-copy">
         <dl class="home-headline-scores">
           <div><dt>Tuned</dt><dd>0.683</dd></div>
           <div><dt>Stock</dt><dd>0.018</dd></div>
         </dl>
-        <p class="home-note">Same 72 checkpoint-selection cases per arm, five paired team runs. <a href="./writeup.html#what-the-result-does-not-establish">Evaluation limits</a></p>
+        <p class="home-note"><a href="./writeup.html#what-the-result-does-not-establish">Evaluation limits</a></p>
         <a class="home-link" href="./results.html">Full results</a>
       </div>
       <table class="home-suite-chart" aria-label="Mean task scores by suite, from 0 to 1">

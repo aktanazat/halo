@@ -95,7 +95,7 @@ function plainOutput() {
   };
 }
 
-function parseCast(source, frames) {
+function parseCast(source, frames, separateSnapshots) {
   const filter = plainOutput();
   const steps = [];
   const parts = [];
@@ -136,6 +136,12 @@ function parseCast(source, frames) {
       if (!output.startsWith('\u001b[2J\u001b[H')) throw new Error('Expected a full console frame.');
       lineLength = 0;
     }
+    if (separateSnapshots && steps.length > 0) {
+      parts.push('\n\n');
+      textLength += 2;
+      lineCount += 2;
+      if (lineCount > maxLines) throw new Error('Recording has too many lines.');
+    }
     const start = textLength;
     textLength += plain.length;
     if (textLength > maxTextLength) throw new Error('Recording exceeds the transcript limit.');
@@ -156,7 +162,9 @@ function parseCast(source, frames) {
 }
 
 async function mountTerminalCast(root) {
-  const frames = root.dataset.terminalCast === 'live';
+  const live = root.dataset.terminalCast === 'live';
+  const snapshots = root.hasAttribute('data-terminal-snapshots');
+  const frames = live || snapshots;
   const status = root.querySelector('.terminal-cast__bar .terminal-cast__status');
   const output = root.querySelector('.terminal-cast__output');
   const preview = root.querySelector('.terminal-cast__preview');
@@ -167,7 +175,7 @@ async function mountTerminalCast(root) {
   let steps;
   let text;
   try {
-    ({ steps, text } = parseCast(await readCast(frames ? LIVE_PATH : ARCHIVE_PATH), frames));
+    ({ steps, text } = parseCast(await readCast(live ? LIVE_PATH : ARCHIVE_PATH), frames, snapshots));
     transcriptText.textContent = text;
   } catch {
     status.textContent = 'Playback is unavailable. The download link above still works.';
