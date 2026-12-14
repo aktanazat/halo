@@ -37,7 +37,7 @@ title: "Lab OS: Gemma 4 26B-A4B LoRA scores 0.682576 vs 0.017555 for stock on si
 description: >-
   All instruments, data and replays are simulated. No real hardware was used.
   Lab OS asks one open Gemma model to do more than send a tool call: read simulated instrument state, check limits, act and use the reply to decide the next step. We continued a Gemma 4 26B-A4B-it LoRA on solver demonstrations and fixed replays, then merged the selected weights.
-  Across five complete team runs of the literal judge-route command, the six-suite mean rose from 0.017555 stock to 0.682576 tuned (mean paired difference 0.665022). The runs repeat the public cases at harness indices 0 to 2 already used for checkpoint selection. They measure repeatability, not performance on fresh cases or official judge scores.
+  Across five complete team runs of the literal judge-route command, the six-suite mean rose from 0.017555 stock to 0.682576 tuned (mean paired difference 0.665022). Each run uses the same public cases at harness indices 0 to 2. The runs measure repeatability on cases used for checkpoint selection. They do not measure performance on independently chosen cases.
   Without ScreenCheck the same runs score 0.021066 stock and 0.635758 tuned, a gain of 0.614693. A weight ancestor’s training corpus included ScreenCheck examples changed after we reviewed how a reserved fault was scored. We do not know which changed examples the inherited save consumed. Omitting the suite does not establish independence elsewhere.
   See competition/WRITEUP.md for suite scores and the inspection route, and competition/EVIDENCE.md for the paired summaries and integrity record.
 
@@ -91,6 +91,9 @@ result:
     task scores per suite and harness index, then average across harness indices 0, 1 and 2 and across the five runs. Require the host
     preflight and all six suites; Manual2Driver launches host subprocesses without per-case confinement.
     Reject missing cases or infrastructure failures. Keep scored model failures in the denominator.
+    The fixed scoring command generates matched cases at harness indices 0 to 2 and does not read finetune.eval_data.
+    That field points to the separate 72-pair world-seed team evaluation, which scored 0.676065 tuned vs 0.007507 stock.
+    See competition/JUDGE_ROUTE.md for fixed scoring and projects/lab_os_halo/newseed/README.md for judge-selected world seeds.
   # Require a matched receipt with exact model, data, image and source revisions, case identity,
   # decoding, hardware, sandbox, errors and cold timings.
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
@@ -209,7 +212,8 @@ notes: >-
   Adapter Hub repository: labos-halo/gemma-4-26b-a4b-lab-os-lora, distinct from the merged model. Site: https://labos-halo-lab-os.static.hf.space/.
   Merged model: the merged BF16 copy of the pinned base plus the u10 adapter at scale 1.0; the Hub repository lists the SHA-256 of each file in sha256-manifest.json. The earlier candidate adapter revision 4fb244e90c5d2a33b576128f5437a5fb777423d7 carried a stale sha256-manifest.json that named the previous nominee adapter; repair commit c0229de65f6cedd90af324a5c9e6ac7c46ac6cd4 changed only that file and no weight file. The merged repository is not affected.
   Primary result: five complete paired runs of the literal judge-route command, 0.682576 tuned versus 0.017555 stock, a mean gain of 0.665022. The historical COMPASS TRAIN screen in competition/EVIDENCE.md is separate.
-  All five runs reuse the same public cases at harness indices 0 to 2 that we used for checkpoint selection. They measure repeatability on those cases, not performance on fresh judge cases. These are team results; raw receipts are not included in the public checkout.
+  All five runs reuse the same public cases at harness indices 0 to 2. The runs measure repeatability on cases used for checkpoint selection. They do not measure performance on independently chosen cases. These are team results; raw receipts are not included in the public checkout.
+  In a separate 24-pair check of the public runner (world seed 6751), the team measured 0.592978 tuned vs 0.007971 stock. This check is not part of the five-run headline or the 72-pair world-seed evaluation. See projects/lab_os_halo/newseed/README.md for the runner check.
   The evidence appendix reports a historical serving comparison for B100, not the submitted model. No stock-versus-nominee claim is made for token count, tool calls or latency. See competition/JUDGE_ROUTE.md for qualification and competition/SUBMISSION.md for the fork and branch.
   Judged commit: the last commit on the `lab-os-ft-gemma` branch of https://github.com/aktanazat/halo at the cutoff (https://github.com/aktanazat/halo/tree/lab-os-ft-gemma). See competition/DATASET_CARD.md for the pinned training mix and its access status.
 limitations: >-

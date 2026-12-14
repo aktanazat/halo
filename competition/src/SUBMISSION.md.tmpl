@@ -8,6 +8,8 @@ In a [simulated cryostat replay](WRITEUP.md), the setpoint changed before the sa
 
 The separate [new-seed evaluation](EVIDENCE.md#new-seed-evaluation) reused prompt text, and the [cold reruns](EVIDENCE.md#cold-judge-command-rerun) reused the selection cases. Neither is an organizer result or part of the headline mean.
 
+In a [separate 24-pair check of the public runner](../projects/lab_os_halo/newseed/README.md#test-run), the team measured 0.592978 tuned vs 0.007971 stock. This check is not included in either reported mean.
+
 **Without ScreenCheck: {{rehearsal.without_screen_stock}} stock → {{rehearsal.without_screen_tuned}} tuned.** A reserved grader informed revisions to examples in an ancestor corpus. We do not know which revised examples the inherited save consumed; dropping ScreenCheck does not establish independence. See the [integrity audit](EVIDENCE.md#selection-training-and-integrity).
 
 We did not measure bench-side memory fit or latency. The [general capability check](EVIDENCE.md#general-capability-check) does not establish equivalence, and the [earlier development campaigns](EVIDENCE.md#historical-development-results) did not test the nominee. Simulated task scores are not safety clearance.
@@ -17,9 +19,11 @@ We did not measure bench-side memory fit or latency. The [general capability che
 Track: `ft-gemma`. Judged code: the last commit at cutoff on the [public fork's `lab-os-ft-gemma` branch](https://github.com/aktanazat/halo/tree/lab-os-ft-gemma). No best-use partner track.
 
 - Base model: `google/gemma-4-26B-A4B-it`.
-- Merged nominee: [public model card](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-merged); evaluated weight revision `c49843852322be6d949a8776e828b69ac75f7274`.
-- Adapter: [public model card](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-lora); submitted weight revision `d39aa73cbc79a4db6cd145a8fca583fa86cdec0c`.
-- Reused: Halo, a pinned parent LoRA, and inherited replays. See the [training data audit](DATASET_CARD.md#continuation-row-audit) and [third-party materials](WRITEUP.md#third-party-materials).
+- Merged nominee: [pinned Hub files](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-merged/tree/c49843852322be6d949a8776e828b69ac75f7274); evaluated weight revision `c49843852322be6d949a8776e828b69ac75f7274`.
+- Adapter: [pinned Hub files](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-lora/tree/d39aa73cbc79a4db6cd145a8fca583fa86cdec0c); submitted weight revision `d39aa73cbc79a4db6cd145a8fca583fa86cdec0c`.
+- Reused: Halo, a pinned parent LoRA, and inherited replays. See the [third-party materials](WRITEUP.md#third-party-materials).
+
+The public recipe attempts the final continuation from the pinned parent adapter. It does not retrain from stock. The full parent corpus is not released, and the portable run has not reproduced the submitted weights or scores. [Audit the public training rows](DATASET_CARD.md#continuation-row-audit) · [Inspect the training route](JUDGE_ROUTE.md#final-training-stage).
 
 [Full writeup](WRITEUP.md) · [Score evidence](EVIDENCE.md) · [Manifest](submission.yaml)
 
@@ -41,9 +45,8 @@ See the [judge route](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matche
 
 ## Acknowledgment
 
-Made by [Aktan Azat](https://www.linkedin.com/in/aktanazat/) and [Davis Rens](https://www.linkedin.com/in/davisrens/).
-
-Team lead: @davrens101
+- [Davis Rens](https://davrens101.github.io/) (@davrens101), co-founder and CEO, team lead · [LinkedIn (sign-in may be required)](https://www.linkedin.com/in/davisrens/)
+- [Aktan Azat](https://aktan.us/) (@aktanazat), co-founder and CTO · [LinkedIn (sign-in may be required)](https://www.linkedin.com/in/aktanazat/)
 
 Davis Rens acknowledges and approves the agent-authored repository changes for this ft-gemma submission.
 

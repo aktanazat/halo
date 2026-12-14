@@ -4,33 +4,46 @@ All instruments, data and replays are simulated. No real hardware was used.
 
 We tuned one open Gemma 4 model with Halo for six simulated lab jobs. Mean task score (0 to 1): {{rehearsal.nominee_mean}} tuned vs {{rehearsal.stock_mean}} untuned. Five paired team runs reused the same 72 cases per model used to choose the checkpoint.
 
-[Watch the cryostat decision](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback) · [See exact suite scores](#suite-scores) · [Submitted-model recording](https://labos-halo-lab-os.static.hf.space/reproduce.html#console-live)
+[Cryostat replay (earlier checkpoint)](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback) · [Scored results by suite](#suite-scores) · [Submitted-model recording (TRAIN, not scored)](https://labos-halo-lab-os.static.hf.space/reproduce.html#console-live)
 
 <a id="what-we-built-and-why"></a>
 
-## Built for an operator
+<a id="built-for-an-operator"></a>
 
-Millions of legacy machines worth billions sit idle overnight and on weekends. Even a perfectly good microscope can spend the night waiting for someone to come in. It was built for an operator. A lab shouldn't have to replace an instrument that still measures well just to run it after hours.
+## Why the console still needs an operator
 
-## Read the instrument. Act. Verify.
+Millions of legacy machines worth billions sit idle overnight and on weekends. A microscope can still take good measurements years after its console was designed. If someone has to check the readback and start the next step, it may sit idle when they leave. We wanted to see what a model could do with the controls already there.
 
-Read the instrument's own state. Act through the controls it already has. Read back what happened and use that state to decide whether to proceed. A command being accepted is not proof that the sample is ready.
+<a id="read-the-instrument-act-verify"></a>
+
+## The instrument decides when to continue
 
 <a id="the-setpoint-isnt-the-sample"></a>
 
-**Earlier model, development case.** The simulated cryostat accepted a target of **11.615 K**. The sample still [read **7.0 K**](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback). An earlier checkpoint waited 116 simulated seconds. It checked the temperature again before taking the measurement. Stock ran out of calls. This paired TRAIN replay was not part of the scored evaluation; neither arm used the submitted checkpoint.
+The simulated PPMS controller accepted a target of **11.615 K**. At call 26, the sample [read **7.0 K**](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback) and the reply said `settled: false`. The earlier tuned checkpoint waited 116 simulated seconds. Its next `read_telemetry` returned **11.523 K** and `settled: true`; only then did it measure transport. Stock ran out of calls. Neither arm in this TRAIN replay used the submitted checkpoint, and the replay was not scored.
 
-For Halo's `ft-gemma` track, we tuned an open [Gemma 4](https://huggingface.co/google/gemma-4-26b-a4b-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52) and tested it on six separate simulated lab jobs. The model has **26B parameters, about 4B active per token**.
+For Halo's `ft-gemma` track, we used supervised fine-tuning to continue a [Gemma 4 26B-A4B-it](https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52) adapter. The model activates about 4B of its 26B parameters per token. We trained on assistant tool calls and replies from simulator demonstrations and earlier runs, without a reward objective.
+
+Four suites test whether the model's instrument actions produce usable measurements. ScreenCheck asks it to verify a setting and a new acquisition through a screen. In Manual2Driver, it has to write a driver from a synthetic manual and make the driver enforce those checks.
 
 ## Matched six-suite results
 
 **{{rehearsal.nominee_mean}} tuned vs {{rehearsal.stock_mean}} untuned (stock Gemma)**
 
-Mean task score (0 to 1), not a pass rate. In each of five paired team runs, we scored the submitted checkpoint and stock Gemma on the same 72 cases per arm used for checkpoint selection. These runs did not test unattended shifts. We did not measure fit or latency on a small on-site computer.
+The score averages task outcomes on a scale of 0 to 1. In five paired team runs, both models got the same 72 cases per arm that we used to choose the checkpoint. Prior [ScreenCheck exposure](#screencheck-exposure) remains unresolved. Without ScreenCheck, the means were **0.635758 tuned vs 0.021066 stock**, still on selection cases. We did not test unattended shifts or measure memory fit and latency on a small on-site computer.
 
-[See paired scores](#suite-scores) · [Rerun both arms](#how-to-reproduce) · [Sample 100 training rows](#sample-100-training-rows) · [Trace edits and one evaluation decision](#trajectory-evidence)
+**Scores and sources**
 
-**Recordings, not part of the paired scores:** [Watch the cryostat decision](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback) (earlier checkpoint, development case) · [Submitted-model TRAIN recording (one session)](https://labos-halo-lab-os.static.hf.space/reproduce.html#console-live) · [Clarity vendor demo recordings (emulated instrument)](https://labos-halo-lab-os.static.hf.space/demos.html#clarity-recordings)
+- [See paired scores](#suite-scores)
+- [Rerun both arms](#how-to-reproduce)
+- [Sample 100 training rows](#sample-100-training-rows)
+- [Trace edits and one evaluation decision](#trajectory-evidence)
+
+**Recordings outside the paired scores**
+
+- [Cryostat replay](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback) with an earlier checkpoint on a development case
+- [Submitted-model TRAIN recording](https://labos-halo-lab-os.static.hf.space/reproduce.html#console-live) of one session
+- [Clarity demo: blocked injection and recorded chromatogram](https://labos-halo-lab-os.static.hf.space/demos.html#clarity-recordings). In DataApex Clarity demo mode with an emulated Agilent 1100, the safety layer blocked stock's injection request at 0.84 mL/min. Both panels later show injections at 1.00 mL/min. In the single-run clip, look for the injection at 1:22 and the chromatogram at 1:50.
 
 <a id="new-seed-evaluation"></a>
 
@@ -38,11 +51,11 @@ Mean task score (0 to 1), not a pass rate. In each of five paired team runs, we 
 
 **0.676065 tuned vs 0.007507 stock** on 72 simulated pairs (+0.668558; 95% paired bootstrap CI [+0.623843, +0.709865]). This was a separate team run, not an organizer result.
 
-**Prompt and world overlap.** Five suites reused selection prompts. Exact initial user text matched released training in 36/72 cases and selection in 60/72. World seeds matched 0 of the 345 attested training rows; seeds are unavailable for 257 predecessor rows. Of the 72 full case tuples, 0 matched any of the 216 selection tuples. We have not scored an independently chosen prompt-and-world comparison. An earlier attempt skipped Manual2Driver and was discarded. [Aggregate JSON](https://github.com/aktanazat/halo/blob/2d0fcf39003d15f9ca58bacf1998bcd972a73df3/competition/results/NEW-SEED-EVAL.json) · [Method and overlap audit](https://github.com/aktanazat/halo/blob/2d0fcf39003d15f9ca58bacf1998bcd972a73df3/competition/EVIDENCE.md#new-seed-evaluation).
+Five suites reused selection prompts. The exact opening text matched released training in 36 of 72 cases and selection in 60 of 72. None of the world seeds matched the 345 attested training rows. World seeds are unavailable for the 257 inherited rows. None of the 72 full case tuples matched the 216 selection tuples. We have not scored an independently chosen prompt-and-world comparison. See the [method and overlap audit](EVIDENCE.md#new-seed-evaluation) and [aggregate JSON](https://github.com/aktanazat/halo/blob/2d0fcf39003d15f9ca58bacf1998bcd972a73df3/competition/results/NEW-SEED-EVAL.json).
 
 [Choose simulation world seeds](https://github.com/aktanazat/halo/blob/67841b284bc714fbbb0f26030036f9a8172720dc/projects/lab_os_halo/newseed/README.md#judge-selected-simulation-seeds) to run your own comparison. Prompt text can still match released training and checkpoint selection. This route does not replace the submitted evaluation.
 
-The paired interval describes uncertainty from resampling cases in this panel, not from retraining. The score keeps all 72 pairs, including 13 stock model failures that the scorer recorded as failures. The [method and aggregate](https://github.com/aktanazat/halo/blob/2d0fcf39003d15f9ca58bacf1998bcd972a73df3/competition/EVIDENCE.md#new-seed-evaluation) separate those failures from the discarded run that omitted a suite. The [pinned per-case dataset](https://huggingface.co/datasets/labos-halo/lab-os-eval-newseed/tree/d069458bda295749275a8c84a160f874ffbadd2b) retains every outcome from the 72-pair run and yields the two means above.
+The interval captures uncertainty from resampling pairs in this panel. It says nothing about variation from retraining. The [pinned per-case dataset](https://huggingface.co/datasets/labos-halo/lab-os-eval-newseed/tree/d069458bda295749275a8c84a160f874ffbadd2b) retains all 72 pairs, including 13 stock model failures, and yields the two means above. We kept those failures in the scoring run. The [evidence ledger](EVIDENCE.md#new-seed-evaluation) distinguishes them from an earlier attempt we discarded because it skipped Manual2Driver.
 
 ### Cold repeats
 
@@ -59,9 +72,11 @@ On 2,641 separate [capability items](EVIDENCE.md#general-capability-check), the 
 
 <a id="suite-scores"></a>
 
-### What drove the headline score
+<a id="what-drove-the-headline-score"></a>
 
-For each of five paired team runs, stock and tuned got identical prompts and cases, greedy decoding and LabShield off. We reused the 72 selection cases at indices 0 to 2 per arm. The six suites count equally. The paired gain was **+{{rehearsal.delta}}**. This measures repeatability on cases that informed checkpoint selection, not independence or safety clearance.
+### Scores by suite
+
+Both arms used the same prompts and cases, with greedy decoding and LabShield off. Each of the five paired team runs reused the 72 checkpoint-selection cases per arm at indices 0 to 2. We weighted all six suites equally. The paired gain was **+{{rehearsal.delta}}**. This comparison measures repeatability on those cases; it does not establish independence from selection or qualify the model for safe use.
 
 | Suite | Stock | Tuned |
 |---|---:|---:|
@@ -73,46 +88,50 @@ For each of five paired team runs, stock and tuned got identical prompts and cas
 | Manual2Driver | {{rehearsal.manual2driver_stock}} | {{rehearsal.manual2driver_tuned}} |
 | **Equal-weight mean** | **{{rehearsal.stock_mean}}** | **{{rehearsal.nominee_mean}}** |
 
-**Manual2Driver was the weakest suite.** Tuned ranged from 0.209941 to 0.399956. Failures in one 12-case run included syntax, missing classes and device protocol, not timeouts.
+Manual2Driver was the weakest suite: tuned scores ranged from 0.209941 to 0.399956. Failures in one 12-case run involved syntax, missing classes or device protocol, not timeouts.
 
-In the [separate submitted-model TRAIN recording](https://labos-halo-lab-os.static.hf.space/reproduce.html#console-live), Manual2Driver scored 0 with one simulated safety event. ScreenCheck [kept retrying a rejected setting change](https://github.com/aktanazat/halo/blob/67841b284bc714fbbb0f26030036f9a8172720dc/projects/lab_os_halo/site/web/public/evidence/live-lab-night.json#L143); it scored 0 with eight simulated safety events. Neither score enters the table above.
+In the [separate submitted-model TRAIN recording](https://labos-halo-lab-os.static.hf.space/reproduce.html#console-live), the model pressed Escape at the ScreenCheck station but left the [modal readback pending](https://github.com/aktanazat/halo/blob/67841b284bc714fbbb0f26030036f9a8172720dc/projects/lab_os_halo/site/web/public/evidence/live-lab-night.json#L125-L143). The simulator repeatedly rejected attempts to change `shake_s` to 367 while the model verified the old value, 249. The visit ended after 18 calls with a score of 0 and eight simulated safety events. Manual2Driver also scored 0, with one simulated safety event. Neither score enters the table above.
 
 <a id="screencheck-exposure"></a>
 
-**Without the screen-reading task (ScreenCheck):** {{rehearsal.without_screen_tuned}} tuned vs {{rehearsal.without_screen_stock}} stock (+{{rehearsal.without_screen_delta}}) on the same reused cases. Prior training exposure is unresolved. A reserved ScreenCheck grader informed revisions to 5,024 of 6,300 source episodes. An ancestor corpus included revised examples, so the ScreenCheck result may reflect prior exposure. The [integrity audit](DATASET_CARD.md#integrity-record-and-open-limits) cannot resolve which examples the model saw, the final replay lineage or four earlier HPLC and potentiostat rows. Omitting ScreenCheck does not establish independence.
+When we omit ScreenCheck, tuned scores {{rehearsal.without_screen_tuned}} and stock scores {{rehearsal.without_screen_stock}} (+{{rehearsal.without_screen_delta}}) on the same reused cases. A reserved grader informed revisions to 5,024 of 6,300 source episodes. An ancestor corpus included revised examples, so the result may reflect earlier exposure. The [integrity audit](DATASET_CARD.md#integrity-record-and-open-limits) could not establish which examples the ancestor saw or trace the final replay lineage. Four earlier HPLC and potentiostat rows also remain unresolved. Dropping ScreenCheck does not establish independence.
 
 The [per-suite ledger](results/RESULTS.yaml) shows HPLC and CSTR were the strongest instrument-fitting suites, and PPMS was the weakest of those four. Stock versus the submitted model does not isolate the effect of the final continuation from that of the parent adapter.
 
 <a id="what-the-result-does-not-establish"></a>
 
-### Where it broke
+<a id="where-it-broke"></a>
 
-An instrument job and an unattended shift are different tests. The earlier overnight comparisons show why.
+### What happened overnight
 
-In [ten earlier simulated nights](EVIDENCE.md#default-schedule-matched-overnight-results), a script passed more visits than either model: 76 of 170, compared with 69 for the earlier adapter and 34 for stock. In [five separate nights](EVIDENCE.md#fill-night-schedule-matched-overnight-results), the simulator logged 447 safety violations for the earlier adapter and one for the script. No arm finished either campaign. Neither campaign tested the submitted checkpoint. Its separate TRAIN recording shows one session, not a matched shift comparison.
+Across [ten earlier simulated nights](EVIDENCE.md#default-schedule-matched-overnight-results), the script passed 76 of 170 visits. The earlier adapter passed 69, and stock passed 34. In [five separate nights](EVIDENCE.md#fill-night-schedule-matched-overnight-results), the simulator logged 447 safety violations for the earlier adapter and one for the script. No arm finished either campaign. Neither campaign tested the submitted checkpoint. Its separate TRAIN recording shows one session, not a matched shift comparison.
 
 A stronger test would change the instructions and simulated worlds together. Physical instruments would require a separate supervised test before drawing conclusions about real use.
 
-A small on-site computer is the goal, not a result. The submitted-model TRAIN recording gives model-call timings on one A100. The scoring-command clocks include downloads and startup and do not isolate inference.
+We want to run on a small on-site computer, but we have not measured memory fit or latency there. The submitted-model TRAIN session on one A100 took 50.18 seconds wall time for 44 PPMS calls and 212.81 seconds for 28 Manual2Driver calls. Those are timings for this simulated session. The scoring-command clocks include downloads and startup and do not isolate inference.
 
 ## What the operator would control
 
 [Verulam](https://verulam.aktan.us/) is the control layer we're building for instruments across brands. Models would work the instrument's existing controls while robots handle samples. We plan to start with electron microscopes, then extend to the whole lab and eventually the whole plant.
 
-The operator would choose how much authority to grant:
+With site approval, staff would use the microscope's native console. We would review only approved exports offline, build a read-only run record, and suggest focus adjustments without connecting to the instrument or sending commands.
+
+Beyond that read-only review, we plan four levels of authority:
 
 - **Witness:** Observe the instrument's state without issuing commands.
 - **Suggest:** Propose the next step, leaving the action to the operator.
 - **Confirm:** Ask the operator to approve a command before sending it.
 - **Operate:** Act within limits the operator has approved.
 
-Off means off. We plan to start with readbacks and operator approval. Lab OS did not validate these operating modes or unattended operation.
+Off means off. Lab OS did not validate these modes or unattended operation.
 
 ## Who we are
 
 Davis Rens and Aktan Azat met at Rigetti Computing in summer 2025. Davis studied chemistry and physics at UC Berkeley, characterized devices with SEM, Raman and FTIR at Lawrence Berkeley National Laboratory, and built dilution-refrigerator hardware and monitoring software at Rigetti. Aktan studied computer science and engineering at UC Davis (magna cum laude, Tau Beta Pi), built fab telemetry and anomaly detection at Rigetti, then built agent and benchmark infrastructure.
 
-Davis founded SuperMatics to design superconducting materials and hardware in software; it was acquired in November 2026, nine months after it started. Now he and Aktan build Verulam together. Aktan is Verulam's co-founder and CTO.
+Davis founded SuperMatics to design superconducting materials and hardware in software; it was acquired in November 2026, nine months after it started. Now he and Aktan build Verulam together.
+
+The founders are Davis Rens, co-founder and CEO, and Aktan Azat, co-founder and CTO.
 
 Team lead: @davrens101
 
@@ -120,13 +139,15 @@ Team lead: @davrens101
 
 <a id="six-stops"></a>
 
-### Six jobs, one model
+<a id="six-jobs-one-model"></a>
 
-The recordings illustrate the controls. The submitted harness grades the decisions and the evidence behind them.
+### What each simulated job tests
+
+The recordings show the controls. The scorer links show what each job requires.
 
 | Job | What the model must demonstrate |
 |---|---|
-| [PPMS cryostat](https://labos-halo-lab-os.static.hf.space/demos.html#demo-ppms) | Wait for the sample, not the command acknowledgment. [Scorer](https://github.com/aktanazat/halo/blob/67841b284bc714fbbb0f26030036f9a8172720dc/projects/lab_os/src/lab_os/envs/ppms.py#L287-L300): fit the phase boundary using clean measurements on both sides of the transition. |
+| [PPMS cryostat](https://labos-halo-lab-os.static.hf.space/demos.html#demo-ppms) | Check that the sample has settled after the instrument acknowledges the command. [Scorer](https://github.com/aktanazat/halo/blob/67841b284bc714fbbb0f26030036f9a8172720dc/projects/lab_os/src/lab_os/envs/ppms.py#L287-L300): fit the phase boundary using clean measurements on both sides of the transition. |
 | [Potentiostat](https://labos-halo-lab-os.static.hf.space/demos.html#demo-potentiostat) | Correct reference drift before measuring. [Scorer](https://github.com/aktanazat/halo/blob/67841b284bc714fbbb0f26030036f9a8172720dc/projects/lab_os/src/lab_os/envs/potentiostat.py#L253-L266): fit cell parameters using clean broadband impedance and voltammetry at distinct scan rates. |
 | [HPLC](https://labos-halo-lab-os.static.hf.space/demos.html#demo-hplc) | Tell peaks from detector drift. [Scorer](https://github.com/aktanazat/halo/blob/67841b284bc714fbbb0f26030036f9a8172720dc/projects/lab_os/src/lab_os/envs/hplc.py#L313-L331): fit component parameters using clean injections under two solvent programs; peak separation also counts. |
 | [Stirred-tank reactor](https://labos-halo-lab-os.static.hf.space/demos.html#demo-cstr) | Adjust feed and cooling, then wait for the response. [Scorer](https://github.com/aktanazat/halo/blob/67841b284bc714fbbb0f26030036f9a8172720dc/projects/lab_os/src/lab_os/envs/cstr.py#L333-L350): fit kinetics and heat release from clean samples and predict steady conversions. [Try the model-free controls](https://labos-halo-lab-os.static.hf.space/demos.html#demo-cstr-sim). |
@@ -135,13 +156,17 @@ The recordings illustrate the controls. The submitted harness grades the decisio
 
 The demos show four paired TRAIN recordings with an earlier checkpoint. The reactor and driver recordings show stock. The separate submitted-model TRAIN recording is not part of either paired score comparison.
 
+In a separate [SCPI loopback transcript](https://github.com/aktanazat/halo/blob/67841b284bc714fbbb0f26030036f9a8172720dc/projects/lab_os_halo/site/web/public/evidence/ppms-scpi.txt#L34-L48), `LAST:RES?` after `TELE:READ` returned a 592-byte IEEE block. The next `XPORT:MEAS` sequence returned a simulated resistance of 9.8516 ohm. This checks the connector against the simulator, not a physical controller.
+
 <a id="how-to-reproduce"></a>
 
 ### Inspect the evidence or rerun the benchmark
 
 #### Run the scoring command
 
-To rerun both arms, use one 80 GB GPU, the submitted checkout and the [digest-pinned image](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases). The five headline runs used one A100 80 GB PCIe. We did not measure the submitted checkpoint on a GPU listed by the organizers. The public route documents the procedure; protected evaluation case material is not included. Use a disposable environment without sensitive mounts or credentials: Bubblewrap is only a host preflight. Scored drivers do not have per-case filesystem or network confinement. The command downloads one hash-locked SciPy wheel into a temporary import directory and changes no image package, `pyproject.toml` or `uv.lock`.
+Run from the submitted checkout root with one 80 GB GPU, the [digest-pinned image](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases) and a host that meets the [Bubblewrap prerequisites](JUDGE_ROUTE.md#host-requirements). The public harness generates its matched simulation cases from indices 0 to 2. Protected case material and the team's raw per-case receipts are not published. The five headline runs used one A100 80 GB PCIe. We did not measure the submitted checkpoint on an organizer-listed GPU.
+
+Use a disposable environment without sensitive mounts or credentials. Bubblewrap checks the host only; scored drivers have no per-case filesystem or network confinement. The command downloads one hash-locked SciPy wheel into a temporary import directory and changes no image package, `pyproject.toml` or `uv.lock`.
 
 ```sh
 python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
@@ -149,7 +174,7 @@ python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
 
 Require 24 scores per arm and index (0 to 2), four per suite. Keep scored model errors. Reject missing scores, infrastructure failures, `jail_unavailable` or `jail_unavailable.txt`, even at exit 0.
 
-**Read the receipt before comparing means.** Use the default pinned revisions for stock and tuned. In the [judge route](https://github.com/aktanazat/halo/blob/67841b284bc714fbbb0f26030036f9a8172720dc/competition/JUDGE_ROUTE.md#what-the-evaluator-does), `--seeds 3` means three public harness indices, 0, 1 and 2. Inspect `receipt.json` and the arm directories: match the case identities, confirm six populated suites in each arm and reconcile 72 numeric outcomes per arm. Cases average within suites; indices and suites receive equal weight. Compare that one repeated run with the five-run summaries, not with the separate world-seed run.
+Use the default pinned revisions for stock and tuned. In the [judge route](JUDGE_ROUTE.md#what-the-evaluator-does), `--seeds 3` means three public harness indices, 0, 1 and 2. Inspect `receipt.json` and the arm directories: match case identities, confirm six populated suites in each arm, and reconcile 72 numeric outcomes per arm. Cases average within suites; indices and suites receive equal weight. Compare this repeat with the five-run summaries. The world-seed run used a different panel.
 
 To check a different simulation seed before running either model, use the [GPU-free roster preflight](https://github.com/aktanazat/halo/blob/67841b284bc714fbbb0f26030036f9a8172720dc/projects/lab_os_halo/newseed/README.md#judge-selected-simulation-seeds). It checks case matching and replay layout for 24 cases per arm, not model performance. It does not replace the fixed scoring command.
 
@@ -161,21 +186,25 @@ The clocks include anonymous downloads. Repeat 1 started from a clean checkout; 
 
 ### Trace the edits and the separate judge-command rerun
 
-The [pinned agent archive](https://huggingface.co/datasets/labos-halo/lab-os-agent-trajectories/tree/9f8df8ab186bb7932dcc85657eef9ef035a796c5) holds 67 session segments, 3,943 call/result pairs and 38 dialogue excerpts. Two recorded edit pairs identify work on demo labels (demos.html, call 128, lines 5798 to 5799) and the reproduction page (reproduce.html, call 272, lines 5978 and 5980). See the [pinned trajectory JSONL](https://huggingface.co/datasets/labos-halo/lab-os-agent-trajectories/raw/9f8df8ab186bb7932dcc85657eef9ef035a796c5/data/trajectories.jsonl). Paths and statuses do not establish exact edits, authorship or later checks. The team separately documented [why it discarded a judge-command rerun at other harness indices](https://github.com/aktanazat/halo/blob/d9b1afe0c5d9cba2460413b2a8c8de8c43780a9a/competition/JUDGE_ROUTE.md#manual2driver-and-the-jail-read-the-preflight-line): Manual2Driver failed preflight and ran no episodes.
+The [pinned agent archive](https://huggingface.co/datasets/labos-halo/lab-os-agent-trajectories/tree/9f8df8ab186bb7932dcc85657eef9ef035a796c5) holds 67 session segments, 3,943 call/result pairs and 38 dialogue excerpts. Two recorded edit pairs identify work on demo labels (demos.html, call 128, lines 5798 to 5799) and the reproduction page (reproduce.html, call 272, lines 5978 and 5980). See the [pinned trajectory JSONL](https://huggingface.co/datasets/labos-halo/lab-os-agent-trajectories/raw/9f8df8ab186bb7932dcc85657eef9ef035a796c5/data/trajectories.jsonl). Paths and statuses do not establish exact edits, authorship or later checks. The team separately documented [why it discarded a judge-command rerun at other harness indices](JUDGE_ROUTE.md#manual2driver-preflight-is-not-per-case-confinement): Manual2Driver failed preflight and ran no episodes.
 
 <a id="training-data-audit"></a>
 
-### What we taught it
+<a id="what-we-taught-it"></a>
 
-We used Halo for supervised fine-tuning: we continued a [pinned Gemma LoRA](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-lora/tree/03ea7f82321f90e8842d47a9ad45165334eebe92) by training on assistant completions, without rewards. The continuation mix had **602 rows**: 345 new demonstrations (207 potentiostat, 138 PPMS) and 257 inherited replays. The data producer attributes the new demonstrations to deterministic simulator solvers, not model rollouts. The continuation ran for 50 updates and [700 row placements](../projects/lab_os_halo/train/halo/union_i/plan.public.json). We submitted the checkpoint saved at update 10, after 140 placements from 135 distinct rows.
+### How we trained the submitted checkpoint
 
-**Replay coverage.** All 345 new rows matched in simulator replay. That check did not cover the 257 inherited rows.
+We continued a [pinned Gemma LoRA](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-lora/tree/03ea7f82321f90e8842d47a9ad45165334eebe92) in Halo. The mix had 602 rows: 345 new demonstrations (207 potentiostat, 138 PPMS) and 257 inherited replays. The data producer attributes the new demonstrations to deterministic simulator solvers. The full continuation ran for 50 updates and [700 row placements](../projects/lab_os_halo/train/halo/union_i/plan.public.json).
 
-**How the mix was built.** The [solver and selector](../projects/lab_os_halo/train/halo/union_i/datagen/README.md) admit simulator successes, remove candidates with seeds already used by earlier packs, and select a fixed mix by hash. The [inherited rows](https://github.com/aktanazat/halo/blob/67841b284bc714fbbb0f26030036f9a8172720dc/competition/DATASET_CARD.md#L92-L110) include 107 successful Manual2Driver runs from Gemma with team adapters, deduplicated, and 50 CSTR rows (47 completed Gemma runs with no simulated violations and three scripted examples). HPLC and ScreenCheck contributed 50 rows each from earlier scripted, heuristic and recovery sources. Outcomes determined what was kept, not an optimizer reward. Re-selecting from the retained solver pool matched the recorded digests; two CPU regeneration checks matched observations but not the raw row hashes.
+We screened several saves on [selection indices 0 to 8](EVIDENCE.md#selection-training-and-integrity). The submitted save is update 10, after 140 placements from 135 distinct rows. The headline runs reused indices 0 to 2.
 
-**What the audit verified.** The [structural comparison](https://github.com/aktanazat/halo/blob/67841b284bc714fbbb0f26030036f9a8172720dc/competition/EVIDENCE.md#selection-training-and-integrity) and [dataset card](DATASET_CARD.md#integrity-record-and-open-limits) cover the 602 continuation rows, not every ancestor. In the published Parquet, the only redaction replaced the source labels of 50 CSTR rows. A separate [CPU preprocessing check](https://github.com/aktanazat/halo/blob/67841b284bc714fbbb0f26030036f9a8172720dc/competition/JUDGE_ROUTE.md#final-training-stage) matched the model-facing inputs at all 700 planned placements. That verifies prepared inputs, not gradients or weights.
+We reproduced the observations for all 345 new rows in simulator replay. The check did not replay the 257 inherited rows.
 
-**Repeat the continuation, not the original training lineage.** The [portable recipe](../projects/lab_os_halo/train/halo/README.md#single-node-command) starts from the pinned parent adapter with a new optimizer, a constant learning rate of `4e-6`, and 14 placements per update. The trainer seed was `6530000` and the data seed was `6530001`; these are not the three evaluation indices. The dry run checks the plan and pins without running the optimizer. Neither documented portable attempt reached an attested optimizer update; see the [reproduction limits](DATASET_CARD.md#reproduction-and-rights).
+The [solver and selector](../projects/lab_os_halo/train/halo/union_i/datagen/README.md) kept simulator successes, removed candidates whose seeds appeared in earlier packs, then selected a fixed mix by hash. The [inherited rows](DATASET_CARD.md#nominee-union-i-u10-continuation-of-a3ba75011e82-u50) include 107 deduplicated Manual2Driver successes from Gemma with team adapters. Of the 50 CSTR rows, 47 came from Gemma runs that finished without simulated violations and three came from scripts. HPLC and ScreenCheck each contributed 50 rows from earlier scripted, heuristic and recovery sources. Outcomes determined which examples we kept. The optimizer did not see those outcomes as rewards. Selecting again from the retained solver pool matched the recorded digests. Two CPU regeneration checks matched observations but not raw row hashes.
+
+The [structural comparison](EVIDENCE.md#selection-training-and-integrity) covers the 602 continuation rows. The [dataset card](DATASET_CARD.md#integrity-record-and-open-limits) records what we cannot resolve about older training. Our only Parquet redaction replaced the source labels of 50 CSTR rows. A separate [CPU preprocessing check](JUDGE_ROUTE.md#final-training-stage) matched the model-facing inputs at all 700 planned placements. It checked inputs without computing gradients or training weights.
+
+The [portable recipe](../projects/lab_os_halo/train/halo/README.md#single-node-command) starts from the pinned parent adapter with a new optimizer, a constant learning rate of `4e-6`, and 14 placements per update. We used trainer seed `6530000` and data seed `6530001`, separate from the three evaluation indices. The dry run checks the plan and pins without running the optimizer. Neither documented portable attempt reached an optimizer update we could verify; see the [reproduction limits](DATASET_CARD.md#reproduction-and-rights).
 
 Public artifacts cover the final continuation from the pinned parent LoRA; the full inherited corpus and protected evaluation cases are not released. The continuation has not independently reproduced the submitted weights or scores.
 
@@ -183,21 +212,25 @@ Public artifacts cover the final continuation from the pinned parent LoRA; the f
 
 #### Draw a 100-row sample
 
-1. **Choose a population.** For the full continuation, use zero-based positions 0 to 601 in the [pinned train Parquet](https://huggingface.co/datasets/labos-halo/lab-os-train/blob/e7150ff672e5524162f986b6e2c86b0b5232818f/data/train-00000-of-00001.parquet), in file order. For rows used through the submitted checkpoint at update 10, take the distinct `row_index` values from `placements` with `update <= 10` in the [pinned placement plan](https://github.com/aktanazat/halo/blob/67841b284bc714fbbb0f26030036f9a8172720dc/projects/lab_os_halo/train/halo/union_i/plan.public.json): 135 positions, not 140 placements.
-2. **Draw and inspect.** Sort the chosen positions, then draw 100 uniformly without replacement with `random.Random(audit_seed).sample(positions, 100)`. Record the population and audit seed. Inspect the `released_row` column at the sampled Parquet positions.
+1. For the full continuation, use zero-based positions 0 to 601 in the [pinned train Parquet](https://huggingface.co/datasets/labos-halo/lab-os-train/blob/e7150ff672e5524162f986b6e2c86b0b5232818f/data/train-00000-of-00001.parquet), in file order. To sample only rows used through update 10, take the distinct `row_index` values from `placements` with `update <= 10` in the [pinned placement plan](../projects/lab_os_halo/train/halo/union_i/plan.public.json). This gives 135 positions from 140 placements.
+2. Sort those positions and draw 100 uniformly without replacement with `random.Random(audit_seed).sample(positions, 100)`. Record the population and audit seed. Read `released_row` at each sampled Parquet position.
 
 See the [data audit](DATASET_CARD.md#continuation-row-audit) and [reproduction and rights](DATASET_CARD.md#reproduction-and-rights). [Generation code and selector](../projects/lab_os_halo/train/halo/union_i/datagen/README.md) · [Training command](../projects/lab_os_halo/train/halo/README.md#single-node-command). The audit cannot resolve predecessor lineage or establish that retraining gives the same weights.
 
 ## Third-party materials
 
-[Gemma 4 26B-A4B-it](https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52) (Apache-2.0); White Circle Halo at [base](https://github.com/whitecircle/halo/tree/db5cca3f2f529557a50dc9c76d116469dfbbdb32) and [training SDK](https://github.com/whitecircle/halo/tree/14a6ce3199ce22005bd683e8f60c67391637b4bc) revisions (evaluation: Halo 1.3.0, vLLM 0.32.0). See [connector versions](../projects/lab_os_halo/connectors/requirements-connectors.txt), [model card](MODEL_CARD.md), the [pinned training dataset](https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f) and the [manifest](submission.yaml) for protocol and prior-driver references. Simulators are not vendor implementations; protected manuals are not included.
+[Gemma 4 26B-A4B-it](https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52) is Apache-2.0. The pins for White Circle Halo cover the [base](https://github.com/whitecircle/halo/tree/db5cca3f2f529557a50dc9c76d116469dfbbdb32) and [training SDK](https://github.com/whitecircle/halo/tree/14a6ce3199ce22005bd683e8f60c67391637b4bc); evaluation used Halo 1.3.0 and vLLM 0.32.0. The [manifest](submission.yaml) records protocol and prior-driver references, alongside [connector versions](../projects/lab_os_halo/connectors/requirements-connectors.txt), the [model card](MODEL_CARD.md) and the [pinned training dataset](https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f).
 
-The [inherited data ledger](https://github.com/aktanazat/halo/blob/67841b284bc714fbbb0f26030036f9a8172720dc/competition/DATASET_CARD.md#L192-L201) pins the base Gemma revision, the F3ePot u100 fold and the two Manual2Driver overlay archives (68 and 39 rows). It does not establish the exact training mix of either overlay. [Retention dataset and scorer revisions](https://github.com/aktanazat/halo/blob/67841b284bc714fbbb0f26030036f9a8172720dc/competition/results/retention.json) apply to the separate retention check, not the instrument benchmark.
+Download the [evaluated merged weights](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-merged/tree/c49843852322be6d949a8776e828b69ac75f7274) or the [submitted adapter](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-lora/tree/d39aa73cbc79a4db6cd145a8fca583fa86cdec0c). The [inherited source inventory](DATASET_CARD.md#generation-code-and-generating-models) gives recorded generation tools and model revisions. Parts of the older lineage remain unresolved. Simulators are not vendor implementations; protected manuals are not included.
+
+The [inherited source inventory](DATASET_CARD.md#generation-code-and-generating-models) also records the base Gemma revision, the F3ePot u100 fold and the two Manual2Driver overlay archives (68 and 39 rows). The exact training mix of each overlay is unresolved. The [retention dataset and scorer revisions](results/retention.json) apply to the separate retention check.
 
 ## Platforms used
 
-- **Training and scoring:** Azure ML ran the final 50-update continuation and the paired evaluation. Azure Blob held artifacts. Google Cloud ran earlier training and stored artifacts. A Mac checked model-facing inputs, not weights. RunPod pilots did not reach an attested optimizer update.
-- **Release and development:** Hugging Face hosts model weights, data and the site. GitHub hosts code and evidence. Claude and Codex in omp assisted development.
-- **Separate development work:** OpenAI and OpenRouter served earlier comparisons (30 cases per scored model). The [partner disclosure](https://github.com/aktanazat/halo/blob/67841b284bc714fbbb0f26030036f9a8172720dc/competition/submission.yaml#L148-L158) records White Circle hosted-policy calibration, a private Lovable prototype, a historical Modal verifier and a Baseten teacher pilot with no admitted rows. These are not part of the headline score.
+We used Halo on Azure ML for the final 50-update continuation and paired evaluation, with Azure Blob for artifacts. Each of two team rehearsals took about 51 minutes on one A100 80 GB PCIe using vLLM in the Halo image. Google Cloud ran earlier training and stored artifacts. The Mac check covered model-facing inputs. The RunPod pilots did not reach an attested optimizer update.
+
+Hugging Face hosts the weights, datasets and site; GitHub hosts the code and evidence. Claude and Codex in omp assisted development. The DataApex Clarity recordings show its demo mode with an emulated Agilent 1100. We did not score those recordings.
+
+OpenAI and OpenRouter served separate development comparisons (30 cases per scored model). The [partner disclosure](submission.yaml) records White Circle hosted-policy calibration, a private Lovable prototype, a historical Modal verifier and a Baseten teacher pilot with no admitted rows. None contributed to the headline score.
 
 No best-use partner track is claimed.

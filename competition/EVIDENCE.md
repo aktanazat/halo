@@ -23,7 +23,7 @@ The [manifest](submission.yaml) reports five complete executions of the literal 
 
 A cold rerun of the judge command from a fresh clone gave **0.683172 tuned vs 0.019602 stock**. [Sixth team run](#cold-judge-command-rerun), same selection indices 0 to 2; not an organizer result. The five-run mean and ranges exclude this rerun.
 
-All five runs used the same case identities in both arms: four cases per suite at each of harness indices 0 to 2. Checkpoint selection used these cases, so the reruns measure repeatability, not fresh-case performance. We average cases within suites, then weight seeds, suites and runs equally. Means and differences are rounded after calculation. Removing ScreenCheck leaves **0.021066 stock, 0.635758 tuned, +0.614693** across the other five equally weighted suites.
+All five runs used the same case identities in both arms: four cases per suite at each of harness indices 0 to 2. Checkpoint selection used these cases, so the reruns measure repeatability, not performance on independently chosen cases. We average cases within suites, then weight seeds, suites and runs equally. Means and differences are rounded after calculation. Removing ScreenCheck leaves **0.021066 stock, 0.635758 tuned, +0.614693** across the other five equally weighted suites.
 
 The two earlier rehearsals took 3,073 s and 3,033 s for the full paired commands; judge-hardware timing was not measured. The [third public-tree summary](results/PUBLIC-TREE-RERUN-3.json) records 144 outcomes, including six stock model failures scored zero, from code at `f78609b8`. It is a team run at that commit, not a new run on the final submission. None of the five runs was scored by judges.
 
@@ -88,7 +88,7 @@ Per-case data: [all 72 pairs from the separate world-seed run, including failure
 
 ## General capability check
 
-On one A100 with vLLM 0.32.0, the team compared pinned stock Gemma with the pinned merged nominee on 2,641 matched items per arm: instruction following (IFEval), knowledge (MMLU), math (GSM8K) and tool use (BFCL). This is not an official judge result. The [retention summary receipt](results/retention.json) records the model and data revisions, source and IFEval scorer commits, runtime and reported 10,000-draw paired bootstrap intervals. It does not include an exact item list, scorer invocation or paired item outcomes.
+On one A100 with vLLM 0.32.0, the team compared pinned stock Gemma with the pinned merged nominee on 2,641 matched items per arm: instruction following (IFEval), knowledge (MMLU), math (GSM8K) and tool use (BFCL). The organizers did not score this check. The [retention summary receipt](results/retention.json) records the model and data revisions, source and IFEval scorer commits, runtime and reported 10,000-draw paired bootstrap intervals. It does not include an exact item list, scorer invocation or paired item outcomes.
 
 N is the paired item count; Δ is tuned minus stock. Confidence intervals use a paired bootstrap. Swipe the table sideways on a narrow screen to see the intervals.
 
@@ -101,7 +101,7 @@ N is the paired item count; Δ is tuned minus stock. Confidence intervals use a 
 | BFCL simple | 400 | 91.750% | 93.250% | +1.500 | [0.000, +3.250] |
 | BFCL multiple | 200 | 87.000% | 89.500% | +2.500 | [−0.500, +5.500] |
 
-MMLU is not MMLU-Pro. BFCL measures strict native-call correctness on the pinned simple and multiple subsets, not the official BFCL aggregate. IFEval strict and loose score the same 541 prompts.
+MMLU is not MMLU-Pro. The BFCL check measures strict native-call correctness on the pinned simple and multiple subsets; it does not report BFCL's full benchmark aggregate. IFEval strict and loose score the same 541 prompts.
 
 IFEval used all 541 prompts; GSM8K used test-row indices 0 to 499; MMLU used 1,000 indices drawn without replacement from the all-subject test file with Python random seed 20261213. BFCL used all items in the pinned simple Python and multiple subsets.
 

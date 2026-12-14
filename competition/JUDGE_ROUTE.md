@@ -69,7 +69,7 @@ In the 12 literal Manual2Driver episodes of one nominee run, no failure was an i
 
 ## Judge step: general capability check
 
-For the organizer’s general check, use matched items and decoding for the pinned stock and merged models. The team ran the following check on 2,641 items per arm on one A100 with vLLM 0.32.0. It is neither an official judge result nor part of the Section 3 lab score. See the [evidence appendix](EVIDENCE.md#general-capability-check) and [machine-readable receipt](results/retention.json).
+For the organizer’s general check, use matched items and decoding for the pinned stock and merged models. The team ran the following check on 2,641 items per arm on one A100 with vLLM 0.32.0. The organizers did not score this check, and it is not part of the Section 3 lab score. See the [evidence appendix](EVIDENCE.md#general-capability-check) and [machine-readable receipt](results/retention.json).
 
 | Metric | Paired items | Stock | Tuned | Tuned minus stock (pp) | Paired bootstrap 95% CI (pp) |
 |---|---:|---:|---:|---:|---:|
@@ -80,7 +80,7 @@ For the organizer’s general check, use matched items and decoding for the pinn
 | BFCL simple | 400 | 91.750% | 93.250% | +1.500 | [0.000, +3.250] |
 | BFCL multiple | 200 | 87.000% | 89.500% | +2.500 | [−0.500, +5.500] |
 
-MMLU is not MMLU-Pro. BFCL measures strict native-call correctness on the pinned simple and multiple subsets, not the official BFCL aggregate. IFEval strict and loose score the same 541 prompts.
+MMLU is not MMLU-Pro. The BFCL check measures strict native-call correctness on the pinned simple and multiple subsets; it does not report BFCL's full benchmark aggregate. IFEval strict and loose score the same 541 prompts.
 
 Across these subsets, the largest observed drop was 0.400 percentage points. All six 95% paired bootstrap intervals included zero, at the lower bound for MMLU and BFCL simple and inside the other four. These intervals do not establish equivalence.
 
@@ -91,7 +91,7 @@ On 2026-12-11 we queried the public registry read-only, without Docker, an accou
 ## Status
 
 - **Nominee.** `prod-unioni-lr4e6-b23b4596aa-u10`. The merged model `labos-halo/gemma-4-26b-a4b-lab-os-merged` is public at revision `c49843852322be6d949a8776e828b69ac75f7274`, the adapter `labos-halo/gemma-4-26b-a4b-lab-os-lora` at `d39aa73cbc79a4db6cd145a8fca583fa86cdec0c`, on base `google/gemma-4-26B-A4B-it` at `4d7ae4984b7db7de8f8457170b3f1a419ee76d52`. A private merge-manifest digest is not a Hub revision.
-- **Score.** Across five complete runs of the literal eval command, the six-suite mean was 0.682576 versus 0.017555 for stock, a paired gain of 0.665022. These are team measurements, not official scores. The two earlier team rehearsals used the candidate merge revision; the three public-tree runs used the [published revision with matching model weights](MODEL_CARD.md). See the [evidence appendix](EVIDENCE.md#matched-run-evidence) for individual runs and the [writeup](WRITEUP.md#what-the-result-does-not-establish) for exposure and selection limits. All five runs reuse the same public cases at harness indices 0 to 2 that we used for checkpoint selection. They measure repeatability on those cases, not performance on fresh judge cases.
+- **Score.** Across five complete runs of the literal eval command, the six-suite mean was 0.682576 versus 0.017555 for stock, a paired gain of 0.665022. The team measured these scores. The two earlier team rehearsals used the candidate merge revision; the three public-tree runs used the [published revision with matching model weights](MODEL_CARD.md). See the [evidence appendix](EVIDENCE.md#matched-run-evidence) for individual runs and the [writeup](WRITEUP.md#what-the-result-does-not-establish) for exposure and selection limits. All five runs reuse the same public cases at harness indices 0 to 2 that we used for checkpoint selection. They measure repeatability on those cases, not performance on fresh judge cases.
 - **Third public-tree rerun.** The [summary](results/PUBLIC-TREE-RERUN-3.json) records the team run at `f78609b8`, not a new measurement on the final submission. It recorded all 144 planned outcomes, with six stock model failures scored zero.
 - **Run fields.** Section 2 `run.*` summarizes the team's judge-image timings (receipts not included): one A100 80GB PCIe, about 51 minutes for one paired run, measured on Azure ML, not judge hardware.
 - **Cold-load scope.** The [aggregate-only JSON](results/COLD-JUDGE-RERUN.json) records the separate sixth team run. It reused the same selection cases and did not verify per-case confinement. Earlier training-time Manual2Driver isolation checks used a separately provisioned path and do not apply to scoring.

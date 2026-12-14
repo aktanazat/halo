@@ -80,7 +80,7 @@ All four occur in `nominee-w25-parent`, `nominee-m2dsoup-parent`, `subset450-lr3
 
 ## Evaluation and limitations
 
-Five paired team runs of the literal judge-route command scored 0.682576 tuned versus 0.017555 stock (+0.665022) across six equally weighted simulated suites. Without ScreenCheck: 0.635758 tuned versus 0.021066 stock (+0.614693). A reserved grader influenced part of an ancestor corpus; the audit cannot resolve per-save exposure. The five runs reuse public selection cases at indices 0 to 2 and are not official judge scores. See the [evidence appendix](EVIDENCE.md#matched-run-evidence) for the three public-tree reruns included in that mean. The separate [anonymous cold rerun](EVIDENCE.md#cold-judge-command-rerun) reused those cases and is not included. Historical F3ePot u100 scores are not results for this checkpoint.
+Five paired team runs of the literal judge-route command scored 0.682576 tuned versus 0.017555 stock (+0.665022) across six equally weighted simulated suites. Without ScreenCheck: 0.635758 tuned versus 0.021066 stock (+0.614693). A reserved grader influenced part of an ancestor corpus; the audit cannot resolve per-save exposure. The five team runs reuse public selection cases at indices 0 to 2. The organizers did not score them. See the [evidence appendix](EVIDENCE.md#matched-run-evidence) for the three public-tree reruns included in that mean. The separate [anonymous cold rerun](EVIDENCE.md#cold-judge-command-rerun) reused those cases and is not included. Historical F3ePot u100 scores are not results for this checkpoint.
 
 | | Stock Gemma | prod-unioni-lr4e6-b23b4596aa-u10 |
 |---|---:|---:|
@@ -90,7 +90,7 @@ Checkpoint selection used public harness indices 0 to 8, including indices 0 to 
 
 ### General capability check
 
-In a team-run [general capability check](EVIDENCE.md#general-capability-check) on 2,641 paired items, the largest observed drop was 0.4 percentage points. All six 95% paired bootstrap intervals included zero, but they do not establish equivalence. This is not an official judge result. The check covers IFEval, MMLU (not MMLU-Pro), GSM8K and strict native-call correctness on pinned BFCL subsets (not the official aggregate).
+In a team-run [general capability check](EVIDENCE.md#general-capability-check) on 2,641 paired items, the largest observed drop was 0.4 percentage points. All six 95% paired bootstrap intervals included zero, but they do not establish equivalence. The organizers did not score this check. It covers IFEval, MMLU (not MMLU-Pro), GSM8K and strict native-call correctness on pinned BFCL subsets, not BFCL's full benchmark aggregate.
 
 ### Historical B100 development evidence
 
