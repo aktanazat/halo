@@ -32,7 +32,7 @@ The wrapper rejects `LABOS_PRIVATE_MERGE_DIR`. For a cold qualification, use a f
 
 ### What the evaluator does
 
-- **Setup.** Local inference with eight workers, four cases per suite, greedy decoding, top-p 1.0, repetition penalty 1.0. A hash-locked SciPy wheel goes into a temporary import directory; image packages are untouched. This setup does not satisfy the Section 2 no-install requirement.
+- **Setup.** Local inference with eight workers, four cases per suite, greedy decoding, top-p 1.0, repetition penalty 1.0. The Halo image has no SciPy, and the simulated instruments need it, so the command downloads one hash-locked SciPy wheel from PyPI into a temporary import directory. It changes no image package, pyproject.toml or uv.lock.
 - **Seeds.** `--seeds N` is a positive count, and both arms run at harness indices `0` through `N-1`. The evaluator derives the episode keys; the wrapper checks that `(suite, harness index, episode index, episode_seed)` matches between stock and tuned. The command accepts no index list and no raw episode keys.
 - **Time.** The shell launcher for each model and seed has a 7,190-second timeout, including cold setup and model download, with a 10-second kill grace. This is a wrapper timeout, not an overall deadline for the paired command. `run.minutes` reports observed wall time for a paired rehearsal. A paired run of three seeds took about 51 minutes in our rehearsals.
 - **Output.** Each invocation needs a scorer summary and finite case scores: 24 (four each for HPLC, PPMS, potentiostat, CSTR, Manual2Driver and ScreenCheck) when the jail preflight passes, and 20 (the same without Manual2Driver) when it fails. `receipt.json` records case-identity digests, launch settings, exit codes and timings. The aggregate exists only if every pair matches for the cases that ran: cases average within each suite, then repeats, then the six suites are weighted equally.
@@ -43,13 +43,15 @@ Timing from an earlier rehearsal, not the nominee: the u100 adapter on one NVIDI
 
 The host needs Bubblewrap (`bwrap`), util-linux (`unshare`), uidmap (`newuidmap`, `newgidmap`) and a root process with subordinate UID and GID ranges of at least two IDs in `/etc/subuid` and `/etc/subgid`. The container must allow the needed namespaces, an unmasked procfs source for a private `/proc`, and a writable local temporary filesystem that permits ownership changes. The wrapper checks all of this in a preflight (`jail_preflight` in `eval_command.sh`). It installs no sandbox tools and escalates nothing, and a failed preflight does not stop the run.
 
-Use a disposable environment without sensitive mounts or credentials. The [anonymous cold run](EVIDENCE.md#cold-judge-command-rerun) measured the literal command at fresh clone `9775e646`: 144 numeric outcomes in 40m 50s on one A100, including anonymous downloads. Later byte-identical scored paths were not separately timed.
+Use a disposable environment without sensitive mounts or credentials. The 40m 50s run timed the scoring command, with anonymous downloads, from a fresh clone at 9775e646. Later checkouts were checked for byte-identical scored paths, not separately timed. The [anonymous cold run](EVIDENCE.md#cold-judge-command-rerun) returned 144 numeric outcomes on one A100; setup was not timed separately.
 
 <a id="manual2driver-and-the-jail-read-the-preflight-line"></a>
 
 ### Manual2Driver: preflight is not per-case confinement
 
 **Bubblewrap checks the host setup only.** During scoring, model-written drivers run as subprocesses inside the judge container without per-case filesystem or network confinement. A failed Bubblewrap preflight can omit the suite even when the command exits 0. Check the preflight and each arm directory for `jail_unavailable.txt`. Exit status and the receipt's `matched` status indicate matched cases, not Section 3 eligibility. The wrapper leaves `eligible_for_section_3` false in every mode.
+
+The separate live console requires network-disabled Bubblewrap for Manual2Driver and has no unisolated fallback. The isolated training-time path is separate from both.
 
 - **Preflight passes.** The log message `Manual2Driver sandbox preflight: isolated Bubblewrap, network disabled` describes the host check. It does not describe how the driver runs during scoring, and the log does not report a per-case confinement backend.
 - **Preflight fails** (`Manual2Driver jail_unavailable: <error>` on stderr, `jail_unavailable.txt` written). Only the five other suites run. `eval_command.py` records Manual2Driver as `jail_unavailable` with 0 episodes and score 0, averages that zero into the six-suite mean for both arms, and exits 0 if the five-suite identities match. In a team rerun at separate harness indices, this preflight failed with `Permission denied` in all six arms. Manual2Driver ran no episodes, so we discarded the run.

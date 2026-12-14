@@ -111,3 +111,5 @@ Use for research on simulated tool use, read-back, verification and recovery. Do
 Use the adapter only with the exact base revision above. The matched rehearsal requires the merged BF16 checkpoint. The historical [B100 serving benchmark](EVIDENCE.md#how-it-runs) uses a different tool loop and does not measure this nominee's serving performance.
 
 For judging, follow the [judge route](JUDGE_ROUTE.md) and pair both pinned models on the same cases. The adapter archive is distinct from the pinned public adapter revision. The public merged revision is pinned above. The [separate anonymous cold rerun](EVIDENCE.md#cold-judge-command-rerun) completed the pinned command on the same selection cases at `9775e646`; its JSON receipt contains aggregates only.
+
+For the separate team new-seed evaluation, see the [aggregate JSON](results/NEW-SEED-EVAL.json) and the [method and overlap audit](EVIDENCE.md#new-seed-evaluation).

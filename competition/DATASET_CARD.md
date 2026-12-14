@@ -287,7 +287,7 @@ The separately generated R3 M2D families were magnet power supply, HPLC pump, so
 
 ### Integrity record and open limits
 
-The 602 public rows cover the continuation, not the inherited training. Update 10 drew from 135 distinct rows. The overlap audit does not resolve all earlier HPLC and potentiostat rows or establish what the model saw from the ScreenCheck corpus shaped by a reserved grader. The placement audit checked inputs, not a retrain.
+The public data cover the 602-row continuation. We can inspect the 135 distinct rows drawn by update 10, but this does not cover inherited training. Some predecessor rows lack seed records, and the placement audit did not reproduce the weights. The overlap audit does not resolve all earlier HPLC and potentiostat rows or establish what the model saw from the ScreenCheck corpus shaped by a reserved grader.
 
 - We quarantined a sampler after a worker read Manual2Driver grading code, and the documented training chain did not use that sampler or its outputs.
 - A separate dependency check exposed Manual2Driver imports and text but no evaluation cases, and its records show no Manual2Driver training inputs produced from the check.

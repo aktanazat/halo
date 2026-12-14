@@ -75,7 +75,8 @@
 </section>
 <section class="race-details" id="limits" aria-labelledby="limits-title">
   <h2 id="limits-title">What the score doesn’t show</h2>
-  <p><strong>Earlier ten-night campaign:</strong> the script passed 76 of 170 scheduled visits, the earlier adapter 69, and stock 34. In a <a class="text-link" href="./writeup.html#what-the-result-does-not-establish">separate five-night campaign</a>, the earlier adapter logged 447 simulated safety violations and the script logged one. No arm finished either. Neither tested the submitted checkpoint.</p>
+  <p><strong>Earlier ten-night campaign:</strong> the script passed 76 of 170 scheduled visits, the earlier adapter 69, and stock 34. In a <a class="text-link" href="./writeup.html#what-the-result-does-not-establish">separate five-night campaign</a>, the earlier adapter logged 447 simulated safety violations and the script logged one. No arm finished either.</p>
+  <p>The script beat an earlier adapter on passed visits. Neither campaign used the submitted checkpoint. The <a class="text-link" href="./reproduce.html#console-live">submitted-model recording</a> shows behavior on TRAIN tasks, not a matched shift comparison.</p>
 </section>
 <section class="res" id="fresh-results" aria-labelledby="fresh-results-title">
   <div class="res-copy">
@@ -83,7 +84,8 @@
     <h2 id="fresh-results-title">New-seed evaluation</h2>
     <p class="res-line">72 simulated pairs, 12 per suite. Tuned minus stock: <strong>+0.668558</strong> (paired bootstrap 95% CI [+0.623843, +0.709865]). Team run, not an organizer result.</p>
     <p class="res-line" id="fresh-overlap-note">36/72 cases share their exact initial user text with released training and 60/72 with selection; 0 world-seed matches against the 345 attested training rows; seeds unavailable for the 257 predecessor rows. 0/72 full tuples match the 216 selection tuples.</p>
-    <p class="res-line"><a class="text-link" href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/EVIDENCE.md#new-seed-evaluation" target="_blank" rel="noopener noreferrer">All six suite scores, seeds and audit</a></p>
+    <p class="res-line"><a class="text-link" href="https://github.com/aktanazat/halo/blob/2d0fcf39003d15f9ca58bacf1998bcd972a73df3/competition/results/NEW-SEED-EVAL.json" target="_blank" rel="noopener noreferrer">Aggregate JSON</a> · <a class="text-link" href="https://github.com/aktanazat/halo/blob/2d0fcf39003d15f9ca58bacf1998bcd972a73df3/competition/EVIDENCE.md#new-seed-evaluation" target="_blank" rel="noopener noreferrer">Method and overlap audit</a></p>
+    <p class="res-line">The interval resamples cases within each suite. It does not measure variation across new seed blocks or retraining.</p>
   </div>
   <div class="res-stage">
     <figure class="race-panel" aria-labelledby="fresh-chart-title" aria-describedby="fresh-overlap-note">
@@ -94,8 +96,20 @@
       </dl>
       <div class="race-axis" aria-hidden="true"><span>0</span><span>1</span></div>
     </figure>
-    <p id="fresh-text-group-note" class="res-foot">Groups contain different suites and do not isolate an effect of overlap. 36/72 cases share their exact initial user text with released training and 60/72 with selection; 0 world-seed matches against the 345 attested training rows; seeds unavailable for the 257 predecessor rows. 0/72 full tuples match the 216 selection tuples.</p>
-    <table class="tbl" aria-describedby="fresh-text-group-note">
+    <table class="tbl" aria-describedby="fresh-overlap-note">
+      <caption>New-seed mean scores by suite</caption>
+      <thead><tr><th class="fresh-reference" scope="col">Suite</th><th scope="col">Stock</th><th scope="col">Tuned</th><th scope="col">Gain</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">HPLC</th><td>0.045045</td><td>0.938156</td><td>+0.893112</td></tr>
+        <tr><th scope="row">PPMS</th><td>0.000000</td><td>0.534899</td><td>+0.534899</td></tr>
+        <tr><th scope="row">Potentiostat</th><td>0.000000</td><td>0.653105</td><td>+0.653105</td></tr>
+        <tr><th scope="row">CSTR</th><td>0.000000</td><td>0.817220</td><td>+0.817220</td></tr>
+        <tr><th scope="row">Manual2Driver</th><td>0.000000</td><td>0.196344</td><td>+0.196344</td></tr>
+        <tr><th scope="row">ScreenCheck</th><td>0.000000</td><td>0.916667</td><td>+0.916667</td></tr>
+      </tbody>
+    </table>
+    <p id="fresh-text-group-note" class="res-foot">ScreenCheck was the only suite without a selection-text match; its prior training exposure is unresolved. Without ScreenCheck: <strong>0.627945 tuned vs 0.009009 stock</strong> on the same 60 pairs as the selection-text match group, not a clean holdout. Groups contain different suites and do not isolate an effect of overlap.</p>
+    <table class="tbl" aria-describedby="fresh-overlap-note fresh-text-group-note">
       <caption>Mean scores by exact initial user text match</caption>
       <thead><tr><th class="fresh-reference" scope="col">Reference and match</th><th scope="col">Pairs</th><th scope="col">Stock</th><th scope="col">Tuned</th></tr></thead>
       <tbody>

@@ -108,7 +108,7 @@ async function createPlayer(slot) {
     <div class="hv-hud">
       <div class="hv-header">
         <p class="hv-identity"><strong></strong><span></span></p>
-        <button class="hv-pause" type="button" aria-label="Play replay" aria-pressed="true">
+        <button class="hv-pause" type="button" aria-label="Play replay" data-paused>
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
             <path class="hv-pause-mark" d="M5 3h2v10H5zm4 0h2v10H9z"/>
             <path class="hv-play-mark" d="M5 3l8 5-8 5z"/>
@@ -374,7 +374,7 @@ async function createPlayer(slot) {
   function setPaused(value) {
     paused = value;
     pause.setAttribute('aria-label', paused ? 'Play replay' : 'Pause replay');
-    pause.setAttribute('aria-pressed', String(paused));
+    pause.toggleAttribute('data-paused', paused);
     sync();
   }
   pause.addEventListener('click', () => setPaused(!paused), options);

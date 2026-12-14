@@ -29,9 +29,11 @@ The two earlier rehearsals took 3,073 s and 3,033 s for the full paired commands
 
 ### Cold judge command rerun
 
-From fresh clone [`9775e646`](https://github.com/aktanazat/halo/tree/9775e64664e24b4934e477bb51e379c79459f7fd), the team ran `python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3` in the [digest-pinned judge image](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases). The literal command took 40m 50s on one A100, including anonymous downloads. Later checkouts `58d038c7` and `03e03fd8` had byte-identical scored paths and were not timed separately. The route installs a hash-locked SciPy wheel outside the clean-base, no-install contract; use a disposable environment with no sensitive mounts or credentials.
+The 40m 50s run timed the scoring command, with anonymous downloads, from a fresh clone at 9775e646. Later checkouts were checked for byte-identical scored paths, not separately timed. The team used one A100 and the [digest-pinned judge image](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases). The Halo image has no SciPy, and the simulated instruments need it, so the command downloads one hash-locked SciPy wheel from PyPI into a temporary import directory. It changes no image package, pyproject.toml or uv.lock. Use a disposable environment with no sensitive mounts or credentials.
 
 The command returned 144 numeric outcomes, including scored model failures. Both arms scored the same four cases per suite at each of indices 0, 1 and 2. The [aggregate-only JSON](results/COLD-JUDGE-RERUN.json) contains the route, counts, summary scores and underlying team receipt hash, not case-level outputs.
+
+See the [timed source checkout](https://github.com/aktanazat/halo/tree/9775e64664e24b4934e477bb51e379c79459f7fd) and the [scoring command](https://labos-halo-lab-os.static.hf.space/reproduce.html#command).
 
 | Suite | Stock | Tuned |
 |---|---:|---:|
@@ -46,6 +48,8 @@ The command returned 144 numeric outcomes, including scored model failures. Both
 ## New-seed evaluation
 
 **0.676065 tuned vs 0.007507 stock** across 72 paired simulated cases, 12 per suite. The equal-weight six-suite gain was **+0.668558** (paired bootstrap 95% CI **[+0.623843, +0.709865]**). 36/72 cases share their exact initial user text with released training and 60/72 with selection; 0 world-seed matches against the 345 attested training rows; seeds unavailable for the 257 predecessor rows. 0/72 full tuples match the 216 selection tuples.
+
+The team changed simulation seeds. Five suites reused initial text from selection; an independently chosen prompt-and-world comparison has not been scored. See [Reproduce](https://labos-halo-lab-os.static.hf.space/reproduce.html#command) for the scoring route and its limits.
 
 This team run used the same frozen harness, grader, runner and judge image as the [submitted route](JUDGE_ROUTE.md), with an external seed wrapper. It is not an organizer score or a Section 3 rerun. We fixed the three outer seeds (4999, 6134 and 3991) before inference and scored four cases per suite per seed. A separate one-case Manual2Driver canary contributes no scores. An earlier attempt that skipped Manual2Driver was discarded. The frozen harness graded all 13 stock `model_failure` dispositions as failures; the other 59 stock and all 72 tuned outcomes were marked `scored`. All 72 pairs remain in the analysis.
 

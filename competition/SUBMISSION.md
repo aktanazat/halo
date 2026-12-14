@@ -33,7 +33,7 @@ We submitted update 10 of a planned 50-update continuation from a pinned parent 
 
 Use a disposable environment without sensitive mounts or credentials. Bubblewrap checks the host only; scored drivers run without per-case filesystem or network confinement. Require 24 scores per arm and index (0 to 2), four per suite. Keep scored model errors. Reject missing scores, infrastructure failures, `jail_unavailable` or `jail_unavailable.txt`, even at exit 0.
 
-The [route](JUDGE_ROUTE.md#host-requirements) needs one 80 GB GPU, the submitted checkout and a hash-locked SciPy wheel, outside Section 2's clean-base, no-install contract.
+The [route](JUDGE_ROUTE.md#host-requirements) needs one 80 GB GPU and the submitted checkout. The Halo image has no SciPy, and the simulated instruments need it, so the command downloads one hash-locked SciPy wheel from PyPI into a temporary import directory. It changes no image package, pyproject.toml or uv.lock.
 
 From the submitted checkout root, inside the digest-pinned [Halo image](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases), run:
 
@@ -41,7 +41,7 @@ From the submitted checkout root, inside the digest-pinned [Halo image](JUDGE_RO
 python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
 ```
 
-From fresh clone `9775e646`, the pinned command returned 144 numeric outcomes in 40m 50s on one A100, including anonymous downloads. Scored paths were byte-identical in later checkouts, which were not separately timed.
+The 40m 50s run timed the scoring command, with anonymous downloads, from a fresh clone at 9775e646. Later checkouts were checked for byte-identical scored paths, not separately timed. The command returned 144 numeric outcomes on one A100; setup was not timed separately.
 
 [Training command and placement plan](JUDGE_ROUTE.md#final-training-stage) · [Model card](MODEL_CARD.md) · [Manifest](submission.yaml). Placement match is not training reproduction. Watch the [submitted-model recording](https://labos-halo-lab-os.static.hf.space/reproduce.html#console-live) of one TRAIN session or the [earlier replays](https://labos-halo-lab-os.static.hf.space/demos.html#recorded).
 

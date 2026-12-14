@@ -115,8 +115,8 @@
   background: #cdd4e013;
 }
 .hv-pause svg { width: 1rem; height: 1rem; }
-.hv-play-mark, .hv-pause[aria-pressed='true'] .hv-pause-mark { display: none; }
-.hv-pause[aria-pressed='true'] .hv-play-mark { display: block; }
+.hv-play-mark, .hv-pause[data-paused] .hv-pause-mark { display: none; }
+.hv-pause[data-paused] .hv-play-mark { display: block; }
 .hv-pause:hover { background: #cdd4e02a; }
 
 .hv-readings {
@@ -234,6 +234,10 @@
 .hv-ticker li[aria-current] button, .hv-ticker button:hover { background: #cbd5e322; color: var(--hv-bone); }
 .hv-ticker button:focus-visible { outline: 2px solid var(--hv-bone); outline-offset: -2px; }
 .hv-disclosure, .hv-suites { margin: .5rem 3.3%; color: var(--ink-2, var(--hv-muted)); font: 400 .75rem/1.35 system-ui, sans-serif; }
+
+@media (min-width: 1000px) {
+  .hv-readings dd { font-size: 1.55rem; line-height: 1.15; }
+}
 
 @media (max-width: 760px) {
   .hv-map > img, .hv-camera { transform: perspective(750px) rotateX(4deg) rotateY(-3deg) scale(1.015); }

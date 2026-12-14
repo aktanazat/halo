@@ -63,7 +63,7 @@ run:
   config: "" # None: the command takes no config file.
   gpus: 1 # One GPU.
   hardware: "A100 80GB PCIe" # Measured by the team on the pinned image in Azure ML, not on judge hardware. Requires one 80 GB GPU.
-  minutes: 51 # Approximate wall time per complete paired team rehearsal. Timeout is 7,190 s per model and harness seed. Needs the submitted checkout and hash-locked SciPy installation, not a clean Halo-base, no-install run.
+  minutes: 51 # Approximate wall time per complete paired team rehearsal. Timeout is 7,190 s per model and harness seed. The Halo image has no SciPy, and the simulated instruments need it, so the command downloads one hash-locked SciPy wheel from PyPI into a temporary import directory. It changes no image package, pyproject.toml or uv.lock.
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
