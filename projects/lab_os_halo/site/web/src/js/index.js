@@ -159,7 +159,7 @@
     slider.disabled = !ready;
     play.disabled = !ready || motion.matches;
     play.textContent = timer ? 'Pause' : 'Play';
-    play.setAttribute('aria-pressed', timer ? 'true' : 'false');
+    document.getElementById('home-motion-note').hidden = !motion.matches;
     play.setAttribute('aria-label', timer ? 'Pause the recorded replay' : 'Play the recorded replay');
   }
 

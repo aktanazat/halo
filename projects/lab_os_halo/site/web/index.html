@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
@@ -46,7 +46,7 @@
 <header class="home-hero" id="hero-viz">
   <div class="home-hero-copy">
     <h1 id="home-title">The setpoint isn't the sample.</h1>
-    <p class="home-hero-deck">Read the instrument. Act. Verify before continuing.</p>
+    <p class="home-hero-deck">The controller accepted 11.615 K. The sample still read 7.0 K.</p>
     <p class="home-hero-model">One open Gemma 4 model. Six simulated lab jobs.</p>
   </div>
   <figure class="home-hero-trace">
@@ -90,15 +90,15 @@
 
 <section class="home-operator section-shell" aria-labelledby="home-operator-title">
   <header class="section-head">
-    <h2 id="home-operator-title"><span class="home-beat" aria-hidden="true">01</span> Built for an operator</h2>
-    <p>Millions of legacy machines worth billions sit idle overnight and on weekends. They were built for someone at the controls. A microscope that still measures well shouldn't have to be replaced just to work after hours.</p>
+    <h2 id="home-operator-title">Why the console still needs an operator</h2>
+    <p>Millions of legacy machines worth billions sit idle overnight and on weekends. A microscope can still take good measurements years after its console was designed. If someone has to check the readback and start the next step, the instrument may sit idle when they leave.</p>
   </header>
 </section>
 
 <section class="home-replay section-shell" id="what" tabindex="-1" aria-labelledby="home-ppms-title">
   <header class="section-head">
-    <h2 id="home-ppms-title"><span class="home-beat" aria-hidden="true">02</span> Read. Act. Verify.</h2>
-    <p>Read the instrument's own state. Send commands through the controls it already has. Check what happened before taking the next step. Lab OS tested this loop in simulation: one Gemma model, about 4B active parameters per token, six jobs from cryogenics to chromatography.</p>
+    <h2 id="home-ppms-title">The instrument decides when to continue</h2>
+    <p>At call 26, the PPMS reported 7.0 K and was not settled. The earlier checkpoint waited 116 simulated seconds, checked again at 11.523 K, and only then measured transport. This development replay was not scored.</p>
   </header>
   <figure class="home-replay-panel instrument-panel" data-ppms-replay aria-labelledby="home-ppms-title">
     <div class="instrument-bar"><span>Earlier-checkpoint TRAIN case</span><span>B100 · merged LoRA</span></div>
@@ -111,24 +111,25 @@
       <div><dt>Controller setpoint</dt><dd data-current-setpoint>11.615 K</dd></div>
       <div><dt>Settled</dt><dd data-current-settled>false</dd></div>
     </dl>
-    <div class="chart-frame home-chart-frame" tabindex="0" role="region" aria-label="Recorded PPMS temperature trace">
+    <section class="chart-frame home-chart-frame" tabindex="0" aria-label="Recorded PPMS temperature trace">
       <svg id="home-replay-chart" class="home-chart" viewBox="0 0 1000 340" role="img" aria-label="Recorded PPMS temperatures, with a cursor at the selected call">
         <use href="#home-chart-grid"></use><use href="#home-chart-trace"></use><use href="#home-chart-cursor"></use>
       </svg>
-    </div>
+    </section>
     <p class="fine home-trace-hint" id="home-trace-hint" hidden>Scroll for the full trace.</p>
-    <div class="home-controls" role="group" aria-label="Recorded PPMS replay controls">
+    <div class="home-controls" role="group" aria-label="Recorded PPMS replay controls" aria-describedby="home-motion-note">
       <button class="action" type="button" data-previous disabled>Previous</button>
       <div class="home-range">
         <label for="home-ppms-call">Recorded call</label>
         <input id="home-ppms-call" type="range" min="1" max="50" step="1" value="26" data-call-slider disabled aria-controls="home-replay-chart">
         <span class="mono" data-call-count>26 / 50</span>
       </div>
-      <button class="action" type="button" data-play disabled aria-pressed="false">Play</button>
+      <button class="action" type="button" data-play disabled>Play</button>
       <button class="action" type="button" data-next disabled>Next</button>
     </div>
+    <p class="fine motion-note" id="home-motion-note" hidden>Autoplay is off with reduced motion. Use Previous, Next, or the slider.</p>
     <p class="fine home-replay-status" data-replay-status role="status" aria-live="polite">Loading recorded PPMS actions.</p>
-    <figcaption class="fine">Unscored development replay. Move from call 26 to 29. Watch the model wait for the sample to settle before it measures transport. Dots are recorded readbacks, not interpolated values.</figcaption>
+    <figcaption class="fine">Earlier checkpoint, unscored TRAIN replay. At call 26 the sample is 7.0 K against an 11.615 K target: <code>settled: false</code>. After 116 simulated seconds, call 28 reads 11.523 K and <code>settled: true</code>. Call 29 then measures transport. Dots are recorded readbacks.</figcaption>
   </figure>
   <noscript><p class="fine">Interactive replay requires JavaScript. <a href="./demos.html#ppms-readback">Open the complete PPMS replay.</a></p></noscript>
 </section>
@@ -165,51 +166,25 @@
 <section class="home-videos section-shell" id="run" aria-labelledby="home-videos-title">
   <header class="section-head">
     <h2 id="home-videos-title">Clarity recordings</h2>
+    <p id="home-clarity-scope">Genuine DataApex Clarity software in demo mode; the Agilent 1100 is emulated. No physical instrument. Outside scored evaluation.</p>
   </header>
   <div class="home-video-grid">
     <figure class="home-video-card instrument-panel">
       <div class="instrument-bar"><span>Same pump fault</span><span>Stock vs team-trained Gemma 4 26B</span></div>
-      <video class="media-frame" controls muted playsinline preload="none" width="1600" height="900" poster="./media/clarity-compare.jpg" aria-label="Stock and team-trained model comparison on the same pump fault">
+      <video class="media-frame" controls muted playsinline preload="none" width="1600" height="900" poster="./media/clarity-compare.webp" aria-label="Stock and team-trained model comparison on the same pump fault" aria-describedby="home-clarity-scope">
         <source src="./media/clarity-compare.mp4" type="video/mp4">
         <p class="fine">Video playback is not supported. <a href="./media/clarity-compare.mp4">Open the video file.</a></p>
       </video>
-      <p class="fine home-video-scope">Outside scored evaluation</p>
-      <figcaption class="fine home-video-caption">Genuine DataApex Clarity software in demo mode; the Agilent 1100 is emulated. No physical instrument.</figcaption>
+      <figcaption class="fine home-video-caption">The overlays at 0:17 and 0:26 are misleading: the demo safety layer blocked the low-flow request; both injections ran after flow returned to 1.00 mL/min. The recording reports 6/6 team-trained and 0/6 stock attempts fixed the fault before injection. <a class="text-link" href="./demos.html#clarity-compare-transcript">Read the comparison transcript</a>.</figcaption>
     </figure>
     <figure class="home-video-card instrument-panel">
-      <div class="instrument-bar"><span>Single run</span></div>
-      <video class="media-frame" controls muted playsinline preload="none" width="1600" height="700" poster="./media/clarity-run.jpg" aria-label="Single recorded run in Clarity demo mode">
+      <div class="instrument-bar"><span>Demo injection and chromatogram</span></div>
+      <video class="media-frame" controls muted playsinline preload="none" width="1600" height="700" poster="./media/clarity-run.webp" aria-label="Single recorded run in Clarity demo mode" aria-describedby="home-clarity-scope">
         <source src="./media/clarity-run.mp4" type="video/mp4">
         <p class="fine">Video playback is not supported. <a href="./media/clarity-run.mp4">Open the video file.</a></p>
       </video>
-      <p class="fine home-video-scope">Outside scored evaluation</p>
-      <figcaption class="fine home-video-caption">Genuine DataApex Clarity software in demo mode; the Agilent 1100 is emulated. No physical instrument.</figcaption>
+      <figcaption class="fine home-video-caption">Watch the model send a method and read it back in Clarity. <a class="text-link" href="./demos.html#clarity-run-transcript">Read the single-run transcript</a>.</figcaption>
     </figure>
-  </div>
-</section>
-
-<section class="home-founders section-shell" aria-labelledby="home-founders-title">
-  <header class="section-head"><h2 id="home-founders-title">Founders</h2></header>
-  <div class="home-founders-layout">
-    <div class="home-portraits">
-      <figure>
-        <img src="./people/davis-rens.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Davis Rens, owner-provided portrait">
-        <figcaption>Davis Rens <span>Lab OS lead</span></figcaption>
-      </figure>
-      <figure>
-        <img src="./people/aktan-azat.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Aktan Azat, owner-supplied portrait">
-        <figcaption>Aktan Azat <span>Verulam co-founder and CTO</span></figcaption>
-      </figure>
-    </div>
-    <div class="home-founders-copy">
-      <p>Davis founded SuperMatics to design superconducting materials and hardware in software; it was acquired in November 2026, nine months after it started. Now he and Aktan build <a class="text-link" href="https://verulam.aktan.us/">Verulam</a> together.</p>
-      <a class="text-link fine" href="./team.html">Team and photo credits</a>
-      <details class="home-detail">
-        <summary>Where we're going</summary>
-        <p><a class="text-link" href="https://verulam.aktan.us/">Verulam</a> is the control layer we're building for instruments across brands. Models would work the existing console while robots handle samples. We plan to start with electron microscopes, then extend to the lab and eventually the plant.</p>
-        <p><strong>Witness</strong> watches. <strong>Suggest</strong> proposes. <strong>Confirm</strong> asks permission. <strong>Operate</strong> acts within approved limits. Off means off. These are plans, not modes validated by Lab OS.</p>
-      </details>
-    </div>
   </div>
 </section>
 
@@ -224,13 +199,41 @@
     <a class="action" href="./demos.html#sim-lab">Try simulated controls</a>
   </nav>
 </section>
+
+<section class="home-links section-shell" id="operator-plan" aria-labelledby="operator-plan-title">
+  <header class="section-head">
+    <h2 id="operator-plan-title">What the operator would control</h2>
+    <p>With site approval, staff would run the electron microscope from its native console. Verulam would review approved exports offline, build a read-only run record, and suggest focus adjustments without connecting to the instrument. The longer-term plan is to work across instrument brands and let robots handle samples, from a single console to the lab and eventually the plant.</p>
+    <p>The planned operating modes go beyond that review. Witness would only observe; Suggest would propose a step for an operator to take. Confirm would wait for approval before sending a command; Operate would stay inside limits the operator set. Switching it off would stop it from sending commands. Lab OS did not test these modes.</p>
+  </header>
+</section>
+
+<section class="home-founders section-shell" aria-labelledby="home-founders-title">
+  <header class="section-head"><h2 id="home-founders-title">Verulam's founders</h2></header>
+  <div class="home-founders-layout">
+    <div class="home-portraits">
+      <figure>
+        <img src="./people/davis-rens.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Davis Rens, owner-provided portrait">
+        <figcaption>Davis Rens, <span>co-founder and CEO</span><span>Lab OS lead</span></figcaption>
+      </figure>
+      <figure>
+        <img src="./people/aktan-azat.jpg" width="400" height="400" loading="lazy" decoding="async" alt="Aktan Azat, owner-supplied portrait">
+        <figcaption>Aktan Azat, <span>co-founder and CTO</span></figcaption>
+      </figure>
+    </div>
+    <div class="home-founders-copy">
+      <p>Davis founded SuperMatics to design superconducting materials and hardware in software; it was acquired in November 2026, nine months after it started. Now he and Aktan build <a class="text-link" href="https://verulam.aktan.us/">Verulam</a> together.</p>
+      <a class="text-link fine" href="./team.html">Team and photo credits</a>
+    </div>
+  </div>
+</section>
 </main>
 <footer class="site-foot">
 <p class="fine foot-credit">Lab OS team: <a href="./team.html">Davis Rens (lead) and Aktan Azat</a>.</p>
 <p class="sim">All instruments, data and replays are simulated. No real hardware was used.</p>
 <p class="fine">Submission repository: <a href="https://github.com/aktanazat/halo/tree/lab-os-ft-gemma" target="_blank" rel="noopener noreferrer">aktanazat/halo, branch lab-os-ft-gemma</a>.</p>
 <nav aria-label="Footer"><ul><li><a href="./index.html">Overview</a></li><li><a href="./method.html">Method</a></li><li><a href="./results.html">Results</a></li><li><a href="./demos.html">Demos</a></li><li><a href="./live.html">Live</a></li><li><a href="./writeup.html">Writeup</a></li><li><a href="./m2d.html">Manual2Driver</a></li><li><a href="./reproduce.html">Reproduce</a></li><li><a href="./team.html">Team</a></li></ul></nav>
-<p class="fine">Built on the open <a href="https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52" target="_blank" rel="noopener noreferrer">google/gemma-4-26B-A4B-it</a> model (licence: Apache-2.0), scored with the <a href="https://github.com/whitecircle/halo" target="_blank" rel="noopener noreferrer">White Circle Halo</a> harness. Live data: <a href="https://huggingface.co/datasets/labos-halo/lab-os-live" target="_blank" rel="noopener noreferrer">labos-halo/lab-os-live</a>. Every score here is team-run on simulated suites, not an official judge score.</p>
+<p class="fine">Built on the open <a href="https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52" target="_blank" rel="noopener noreferrer">google/gemma-4-26B-A4B-it</a> model (licence: Apache-2.0), scored with the <a href="https://github.com/whitecircle/halo" target="_blank" rel="noopener noreferrer">White Circle Halo</a> harness. Live data: <a href="https://huggingface.co/datasets/labos-halo/lab-os-live" target="_blank" rel="noopener noreferrer">labos-halo/lab-os-live</a>. These are team-run scores on simulated suites.</p>
 </footer>
 <script type="module" src="/src/entries/index.js"></script>
 </body>

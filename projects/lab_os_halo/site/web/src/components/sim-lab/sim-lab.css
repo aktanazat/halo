@@ -14,7 +14,7 @@
   min-width: 0;
 }
 #sim-lab *, #sim-lab *::before, #sim-lab *::after { box-sizing: border-box }
-#sim-lab :is(p,h2,figure,dl,dd,fieldset) { margin: 0 }
+#sim-lab :is(p,h3,figure,dl,dd,fieldset) { margin: 0 }
 #sim-lab .sl-shell {
   position: relative;
   display: grid;
@@ -32,7 +32,7 @@
   font: 11px/1.35 var(--sl-mono); letter-spacing: .16em; text-transform: uppercase;
 }
 #sim-lab .sl-kicker span { width: 11px; height: 1px; background: #818185 }
-#sim-lab h2 { max-width: 24ch; color: inherit; font-size: clamp(22px,4.1cqi,46px); font-weight: 520; line-height: 1.02; letter-spacing: -.05em }
+#sim-lab #sl-heading { max-width: 24ch; color: inherit; font-size: clamp(22px,4.1cqi,46px); font-weight: 520; line-height: 1.02; letter-spacing: -.05em }
 #sim-lab .sl-subtitle { margin-top: 9px; color: var(--sl-muted); font-size: 14px; text-wrap: pretty }
 #sim-lab fieldset { min-width: 0; border: 0; padding: 0 }
 #sim-lab fieldset:disabled { opacity: .68 }

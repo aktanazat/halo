@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
@@ -43,27 +43,28 @@
 <nav class="menu-panel" id="menu-panel" aria-label="Menu" inert><ol><li><a href="./index.html" style="--i:0"><span>Overview</span><small>01</small></a></li><li><a href="./method.html" style="--i:1"><span>Method</span><small>02</small></a></li><li><a href="./results.html" style="--i:2"><span>Results</span><small>03</small></a></li><li><a href="./demos.html" style="--i:3"><span>Demos</span><small>04</small></a></li><li><a href="./live.html" style="--i:4" aria-current="page"><span>Live</span><small>05</small></a></li><li><a href="./writeup.html" style="--i:5"><span>Writeup</span><small>06</small></a></li><li><a href="./m2d.html" style="--i:6"><span>Manual2Driver</span><small>07</small></a></li><li><a href="./reproduce.html" style="--i:7"><span>Reproduce</span><small>08</small></a></li><li><a href="./team.html" style="--i:8"><span>Team</span><small>09</small></a></li></ol></nav>
 <main id="main" tabindex="-1">
 <header class="page-intro hero-live">
-<h1>Replay the simulated bench.</h1>
-<p class="page-lede">Six archived TRAIN visits; five contain calls.</p>
+<h1>The recorded lab console</h1>
+<p class="page-lede">This archive contains six TRAIN visits. Five have tool calls you can step through.</p>
 <p class="sim-context">All instruments, data and replays are simulated. No real hardware was used.</p>
 <noscript><p class="live-noscript">This page needs JavaScript to read the live feed. The raw files are in the <a class="text-link" href="https://huggingface.co/datasets/labos-halo/lab-os-live" target="_blank" rel="noopener noreferrer">labos-halo/lab-os-live</a> dataset.</p></noscript>
 </header>
   <section class="res lv-sec" id="replay">
     <div class="res-copy">
-      <h2>Earlier adapter vs stock</h2>
-      <p class="res-line">Earlier development visits on TRAIN cases. Playback runs no model.</p>
+      <h2>Stock and the earlier adapter, call by call</h2>
+      <p class="res-line">Playback runs no model.</p>
     </div>
     <div class="res-stage">
       <figure class="res-desk lv-replay-box loading" id="replay-box" data-r>
         <figcaption class="res-bar"><span>Recorded visits</span><span id="traj-state" role="status">Loading…</span><span id="traj-step" role="status" hidden></span></figcaption>
         <div class="res-body">
           <div class="live-tabs" role="group" aria-label="Replay suite" id="traj-tabs"></div>
-          <div class="live-ctrl" id="traj-controls" hidden>
+          <div class="live-ctrl" id="traj-controls" role="group" aria-label="Recorded replay controls" aria-describedby="live-motion-note" hidden>
             <button type="button" class="live-btn" id="traj-prev" aria-label="Previous call" disabled><span class="live-btn-label">Previous</span><svg class="live-btn-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m9 2-5 5 5 5"/></svg></button>
-            <button type="button" class="live-btn" id="traj-play" aria-pressed="false" disabled>Play</button>
+            <button type="button" class="live-btn" id="traj-play" disabled>Play</button>
             <button type="button" class="live-btn" id="traj-next" aria-label="Next call" disabled><span class="live-btn-label">Next</span><svg class="live-btn-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5"/></svg></button>
             <input type="range" id="traj-range" min="0" max="0" value="0" aria-label="Replay step" disabled>
           </div>
+          <p class="fine motion-note" id="live-motion-note" hidden>Autoplay is off with reduced motion. Use Previous, Next, or the slider.</p>
           <div class="live-no-calls" id="traj-empty" hidden>
             <p id="traj-empty-reason"></p>
             <a class="text-link" href="./m2d.html#recording" id="traj-submitted" hidden>See the submitted-model TRAIN recording summary</a>
@@ -106,10 +107,10 @@
 <details class="lv-exhibits">
 <summary>Team scores, feed records and run details</summary>
 <nav class="lv-archive-nav" aria-label="Archive sections"><ul>
-<li><a href="#replay">Replay</a></li><li><a href="#scoreboard">Scoreboard</a></li><li><a href="#challengers">Challengers</a></li>
+<li><a href="#replay">Replay</a></li><li><a href="#scoreboard">Scoreboard</a></li><li><a href="#challengers">Checkpoint comparisons</a></li>
 <li><a href="#screening">Screening</a></li><li><a href="#m2d">Manual2Driver</a></li><li><a href="#release">Release</a></li>
 </ul></nav>
-<section class="band"><dl class="stats lv-stats" id="live-stats" aria-label="Headline numbers">
+<section class="band" aria-label="Headline numbers"><dl class="stats lv-stats" id="live-stats">
 <div class="stat lead"><dt>Nominee mean, team-run</dt><dd>0.682576<span class="sub">Five matched runs; simulated</span></dd></div>
 <div class="stat"><dt>Stock mean, same runs</dt><dd>0.017555<span class="sub">Five matched runs; simulated</span></dd></div>
 <div class="stat"><dt>Difference, nominee minus stock</dt><dd>+0.665022<span class="sub">Five matched runs; simulated</span></dd></div>
@@ -117,19 +118,18 @@
 </dl></section>
 <section class="res lv-sec" id="scoreboard">
     <div class="res-copy">
-      <p class="res-index" data-r>02 / 07</p>
       <h2 data-r>Scoreboard</h2>
       <p class="res-num" data-r id="n-score">+0.665022<small>Nominee minus stock, five matched runs</small></p>
     </div>
     <div class="res-stage">
       <div class="res-prose">
         <p data-r id="p-score">The feed is a changing archive. The <a class="text-link" href="./results.html#five-run-suites">five-run score</a> is fixed: both arms got the same public cases used for checkpoint selection. See <a class="text-link" href="./results.html#limits">what changed without ScreenCheck</a> and why earlier exposure remains unresolved.</p>
-        <p><a class="text-link" href="https://github.com/aktanazat/halo/blob/72d3b32b39863ee254c94b077dc331e5ceedd176/competition/EVIDENCE.md#matched-run-evidence" target="_blank" rel="noopener noreferrer">Inspect the five frozen run summaries</a>.</p>
+        <p><a class="text-link" href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/EVIDENCE.md#matched-run-evidence" target="_blank" rel="noopener noreferrer">Inspect the five frozen run summaries</a>.</p>
       </div>
       <figure class="res-desk" data-r>
         <figcaption class="res-bar"><span>Per-suite scores in live feed</span><span>mean and spread over runs and seeds</span></figcaption>
         <div class="res-body" id="live-score"><div class="lv-skel" style="--h:300px"></div></div>
-        <div class="res-foot">Feed records are not official judge scores and are not the frozen five-run cohort above.</div>
+        <div class="res-foot">This table draws from the changing team archive. For the fixed five-run comparison, see <a class="text-link" href="./results.html#five-run-suites">Results</a>.</div>
       </figure>
       <figure class="res-desk" data-r>
         <figcaption class="res-bar"><span>Score by suite</span><span>Task score (0 to 1)</span></figcaption>
@@ -146,9 +146,8 @@
 
 <section class="res lv-sec" id="challengers">
     <div class="res-copy">
-      <p class="res-index" data-r>03 / 07</p>
-      <h2 data-r>Challengers</h2>
-      <p class="res-num" data-r id="n-chall">&nbsp;<small>Selection-only wide verdicts</small></p>
+      <h2 data-r>Checkpoint comparisons</h2>
+      <p class="res-num" data-r id="n-chall">&nbsp;<small>Candidates tested during selection</small></p>
       <p class="res-line" data-r>Team selection results against stock, not judge scores.</p>
     </div>
     <div class="res-stage">
@@ -164,14 +163,13 @@
       <figure class="res-desk" data-r>
         <figcaption class="res-bar"><span>Selection-only wide results</span><span>candidate versus stock</span></figcaption>
         <div class="res-body" id="live-chall"><div class="lv-skel" style="--h:300px"></div></div>
-        <div class="res-foot">Team-run on the submitted harness, not official judge scores. The decision to swap stays with the team.</div>
+        <div class="res-foot">The team used these harness runs to compare checkpoint candidates with stock Gemma.</div>
       </figure>
     </div>
   </section>
 
   <section class="res lv-sec" id="screening">
     <div class="res-copy">
-      <p class="res-index" data-r>04 / 07</p>
       <h2 data-r>Screening timeline</h2>
       <p class="res-num" data-r id="n-screen">&nbsp;<small>Selection-only screens</small></p>
       <p class="res-line" data-r>Team selection screens, not judge scores.</p>
@@ -197,7 +195,6 @@
 
   <section class="res lv-sec" id="m2d">
     <div class="res-copy">
-      <p class="res-index" data-r>06 / 07</p>
       <h2 data-r>Manual2Driver log</h2>
       <p class="res-num" data-r id="n-m2d">0.291776<small>Nominee judge-route mean, five complete runs</small></p>
       <p class="res-line" data-r>Historical probes and the current team-run judge-route result.</p>
@@ -225,25 +222,28 @@
 
   <section class="res lv-sec" id="release">
     <div class="res-copy">
-      <p class="res-index" data-r>07 / 07</p>
       <h2 data-r>Weights and reproduce</h2>
       <p class="res-line" data-r>Pinned weights and the judge image.</p>
     </div>
     <div class="res-stage">
       <div class="links" data-r id="live-links">
-        <a href="https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-lora" target="_blank" rel="noopener noreferrer">LoRA adapter</a>
-        <a href="https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-merged" target="_blank" rel="noopener noreferrer">Merged model</a>
+        <a href="https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-lora/tree/d39aa73cbc79a4db6cd145a8fca583fa86cdec0c" target="_blank" rel="noopener noreferrer">LoRA adapter</a>
+        <a href="https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-merged/tree/c49843852322be6d949a8776e828b69ac75f7274" target="_blank" rel="noopener noreferrer">Merged model</a>
         <a href="https://huggingface.co/datasets/labos-halo/lab-os-live" target="_blank" rel="noopener noreferrer">Live data feed</a>
-        <a data-keep href="https://github.com/aktanazat/halo/tree/lab-os-ft-gemma" target="_blank" rel="noopener noreferrer">Public repository<small>aktanazat/halo, branch lab-os-ft-gemma</small></a>
+        <a href="https://github.com/aktanazat/halo/tree/lab-os-ft-gemma" target="_blank" rel="noopener noreferrer">Public repository<small>aktanazat/halo, branch lab-os-ft-gemma</small></a>
       </div>
       <figure class="res-desk" data-r>
-        <figcaption class="res-bar"><span>Reproduce</span><span>from the team repository root</span></figcaption>
-        <div class="res-body lv-cmd"><button type="button" class="copy" data-copy="live-cmd">Copy</button><pre class="cmd" tabindex="0" id="live-cmd">python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3 --trained labos-halo/gemma-4-26b-a4b-lab-os-merged@c49843852322be6d949a8776e828b69ac75f7274</pre></div>
+        <figcaption class="res-bar"><span>Scoring</span><span>Archived parameters</span></figcaption>
+        <div class="res-body res-prose">
+          <p>Score both arms from the submitted checkout in the pinned image. Use a disposable environment with no sensitive mounts or credentials. Bubblewrap checks the host, not each scored driver process.</p>
+          <p><a class="text-link" href="./reproduce.html#command">Open the pinned command and acceptance checks</a></p>
+        </div>
+        <div class="res-body lv-cmd"><pre class="cmd" tabindex="0" id="live-cmd">python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3 --trained labos-halo/gemma-4-26b-a4b-lab-os-merged@c49843852322be6d949a8776e828b69ac75f7274</pre></div>
         <div class="res-body live-kv" id="live-repro"><dl class="kv"><dt>Image</dt><dd><code>public.ecr.aws/whitecircle/halo@sha256:d52223b873a9e58f281591b1fb1f149d8fd5a75da2ed44ddb6cf18c729f930db</code></dd></dl></div>
       </figure>
       <figure class="res-desk" data-r>
         <figcaption class="res-bar"><span>Recipe</span><span>nominee lineage</span></figcaption>
-        <div class="res-body" id="live-recipe"><div class="lv-skel" style="--h:120px"></div></div>
+        <div class="res-body res-prose" id="live-recipe"><p>See <a class="text-link" href="./reproduce.html#command">Reproduce</a> for the published scoring command and <a class="text-link" href="./reproduce.html#links">final-stage training recipe</a>. See <a class="text-link" href="./results.html#cold-rerun">Results</a> for the two timed cold repeats.</p></div>
       </figure>
     </div>
   </section>
@@ -257,7 +257,7 @@
 <p class="sim">All instruments, data and replays are simulated. No real hardware was used.</p>
 <p class="fine">Submission repository: <a href="https://github.com/aktanazat/halo/tree/lab-os-ft-gemma" target="_blank" rel="noopener noreferrer">aktanazat/halo, branch lab-os-ft-gemma</a>.</p>
 <nav aria-label="Footer"><ul><li><a href="./index.html">Overview</a></li><li><a href="./method.html">Method</a></li><li><a href="./results.html">Results</a></li><li><a href="./demos.html">Demos</a></li><li><a href="./live.html">Live</a></li><li><a href="./writeup.html">Writeup</a></li><li><a href="./m2d.html">Manual2Driver</a></li><li><a href="./reproduce.html">Reproduce</a></li><li><a href="./team.html">Team</a></li></ul></nav>
-<p class="fine">Built on the open <a href="https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52" target="_blank" rel="noopener noreferrer">google/gemma-4-26B-A4B-it</a> model (licence: Apache-2.0), scored with the <a href="https://github.com/whitecircle/halo" target="_blank" rel="noopener noreferrer">White Circle Halo</a> harness. Live data: <a href="https://huggingface.co/datasets/labos-halo/lab-os-live" target="_blank" rel="noopener noreferrer">labos-halo/lab-os-live</a>. Every score here is team-run on simulated suites, not an official judge score.</p>
+<p class="fine">Built on the open <a href="https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52" target="_blank" rel="noopener noreferrer">google/gemma-4-26B-A4B-it</a> model (licence: Apache-2.0), scored with the <a href="https://github.com/whitecircle/halo" target="_blank" rel="noopener noreferrer">White Circle Halo</a> harness. Live data: <a href="https://huggingface.co/datasets/labos-halo/lab-os-live" target="_blank" rel="noopener noreferrer">labos-halo/lab-os-live</a>. These are team-run scores on simulated suites.</p>
 </footer>
 <script type="module" src="/src/entries/live.js"></script>
 </body>

@@ -38,16 +38,26 @@ html:has([data-page="demos"] :target){scroll-behavior:auto}
 .demo-video-phone{display:none}
 @media (max-width:600px){.demo-video-phone{display:inline}}
 .demo-video-transcript{font-size:14px;color:var(--ink-2)}
-.demo-video-transcript p{max-width:65ch;margin:0 0 12px;line-height:1.55}
+.demo-video-transcript ol{max-width:65ch;margin:0 0 12px;padding-inline-start:1.4em;line-height:1.55}
+.demo-video-transcript li+li{margin-top:8px}
+.demo-video-transcript{scroll-margin-block-start:calc(var(--nav-h) + 12px)}
+.res .demo-exhibit-title{font-size:var(--type-heading);letter-spacing:-.04em;text-wrap:balance;max-width:20ch;margin:0;line-height:1}
+#validation img[src$="/cstr_outlet_transients.svg"]{aspect-ratio:656.39952 / 369.59976}
+#validation img[src$="/hplc_chromatograms.svg"]{aspect-ratio:584.39952 / 369.59976}
+#validation img[src$="/cv_overlay.svg"]{aspect-ratio:785.99952 / 400.464}
+#validation img[src$="/eis_nyquist.svg"]{aspect-ratio:612.664834 / 293.004}
 .demo-recording figcaption{font-size:14px;line-height:1.55;color:var(--ink-2)}
-.demo-recording .fine{margin:0;color:var(--ink-3)}
+.demo-video-correction{margin:0 0 10px;text-wrap:balance}
+.rt-motion-note{margin:8px 0 0;color:var(--ink-2);font-size:var(--type-caption)}
 .demo-recordings>.section-head{display:block;margin:0}
 .demo-recordings>.section-head>h2{max-width:none;margin-top:6px}
+.demo-recordings>.section-head>p{max-width:72ch;margin:10px 0 0;color:var(--ink-2)}
 @media (min-width:1100px){
-  .demo-recording-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
-  .demo-recording{grid-row:span 6;grid-template-rows:subgrid}
-  .demo-recording .media-frame{grid-row:5}
-  .demo-recording figcaption{grid-row:6}
+  .demo-recording-grid{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(16px,2vw,28px)}
+  .demo-recording{grid-row:span 5;grid-template-rows:subgrid}
+  .demo-recording-grid .media-frame{grid-row:4;align-self:stretch}
+  .demo-recording-grid .media-frame>video:not(:fullscreen){block-size:100%;object-position:top center}
+  .demo-recording figcaption{grid-row:5}
 }
 body[data-page="demos"] .page-intro{padding-block:calc(var(--nav-h) + clamp(16px,4vw,42px)) clamp(12px,2vw,24px)}
 body[data-page="demos"] .page-intro h1{font-size:clamp(34px,6.5vw,92px)}

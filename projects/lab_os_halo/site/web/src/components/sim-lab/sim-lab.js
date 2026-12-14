@@ -24,6 +24,7 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
   const watch = get('watch'), next = get('next');
   const challenge = get('challenge'), count = get('count'), proof = get('proof');
   const target = get('challenge-k'), hold = get('challenge-hold');
+  const drillActions = challenge.querySelectorAll('button');
   const log = get('log'), progress = get('progress');
   const readout = ['sample', 'chamber', 'field', 'time'].map(get);
   const temperature = plot(get('temperature'), 'sample');
@@ -140,7 +141,10 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
     watch.textContent = !watching ? 'Watch the model drive' : reduced.matches ? 'Restart replay' :
       playing ? 'Pause replay' : 'Resume replay';
     next.disabled = !watching;
-    challenge.disabled = mode !== 'challenge' || Boolean(motion) || proved;
+    challenge.disabled = mode !== 'challenge';
+    const locked = Boolean(motion) || proved;
+    target.readOnly = hold.readOnly = locked;
+    for (const button of drillActions) button.setAttribute('aria-disabled', String(locked));
   }
 
   function begin(nextMode, sim) {
@@ -243,6 +247,7 @@ export function mountSimLab(root = document.getElementById('sim-lab')) {
     }
     const mismatch = isWatch && (error === null) !== archiveStep.ok;
     status('Executing call');
+    if (!isWatch && length) announce.textContent = 'Stabilizing…';
     position(time);
     charts();
     const duration = isWatch ? (playing ? Math.min(850, 320 + length * 2) : 0) : length ? 720 : 0;

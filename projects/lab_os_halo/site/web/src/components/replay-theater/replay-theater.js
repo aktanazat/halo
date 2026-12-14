@@ -306,7 +306,13 @@ function mountTimeline(list, seek) {
           repeat.setAttribute('aria-label', `${count} consecutive rejections`);
           stepNumber.prepend(repeat);
         }
-        button.append(dot, make('span', 'rt-step-name', step.tool), stepNumber);
+        const name = make('span', 'rt-step-name');
+        const segments = step.tool.match(/[^_]*_+|[^_]+$/g) || [step.tool];
+        segments.forEach((segment, i) => {
+          if (i) name.append(document.createElement('wbr'));
+          name.append(segment);
+        });
+        button.append(dot, name, stepNumber);
         button.addEventListener('click', () => seek(i + 1));
         li.append(button);
         return button;
@@ -383,15 +389,16 @@ function mount(host) {
   shell.setAttribute('aria-label', 'Recorded replays');
   shell.tabIndex = 0;
   shell.innerHTML = `<div class="rt-boundary"><p class="rt-scope"></p><p class="rt-disclosure">All instruments, data and replays are simulated. No real hardware was used.</p></div>
-    <header class="rt-meta"><div><p class="rt-label"></p><h2 class="rt-title"></h2></div>
+    <header class="rt-meta"><div><p class="rt-label"></p><h2 class="rt-title" tabindex="-1"></h2></div>
       <div class="rt-arms" role="group" aria-label="Replay view"></div></header>
     <div class="rt-deck">
-      <section class="rt-pane rt-timeline" aria-label="Replay transport">
+      <section class="rt-pane rt-timeline" aria-label="Replay transport" aria-describedby="demo-motion-note">
         <div class="rt-pane-head"><h3 class="rt-pane-title">Call</h3><span class="rt-count"></span></div>
         <div class="rt-tools"><button type="button" class="rt-control rt-prev" aria-label="Previous step" title="Previous step (←)"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 2 4 6l4 4"/></svg></button>
           <button type="button" class="rt-control rt-play" title="Play or pause (Space)">Play</button>
           <button type="button" class="rt-control rt-next" aria-label="Next step" title="Next step (→)"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4 2 4 4-4 4"/></svg></button></div>
         <input class="rt-range" type="range" aria-label="Replay step" min="1" max="1" value="1" step="1">
+        <p class="rt-motion-note" id="demo-motion-note" hidden>Autoplay is off with reduced motion. Use Previous, Next, or the slider.</p>
       </section>
       <div class="rt-readout">
         <section class="rt-pane rt-current" aria-label="Recorded action chain">${chainMarkup}</section>
@@ -478,9 +485,9 @@ function mount(host) {
   let elapsed = 0;
   let duration = 0;
 
-  function navigate(hash) {
+  function navigate(hash, focusTitle = false) {
     if (location.hash !== hash) history.pushState(null, '', hash);
-    route();
+    route(focusTitle);
   }
   function replayLink(kind, className, text) {
     const anchor = make('a', className, text);
@@ -488,7 +495,7 @@ function mount(host) {
     anchor.addEventListener('click', (event) => {
       if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      navigate(anchor.hash);
+      navigate(anchor.hash, true);
     });
     return anchor;
   }
@@ -496,6 +503,7 @@ function mount(host) {
     play.textContent = playing ? 'Pause' : 'Play';
     play.disabled = !total || motion.matches;
     play.title = motion.matches ? 'Playback disabled by reduced motion; use the step controls.' : 'Play or pause (Space)';
+    get('#demo-motion-note').hidden = !motion.matches;
     previous.disabled = !total || index <= 1;
     next.disabled = !total || index >= total;
     range.disabled = !total;
@@ -694,7 +702,7 @@ function mount(host) {
     shell.removeAttribute('aria-busy');
   }
 
-  function route() {
+  function route(focusTitle = false) {
     if (!location.hash) {
       if (key === 'ppms' && total) openReplay('ppms');
       else void select('ppms');
@@ -707,9 +715,10 @@ function mount(host) {
       if (suite === key && total) openReplay(suite);
       else void select(suite);
       anchor?.scrollIntoView({block: 'start', behavior: 'instant'});
+      if (focusTitle === true) title.focus({preventScroll: true});
       return;
     }
-    if (anchor && document.getElementById('recorded')?.contains(anchor)) {
+    if (anchor && (anchor.matches('.demo-video-transcript') || document.getElementById('recorded')?.contains(anchor))) {
       for (let detail = anchor.closest('details'); detail; detail = detail.parentElement.closest('details')) detail.open = true;
       anchor.scrollIntoView({block: 'start', behavior: 'instant'});
     }

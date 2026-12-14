@@ -27,6 +27,7 @@
 .results-axis > span:nth-child(n+2):nth-child(-n+4) { transform: translateX(-50%); }
 .results-chart-scope, .results-chart-note { max-width: 76ch; margin: var(--space-3) 0; color: var(--ink-2); font-size: var(--type-caption); line-height: 1.5; }
 .results-chart-note { margin-block-end: 0; }
+.results-chart-qualifier{white-space:nowrap}
 .results-compat-anchor { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 @media (min-width: 1024px) {
   .results-record { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--space-6); }

@@ -265,7 +265,7 @@ function line(chart, axes, y, count, stepped = false, splitTail = false) {
 
 export function mountGauge(pane) {
   pane.innerHTML = `<div class="rt-pane-head rt-state-head"><h3 class="rt-pane-title">Instrument state</h3><svg viewBox="0 0 32 32" aria-hidden="true"><path></path></svg></div>
-    <p class="rt-primary" aria-label="Primary readout" hidden><span class="rt-primary-sample"></span><span aria-hidden="true">·</span><span class="rt-primary-setpoint"></span><span aria-hidden="true">·</span><span class="rt-primary-settling"></span></p>
+    <p class="rt-primary" hidden><span class="rt-primary-sample"></span><span aria-hidden="true">·</span><span class="rt-primary-setpoint"></span><span aria-hidden="true">·</span><span class="rt-primary-settling"></span></p>
     <figure class="rt-telemetry"><figcaption class="rt-section-label"></figcaption><svg class="rt-plot" viewBox="0 0 341 181" role="img">
       <path class="rt-plot-grid"/>
       <path class="rt-plot-axis" d="M50 12V138H328"/>

@@ -302,8 +302,7 @@
       el('td', { class: 'pos', text: sg(o.delta, 6) }),
       el('td', { class: 'sp', text: fx(o.cand.min) + ' to ' + fx(o.cand.max) }),
       el('td', { class: 'sp', text: num(o.cand.seed_min) !== null && num(o.cand.seed_max) !== null ? fx(o.cand.seed_min) + ' to ' + fx(o.cand.seed_max) : 'n/a' })));
-    fill('live-score', scrollBox(table('Means over ' + o.cand.n + ' simulated team runs of the nominee' +
-      '. Run range is the lowest and highest run mean; seed range is the lowest and highest single harness seed where per-seed values exist.',
+    fill('live-score', scrollBox(table('Archive mean: ' + fx(o.cand.mean, 6) + ' tuned over ' + o.cand.n + ' simulated team runs. The fixed five-run mean is 0.682576. Ranges below describe only this archive.',
     ['Suite', 'Stock', 'Nominee', 'Delta', 'Nominee run range', 'Nominee seed range'], rows)));
 
     var bars = sb.suites.map(function (s) {
@@ -333,7 +332,7 @@
         el('td', { class: 'pos', text: sg(r.delta, 6) }),
         ['0', '1', '2'].map(function (k) { return el('td', { class: 'sp', text: sd[k] === undefined ? 'n/a' : fx(sd[k]) }); }));
     });
-    fill('live-runs', scrollBox(table('Judge-image replays ran the literal judge command in the pinned image; fresh pairs ran the submitted harness. Per-seed values are the nominee arm.',
+    fill('live-runs', scrollBox(table('Judge-image replays used the pinned image and its scoring command. Other paired runs used the submitted harness. Seed columns show the nominee’s scores.',
       ['Run', { t: 'Kind', cls: 'txt' }, 'Stock', 'Nominee', 'Delta', 'Seed 0', 'Seed 1', 'Seed 2'], runRows)));
   }
 
@@ -451,7 +450,7 @@
 
   function renderChall(d) {
     var rows = d.selection_wides || [];
-    setNum('n-chall', String(rows.length), 'Selection-only wide verdicts', rows.length, 0, false);
+    setNum('n-chall', String(rows.length), 'Candidates tested during selection', rows.length, 0, false);
     fill('p-chall', 'Selection-only wide evaluations compare each candidate with stock, not with the nominee. These are not judge scores. Last source result: ' + (rows.length ? when(rows[0].utc) : 'none yet') + '.');
     var best = rows.reduce(function (a, r) { return num(r.delta) !== null && (a === null || r.delta > a) ? r.delta : a; }, null);
     var host = $('live-chall-chart');
@@ -504,8 +503,11 @@
 
   function renderM2D(d) {
     var m = d.m2d;
-    fill('live-m2d-prose', el('p', { text: m.status }), el('h3', { text: 'Diagnosis' }),
-      el('ul', null, m.diagnosis.map(function (t) { return el('li', { text: t }); })));
+    var driver = d.scoreboard.suites.find(function (s) { return s.suite === 'manual2driver'; });
+    var cohort = driver && driver.cand.runs ? 'Manual2Driver averaged ' + fx(driver.cand.mean, 6) + ' across ' + driver.cand.runs + ' runs in this archive. ' : '';
+    fill('live-m2d-prose', el('p', { text: cohort + 'The fixed five-run mean is 0.291776.' }),
+      el('p', { text: 'A worker read Manual2Driver grading code during development. The documented training chain did not use the quarantined sampler or its outputs. This does not establish independence for the full lineage.' }),
+      el('p', null, el('a', { class: 'text-link', href: './m2d.html#integrity', text: 'Training lineage and execution limits' })));
     fill('live-m2d-log', el('ol', { class: 'live-log' }, m.log.slice().reverse().map(function (e) {
       return el('li', null, el('span', { class: 'd', text: e.date }),
         el('h3', null, e.title, tag(e.status, e.status === 'open' ? 'on' : 'lo')),
@@ -534,8 +536,8 @@
       ['Probe', { t: 'Status', cls: 'txt' }, { t: 'Policy', cls: 'txt' }, 'Episodes', 'Mean task score', 'No submit', 'Finished'], rows))
       : el('p', { class: 'lv-empty', text: 'No probe results yet.' }));
     var nz = m.compass_nonzero || [];
-    fill('live-m2d-nz', nz.length ? scrollBox(table('Internal harness candidates with a Manual2Driver mean above zero, with their run count and every floor they broke on the other suites.',
-      ['Candidate', 'n', 'M2D', 'Mean', { t: 'Floors broken', cls: 'txt' }, { t: 'Verdict', cls: 'txt' }],
+    fill('live-m2d-nz', nz.length ? scrollBox(table('Internal harness candidates with a Manual2Driver mean above zero, their run count, and the suite thresholds they missed.',
+      ['Candidate', 'n', 'M2D', 'Mean', { t: 'Thresholds missed', cls: 'txt' }, { t: 'Verdict', cls: 'txt' }],
       nz.map(function (c, i) {
         return el('tr', null, el('th', { scope: 'row', text: 'Candidate ' + (i + 1) }), el('td', { text: c.n }),
           el('td', { class: 'hi', text: fx(c.m2d, 3) }), el('td', { text: fx(c.mean) }),
@@ -543,21 +545,6 @@
           el('td', { class: 'txt' }, tag(c.verdict, VTAG[c.verdict])));
       })))
       : el('p', { class: 'lv-empty', text: 'No screen result above zero yet.' }));
-  }
-
-  /* ------------------------------------------------------------ release */
-
-  function renderRelease(d) {
-    var r = d.release;
-    var keep = $('live-links').querySelector('[data-keep]');
-    fill('live-links', r.links.map(function (l) {
-      return el('a', { href: l.url, text: l.label }, el('small', { text: l.repo + (l.pinned ? ' @ ' + l.pinned.slice(0, 8) : '') }));
-    }));
-    if (keep) $('live-links').appendChild(keep);
-    var rp = r.reproduce || {};
-    if (rp.command) $('live-cmd').textContent = rp.command;
-    if (rp.image) fill('live-repro', el('dl', { class: 'kv' }, el('dt', { text: 'Image' }), el('dd', null, el('code', { text: rp.image }))));
-    fill('live-recipe', el('ol', { class: 'live-steps' }, r.recipe.concat(rp.steps || []).map(function (s) { return el('li', { text: s }); })));
   }
 
   /* ------------------------------------------------------------ replay */
@@ -604,13 +591,14 @@
     var state = el('span', { class: 'live-call-state' });
     var flush = 'Flush residual buffer before high-organic solvent.';
     var cue = el('p', { class: 'live-reply-cue', hidden: true, text: flush });
-    var current = el('div', { class: 'live-current', 'aria-label': label + ' current call', hidden: !max }, call, tool, state, cue);
-    var reply = el('pre', { class: 'rb', tabindex: '0', 'aria-label': 'Archived call reply' });
+    var current = el('div', { class: 'live-current', role: 'group', 'aria-label': label + ' current call', hidden: !max }, call, tool, state, cue);
+    var reply = el('pre', { class: 'rb', tabindex: '0' });
     var result = v.passed ? 'Passed' : v.status;
     var end = el('p', { class: 'end' }, el('strong', { text: 'Visit result: ' + result + '.' }), v.intervention ? ' ' + v.intervention : null);
     var inspector = el('details', { class: 'live-readback', open: open },
       el('summary', { text: calls.length ? 'Inspect calls and replies' : 'Visit result: ' + result }),
-      end, calls.length ? el('div', { class: 'facts' }, facts) : null, calls.length ? list : null, calls.length ? reply : null);
+      end, calls.length ? el('div', { class: 'facts' }, facts) : null, calls.length ? list : null,
+      calls.length ? el('section', { 'aria-label': label + ' recorded reply' }, reply) : null);
     var panel = el('section', { class: 'live-arm' + (isAdapter ? ' is-adapter' : ''), 'aria-label': label },
       el('header', null, el('h3', { text: label })), current, max ? trace : null, max ? ticks : null, inspector);
     var shown = 0;
@@ -757,7 +745,7 @@
   }
 
   function syncPlay(max) {
-    $('traj-play').setAttribute('aria-pressed', String(Boolean(S.timer)));
+    $('live-motion-note').hidden = !max || !replayMotion.matches;
     $('traj-play').textContent = S.timer ? 'Pause' : max && S.step === max ? 'Replay' : 'Play';
   }
 
@@ -850,8 +838,7 @@
     scoreboard: function (d) { return [d.scoreboard, d.nominee]; },
     challengers: function (d) { return d.selection_wides; },
     screening: function (d) { return d.selection_screens; },
-    m2d: function (d) { return d.m2d; },
-    release: function (d) { return d.release; }
+    m2d: function (d) { return [d.m2d, d.scoreboard]; }
   };
 
   function apply(d, sha) {
@@ -866,7 +853,7 @@
       if (S.prev[k] !== undefined && S.prev[k] !== j) changed.push(k);
       S.prev[k] = j;
     });
-    [renderScore, renderChall, renderScreen, renderM2D, renderRelease].forEach(function (f) {
+    [renderScore, renderChall, renderScreen, renderM2D].forEach(function (f) {
       try { f(d); } catch (e) { if (window.console) console.error(e); }
     });
     ROW_HOSTS.forEach(diffRows);
