@@ -35,7 +35,7 @@
     background:
       var(--hero-nav-scrim),
       linear-gradient(to top, var(--bg), color-mix(in srgb, var(--bg) 85%, transparent) 10%, transparent 30%),
-      radial-gradient(ellipse 91% 72% at left bottom, color-mix(in srgb, var(--bg) 94%, transparent) 45%, color-mix(in srgb, var(--bg) 78%, transparent) 70%, transparent 100%);
+      radial-gradient(ellipse 116% 98% at left bottom, color-mix(in srgb, var(--bg) 94%, transparent) 45%, color-mix(in srgb, var(--bg) 80%, transparent) 72%, transparent 100%);
   }
 }
 .home-photo-hero::after {
@@ -63,7 +63,7 @@
     z-index: -1;
     inset: calc(var(--nav-h) - var(--space-5)) 0 0;
     background: linear-gradient(to bottom, transparent,
-      color-mix(in srgb, var(--bg) 77%, transparent) var(--space-6), var(--bg) 100%);
+      color-mix(in srgb, var(--bg) 88%, transparent) var(--space-6), var(--bg) 100%);
     pointer-events: none;
   }
 }

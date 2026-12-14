@@ -116,7 +116,7 @@ The [per-suite ledger](results/RESULTS.yaml) shows HPLC and CSTR were the strong
 
 ### What happened overnight
 
-Across [ten earlier simulated nights](EVIDENCE.md#default-schedule-matched-overnight-results), the script passed 76 of 170 visits. The earlier adapter passed 69, and stock passed 34. In [five separate nights](EVIDENCE.md#fill-night-schedule-matched-overnight-results), the simulator logged 447 safety violations for the earlier adapter and one for the script. No arm finished either campaign. Neither campaign tested the submitted checkpoint. Its separate TRAIN recording shows one session, not a matched shift comparison.
+Across [ten earlier simulated nights](EVIDENCE.md#default-schedule-matched-overnight-results), the script passed 76 of 170 visits. The earlier adapter passed 69, and stock passed 34. In [five separate nights](EVIDENCE.md#fill-night-schedule-matched-overnight-results), the simulator logged 447 safety violations for the earlier adapter and one for the script. No arm completed a successful campaign. Neither campaign tested the submitted checkpoint. Its separate TRAIN recording shows one session, not a matched shift comparison.
 
 A stronger overnight test would vary both the instructions and the simulated worlds. Physical instruments would require a separate supervised test before drawing conclusions about real use.
 

@@ -70,7 +70,7 @@
   </div>
 </header>
 <figure class="method-photo">
-  <img src="./exhibits/optical-table.webp" width="2240" height="1470" alt="Adjustable mounts and rails on an optical table" loading="lazy" decoding="async">
+  <img src="./exhibits/optical-table.webp" width="2240" height="1470" alt="Adjustable mounts and rails on an optical table" loading="lazy" decoding="async" fetchpriority="high">
   <figcaption class="container">Optical table · Reference photograph</figcaption>
 </figure>
 <nav class="method-pipeline" aria-label="Training pipeline">
@@ -95,8 +95,8 @@
           <tr><th scope="row">Previous checkpoint</th><td>0.6388</td></tr>
         </tbody>
       </table>
-      <p class="method-note">Seeds 0 to 8 formed three blocks. Margins over the previous checkpoint: +0.026, -0.026 and +0.014.</p>
-      <p class="method-note">No standard error was computed. Scored runs reused seeds 0 to 2, so selection optimism remains unquantified.</p>
+      <p class="method-note">Selection indices 0 to 8 formed three blocks. Margins over the previous checkpoint: +0.026, -0.026 and +0.014.</p>
+      <p class="method-note">No standard error was computed. Scored runs reused indices 0 to 2. We did not estimate the bias from reusing selection cases.</p>
     </div>
     <div class="method-evidence">
       <table class="tbl method-table method-config">
@@ -125,7 +125,7 @@
     <div class="method-head">
       <p class="label">02 / Training data</p>
       <h2 id="audit-title">What the audit covers</h2>
-      <p>All 345 new rows matched in simulator replay; the check excluded 257 inherited rows. The submitted checkpoint used 140 placements from 135 distinct rows.</p>
+      <p>Simulator replay reproduced the recorded observations for all 345 new rows. The check excluded 257 inherited rows. The submitted checkpoint used 140 placements from 135 distinct rows.</p>
     </div>
     <div class="method-evidence">
       <table class="tbl method-table">
@@ -158,7 +158,7 @@
           <p>Redacting <code>source</code> on 50 reactor rows left identical tokens at all 700 scheduled placements under pinned preprocessing. Training was not rerun.</p>
           <p>Replay of the 345 new rows requires the same deterministic simulator version and initial conditions.</p>
           <p>Some earlier rows lack seed records. An earlier audit left 4 of 1,101 rows unresolved.</p>
-          <p>The release omits the parent adapter’s full training corpus. We have not reproduced the weights or scores by retraining.</p>
+          <p>The pinned dataset covers only the final continuation. We have not reproduced the weights or scores by retraining.</p>
         </div>
         <div class="method-audit-part">
           <h4>Overlap checks</h4>
@@ -191,7 +191,7 @@
         </tbody>
         <tfoot><tr><th scope="row">Tuned minus stock</th><td>+0.665022</td></tr></tfoot>
       </table>
-      <p class="method-note">The tuned model includes the parent adapter, so the stock comparison does not isolate the final continuation’s contribution.</p>
+      <p class="method-note">We initialized the tuned adapter from the parent adapter. The stock comparison cannot isolate the effect of the final continuation.</p>
       <div class="method-links">
         <a class="text-link" href="./results.html">Review all results</a>
         <a class="text-link" href="./m2d.html#what">Manual2Driver case study</a>

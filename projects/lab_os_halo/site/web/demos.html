@@ -58,7 +58,7 @@
 <main id="main" tabindex="-1">
   <header class="demo-intro demo-wrap">
     <h1>Instrument bench</h1>
-    <p>Operate the simulators or watch Clarity handle a pump fault.</p>
+    <p>Try the controls without a model, or watch Gemma respond to a simulated pump fault in Clarity.</p>
     <p class="demo-note">All instruments, data and replays are simulated. No real hardware was used.</p>
   </header>
 
@@ -146,7 +146,7 @@
             </section>
             <section class="sl-replay" aria-labelledby="sl-replay-heading">
               <h3 id="sl-replay-heading">Recorded model run</h3>
-              <p class="demo-note">Earlier TRAIN checkpoint. <span data-sl-archive-count>50</span> recorded calls; outside scored evaluation.</p>
+              <p class="demo-note">Earlier tuned checkpoint. <span data-sl-archive-count>50</span> recorded calls; outside scored evaluation.</p>
               <fieldset class="demo-actions" data-sl-enable disabled>
                 <legend class="demo-sr">Recorded run controls</legend>
                 <button type="button" data-sl-watch>Play replay</button>
@@ -242,7 +242,7 @@
       <header class="demo-section-head">
         <p class="demo-label">Development cases</p>
         <h2 id="archive-title">Replay archive</h2>
-        <p>TRAIN pairs compare stock with an earlier checkpoint; historical single runs show stock only. These recordings are separate from the submitted checkpoint and scored evaluation.</p>
+        <p>Paired replays compare stock Gemma with an earlier tuned checkpoint on the same training-seed cases. Single-run replays show stock only. These runs were outside scored evaluation.</p>
       </header>
       <div id="replay-theater" class="demo-workspace demo-archive" data-demo-tabs>
         <nav class="demo-tabs" aria-label="Recorded replays" data-tab-list>
@@ -322,7 +322,7 @@
       <header class="demo-section-head">
         <p class="demo-label">Reference comparisons</p>
         <h2 id="validation-title">Simulator validation</h2>
-        <p>These checks compare scoped numerical assumptions with reference models, without physical measurements.</p>
+        <p>These checks compare simulator outputs with reference calculations. No physical measurements were used.</p>
       </header>
       <ul class="demo-evidence-list demo-validation">
         <li><h3>Reactor · Cantera reference</h3><a href="./evidence/cstr_outlet_transients.svg">Outlet transients</a><a href="./evidence/cstr_steady_branches.svg">Steady branches</a><a href="./evidence/cstr_thermocouple_residuals.svg">Thermocouple residuals</a></li>

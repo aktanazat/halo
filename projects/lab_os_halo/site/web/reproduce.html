@@ -286,7 +286,7 @@
         <div class="repro-training">
           <h3>Training repeatability</h3>
           <p>The final stage continues from a predecessor adapter using the <a href="https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f" target="_blank" rel="noopener noreferrer">pinned 602-row dataset</a> and a 700-placement plan.</p>
-          <p>CPU regeneration differed in fitted values and two portable attempts did not reach an attested optimizer update; reproduction of the selected weights or scores remains unverified.</p>
+          <p>CPU regeneration matched simulator observations, with differences in fitted values. Neither of the two portable attempts reached a verified optimizer update. We have not reproduced the submitted weights or scores by retraining.</p>
           <ul class="repro-handoffs">
             <li><a href="https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/JUDGE_ROUTE.md#final-training-stage" target="_blank" rel="noopener noreferrer">Training route</a></li>
             <li><a href="./results.html#new-seed">Separate new-seed evaluation</a></li>
