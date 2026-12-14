@@ -60,7 +60,7 @@ Davis Rens acknowledges and approves the agent-authored repository changes for t
 
 [Pinned coding-agent archive](https://huggingface.co/datasets/labos-halo/lab-os-agent-trajectories/tree/9f8df8ab186bb7932dcc85657eef9ef035a796c5) · [Trajectory evidence index](https://labos-halo-lab-os.static.hf.space/writeup.html#trajectory-evidence)
 
-- Rules read and accepted by: @aktanazat, 2026-12-01
+- Rules read and accepted by: @aktanazat, 2026-12-01; @davrens101, 2026-12-13
 
 ## Platforms used
 
