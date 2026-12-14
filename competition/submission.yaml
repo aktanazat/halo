@@ -62,7 +62,7 @@ run:
   command: "python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3" # The judged eval command, the same as finetune.eval_command. The command scores both the stock arm (no adapter) and the tuned arm in the same job.
   config: "" # None: the command takes no config file.
   gpus: 1 # One GPU.
-  hardware: "A100 80GB PCIe" # Measured by the team on the pinned image in Azure ML, not on judge hardware. Requires one 80 GB GPU.
+  hardware: ""      # No listed GPU was measured; all five reported paired runs used one A100 80GB PCIe.
   minutes: 51 # Approximate wall time per complete paired team rehearsal. Timeout is 7,190 s per model and harness seed. The Halo image has no SciPy, and the simulated instruments need it, so the command downloads one hash-locked SciPy wheel from PyPI into a temporary import directory. It changes no image package, pyproject.toml or uv.lock.
   # The 40m 50s run timed the scoring command, with anonymous downloads, from a fresh clone at 9775e646.
   # A second timed cold run from fork checkout 861c7d46, whose scored paths are byte-identical to those in the submitted commit, scored 0.680139 tuned vs 0.015453 stock (+0.664686), with 144/144 outcomes. The literal command took 43m 7s including cold downloads.
@@ -84,7 +84,7 @@ result:
   value: 0.682576 # Same five runs; mean paired difference 0.665022. Same-run five suites without ScreenCheck: 0.635758 tuned versus 0.021066 stock, difference 0.614693.
   repeats: 5 # Complete paired command executions, each reusing harness indices 0, 1 and 2.
   # Separate team new-seed evaluation (not this metric or an organizer result): see competition/EVIDENCE.md.
-  seed: null # The paired evaluation uses three public harness indices, listed in conditions.
+  seed: 6530000 # Final continuation training seed; data seed 6530001. Eval harness indices 0, 1 and 2 are listed in conditions.
   conditions: >-
     Compare stock and the selected merged model without LabShield on the same pinned cases. Give
     HPLC, PPMS, potentiostat, CSTR, Manual2Driver and ScreenCheck equal weight. Average four episode
@@ -142,7 +142,7 @@ finetune:
   # The notes bind five matched team runs; see JUDGE_ROUTE.md for separate cold qualification.
   eval_command: >-
     python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
-  eval_data: "competition/JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases" # Public protocol only; protected case material is not shipped.
+  eval_data: "labos-halo/lab-os-eval-newseed@d069458bda295749275a8c84a160f874ffbadd2b" # Public cases and per-case scores for the separate 72-pair new-seed team run; the headline matched cases are protected and scored by the protocol in competition/JUDGE_ROUTE.md.
   post: "" # X post URL field stays blank until posted, then must be filled before cutoff.
 
 # ------------------------------------------------------------------------------------------------------------

@@ -23,7 +23,7 @@ The [manifest](submission.yaml) reports five complete executions of the literal 
 
 A cold rerun of the judge command from a fresh clone gave **0.683172 tuned vs 0.019602 stock**. [Sixth team run](#cold-judge-command-rerun), same selection indices 0 to 2; not an organizer result. The five-run mean and ranges exclude this rerun.
 
-All five runs used the same case identities in both arms: four cases per suite at each of harness indices 0 to 2. Checkpoint selection used these public cases, so the reruns measure repeatability, not fresh-case performance. We average cases within suites, then weight seeds, suites and runs equally. Means and differences are rounded after calculation. Removing ScreenCheck leaves **0.021066 stock, 0.635758 tuned, +0.614693** across the other five equally weighted suites.
+All five runs used the same case identities in both arms: four cases per suite at each of harness indices 0 to 2. Checkpoint selection used these cases, so the reruns measure repeatability, not fresh-case performance. We average cases within suites, then weight seeds, suites and runs equally. Means and differences are rounded after calculation. Removing ScreenCheck leaves **0.021066 stock, 0.635758 tuned, +0.614693** across the other five equally weighted suites.
 
 The two earlier rehearsals took 3,073 s and 3,033 s for the full paired commands; judge-hardware timing was not measured. The [third public-tree summary](results/PUBLIC-TREE-RERUN-3.json) records 144 outcomes, including six stock model failures scored zero, from code at `f78609b8`. It is a team run at that commit, not a new run on the final submission. None of the five runs was scored by judges.
 
@@ -83,6 +83,8 @@ These descriptive case-weighted means compare different suite mixes and do not i
 The interval uses 20,000 bootstrap replicates, drawing 12 paired cases with replacement within each suite and taking the 2.5th and 97.5th percentiles of the differences. It describes case-resampling uncertainty, not variability over independent retraining. Point estimates and differences were rounded separately after calculation.
 
 Evaluator commit `c08832fa9e735b4bded1aa8220a17225333de05a`. Selection proof SHA-256: `5f86e52f4a27e66ccc3dac08ab8dd8beb5924f15c60e5088f21cd409a43539bc`. Paired result SHA-256: `519705d9852139bc5cce0dff78d412eecf6a21fc946a2c38adff2859d7d8ff60`. Text group membership proof SHA-256: `0b941b241a9238ff3a51140010134b2eb59e534c9d902c308329c8cb2d8847c8`.
+
+Per-case data: [all 72 pairs from the separate world-seed run, including failures](https://huggingface.co/datasets/labos-halo/lab-os-eval-newseed/tree/d069458bda295749275a8c84a160f874ffbadd2b).
 
 ## General capability check
 

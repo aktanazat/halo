@@ -41,7 +41,10 @@ All 602 rows are retained. Only the `source` field of 50 CSTR rows was replaced 
 
 ### Continuation row audit
 
-The [writeup's continuation row audit](https://labos-halo-lab-os.static.hf.space/writeup.html#training-data-audit) joins the pinned data, recipe and placement manifest. It identifies the 135 distinct public rows drawn through update 10 and explains how to sample them or all 602 continuation rows without claiming to verify inherited provenance. See also the [mix and replay checks](#mix) and [inherited data, exclusions and rights](#reproduction-and-rights).
+1. **Choose a population.** For the full continuation, use zero-based positions 0 to 601 in the [pinned train Parquet](https://huggingface.co/datasets/labos-halo/lab-os-train/blob/e7150ff672e5524162f986b6e2c86b0b5232818f/data/train-00000-of-00001.parquet), in file order. For rows used through the submitted checkpoint at update 10, take the distinct `row_index` values from `placements` with `update <= 10` in the [pinned placement plan](https://github.com/aktanazat/halo/blob/67841b284bc714fbbb0f26030036f9a8172720dc/projects/lab_os_halo/train/halo/union_i/plan.public.json): 135 positions, not 140 placements.
+2. **Draw and inspect.** Sort the chosen positions, then draw 100 uniformly without replacement with `random.Random(audit_seed).sample(positions, 100)`. Record the population and audit seed. Inspect the `released_row` column at the sampled Parquet positions.
+
+All 345 new rows matched in simulator replay. That check did not cover the 257 inherited rows. The [writeup's continuation row audit](https://labos-halo-lab-os.static.hf.space/writeup.html#training-data-audit) links the recipe and cautions that review of these public rows cannot verify inherited provenance. See also the [mix and replay checks](#mix) and [inherited data, exclusions and rights](#reproduction-and-rights).
 
 ## Lineage at a glance
 
@@ -290,6 +293,8 @@ The separately generated R3 M2D families were magnet power supply, HPLC pump, so
 - [Serving benchmark](EVIDENCE.md#how-it-runs): a separate 100-episode Core-5 TRAIN panel, seeds `6555000` through `6555099`, with a 10-episode subset for the single-stream rows (final serving benchmark, serving benchmark report).
 
 ### Integrity record and open limits
+
+Public artifacts cover the final continuation from the pinned parent LoRA; the full inherited corpus and protected evaluation cases are not released. The continuation has not independently reproduced the submitted weights or scores.
 
 The public data cover the 602-row continuation. We can inspect the 135 distinct rows drawn by update 10, but this does not cover inherited training. Some predecessor rows lack seed records, and the placement audit did not reproduce the weights. The overlap audit does not resolve all earlier HPLC and potentiostat rows or establish what the model saw from the ScreenCheck corpus shaped by a reserved grader.
 
