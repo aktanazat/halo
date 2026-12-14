@@ -45,13 +45,19 @@ The score averages task outcomes on a scale of 0 to 1. In five paired team runs,
 - [Submitted-model TRAIN recording](https://labos-halo-lab-os.static.hf.space/reproduce.html#console-live) of one session
 - [Clarity demo: blocked injection and recorded chromatogram](https://labos-halo-lab-os.static.hf.space/demos.html#clarity-recordings). In DataApex Clarity demo mode with an emulated Agilent 1100, the safety layer blocked stock's injection request at 0.84 mL/min. Both panels later show injections at 1.00 mL/min. In the single-run clip, look for the injection at 1:22 and the chromatogram at 1:50.
 
+In a separate check at outer seed `7859`, we reworded the opening task and changed the simulator seeds, then scored both models on the same 24 cases (four per suite). Across suites, 0 of 24 opening user messages matched the exact text in 602 released training continuation rows, 216 reconstructed selection cases, or 72 reconstructed cases from the separate new-seed run. All pairs count, including four stock model failures scored at zero. The paired interval applies to this panel. There is no public command to rerun this exact comparison. The exact-text audit does not establish semantic novelty or absence from pretraining, and the scores are from a team run, not an organizer result.
+
+| Separate team check | Tuned | Stock | Paired gain (95% bootstrap interval) |
+|---|---:|---:|---|
+| [Reworded prompts and different simulation seeds](https://huggingface.co/datasets/labos-halo/lab-os-eval-reworded/tree/ea2a0adc9eec660b15954e1b42e520501f19291f) | 0.6315 | 0.0072 | +0.6244 ([+0.5298, +0.7049]) |
+
 <a id="new-seed-evaluation"></a>
 
 ### Different simulation seeds, overlapping prompts
 
 **0.676065 tuned vs 0.007507 stock** on 72 simulated pairs (+0.668558; 95% paired bootstrap CI [+0.623843, +0.709865]). This was a separate team run, not an organizer result.
 
-Five suites reused selection prompts. The exact opening text matched released training in 36 of 72 cases and selection in 60 of 72. None of the world seeds matched the 345 attested training rows. World seeds are unavailable for the 257 inherited rows. None of the 72 full case tuples matched the 216 selection tuples. We have not scored an independently chosen prompt-and-world comparison. See the [method and overlap audit](EVIDENCE.md#new-seed-evaluation) and [aggregate JSON](https://github.com/aktanazat/halo/blob/2d0fcf39003d15f9ca58bacf1998bcd972a73df3/competition/results/NEW-SEED-EVAL.json).
+Five suites reused selection prompts. The exact opening text matched released training in 36 of 72 cases and selection in 60 of 72. None of the world seeds matched the 345 attested training rows. World seeds are unavailable for the 257 inherited rows. None of the 72 full case tuples matched the 216 selection tuples. See the [method and overlap audit](EVIDENCE.md#new-seed-evaluation) and [aggregate JSON](https://github.com/aktanazat/halo/blob/2d0fcf39003d15f9ca58bacf1998bcd972a73df3/competition/results/NEW-SEED-EVAL.json).
 
 [Choose simulation world seeds](https://github.com/aktanazat/halo/blob/67841b284bc714fbbb0f26030036f9a8172720dc/projects/lab_os_halo/newseed/README.md#judge-selected-simulation-seeds) to run your own comparison. Prompt text can still match released training and checkpoint selection. This route does not replace the submitted evaluation.
 

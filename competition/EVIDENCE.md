@@ -86,6 +86,28 @@ Evaluator commit `c08832fa9e735b4bded1aa8220a17225333de05a`. Selection proof SHA
 
 Per-case data: [all 72 pairs from the separate world-seed run, including failures](https://huggingface.co/datasets/labos-halo/lab-os-eval-newseed/tree/d069458bda295749275a8c84a160f874ffbadd2b).
 
+## Reworded-prompt check
+
+This separate team run changed the opening task instruction and the simulator seeds relative to the headline cases. Before running either model, the team fixed two rewordings per suite that preserved the task and its values. A preregistered hash rule derived outer seed 7859. Each of the six suites used four cases, and stock Gemma 4 and submitted Lab OS received the same initial inputs for each case. No case was selected, dropped or replaced based on model outputs.
+
+Across all 24 pairs, the equal-weight six-suite mean was **0.6315 tuned vs 0.0072 stock**, a paired gain of **+0.6244**. The 95% paired bootstrap interval **[+0.5298, +0.7049]** uses 20,000 within-suite resamples and applies to the evaluated worlds. All four stock model failures scored zero and remain in the comparison.
+
+A match meant equal SHA-256 hashes of the full opening user message text encoded as UTF-8, without case folding, whitespace normalization or any other text normalization. For multimodal messages, text parts were joined in their original order with a line feed between parts; image parts were excluded. Matches were checked across suites, not only within the same suite.
+
+| Reference set | Cases with an exact text match |
+| --- | ---: |
+| 602 released training continuation rows | 0/24 |
+| 216 reconstructed selection cases | 0/24 |
+| 72 reconstructed cases from the separate new-seed team run | 0/24 |
+
+The Linux runner checked the training and selection sets before model staging. The 72-case check was a separate comparison using the saved hashes of the same 24 inputs and the pinned reconstruction of the 72 reference cases.
+
+This result is separate from the five-run headline, the 72-pair evaluation, and the public runner check at world seed 6751. There is no public command for rerunning this exact comparison. The fixed submission scoring command does not apply the prompt rewording.
+
+Per-case data: [all 24 reworded-prompt pairs, including failures](https://huggingface.co/datasets/labos-halo/lab-os-eval-reworded/tree/ea2a0adc9eec660b15954e1b42e520501f19291f).
+
+The exact-text audit does not establish semantic novelty or absence from pretraining, and the scores are from a team run, not an organizer result.
+
 ## General capability check
 
 On one A100 with vLLM 0.32.0, the team compared pinned stock Gemma with the pinned merged nominee on 2,641 matched items per arm: instruction following (IFEval), knowledge (MMLU), math (GSM8K) and tool use (BFCL). The organizers did not score this check. The [retention summary receipt](results/retention.json) records the model and data revisions, source and IFEval scorer commits, runtime and reported 10,000-draw paired bootstrap intervals. It does not include an exact item list, scorer invocation or paired item outcomes.

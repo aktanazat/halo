@@ -10,6 +10,8 @@ The separate [new-seed evaluation](EVIDENCE.md#new-seed-evaluation) reused promp
 
 In a [separate 24-pair check of the public runner](../projects/lab_os_halo/newseed/README.md#test-run), the team measured 0.592978 tuned vs 0.007971 stock. This check is not included in either reported mean.
 
+In a separate [24-pair check with reworded prompts and different simulated worlds](EVIDENCE.md#reworded-prompt-check), the team measured 0.6315 tuned vs 0.0072 stock. This result is separate from the runner check and the headline.
+
 **Without ScreenCheck: 0.021066 stock → 0.635758 tuned.** A reserved grader informed revisions to examples in an ancestor corpus. We do not know which revised examples the inherited save consumed; dropping ScreenCheck does not establish independence. See the [integrity audit](EVIDENCE.md#selection-training-and-integrity).
 
 We did not measure bench-side memory fit or latency. The [general capability check](EVIDENCE.md#general-capability-check) does not establish equivalence, and the [earlier development campaigns](EVIDENCE.md#historical-development-results) did not test the nominee. Simulated task scores are not safety clearance.
