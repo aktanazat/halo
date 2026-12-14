@@ -44,4 +44,4 @@ bash projects/lab_os_halo/demo/launch.sh --instrument all --seed 4999 --cast liv
 
 Live scores describe this run on standard TRAIN simulator tasks, not competition results.
 
-Team lead: @aktanazat
+Team lead: @davrens101

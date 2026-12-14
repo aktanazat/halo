@@ -9,11 +9,11 @@ Our goal is one model running a lab from a computer beside the bench. For Halo, 
 | Six-suite mean | 0.017555 | 0.682576 |
 | Without ScreenCheck | 0.021066 | 0.635758 |
 
-Five paired team runs reused all 72 public selection cases per arm. No score on independently chosen cases and no official scores. [ScreenCheck may reflect prior exposure](competition/WRITEUP.md#screencheck-exposure). In an earlier campaign, a script passed more visits than the earlier adapter; neither campaign tested the submitted checkpoint, and no arm finished.
+Five paired team runs reused all 72 public selection cases per arm. Those are team scores, not an organizer result or a test on independently chosen cases. [ScreenCheck may reflect prior exposure](competition/WRITEUP.md#screencheck-exposure). In an earlier campaign, a script passed more visits than the earlier adapter; neither campaign tested the submitted checkpoint, and no arm finished.
 
 Use these weights to study simulated tool use, verification and recovery, not for physical control, clinical work or unattended operation.
 
-Davis Rens co-founded SuperMatics to design superconducting materials and hardware in software. It was acquired in November 2026, nine months after it started. Davis and longtime friend Aktan Azat built Lab OS for Halo to test the decisions a model makes between commands. Now they're building [Verulam](https://verulam.aktan.us/) around the instruments labs already own and the controls people already use. The plan starts with electron microscopes. People will choose Witness, Suggest, Confirm or Operate. Off means off.
+Davis Rens and Aktan Azat met at Rigetti Computing in summer 2025. Davis's previous company, SuperMatics, was acquired in November 2026. Now he and Aktan build Verulam together. [Verulam](https://verulam.aktan.us/) plans to use the controls labs already have, starting with electron microscopes. Operators would choose Witness, Suggest, Confirm or Operate. Off means off. Davis leads the Lab OS team (@davrens101).
 
 ## Use it
 
@@ -39,7 +39,7 @@ python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
 
 A cryostat can accept a command without reaching its setpoint. Lab OS trains one open model to check what came back before moving on. It takes on PPMS, potentiostat, CSTR, HPLC and ScreenCheck tasks, plus attempts to write a driver from a manual. [Manual2Driver was the weakest suite](competition/WRITEUP.md#matched-six-suite-results): 0.291776 tuned, with run means from 0.209941 to 0.399956.
 
-**Matched team runs:** Stock **0.017555**, tuned **0.682576**, mean paired gain **+0.665022** across six equally weighted suites. Two rehearsals and three public-tree reruns used the same public cases at harness indices 0 to 2, all used for checkpoint selection. These are repeatability measurements, not official scores or fresh-case evidence.
+**Matched team runs:** Stock **0.017555**, tuned **0.682576**, mean paired gain **+0.665022** across six equally weighted suites. Two rehearsals and three public-tree reruns used the same public cases at harness indices 0 to 2, all used for checkpoint selection. These runs measure repeatability on those cases, not performance on independently chosen cases or an organizer result.
 
 **Rerun:** `python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3`. One paired run took about 51 minutes on one A100 80GB PCIe; the wrapper allows 7,190 s per model and seed. Manual2Driver runs as subprocesses inside the judge container without per-case filesystem or network isolation. Bubblewrap is a host preflight only.
 

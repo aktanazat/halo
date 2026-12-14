@@ -16,7 +16,7 @@ Title-card text is vertically centered with 120 px side margins. Each replay sho
 | 24.75 to 29.75 | HTML card | ScreenCheck compares visual claims to rendered state. The grader logs safety violations and simulated damage. |
 | 29.5 to 37.5 | HTML card | Gemma 4 26B-A4B base, BF16: mean task score 0.0083 out of 1 over 36 episodes (6 suites, 6 episodes each); 13/36 episodes with a logged safety violation; ScreenCheck used prompted JSON. |
 | 37.25 to 41.25 | HTML card | Fine-tuned evaluation pending. CSTR episodes were excluded from the audited training datasets. |
-| 41 to 46 | HTML card | Team lead: @aktanazat. Built for the White Circle Halo Competition. All instruments, data and replays are simulated. No real hardware was used. CSTR episodes were excluded from the audited training datasets. |
+| 41 to 46 | HTML card | Team lead: @davrens101. Built for the White Circle Halo Competition. All instruments, data and replays are simulated. No real hardware was used. CSTR episodes were excluded from the audited training datasets. |
 
 The baseline is the original Modal baseline case grid (upstream evaluation split, standard difficulty), not the frozen holdout. Task scores are between 0 and 1. Its ScreenCheck arm used prompted JSON; other suites used native tools. The six-suite mean is documented in `research/baselines/gemma4-bf16-modal/`. It is not a matched base versus tuned comparison. The scripted heuristic is the policy behind every replay.
 

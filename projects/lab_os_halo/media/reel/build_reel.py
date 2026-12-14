@@ -129,7 +129,7 @@ ENDING = [
         "closing",
         5,
         "Lab OS",
-        "Team lead: @aktanazat|Built for the White Circle Halo Competition.|"
+        "Team lead: @davrens101|Built for the White Circle Halo Competition.|"
         "All instruments, data and replays are simulated. No real hardware was used.|"
         "CSTR episodes were excluded from the audited training datasets.",
     ),

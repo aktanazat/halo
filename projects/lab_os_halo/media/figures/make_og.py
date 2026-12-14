@@ -16,7 +16,7 @@ def main():
     small = ImageFont.truetype(str(FONTS / "seguisb.ttf"), 22)
     draw.text((64, 175), "Lab OS", font=head, fill="#fafafa")
     draw.text((64, 295), "AI operators for lab tasks", font=body, fill="#fafafa")
-    draw.text((64, 365), "Team lead: @aktanazat", font=small, fill="#a1a1aa")
+    draw.text((64, 365), "Team lead: @davrens101", font=small, fill="#a1a1aa")
     draw.text(
         (64, 530),
         "All instruments, data and replays are simulated. No real hardware was used.",

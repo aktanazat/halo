@@ -13,7 +13,7 @@ Hashes are SHA-256 of the file bytes, relative to this directory.
 | `title.txt` | `8a7aed32051ce99e5aa369123208ae3524606c13234d9039eec234a69a853135` |
 | `short_description.txt` | `c4fdea38cfd0a1c714d040b0b9ea1c336e659762e6a94f15a7de318f3a2174b0` |
 | `long_description.txt` | `e539539af0ac070deb985c947773f049b8e6f5ec4b1ea41e1c8edadc971c78cb` |
-| `team.txt` | `6153c4d3838434f886c44955f835db428d006eda646eaa2c02cc9443195a1373` |
+| `team.txt` | `2554a3968734e0f486c2da5f1a86ad6216db84b92129957d8e671e42a4d5911c` |
 | `links.txt` | `0bb63bf57425bf007816a2a2461d1c5ed6246cc860d3c41636a1e14e9752cbf2` |
 | `MODEL_CARD.md` | `85063811d887f676f858d36be5e8ef36488953f7081615d8873de1750a0fd872` |
 | `DATASET_CARD.md` | `4d65f2231b0b51b03d017812c21dedddb32cdf4d2986c4481fa9a9583c71e3e1` |

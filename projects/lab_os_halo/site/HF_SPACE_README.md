@@ -14,7 +14,7 @@ models:
 
 All instruments, data and replays are simulated. No real hardware was used.
 
-White Circle Halo Competition, `ft-gemma` track. Team lead: @aktanazat
+White Circle Halo Competition, `ft-gemma` track. Team lead: @davrens101
 
 The [submission site](https://labos-halo-lab-os.static.hf.space/) is built from the Vite project in [`web/`](https://github.com/aktanazat/halo/tree/lab-os-ft-gemma/projects/lab_os_halo/site/web). From that directory, run `npm ci` and `npm run build`.
 
@@ -26,7 +26,7 @@ The training mix is the sealed union-I mix: 602 distinct rows in 700 slots, 345 
 
 The [datagen package](https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/projects/lab_os_halo/train/halo/union_i/datagen/README.md) includes the historical solver and selector. Selection from the retained solver pool matched all 345 row hashes. CPU regeneration checks differed in fitted values, so use the pinned dataset for exact retraining inputs.
 
-Across five complete team executions of the literal judge-route command (two team rehearsals and three public-tree reruns), tuned scored 0.682576 against 0.017555 stock, mean paired difference +0.665022 across six equally weighted simulated suites. All five runs reuse the same public cases at harness indices 0 to 2 that we used for checkpoint selection. They measure repeatability on those cases, not performance on fresh judge cases. These are not official judge scores.
+Across five complete team executions of the literal judge-route command (two team rehearsals and three public-tree reruns), tuned scored 0.682576 against 0.017555 stock, mean paired difference +0.665022 across six equally weighted simulated suites. All five runs reuse the same public cases at harness indices 0 to 2 that we used for checkpoint selection. These are team results on selection cases, not organizer results.
 
 Without ScreenCheck the same five runs scored 0.635758 tuned against 0.021066 stock (+0.614693). An ancestor corpus included ScreenCheck behavior informed by a reserved grader; exact per-save exposure is unknown. See the [evidence appendix](https://github.com/aktanazat/halo/blob/lab-os-ft-gemma/competition/EVIDENCE.md).
 
@@ -54,7 +54,9 @@ Without ScreenCheck the same five runs scored 0.635758 tuned against 0.021066 st
 
 ## What to explore in the app
 
-Open the **App** tab and choose **Demos** for interactive potentiostat and reactor simulations, recorded development comparisons and protocol transcripts. Choose **Live** for the separate public work log and step-by-step simulated TRAIN replays. The replays do not execute the model and are not judge scores. All instruments, data and replays are simulated. No real hardware was used.
+- [Overview](https://labos-halo-lab-os.static.hf.space/): see why a simulated cryostat can accept a command before its sample settles. The PPMS replay used an earlier checkpoint.
+- [Demos](https://labos-halo-lab-os.static.hf.space/demos.html): inspect recorded evidence and watch genuine DataApex Clarity software emulate an instrument. The vendor clips used no physical hardware and were outside the scored evaluation.
+- [Live](https://labos-halo-lab-os.static.hf.space/live.html): check the results feed or step through the submitted-model recording. Playback does not execute the model.
 
 ## What did not work
 

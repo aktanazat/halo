@@ -2,7 +2,7 @@
 
 All instruments, data and replays are simulated. No real hardware was used.
 
-In a [TRAIN replay](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback), the simulated cryostat accepted 11.615 K, but the sample read 7.0 K. An earlier checkpoint waited, checked again, then measured. For Halo, we tuned open Gemma 4 for six separate simulated jobs. It has 26B total parameters, about 4B active per token. We did not measure bench-side memory fit or latency.
+The [simulated cryostat](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback) accepted a target of 11.615 K. Its sample still read 7.0 K. In that TRAIN replay, an earlier checkpoint waited, checked again and only then measured. For Halo, we tuned open Gemma 4 to make decisions like that across six separate simulated jobs. It has 26B total parameters, about 4B active per token. We did not measure bench-side memory fit or latency.
 
 **0.017555 stock → 0.682576 tuned (+0.665022).** These are simulated task scores from 0 to 1, not pass rates. Five paired team runs (two rehearsals and three public-tree reruns) reused the same 72 public selection cases per arm (indices 0 to 2) across six equally weighted suites. Manual2Driver was weakest (0.291776 tuned).
 
@@ -41,7 +41,7 @@ From the submitted checkout root, inside the digest-pinned [Halo image](JUDGE_RO
 python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
 ```
 
-The 40m 50s run timed the scoring command, with anonymous downloads, from a fresh clone at 9775e646. That run returned 144 numeric outcomes on one A100; its setup was not timed separately.
+The 40m 50s run timed the scoring command, with anonymous downloads, from a clean checkout at 9775e646. That run returned 144 numeric outcomes on one A100; its setup was not timed separately.
 
 The [second cold-run receipt](https://github.com/aktanazat/halo/blob/d9b1afe0c5d9cba2460413b2a8c8de8c43780a9a/competition/results/COLD-JUDGE-RERUN-861c7d46.json) records 144/144 numeric outcomes, including six scored stock failures, from checkout `861c7d46`. The literal command took 43m 7s including anonymous downloads. The setup bounds are 8m 22s to 16m 55s from job and phase clocks, not a single measured interval. The setup bounds end at the initial stock scored call; later downloads and model startups fall inside the evaluation bounds. The command installed SciPy 1.17.1 once into the temporary import directory; apt supplied Bubblewrap, uidmap and util-linux on the cold run host.
 
@@ -51,12 +51,16 @@ The [second cold-run receipt](https://github.com/aktanazat/halo/blob/d9b1afe0c5d
 
 Made by [Aktan Azat](https://www.linkedin.com/in/aktanazat/) and [Davis Rens](https://www.linkedin.com/in/davisrens/).
 
-Davis co-founded SuperMatics to design superconducting materials and hardware in software. It was acquired in November 2026, nine months after it started. Davis and longtime friend Aktan then built Lab OS for Halo to test decisions between commands. Now they're building [Verulam](https://verulam.aktan.us/), a control layer for lab instruments, starting with electron microscopes. The plan lets people choose: Witness, Suggest, Confirm or Operate. Off means off.
+Davis Rens and Aktan Azat met at Rigetti Computing in summer 2025, working on dilution refrigerators and fab telemetry, respectively. Davis's previous company, SuperMatics, was acquired in November 2026. Now he and Aktan build Verulam together. [Verulam](https://verulam.aktan.us/) is a brand-agnostic control layer for the instruments labs already own. The plan starts with electron microscopes and gives operators four choices: Witness, Suggest, Confirm or Operate. Off means off. Aktan is Verulam's co-founder and CTO.
 
-Team lead: @aktanazat
+Team lead: @davrens101
 
 Davis Rens acknowledges and approves the agent-authored repository changes for this ft-gemma submission.
 
 The [pinned coding-agent archive](https://huggingface.co/datasets/labos-halo/lab-os-agent-trajectories/tree/9f8df8ab186bb7932dcc85657eef9ef035a796c5) has 67 session segments, 3,943 call/result pairs and 38 dialogue excerpts. [Trajectory evidence index](https://labos-halo-lab-os.static.hf.space/writeup.html#trajectory-evidence): find two recorded edit pairs and the separately documented decision to discard an incomplete run.
 
 - Rules read and accepted by: @aktanazat, 2026-12-01
+
+## Platforms used
+
+Azure ML and Blob: final training, evaluation and artifact custody. Hugging Face: models, data and site. Google Cloud: earlier training and storage. Mac: input checks. GitHub: code and evidence. Claude and Codex in omp: development. OpenAI and OpenRouter: earlier comparisons (30 cases per scored model). RunPod: pilots, no optimizer update. Lovable: prototype. Modal: verification. Baseten: teacher pilot. White Circle: policy checks.
