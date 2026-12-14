@@ -5,7 +5,6 @@ import '../css/results.css';
 import '../css/design.css';
 import '../js/site.js';
 import '../js/all-stage.js';
-import '../js/explorer.js';
 import '../js/live-data.js';
 
 const seeds = document.getElementById('seeds');

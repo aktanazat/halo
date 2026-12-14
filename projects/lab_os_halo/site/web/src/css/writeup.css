@@ -22,19 +22,23 @@
   .doc{grid-template-columns:var(--margin) minmax(0,1fr);column-gap:var(--gut)}
   .toc{display:block;grid-column:1;grid-row:1 / span 2;position:sticky;top:calc(var(--nav-h) + 28px);align-self:start;max-height:calc(100vh - var(--nav-h) - 56px);overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
   .toc-mobile{display:none}
-  .writeup{grid-column:2}
+  .w-opening{grid-column:2;grid-row:1}
+  .w-body{grid-column:2;grid-row:2}
 }
-.writeup{min-width:0;max-width:44rem;color:var(--ink-2)}
+.writeup{color:var(--ink-2)}
+.w-column{min-width:0;max-width:48rem}
 .w-hero{display:grid;gap:20px;padding-bottom:32px;margin-bottom:44px;border-bottom:1px solid var(--line)}
 .w-hero h1{margin:0;font:400 clamp(38px,5vw,72px)/.98 Georgia,"Times New Roman",serif;letter-spacing:-.045em;text-wrap:balance}
 .w-meta{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:0;padding:0}
-.writeup h2{position:relative;margin:2.3em 0 .6em;font-size:clamp(26px,2.6vw,34px);line-height:1.12;letter-spacing:-.025em;scroll-margin-top:calc(var(--nav-h) + 24px)}
-.writeup h3{position:relative;margin:1.9em 0 .5em;font-size:21px;line-height:1.25;letter-spacing:-.015em}
-.writeup h4{margin:1.6em 0 .4em;font-size:17px}
-.writeup p,.writeup ul,.writeup ol{margin:0 0 1.05em}
-.writeup ul,.writeup ol{padding-left:1.2em}
-.writeup li+li{margin-top:.4em}
-.writeup li::marker{color:var(--ink-3)}
+.w-column h2{position:relative;margin:2.3em 0 .6em;font-size:clamp(26px,2.6vw,34px);line-height:1.12;letter-spacing:-.025em;scroll-margin-top:calc(var(--nav-h) + 24px)}
+.w-column h3{position:relative;margin:1.9em 0 .5em;font-size:21px;line-height:1.25;letter-spacing:-.015em}
+.w-column h4{margin:1.6em 0 .4em;font-size:17px}
+.w-column p,.w-column ul,.w-column ol{margin:0 0 1.05em}
+.w-column ul,.w-column ol{padding-left:1.2em}
+.writeup-links{display:grid;justify-items:start;margin:0 0 1.05em}
+.writeup-links a{display:flex;align-items:center;min-height:44px}
+.w-column li+li{margin-top:.4em}
+.w-column li::marker{color:var(--ink-3)}
 .writeup code{padding:.06em .32em;border:1px solid var(--line);border-radius:4px;background:var(--bg-2);color:var(--ink)}
 .writeup pre{margin:0 0 1.2em;padding:18px 20px;border:1px solid var(--line);background:var(--bg-2);overflow-x:auto}
 .writeup pre code{padding:0;border:0;background:none;white-space:pre}

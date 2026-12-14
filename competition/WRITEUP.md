@@ -2,11 +2,13 @@
 
 All instruments, data and replays are simulated. No real hardware was used.
 
-## Step 26
+## An accepted command is not a measurement
 
-The simulated cryostat accepts **11.615 K**; the sample [reads **7.0 K**](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback). An earlier checkpoint sees `settled: false`, waits 116 simulated seconds, checks again, then measures and passes. Stock runs out of calls. Neither TRAIN replay uses the submitted model.
+The simulated cryostat accepted a target of **11.615 K**, but the sample still [read **7.0 K**](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback). The earlier checkpoint waited 116 simulated seconds and checked again before measuring. Stock ran out of calls. Those two paired PPMS TRAIN clips show the earlier checkpoint and stock, not the submitted model.
 
-We tuned open [Gemma 4](https://huggingface.co/google/gemma-4-26b-a4b-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52) for six simulated jobs: 26B parameters, about 4B active per token. Bench-side memory fit and latency were not measured.
+We tuned one open [Gemma 4](https://huggingface.co/google/gemma-4-26b-a4b-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52) for six separate simulated lab jobs: 26B total parameters, about 4B active per token. The submitted model scored **0.683 vs 0.018** for stock in five paired team runs that reused 72 selection cases per arm. These are task scores, not pass rates.
+
+The goal is to run the control loop on a small on-site computer. The [separate six-station TRAIN recording](https://labos-halo-lab-os.static.hf.space/reproduce.html#console-live) shows model-call timings on one A100. The scoring-command clocks include downloads and model startup and do not isolate inference. We did not measure memory fit or latency on a small on-site computer.
 
 **0.017555 stock → 0.682576 tuned (+0.665022).** Five paired team runs reused all 72 public selection cases per arm (indices 0 to 2), six equally weighted suites. [Without ScreenCheck](#screencheck-exposure): **0.021066 → 0.635758 (+0.614693)**. Scores aren't pass rates or safety clearance.
 
@@ -23,7 +25,7 @@ Four TRAIN pairs show an earlier checkpoint; reactor and driver replays show sto
 - [HPLC](https://labos-halo-lab-os.static.hf.space/demos.html#demo-hplc): distinguish peaks from drift.
 - [Stirred-tank reactor](https://labos-halo-lab-os.static.hf.space/demos.html#demo-cstr): steady the reaction ([model-free controls](https://labos-halo-lab-os.static.hf.space/demos.html#demo-cstr-sim)).
 - [ScreenCheck](https://labos-halo-lab-os.static.hf.space/demos.html#demo-comparison): read back before changing settings.
-- [Manual2Driver](https://labos-halo-lab-os.static.hf.space/demos.html#demo-manual2driver): draft device commands and replies.
+- [Manual2Driver](https://labos-halo-lab-os.static.hf.space/demos.html#demo-manual2driver): draft driver code from a manual so it can send commands, read instrument replies and report mismatches.
 
 ## How we trained it
 

@@ -159,6 +159,8 @@ async function mountTerminalCast(root) {
   const frames = root.dataset.terminalCast === 'live';
   const status = root.querySelector('.terminal-cast__bar .terminal-cast__status');
   const output = root.querySelector('.terminal-cast__output');
+  const preview = root.querySelector('.terminal-cast__preview');
+  const viewport = output.parentElement;
   const transcriptText = root.querySelector('.terminal-cast__text');
   const controls = root.querySelectorAll('.terminal-cast__buttons button');
   const [play, restart, step] = controls;
@@ -172,6 +174,15 @@ async function mountTerminalCast(root) {
     return;
   }
   controls.forEach(control => { control.disabled = false; });
+  const initial = text.slice(steps[0].start, steps[0].end).split('\n');
+  const excerpt = initial.filter(line => line.startsWith('LAB CONSOLE | ') || line.startsWith('Setpoint: '));
+  preview.querySelector('pre').textContent = excerpt.join('\n');
+
+  function showPreview(show) {
+    const visible = show && excerpt.length > 0;
+    preview.hidden = !visible;
+    viewport.toggleAttribute('data-preview', visible);
+  }
 
   let next = 0;
   let elapsed = 0;
@@ -238,6 +249,7 @@ async function mountTerminalCast(root) {
       return;
     }
     if (next === steps.length) reset();
+    showPreview(false);
     startedAt = performance.now() - elapsed;
     playing = true;
     showState('Playing recording.');
@@ -245,10 +257,12 @@ async function mountTerminalCast(root) {
   });
   restart.addEventListener('click', () => {
     reset();
+    showPreview(true);
     showState(ready);
   });
   step.addEventListener('click', () => {
     stop();
+    showPreview(false);
     if (next < steps.length) {
       elapsed = steps[next].at;
       reveal(next + 1);
@@ -257,6 +271,7 @@ async function mountTerminalCast(root) {
   });
 
   // Every visitor starts still. Only the Play button starts the clock.
+  showPreview(true);
   showState(ready);
   return pause;
 }

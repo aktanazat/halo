@@ -136,7 +136,6 @@
 
 /* The editorial report and demo library use the same panel treatment. */
 .doc .toc{padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--pane)}
-.doc .writeup{max-width:48rem}
 .w-hero h1{max-width:15ch;font-size:clamp(43px,7vw,98px);letter-spacing:-.061em}
 .writeup .suite-scores,.writeup pre{border:1px solid var(--line);border-radius:var(--r-panel);background:var(--pane);box-shadow:var(--glint)}
 .writeup .suite-scores{padding:clamp(8px,2vw,24px)}
@@ -172,10 +171,10 @@
   .exhibit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
-  .story-summary .story-actions{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:center;margin-block:16px 6px;font-size:12px}
+  .story-summary .story-actions{column-gap:12px;row-gap:2px;margin-block:16px 6px;font-size:12px}
   .story-summary .story-actions>a{display:inline-flex;align-items:center;min-block-size:44px}
   .story-summary .story-actions .pill{padding-inline:12px;gap:6px}
-  .story-summary .story-actions .score-link{grid-column:1/-1;justify-self:start;font-size:13px}
+  .story-summary .story-actions .score-link{font-size:13px}
 }
 @media (max-width:600px){
   .hero.story-stage{gap:23px;padding-top:calc(var(--nav-h) + 23px)}

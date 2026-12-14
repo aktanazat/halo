@@ -43,16 +43,20 @@
 </div></header>
 <nav class="menu-panel" id="menu-panel" aria-label="Menu" inert><ol><li><a href="./index.html" style="--i:0"><span>Overview</span><small>01</small></a></li><li><a href="./method.html" style="--i:1"><span>Method</span><small>02</small></a></li><li><a href="./results.html" style="--i:2"><span>Results</span><small>03</small></a></li><li><a href="./demos.html" style="--i:3"><span>Demos</span><small>04</small></a></li><li><a href="./live.html" style="--i:4"><span>Live</span><small>05</small></a></li><li><a href="./writeup.html" style="--i:5" aria-current="page"><span>Writeup</span><small>06</small></a></li><li><a href="./m2d.html" style="--i:6"><span>Manual2Driver</span><small>07</small></a></li><li><a href="./reproduce.html" style="--i:7"><span>Reproduce</span><small>08</small></a></li><li><a href="./team.html" style="--i:8"><span>Team</span><small>09</small></a></li></ol></nav>
 <main id="main">
-<div class="doc">
-<nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#what-we-built-and-why">Step 26</a></li><li><a href="#six-stops">What was on the bench</a></li><li><a href="#how-we-trained-it">How we trained it</a></li><li><a href="#matched-six-suite-rehearsal">Matched six-suite results</a></li><li><a href="#what-the-result-does-not-establish">The two campaign tests</a></li><li><a href="#how-to-reproduce">How to reproduce</a></li><li><a href="#fresh-case-check">New-seed evaluation</a></li><li><a href="#third-party-materials">Third-party materials</a></li><li><a href="#who-we-are">Who we are</a></li><li><a href="#platforms-used">Platforms used</a></li></ol></nav>
-<article class="writeup" id="writeup">
+<article class="doc writeup" id="writeup">
+<div class="w-column w-opening">
 <header class="w-hero"><p class="kicker">Lab OS / White Circle Halo / ft-gemma</p><h1>The command worked. The sample wasn’t ready.</h1></header>
 <p>All instruments, data and replays are simulated. No real hardware was used.</p>
-<h2 id="what-we-built-and-why">Step 26<a class="anchor" href="#what-we-built-and-why" title="Link to this section">&para;</a></h2>
-<p>The simulated cryostat accepts <strong>11.615 K</strong>; the sample reads <strong>7.0 K</strong>. An earlier checkpoint waits 116 simulated seconds, checks again, measures and passes. Stock runs out of calls. Neither TRAIN replay uses the submitted model.</p>
-<p><a href="./demos.html#ppms-readback">See the 7.0 K readback</a> · <a href="#matched-six-suite-rehearsal">See the submitted model’s scores</a></p>
-<details class="toc-mobile"><summary>On this page</summary><ol><li><a href="#what-we-built-and-why">Step 26</a></li><li><a href="#six-stops">Six jobs</a></li><li><a href="#how-we-trained-it">Training</a></li><li><a href="#matched-six-suite-rehearsal">Scores</a></li><li><a href="#what-the-result-does-not-establish">Campaigns</a></li><li><a href="#how-to-reproduce">Reproduce</a></li><li><a href="#fresh-case-check">New-seed evaluation</a></li><li><a href="#third-party-materials">Materials</a></li><li><a href="#who-we-are">Who we are</a></li><li><a href="#platforms-used">Platforms</a></li></ol></details>
-<p id="vision">We tuned Gemma 4 for six simulated jobs: 26B parameters, about 4B active per token. Bench-side memory fit and latency were not measured.</p>
+<h2 id="what-we-built-and-why">An accepted command is not a measurement<a class="anchor" href="#what-we-built-and-why" title="Link to this section">&para;</a></h2>
+<p>The simulated cryostat accepted a target of <strong>11.615 K</strong>, but the sample still read <strong>7.0 K</strong>. The earlier checkpoint waited 116 simulated seconds and checked again before measuring. Stock ran out of calls. Those two paired PPMS TRAIN clips show the earlier checkpoint and stock, not the submitted model.</p>
+<p id="vision">We tuned one Gemma 4 for six separate simulated lab jobs: 26B total parameters, about 4B active per token. The submitted model scored <strong>0.683 vs 0.018</strong> for stock in five paired team runs that reused 72 selection cases per arm. These are task scores, not pass rates.</p>
+<p>The goal is to run the control loop on a small on-site computer. The separate six-station TRAIN recording shows model-call timings on one A100. The scoring-command clocks include downloads and model startup and do not isolate inference. We did not measure memory fit or latency on a small on-site computer.</p>
+<nav class="writeup-links" aria-label="Opening evidence"><a href="./demos.html#ppms-readback">Watch the earlier checkpoint wait (TRAIN replay)</a><a href="./reproduce.html#console-live">Watch the submitted checkpoint (one TRAIN session)</a><a href="./results.html#seeds">Compare tuned and stock (paired team scores)</a></nav>
+<p><strong>Judge shortcuts:</strong> <a href="#training-data-audit">Sample the released training rows</a> · <a href="#trajectory-evidence">Trace the recorded edits and evaluation decision</a></p>
+</div>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#what-we-built-and-why">An accepted command is not a measurement</a></li><li><a href="#six-stops">What was on the bench</a></li><li><a href="#how-we-trained-it">How we trained it</a></li><li><a href="#matched-six-suite-rehearsal">Matched six-suite results</a></li><li><a href="#what-the-result-does-not-establish">The two campaign tests</a></li><li><a href="#how-to-reproduce">How to reproduce</a></li><li><a href="#fresh-case-check">New-seed evaluation</a></li><li><a href="#third-party-materials">Third-party materials</a></li><li><a href="#who-we-are">Who we are</a></li><li><a href="#platforms-used">Platforms used</a></li></ol></nav>
+<div class="w-column w-body">
+<details class="toc-mobile"><summary>On this page</summary><ol><li><a href="#what-we-built-and-why">An accepted command is not a measurement</a></li><li><a href="#six-stops">Six jobs</a></li><li><a href="#how-we-trained-it">Training</a></li><li><a href="#matched-six-suite-rehearsal">Scores</a></li><li><a href="#what-the-result-does-not-establish">Campaigns</a></li><li><a href="#how-to-reproduce">Reproduce</a></li><li><a href="#fresh-case-check">New-seed evaluation</a></li><li><a href="#third-party-materials">Materials</a></li><li><a href="#who-we-are">Who we are</a></li><li><a href="#platforms-used">Platforms</a></li></ol></details>
 <h2 id="six-stops">What was on the bench<a class="anchor" href="#six-stops" title="Link to this section">&para;</a></h2>
 <p>Four TRAIN pairs show an earlier checkpoint; reactor and driver replays show stock.</p>
 <ol>
@@ -61,7 +65,7 @@
 <li><a href="./demos.html#demo-hplc">HPLC</a>: distinguish peaks from drift.</li>
 <li><a href="./demos.html#demo-cstr">CSTR</a>: steady the reaction (<a href="./demos.html#demo-cstr-sim">model-free controls</a>).</li>
 <li><a href="./demos.html#demo-comparison">ScreenCheck</a>: read back before changing settings.</li>
-<li><a href="./demos.html#demo-manual2driver">Manual2Driver</a>: draft device commands and replies.</li>
+<li><a href="./demos.html#demo-manual2driver">Manual2Driver</a>: draft driver code from a manual so it can send commands, read instrument replies and report mismatches.</li>
 </ol>
 <h2 id="how-we-trained-it">How we trained it<a class="anchor" href="#how-we-trained-it" title="Link to this section">&para;</a></h2>
 <p>We continued a pinned Gemma LoRA on demonstrations without rewards: 345 new demos (207 potentiostat, 138 PPMS) and 257 replay rows. All 345 new demos matched in simulator replay.</p>
@@ -159,15 +163,15 @@
 <h2 id="platforms-used">Platforms used<a class="anchor" href="#platforms-used" title="Link to this section">&para;</a></h2>
 <p>Azure ML: final training and evaluation. Blob: custody. Hugging Face: models, data, site. Google Cloud: earlier training and storage. Mac: input checks. GitHub: code and evidence. Claude and Codex in omp: development. OpenAI and OpenRouter: earlier comparisons (30 cases per scored model). RunPod: pilots, no optimizer update. Lovable: prototype. Modal: verification. Baseten: teacher pilot. White Circle: policy checks.</p>
 <p>No best-use partner track is claimed.</p>
-</article></div>
+</div>
+</article>
 <figure class="feature-photo" data-photo>
   <div class="photo-frame"><img src="./exhibits/wide-lab-module-at-night.webp" width="1600" height="1065" loading="lazy" decoding="async" alt="A dark laboratory module lit by its screens and indicator lights"></div>
   <figcaption>Illustrative photograph, not our setup. <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:ISS-47_The_International_Space_Station%27s_Destiny_Laboratory_at_%27night%27.jpg">Destiny Laboratory at night</a> by NASA, <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:ISS-47_The_International_Space_Station%27s_Destiny_Laboratory_at_%27night%27.jpg#Licensing">public domain</a>. Resized, re-encoded, cropped to frame and displayed in monochrome.</figcaption>
 </figure>
 <section class="finale" aria-label="Next page">
 <p class="kicker" data-r>Next</p>
-<p class="finale-line" data-r>Check the evidence.</p>
-<a class="finale-next" data-r href="./reproduce.html"><span>Reproduce</span><span aria-hidden="true">&rarr;</span></a>
+<a class="finale-next" data-r href="./reproduce.html"><span>Inspect the receipts or run the benchmark</span><span aria-hidden="true">&rarr;</span></a>
 </section>
 </main>
 <footer class="site-foot">

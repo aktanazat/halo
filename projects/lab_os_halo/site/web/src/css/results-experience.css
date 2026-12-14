@@ -4,6 +4,7 @@
 .cold-legend { margin: 12px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.45; display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .cold-legend > span { display: inline-flex; align-items: baseline; gap: 6px; }
 .cold-bar { flex: 0 0 12px; height: 3px; align-self: center; background: var(--ink); }
+.race-details.race-summary { grid-template-columns: minmax(0,1fr); }
 .race-lane .race-track { position: relative; }
 .cold-point,
 .cold-key { width: 8px; height: 8px; border: 2px solid var(--ink); background: var(--pane); }
@@ -12,6 +13,10 @@
 .score-view[data-view="cold"] .res-foot { margin: 0 0 12px; }
 #run-scroll-hint { display: none; }
 #seeds[data-overflow] #run-scroll-hint { display: block; margin: 4px 0 8px; color: var(--ink-2); font-size: 12px; }
+@media (max-width: 1023px) {
+  #run-scroll-hint { display: block; visibility: hidden; min-block-size: 18px; line-height: 1.5; margin: 4px 0 8px; font-size: 12px; }
+  #seeds[data-overflow] #run-scroll-hint { visibility: visible; }
+}
 #seeds .scroll-x .tbl { border-collapse: separate; border-spacing: 0; }
 #seeds .scroll-x .tbl :is([scope="row"], thead th:nth-child(1)) {
   position: sticky; left: 0; z-index: 1; background: var(--bg-2);
@@ -28,14 +33,12 @@
   --score-pad: clamp(12px, 2vw, 24px);
 }
 
-.exp > .exp-head[hidden],
-.exp[data-show-prev="0"] .score-prev { display: none; }
+html:not([data-results-explorer="ready"]) #explore .exp-head { display: none; }
 .exp[data-show-stock="0"] .score-arm.stock meter { visibility: hidden; }
 
 .exp > .exp-head { gap: 12px; }
 .exp-head .seg { flex-wrap: wrap; gap: 0 clamp(10px, 1.6vw, 22px); }
 .exp-head .seg button { min-height: 44px; }
-.exp-head .chip:disabled { opacity: .5; cursor: default; }
 .exp-head .seg button:focus-visible,
 .score-view > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
@@ -44,8 +47,8 @@
 .score-view > summary { padding: 12px var(--score-pad); min-height: 44px; cursor: pointer; color: var(--ink); }
 .score-view[open] > summary { font-weight: 600; }
 .score-view > summary::marker { color: var(--sig); }
-.score-explorer.is-enhanced .score-view { border: 0; }
-.score-explorer.is-enhanced .score-view > summary { display: none; }
+html[data-results-explorer="ready"] .score-explorer .score-view { border: 0; }
+html[data-results-explorer="ready"] .score-explorer .score-view > summary { display: none; }
 .score-panel { min-width: 0; padding: var(--score-pad); }
 .score-figure .res-bar { margin-bottom: 12px; }
 
@@ -95,19 +98,19 @@
 .score-arm meter::-webkit-meter-bar { background: transparent; border: 0; border-radius: 0; }
 .score-arm meter::-webkit-meter-optimum-value { background: var(--score-bar); border-radius: 0; }
 .score-arm meter::-moz-meter-bar { background: var(--score-bar); border-radius: 0; }
-.score-context,
-.score-prev { color: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
-.score-prev b { color: var(--ink); }
+.score-context { color: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
 .attempt-note { margin-top: 32px; padding-left: 18px; border-left: 2px solid var(--line-2); }
 .attempt-note h3 { font-size: clamp(18px, 2vw, 24px); color: var(--ink); }
 .attempt-note p { max-width: 78ch; margin-top: 10px; color: var(--ink-2); }
+.history-note { scroll-margin-block-start: calc(var(--nav-h) + 24px); }
+.history-note summary { align-content: center; min-height: 44px; cursor: pointer; color: var(--ink); }
 
 @media (min-width: 680px) {
   .score-explorer, .score-figure { --score-indent: 10.5rem; --score-axis-offset: calc(var(--score-indent) + var(--score-gap)); }
   .score-row { grid-template-columns: var(--score-indent) minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  :root:not(.rm) .score-explorer.is-enhanced .score-view[open] meter { animation: score-reveal 180ms ease-out both; }
+  html[data-results-explorer="ready"]:not(.rm) .score-explorer .score-view[open] meter { animation: score-reveal 180ms ease-out both; }
   @keyframes score-reveal { from { opacity: .45; } }
 }
 @media (forced-colors: active) {

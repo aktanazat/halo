@@ -4,7 +4,6 @@
 .chip:disabled{cursor:not-allowed;opacity:.55}
 .sw{display:inline-block;flex:none;width:14px;height:8px;background:var(--bar-nom);transition:opacity .2s}
 [data-toggle="stock"] .sw{height:3px;background:var(--bar-stock)}
-[data-toggle="prev"] .sw{width:2px;height:13px;background:var(--bar-prev)}
 
 /* ------------------------------------------------------------ explorer (results) and shared bar tracks */
 .exp{display:grid;gap:24px}
@@ -25,13 +24,10 @@
 .exp-row.all{border-bottom-color:var(--line-2)}
 .exp-row.all .val{color:var(--sig);font-weight:600}
 .val{font-size:15px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
-.track.prev{position:absolute;left:0;right:0;top:-3px;height:16px}
-.track.prev::before{content:none}
-.track.prev i{left:calc(var(--v,0) * 100%);width:2px;margin-left:-1px;background:var(--bar-prev);transform:none;transition:opacity .3s}
-.exp:not([data-view="mean"]) .rg,.exp[data-show-prev="0"] .track.prev,.exp[data-show-stock="0"] .track.stock{opacity:0}
+.exp:not([data-view="mean"]) .rg,.exp[data-show-stock="0"] .track.stock{opacity:0}
 .exp[data-show-stock="0"] .track.stock::before{opacity:0}
 .exp:not(.live) .track i{transform:scaleX(0)}
-.exp:not(.live) .rg,.exp:not(.live) .track.prev i{opacity:0}
+.exp:not(.live) .rg{opacity:0}
 .exp.live .exp-row .track i{transition-delay:calc(var(--i,0) * 60ms)}
 .exp-detail{display:grid;align-content:start;gap:14px;padding-top:20px;border-top:1px solid var(--line-2)}
 @media (min-width:1100px){.exp-detail{padding:4px 0 0 28px;border-top:0;border-left:1px solid var(--line)}}
@@ -47,6 +43,5 @@
 .exp-legend span{display:inline-flex;align-items:center;gap:8px}
 .exp-legend i{display:inline-block;width:16px;height:8px;background:var(--bar-nom)}
 .exp-legend .s i{height:3px;background:var(--bar-stock)}
-.exp-legend .p i{width:2px;height:13px;background:var(--bar-prev)}
 .exp-legend .r i{width:9px;height:14px;background:none;border:1.5px solid var(--ink);border-width:0 1.5px}
 .exp-note{font-size:13.5px;line-height:1.55;color:var(--ink-3);max-width:84ch}

@@ -241,13 +241,15 @@
 
 @media (max-width: 999px) {
   .hv-ticker button { min-block-size: 44px; }
-  .hv-hud:has(.hv-ticker button) { block-size: auto; min-block-size: calc(10.55rem + 18px); }
+  .hv-fallback .hv-hud,
+  .hv-scene .hv-hud { block-size: auto; min-block-size: calc(10.55rem + 18px); }
 }
 
 @media (max-width: 760px) {
   .hv-map > img, .hv-camera { transform: perspective(750px) rotateX(4deg) rotateY(-3deg) scale(1.015); }
-  .hv-hud { block-size: 14.8rem; margin-inline: 1%; padding-inline: .72rem; }
-  .hv-hud:has(.hv-ticker button) { min-block-size: calc(14.8rem + 18px); }
+  .hv-fallback .hv-hud,
+  .hv-scene .hv-hud { min-block-size: 17.1875rem; margin-inline: 1%; padding-inline: .72rem; }
+  .hv-fallback .hv-ticker li { min-block-size: 44px; display: grid; place-items: center; padding: 0; }
   .hv-hud:has(.hv-monitor) {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 1.35rem auto minmax(3.05rem, auto) minmax(1.6rem, auto) auto;
