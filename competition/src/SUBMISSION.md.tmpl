@@ -25,11 +25,15 @@ Track: `ft-gemma`. Judged code: the last commit at cutoff on the [public fork's 
 - Adapter: [pinned Hub files](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-lora/tree/d39aa73cbc79a4db6cd145a8fca583fa86cdec0c); submitted weight revision `d39aa73cbc79a4db6cd145a8fca583fa86cdec0c`.
 - Reused: Halo, a pinned parent LoRA, and inherited replays. See the [third-party materials](WRITEUP.md#third-party-materials).
 
-The public recipe attempts the final continuation from the pinned parent adapter. It does not retrain from stock. The full parent corpus is not released, and the portable run has not reproduced the submitted weights or scores. [Audit the public training rows](DATASET_CARD.md#continuation-row-audit) · [Inspect the training route](JUDGE_ROUTE.md#final-training-stage).
+The public recipe attempts the final continuation from the pinned parent adapter. It does not retrain from stock. The submitted checkpoint was saved at update 10, after 140 placements from 135 distinct rows. The full parent corpus is not released, and the portable run has not reproduced the submitted weights or scores. [Current training dataset card](https://huggingface.co/datasets/labos-halo/lab-os-train) · [Audit the public training rows](DATASET_CARD.md#continuation-row-audit) · [Sample 100 rows from the continuation or the submitted checkpoint’s exposure set](WRITEUP.md#sample-100-training-rows) · [Inspect the training route](JUDGE_ROUTE.md#final-training-stage).
 
 [Full writeup](WRITEUP.md) · [Score evidence](EVIDENCE.md) · [Manifest](submission.yaml)
 
-New-seed eval set: https://huggingface.co/datasets/labos-halo/lab-os-eval-newseed
+- **Repeat the reported score:** The command below runs both arms on the reused selection cases (indices 0 to 2).
+- **Choose different simulator worlds:** Use the [public seed runner](../projects/lab_os_halo/newseed/README.md#judge-selected-simulation-seeds). Prompt text can recur. See the [72-pair team case records](https://huggingface.co/datasets/labos-halo/lab-os-eval-newseed/tree/d069458bda295749275a8c84a160f874ffbadd2b).
+- **Inspect changed wording and worlds:** See the [24-pair team case records](https://huggingface.co/datasets/labos-halo/lab-os-eval-reworded/tree/ea2a0adc9eec660b15954e1b42e520501f19291f). There is no public command to rerun this exact panel.
+
+Neither team panel is an organizer result.
 
 ## Run both arms
 
@@ -42,6 +46,8 @@ From the submitted checkout root, inside the digest-pinned [Halo image](JUDGE_RO
 ```sh
 python3 -B projects/lab_os_halo/submission/eval_command.py --seeds 3
 ```
+
+Check that `receipt.json` and the arm outputs agree on case identities. Require 24 numeric outcomes per arm at each index, four per suite (144 total). Keep scored model failures. Reject missing cases, infrastructure failures, `jail_unavailable` or `jail_unavailable.txt`, even if the command exits 0.
 
 See the [judge route](JUDGE_ROUTE.md#section-5-score-stock-and-trained-on-matched-cases) for score accounting, and the [cold-run evidence](EVIDENCE.md#cold-judge-command-rerun) for timing and setup.
 

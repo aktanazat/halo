@@ -22,6 +22,8 @@ Millions of legacy machines worth billions sit idle overnight and on weekends. A
 
 The simulated PPMS controller accepted a target of **11.615 K**. At call 26, the sample [read **7.0 K**](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback) and the reply said `settled: false`. The earlier tuned checkpoint waited 116 simulated seconds. Its next `read_telemetry` returned **11.523 K** and `settled: true`; only then did it measure transport. Stock ran out of calls. Neither arm in this TRAIN replay used the submitted checkpoint, and the replay was not scored.
 
+In this replay, the useful decision is when **not** to measure. [Try the 10 K readback drill](https://labos-halo-lab-os.static.hf.space/demos.html#drill-heading) with no model running. In the [earlier overnight comparison](https://github.com/aktanazat/halo/blob/8e1636d6981713673f6b268b9b393bc8c8d72050/competition/EVIDENCE.md#default-schedule-matched-overnight-results), the script passed more visits than the earlier adapter. That campaign did not test the submitted checkpoint.
+
 For Halo's `ft-gemma` track, we used supervised fine-tuning to continue a [Gemma 4 26B-A4B-it](https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52) adapter. The model activates about 4B of its 26B parameters per token. We trained on assistant tool calls and replies from simulator demonstrations and earlier runs, without a reward objective.
 
 Four suites test whether the model's instrument actions produce usable measurements. ScreenCheck asks it to verify a setting and a new acquisition through a screen. In Manual2Driver, it has to write a driver from a synthetic manual and make the driver enforce those checks.
@@ -31,6 +33,8 @@ Four suites test whether the model's instrument actions produce usable measureme
 **{{rehearsal.nominee_mean}} tuned vs {{rehearsal.stock_mean}} untuned (stock Gemma)**
 
 The score averages task outcomes on a scale of 0 to 1. In five paired team runs, both models got the same 72 cases per arm that we used to choose the checkpoint. Prior [ScreenCheck exposure](#screencheck-exposure) remains unresolved. Without ScreenCheck, the means were **0.635758 tuned vs 0.021066 stock**, still on selection cases. We did not test unattended shifts or measure memory fit and latency on a small on-site computer.
+
+See the [24-pair reworded team check](#reworded-prompts-and-different-simulation-worlds) for a separate comparison that changed the prompts and simulated worlds.
 
 **Scores and sources**
 
@@ -44,6 +48,8 @@ The score averages task outcomes on a scale of 0 to 1. In five paired team runs,
 - The [cryostat replay](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback) uses an earlier checkpoint on a development case.
 - The [submitted-model TRAIN recording](https://labos-halo-lab-os.static.hf.space/reproduce.html#console-live) shows one session.
 - In the [Clarity recordings](https://labos-halo-lab-os.static.hf.space/demos.html#clarity-recordings), DataApex Clarity ran in demo mode with an emulated Agilent 1100. The safety layer blocked stock's injection request at 0.84 mL/min. Both panels later show injections at 1.00 mL/min. In the single-run clip, look for the injection at 1:22 and the chromatogram at 1:50.
+
+### Reworded prompts and different simulation worlds
 
 In a separate check at outer seed `7859`, we reworded the opening task and changed the simulator seeds, then scored both models on the same 24 cases (four per suite). Across suites, 0 of 24 opening user messages matched the exact text in 602 released training continuation rows, 216 reconstructed selection cases, or 72 reconstructed cases from the separate new-seed run. All pairs count, including four stock model failures scored at zero. The paired interval applies to this panel. There is no public command to rerun this exact comparison. The exact-text audit does not establish semantic novelty or absence from pretraining, and the scores are from a team run, not an organizer result.
 
@@ -233,10 +239,26 @@ The [source inventory](DATASET_CARD.md#generation-code-and-generating-models) al
 
 ## Platforms used
 
-We used Halo on Azure ML for the final 50-update continuation and paired evaluation, with Azure Blob for artifacts. Each of two team rehearsals took about 51 minutes on one A100 80 GB PCIe using vLLM in the Halo image. Google Cloud ran earlier training and stored artifacts. The Mac check covered model-facing inputs. The RunPod pilots did not reach an attested optimizer update.
+| Platform | Use |
+|---|---|
+| Azure ML and Halo | Final continuation ran for 50 updates; the submitted checkpoint was saved at update 10. Each of two paired team rehearsals took about 51 minutes on one A100 80 GB PCIe using vLLM in the Halo image. |
+| Azure Blob | Artifact storage. |
+| Google Cloud | Earlier training and artifact storage. |
+| Mac | Check of model-facing inputs. |
+| RunPod | Pilots did not reach an attested optimizer update. |
+| Hugging Face | Hosts the weights, datasets and site. |
+| GitHub | Hosts the code and evidence. |
+| Claude and Codex in omp | Assisted development. |
+| DataApex Clarity | Unscored recordings in demo mode with an emulated Agilent 1100. |
+| OpenAI and OpenRouter | Separate development comparisons (30 cases per scored model). |
 
-Hugging Face hosts the weights, datasets and site; GitHub hosts the code and evidence. Claude and Codex in omp assisted development. The DataApex Clarity recordings show its demo mode with an emulated Agilent 1100. We did not score those recordings.
+The [partner disclosure](submission.yaml) records these uses. None contributed to the headline score.
 
-OpenAI and OpenRouter served separate development comparisons (30 cases per scored model). The [partner disclosure](submission.yaml) records White Circle hosted-policy calibration, a private Lovable prototype, a historical Modal verifier and a Baseten teacher pilot with no admitted rows. None contributed to the headline score.
+| Partner | Use |
+|---|---|
+| White Circle | Hosted-policy calibration. |
+| Lovable | Private prototype. |
+| Modal | Historical verifier. |
+| Baseten | Teacher pilot with no admitted rows. |
 
 No best-use partner track is claimed.
