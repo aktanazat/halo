@@ -41,14 +41,14 @@ The score averages task outcomes on a scale of 0 to 1. In five paired team runs,
 
 **Recordings outside the paired scores**
 
-- [Cryostat replay](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback) with an earlier checkpoint on a development case
-- [Submitted-model TRAIN recording](https://labos-halo-lab-os.static.hf.space/reproduce.html#console-live) of one session
-- [Clarity demo: blocked injection and recorded chromatogram](https://labos-halo-lab-os.static.hf.space/demos.html#clarity-recordings). In DataApex Clarity demo mode with an emulated Agilent 1100, the safety layer blocked stock's injection request at 0.84 mL/min. Both panels later show injections at 1.00 mL/min. In the single-run clip, look for the injection at 1:22 and the chromatogram at 1:50.
+- The [cryostat replay](https://labos-halo-lab-os.static.hf.space/demos.html#ppms-readback) uses an earlier checkpoint on a development case.
+- The [submitted-model TRAIN recording](https://labos-halo-lab-os.static.hf.space/reproduce.html#console-live) shows one session.
+- In the [Clarity recordings](https://labos-halo-lab-os.static.hf.space/demos.html#clarity-recordings), DataApex Clarity ran in demo mode with an emulated Agilent 1100. The safety layer blocked stock's injection request at 0.84 mL/min. Both panels later show injections at 1.00 mL/min. In the single-run clip, look for the injection at 1:22 and the chromatogram at 1:50.
 
 In a separate check at outer seed `7859`, we reworded the opening task and changed the simulator seeds, then scored both models on the same 24 cases (four per suite). Across suites, 0 of 24 opening user messages matched the exact text in 602 released training continuation rows, 216 reconstructed selection cases, or 72 reconstructed cases from the separate new-seed run. All pairs count, including four stock model failures scored at zero. The paired interval applies to this panel. There is no public command to rerun this exact comparison. The exact-text audit does not establish semantic novelty or absence from pretraining, and the scores are from a team run, not an organizer result.
 
 | Separate team check | Tuned | Stock | Paired gain (95% bootstrap interval) |
-|---|---:|---:|---|
+|---|---:|---:|---:|
 | [Reworded prompts and different simulation seeds](https://huggingface.co/datasets/labos-halo/lab-os-eval-reworded/tree/ea2a0adc9eec660b15954e1b42e520501f19291f) | 0.6315 | 0.0072 | +0.6244 ([+0.5298, +0.7049]) |
 
 <a id="new-seed-evaluation"></a>
@@ -67,14 +67,14 @@ The interval captures uncertainty from resampling pairs in this panel. It says n
 
 No GPU is needed to inspect the [five paired summaries](EVIDENCE.md#matched-run-evidence), the [third rerun](results/PUBLIC-TREE-RERUN-3.json) at `f78609b8`, or the following two cold repeats. Both cold repeats reused selection indices 0 to 2 and are outside the five-run mean and spread.
 
-| Team receipt | Tuned | Stock | Scoring command |
+| Team receipt | Tuned | Stock | Run time and outcomes |
 |---|---:|---:|---|
 | [Cold repeat 1 at `9775e646`](https://github.com/aktanazat/halo/blob/d9b1afe0c5d9cba2460413b2a8c8de8c43780a9a/competition/results/COLD-JUDGE-RERUN.json) | 0.683172 | 0.019602 | 40m 50s; 144 outcomes on one A100. |
 | [Cold repeat 2 at `861c7d46`](https://github.com/aktanazat/halo/blob/d9b1afe0c5d9cba2460413b2a8c8de8c43780a9a/competition/results/COLD-JUDGE-RERUN-861c7d46.json) | 0.680139 | 0.015453 | 43m 7s; 144/144 numeric outcomes, including six scored stock failures. |
 
 ### Capability retention
 
-On 2,641 separate [capability items](EVIDENCE.md#general-capability-check), the largest observed drop was 0.4 pp. All reported paired 95% intervals include zero; this is not evidence of equivalence. Median attempted actions in two rehearsals were [23 tuned vs 60 stock](../projects/lab_os_halo/submission/EFFICIENCY.md#matched-judge-harness-action-counts), not elapsed time or tokens.
+On 2,641 separate [capability items](EVIDENCE.md#general-capability-check), the largest observed drop was 0.4 pp. All reported paired 95% intervals include zero; this is not evidence of equivalence. Across two rehearsals, the median numbers of attempted actions were [23 tuned vs 60 stock](../projects/lab_os_halo/submission/EFFICIENCY.md#matched-judge-harness-action-counts). This comparison does not measure elapsed time or tokens.
 
 <a id="suite-scores"></a>
 
@@ -112,7 +112,7 @@ The [per-suite ledger](results/RESULTS.yaml) shows HPLC and CSTR were the strong
 
 Across [ten earlier simulated nights](EVIDENCE.md#default-schedule-matched-overnight-results), the script passed 76 of 170 visits. The earlier adapter passed 69, and stock passed 34. In [five separate nights](EVIDENCE.md#fill-night-schedule-matched-overnight-results), the simulator logged 447 safety violations for the earlier adapter and one for the script. No arm finished either campaign. Neither campaign tested the submitted checkpoint. Its separate TRAIN recording shows one session, not a matched shift comparison.
 
-A stronger test would change the instructions and simulated worlds together. Physical instruments would require a separate supervised test before drawing conclusions about real use.
+A stronger overnight test would vary both the instructions and the simulated worlds. Physical instruments would require a separate supervised test before drawing conclusions about real use.
 
 We want to run on a small on-site computer, but we have not measured memory fit or latency there. The submitted-model TRAIN session on one A100 took 50.18 seconds wall time for 44 PPMS calls and 212.81 seconds for 28 Manual2Driver calls. Those are timings for this simulated session. The scoring-command clocks include downloads and startup and do not isolate inference.
 
@@ -186,7 +186,7 @@ To check a different simulation seed before running either model, use the [GPU-f
 
 #### What the cold-repeat clocks include
 
-The clocks include anonymous downloads. Repeat 1 started from a clean checkout; its setup was not timed separately. For repeat 2, job and phase clocks bound setup to 8m 22s to 16m 55s at the initial scored stock call, not a single measured interval. Later downloads and model startups fall inside the evaluation bounds. The command installed SciPy 1.17.1 once into a temporary import directory; apt supplied Bubblewrap, uidmap and util-linux on the cold run host.
+The clocks include anonymous downloads. Repeat 1 started from a clean checkout; its setup was not timed separately. For repeat 2, the job and phase clocks put setup between 8m 22s and 16m 55s by the initial scored stock call. These are bounds, not a direct measurement. Later downloads and model startups fall inside the evaluation bounds. The command installed SciPy 1.17.1 once into a temporary import directory; apt supplied Bubblewrap, uidmap and util-linux on the cold run host.
 
 <a id="trajectory-evidence"></a>
 
@@ -227,9 +227,9 @@ See the [data audit](DATASET_CARD.md#continuation-row-audit) and [reproduction a
 
 [Gemma 4 26B-A4B-it](https://huggingface.co/google/gemma-4-26B-A4B-it/tree/4d7ae4984b7db7de8f8457170b3f1a419ee76d52) is Apache-2.0. The pins for White Circle Halo cover the [base](https://github.com/whitecircle/halo/tree/db5cca3f2f529557a50dc9c76d116469dfbbdb32) and [training SDK](https://github.com/whitecircle/halo/tree/14a6ce3199ce22005bd683e8f60c67391637b4bc); evaluation used Halo 1.3.0 and vLLM 0.32.0. The [manifest](submission.yaml) records protocol and prior-driver references, alongside [connector versions](../projects/lab_os_halo/connectors/requirements-connectors.txt), the [model card](MODEL_CARD.md) and the [pinned training dataset](https://huggingface.co/datasets/labos-halo/lab-os-train/tree/e7150ff672e5524162f986b6e2c86b0b5232818f).
 
-Download the [evaluated merged weights](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-merged/tree/c49843852322be6d949a8776e828b69ac75f7274) or the [submitted adapter](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-lora/tree/d39aa73cbc79a4db6cd145a8fca583fa86cdec0c). The [inherited source inventory](DATASET_CARD.md#generation-code-and-generating-models) gives recorded generation tools and model revisions. Parts of the older lineage remain unresolved. Simulators are not vendor implementations; protected manuals are not included.
+Download the [evaluated merged weights](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-merged/tree/c49843852322be6d949a8776e828b69ac75f7274) or the [submitted adapter](https://huggingface.co/labos-halo/gemma-4-26b-a4b-lab-os-lora/tree/d39aa73cbc79a4db6cd145a8fca583fa86cdec0c). The dataset card lists the [recorded generation tools and model revisions](DATASET_CARD.md#generation-code-and-generating-models). Parts of the older lineage remain unresolved. Simulators are not vendor implementations; protected manuals are not included.
 
-The [inherited source inventory](DATASET_CARD.md#generation-code-and-generating-models) also records the base Gemma revision, the F3ePot u100 fold and the two Manual2Driver overlay archives (68 and 39 rows). The exact training mix of each overlay is unresolved. The [retention dataset and scorer revisions](results/retention.json) apply to the separate retention check.
+The [source inventory](DATASET_CARD.md#generation-code-and-generating-models) also lists the base Gemma revision, the F3ePot u100 fold and the two Manual2Driver overlay archives (68 and 39 rows). The exact training mix of each overlay is unresolved. The [retention dataset and scorer revisions](results/retention.json) apply to the separate retention check.
 
 ## Platforms used
 
